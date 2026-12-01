@@ -270,6 +270,7 @@ def _bar(pct, width):
     return V_RED + "#" * fill + V_DIM + "-" * (width - fill) + V_RESET
 
 
+_HOT = (196, 203, 210, 217, 224, 231, 224, 217, 210, 203)   # red -> white -> red, for >= 90%
 PEAK_HOLD = 2.5                                  # seconds an emptied box keeps its [ ] after a spike
 V_GREEN, V_YELLOW = "\x1b[38;5;46m", "\x1b[38;5;226m"
 
@@ -287,8 +288,13 @@ def _cpu_bar(pct, peak):
         if b >= peak_boxes:
             out.append(" " * 7)
             continue
-        inside = "".join("|" if b * 5 + t < ticks else " " for t in range(5))
-        out.append(f"{V_DIM}[{color}{inside}{V_DIM}]")
+        if pct >= 90:                                  # nearly pinned: the ticks shimmer red and white
+            ph = time.time() * 6
+            inside = "".join(f"\x1b[38;5;{_HOT[int(ph + b * 5 + t) % len(_HOT)]}m|" if b * 5 + t < ticks else " "
+                             for t in range(5))
+        else:
+            inside = color + "".join("|" if b * 5 + t < ticks else " " for t in range(5))
+        out.append(f"{V_DIM}[{inside}{V_DIM}]")
     out.append(V_DIM + "}" + V_RESET)
     return "".join(out)
 
@@ -530,9 +536,11 @@ def vitals_main(title, state_path):
                 time.sleep(1.2)
                 return
 
+            hot = any((v or 0) >= 90 for v in [overall_pct] + core_pcts)
+            wait = min(interval, 0.12) if hot else interval      # redraw fast enough to shimmer while hot
             if raw_fd is not None:
                 try:
-                    r, _, _ = select.select([sys.stdin], [], [], interval)
+                    r, _, _ = select.select([sys.stdin], [], [], wait)
                 except (OSError, ValueError):
                     r = []
                 if r:
@@ -544,7 +552,7 @@ def vitals_main(title, state_path):
                         res_idx = (res_idx + 1) % len(_RESOLUTIONS)
                         interval = _RESOLUTIONS[res_idx]
             else:
-                time.sleep(interval)
+                time.sleep(wait)
     except KeyboardInterrupt:
         pass
     finally:
