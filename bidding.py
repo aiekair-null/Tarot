@@ -1495,7 +1495,11 @@ def _main():
     history, prompt, uni = [], "What is thy bidding?", utf8()
     low_room_warned = False                          # so the "my head's getting full" nudge fires once, not every turn
     once = " ".join(sys.argv[1:]).strip()
+    charlie_shown = False
     while True:
+        if not charlie_shown and ready.is_set() and getattr(b, "fallback", ""):
+            charlie_shown = True
+            brain.charlie(b.fallback)
         if once:
             q = once
         else:
@@ -1529,6 +1533,9 @@ def _main():
         if not ready.is_set():
             doing("she is waking her model; one moment")
             ready.wait()
+            if not charlie_shown and getattr(b, "fallback", ""):
+                charlie_shown = True
+                brain.charlie(b.fallback)
         if b.kind == "none":
             with OUT():
                 print(f"{LILAC}{diagnose(None, 'Her model would not wake: ' + (b.err or 'no model installed'), 'waking her model')}{RESET}\n")

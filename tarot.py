@@ -2038,6 +2038,8 @@ def main():
         fx.shimmer_until("Veyra wakes...", ready.is_set)
     if reader.online:
         ok, why = fx.run_with_animation(reader.check, 10, ("~ Veyra wakes ~",)) or (False, "")
+    if getattr(reader.brain, "fallback", ""):          # PS4: Vulkan didn't work, she's on the CPU with the 3B
+        brain.charlie(reader.brain.fallback)
     portrait(reader.label)
     try:                                               # she reads the sky herself, once a day
         import astro

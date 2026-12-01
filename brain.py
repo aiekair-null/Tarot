@@ -174,6 +174,64 @@ def auto_ctx(path, kv="q8_0,q4_0", reserve_mb=500, compute_mb=450, low=2048):
     return max(low, min(ctx, cap))
 
 
+def vulkan_status():
+    """(True, "") if her engine was built with GPU support and a real Vulkan GPU is present, else (False, reason
+    in the words fall.back.charlie shows). A software renderer (llvmpipe) doesn't count -- that's the CPU."""
+    try:
+        import llama_cpp
+        if not llama_cpp.llama_supports_gpu_offload():
+            return False, "VULKAN NOT INSTALLED"
+    except Exception:
+        return False, "VULKAN NOT INSTALLED"
+    import ctypes.util, shutil, subprocess
+    if not ctypes.util.find_library("vulkan") and not Path("/usr/lib/libvulkan.so.1").exists():
+        return False, "VULKAN NOT INSTALLED"
+    if not shutil.which("vulkaninfo"):
+        return True, ""                                # can't double-check; let the load itself decide
+    try:
+        out = subprocess.run(["vulkaninfo", "--summary"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                             universal_newlines=True, timeout=20).stdout
+    except Exception:
+        return True, ""
+    gpus = [l for l in out.splitlines() if "deviceType" in l and "CPU" not in l]
+    names = [l for l in out.splitlines() if "deviceName" in l and "llvmpipe" not in l.lower()]
+    return (True, "") if gpus and names else (False, "NO VULKAN GPU FOUND")
+
+
+def ps4_plan(chosen):
+    """The PS4 order: Vulkan + 8B, then Vulkan + 3B, then the CPU + 3B (fall.back.charlie). Returns
+    [(model path, gpu layers, fallback reason)] for the models that are actually downloaded."""
+    files = sorted(MODELS_DIR.glob("*.gguf")) if MODELS_DIR.exists() else []
+    pick = lambda tag: (chosen if tag in chosen.name.lower() else
+                        next((f for f in files if tag in f.name.lower()), None))
+    m8, m3 = pick("8b"), pick("3b")
+    small = m3 or (min(files, key=lambda f: f.stat().st_size) if files else chosen)
+    ok, reason = vulkan_status()
+    plan = []
+    if ok:
+        plan += [(m, -1, "") for m in (m8, m3) if m]
+    return plan + [(small, 0, reason or "VULKAN FAILED")]
+
+
+def charlie(reason, out=None, secs=3.0):
+    """fall.back.charlie: flashing red letters with yellow !!!! flashing on both sides, for when the PS4 had to
+    drop to the CPU and the 3B. Flashes for `secs` (letters and bangs taking turns), then stays on screen with
+    the terminal's own blink."""
+    import time as _t
+    out = out or sys.stdout
+    text, bang = f"fall.back.charlie initiated, [{reason}]", "!!!!"
+    R, Y, OFF, X = "\x1b[1;38;5;196m", "\x1b[1;38;5;226m", "\x1b[38;5;52m", "\x1b[0m"
+    frames = int(secs / 0.25)
+    for i in range(frames):
+        lit = i % 2 == 0
+        out.write("\r  " + (Y if not lit else OFF) + bang + "  " + (R if lit else OFF) + text + "  " +
+                  (Y if not lit else OFF) + bang + X)
+        out.flush()
+        _t.sleep(0.25)
+    out.write("\r  \x1b[5m" + Y + bang + "  " + R + text + "  " + Y + bang + X + "\n")
+    out.flush()
+
+
 def find_gguf():
     """The GGUF to load: TAROT_GGUF, then the explicit 8B default, then active.txt."""
     p = os.environ.get("TAROT_GGUF")
@@ -350,6 +408,7 @@ class Brain:
     def __init__(self, connect=True):
         self.lock = threading.RLock()
         self.kind, self.label, self.err = "none", "scripted knowledge (no model)", ""
+        self.fallback, self.load_errors, self.on_gpu = "", [], False
         self.llm = self.client = None
         self.url = self.model = ""
         self.progress = 0
@@ -392,14 +451,38 @@ class Brain:
             raise RuntimeError("no .gguf in models/ (run: python models.py download)")
         self.progress, self.load_stage = 25, "finding the familiar pages"
         try:
-            from llama_cpp import Llama
+            from llama_cpp import Llama  # noqa: F401
         except Exception:                     # missing, or installed but its DLL will not load
             raise RuntimeError("llama-cpp-python not installed (run: bash setup_local.sh)")
-        self.progress, self.load_stage = 45, "warming the candle"
-        ctx = int(os.environ.get("TAROT_CTX", "8192"))
+        self.fallback = ""
+        attempts = ps4_plan(path) if DEVICE == "ps4" else \
+            [(path, int(os.environ.get("TAROT_GPU_LAYERS", "0")), "")]
+        errors = []
+        for model, gpu_layers, fallback in attempts:
+            where = "the graphics chip (Vulkan)" if gpu_layers else "the CPU"
+            self.progress, self.load_stage = 45, f"warming the candle: {model.name} on {where}"
+            try:
+                self.llm = self._load(model, gpu_layers)
+            except Exception as e:                    # out of graphics memory, driver trouble, ...
+                errors.append(f"{model.name} on {where}: {e}")
+                self.llm = None
+                continue
+            path, self.fallback, self.on_gpu = model, fallback, bool(gpu_layers)
+            break
+        if self.llm is None:
+            raise RuntimeError("couldn't load any model -- " + "; ".join(errors))
+        self.load_errors = errors
+        self.progress, self.load_stage = 100, "Veyra is awake"
+        self.label = f"built-in {path.name}" + (" on Vulkan" if self.on_gpu else "")
+        return True
+
+    def _load(self, path, gpu_layers):
+        from llama_cpp import Llama
+        ctx = (auto_ctx(path, os.environ.get("TAROT_KV") or "f16", int(os.environ.get("TAROT_RESERVE_MB", "500")))
+               if CTX_AUTO else None) or int(os.environ.get("TAROT_CTX", "8192"))
         base = dict(model_path=str(path), n_ctx=ctx,
                     n_threads=int(os.environ.get("TAROT_THREADS", os.cpu_count() or 2)),
-                    n_gpu_layers=int(os.environ.get("TAROT_GPU_LAYERS", "0")), verbose=False)
+                    n_gpu_layers=gpu_layers, verbose=False)
         extra = {}
         # TAROT_KV: context-cache precision, like llama.cpp's -ctk/-ctv. "q8_0" sets both; "q8_0,q4_0" sets
         # keys then values (keys are the sensitive half; values tolerate q4 better). q8_0 halves the memory.
@@ -410,12 +493,9 @@ class Brain:
         if "qwen3" in path.name.lower() and ctx > 32768:  # Qwen3 is trained to 32k; YaRN stretches it further
             extra.update(rope_scaling_type=2, yarn_orig_ctx=32768)
         try:
-            self.llm = Llama(**base, **extra)
-        except (TypeError, ValueError):                   # an older engine without those options
-            self.llm = Llama(**base)
-        self.progress, self.load_stage = 100, "Veyra is awake"
-        self.label = f"built-in {path.name}"
-        return True
+            return Llama(**base, **extra)
+        except TypeError:                                 # an older engine without those options
+            return Llama(**base)
 
     def _try_ollama(self):
         names = ollama_models()
@@ -571,7 +651,8 @@ if DEVICE == "ps4":
         os.environ.setdefault(_k, _v)                   # anything you set yourself still wins
     os.environ.setdefault("TAROT_CTX", "auto")
     os.environ.setdefault("TAROT_RESERVE_MB", "800")    # Vulkan + OS safety margin on the PS4 (600-800 MB)
-if os.environ.get("TAROT_CTX", "").lower() == "auto":   # size the context to the memory actually free now
+CTX_AUTO = os.environ.get("TAROT_CTX", "").lower() == "auto"   # re-sized per model as it loads (see _load)
+if CTX_AUTO:                                            # size the context to the memory actually free now
     try:
         _g = find_gguf()
         _c = auto_ctx(_g, os.environ.get("TAROT_KV") or "f16",

@@ -140,6 +140,18 @@ def pkg_manager():
 PM = pkg_manager()
 
 
+def device():
+    try:
+        sys.path.insert(0, HERE)
+        import brain
+        return brain.DEVICE
+    except Exception:
+        return ""
+
+
+PS4 = device() == "ps4"                                # wants her engine built with Vulkan, for its GPU
+
+
 def sudo_prefix():
     if WIN or TERMUX or PM == "brew" or (hasattr(os, "geteuid") and os.geteuid() == 0):
         return []
@@ -174,6 +186,10 @@ SYSPKG = {
                   "winget": "UB-Mannheim.TesseractOCR", "emerge": "app-text/tesseract"},
     "xdg-open": {"*": "xdg-utils", "brew": None, "winget": None, "choco": None, "scoop": None, "pkg": None},
     "cmake": {"*": "cmake", "winget": "Kitware.CMake"},
+    "vulkan": {"pacman": "vulkan-headers vulkan-icd-loader vulkan-radeon shaderc vulkan-tools",
+               "apt-get": "libvulkan-dev mesa-vulkan-drivers glslc vulkan-tools",
+               "dnf": "vulkan-headers vulkan-loader-devel mesa-vulkan-drivers glslc vulkan-tools",
+               "*": None},
     "compiler": {"pacman": "base-devel", "apt-get": "build-essential", "dnf": "gcc-c++ make",
                  "zypper": "gcc-c++ make", "apk": "build-base", "xbps-install": "base-devel", "pkg": "clang make",
                  "emerge": None, "brew": None, "winget": "Microsoft.VisualStudio.2022.BuildTools",
@@ -247,6 +263,24 @@ def llama_works():
     return r == 0
 
 
+def vulkan_ready():
+    """What building and running her engine on Vulkan needs: the headers, the loader, an AMD (RADV) driver,
+    the glslc shader compiler, and vulkaninfo to check the GPU with."""
+    import ctypes.util, glob
+    return (os.path.exists("/usr/include/vulkan/vulkan.h") and bool(ctypes.util.find_library("vulkan")) and
+            bool(glob.glob("/usr/share/vulkan/icd.d/radeon_icd*.json")) and bool(shutil.which("glslc")) and
+            bool(shutil.which("vulkaninfo")))
+
+
+def llama_has_gpu():
+    try:
+        return subprocess.call([sys.executable, "-c", "import llama_cpp, sys; "
+                                "sys.exit(0 if llama_cpp.llama_supports_gpu_offload() else 3)"],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120) == 0
+    except Exception:
+        return False
+
+
 def need_source_build():
     return X86 and FLAGS and "avx2" not in FLAGS
 
@@ -257,6 +291,8 @@ def pip_install(names, source_build=False):
     if source_build:
         cmd += ["--no-binary", "llama-cpp-python", "--no-cache-dir", "--force-reinstall"]
         env["CMAKE_ARGS"] = env.get("CMAKE_ARGS", "") + " -DGGML_NATIVE=ON"
+        if PS4 and vulkan_ready():
+            env["CMAKE_ARGS"] += " -DGGML_VULKAN=on"           # so she can think on the PS4's GPU
     elif "llama-cpp-python" in names and X86 and not MAC:
         cmd += ["--prefer-binary", "--extra-index-url", "https://abetlen.github.io/llama-cpp-python/whl/cpu"]
     if not IN_VENV and externally_managed():
@@ -363,7 +399,16 @@ def main():
         if "llama-cpp-python" not in py_missing:
             py_missing.append("llama-cpp-python")
 
-    source_build = "llama-cpp-python" in py_missing and (need_source_build() or broken_llama or not X86)
+    if PS4 and not QUICK:
+        vk = vulkan_ready()
+        line(vk, "vulkan", "so she can think on the PS4's graphics chip (else: fall.back.charlie)")
+        if not vk:
+            sys_missing.append("vulkan")
+        if has_py("llama_cpp") and not broken_llama and not llama_has_gpu():
+            line(False, "llama-cpp-python", "built without Vulkan; rebuilding it with Vulkan")
+            if "llama-cpp-python" not in py_missing:
+                py_missing.append("llama-cpp-python")
+    source_build = "llama-cpp-python" in py_missing and (need_source_build() or broken_llama or not X86 or PS4)
     if source_build:
         for t in ("cmake", "compiler"):
             ok = bool(shutil.which("cmake")) if t == "cmake" else has_compiler()
@@ -420,7 +465,8 @@ def main():
         pip_install(rest)
     if "llama-cpp-python" in py_missing:
         if source_build:
-            say("  Building her AI engine for this CPU from source -- this can take 20-60 minutes on a slow machine.")
+            say("  Building her AI engine for this CPU{} from source -- this can take 20-60 minutes on a slow "
+                "machine.".format(" with Vulkan" if PS4 and vulkan_ready() else ""))
         if YES or ask("Install her AI engine (llama-cpp-python)?"):
             pip_install(["llama-cpp-python"], source_build=source_build)
     if py_optional and not QUICK and ask("Also install the optional extras: {}?".format(" ".join(py_optional)),
@@ -429,7 +475,9 @@ def main():
 
     # ---- re-check
     left = [p for m, p, req, _ in PY if req and not has_py(m)]
-    left += [t for t in sys_missing if t not in ("cmake", "compiler") and not shutil.which(t if t != "xterm" else "xterm")]
+    left += [t for t in sys_missing if t not in ("cmake", "compiler", "vulkan") and not shutil.which(t)]
+    if PS4 and not vulkan_ready():
+        left.append("vulkan (she'll fall back to the CPU and the 3B)")
     if "llama-cpp-python" not in left and has_py("llama_cpp") and not llama_works():
         left.append("llama-cpp-python (crashes on import)")
     say("\n  " + (G + "All set -- she has everything she needs." if not left
