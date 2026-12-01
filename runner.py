@@ -171,10 +171,11 @@ def watch_main(title, stream_path):
             pass
     pidfile.write_text(str(os.getpid()))
     sys.stdout.write(f"\x1b]0;{title}\x07")
-    print(f"{P}V E Y R A{R}  {D}{title} · output from programs she opens appears here{R}\n")
+    print(f"{P}V E Y R A{R}  {D}{title} · what she's doing, live: each step, what came back, and output "
+          f"from programs she opens{R}\n")
     pos = stream_path.stat().st_size if stream_path.exists() else 0
     standby, blink_on, last_blink = True, True, 0.0
-    label = f"{D}  ● standby — nothing opened yet{R}"
+    label = f"{D}  * standby -- waiting for her first move{R}"
     try:
         while True:
             try:
@@ -269,6 +270,67 @@ def _bar(pct, width):
     return V_RED + "#" * fill + V_DIM + "-" * (width - fill) + V_RESET
 
 
+V_GREEN, V_YELLOW = "\x1b[38;5;46m", "\x1b[38;5;226m"
+
+
+def _cpu_bar(pct, peak):
+    """{[|||||][|||||][|||||][|||||]} -- 20 ticks of 5% each, in 4 boxes of 5. Ticks show usage now; a box
+    stays drawn once usage has reached into it (recent peak), so you can see where it maxed out. Green under
+    50%, yellow at 50-51%, red past 51%. The outer {} always show the whole bar's length."""
+    pct = 0.0 if pct is None else max(0.0, min(100.0, pct))
+    ticks = int(pct // 5)
+    color = V_GREEN if pct < 50 else V_YELLOW if pct <= 51 else V_RED
+    peak_boxes = min(4, int(max(pct, peak or 0.0) + 24.999) // 25)
+    out = [V_DIM + "{"]
+    for b in range(4):
+        if b >= peak_boxes:
+            out.append(" " * 7)
+            continue
+        inside = "".join("|" if b * 5 + t < ticks else " " for t in range(5))
+        out.append(f"{V_DIM}[{color}{inside}{V_DIM}]")
+    out.append(V_DIM + "}" + V_RESET)
+    return "".join(out)
+
+
+def _fill_bar(pct, width):
+    """Like _bar(), but the fill changes color as it grows: red, then yellow, then green once nearly full."""
+    pct = 0 if pct is None else max(0.0, min(100.0, pct))
+    fill = int(round(width * pct / 100))
+    color = V_RED if pct < 34 else V_YELLOW if pct < 67 else V_GREEN
+    return color + "#" * fill + V_DIM + "-" * (width - fill) + V_RESET
+
+
+_SWIRL_GLYPHS = "*+%#=~.:<>/\\|^!?;o"
+
+
+def _swirl(t, grow, width, rows=8):
+    """A field of garbled text swirling round a drifting center, `rows` lines tall; `grow` (0..1) is how far
+    the run has got, and the swirl widens with it."""
+    import math
+    cx = width / 2 + math.sin(t * 0.35) * width * 0.12
+    cy = (rows - 1) / 2 + math.sin(t * 0.5) * 0.8
+    radius = 3 + grow * (width / 2 - 3)
+    shades = (52, 88, 124, 160, 196, 203, 210)
+    lines = []
+    for y in range(rows):
+        row = []
+        for x in range(width):
+            dx, dy = (x - cx) / 2.2, (y - cy)                  # cells are tall: squash x so it looks round
+            r = math.hypot(dx, dy)
+            if r > radius / 2.2:
+                row.append(" ")
+                continue
+            a = math.atan2(dy, dx)
+            v = math.sin(a * 3 + r * 0.9 - t * 2.2)            # three arms, turning
+            if v > 0.25:
+                ch = _SWIRL_GLYPHS[int((x * 7 + y * 13 + t * 10) % len(_SWIRL_GLYPHS))]
+                row.append(f"\x1b[38;5;{shades[min(6, int((v - 0.25) / 0.75 * 7))]}m{ch}")
+            else:
+                row.append(" ")
+        lines.append("  " + "".join(row) + V_RESET)
+    return lines
+
+
 def _fmt_time(secs):
     secs = max(0, int(secs))
     h, r = divmod(secs, 3600)
@@ -354,6 +416,7 @@ def vitals_main(title, state_path):
     last_stat = {}
     last_tokens, last_tok_t = 0, time.time()
     cpu_hist, tok_hist = deque(maxlen=200), deque(maxlen=200)
+    peaks = {}                                    # core -> deque of recent (time, pct), for the peak boxes
     res_idx = _RESOLUTIONS.index(0.5)
     interval = _RESOLUTIONS[res_idx]
 
@@ -399,8 +462,14 @@ def vitals_main(title, state_path):
             if not cores:
                 core_lines.append(f"  {V_DIM}cpu n/a (couldn't read /proc/stat){V_RESET}")
             else:
-                for c, pct in zip(cores, core_pcts):
-                    core_lines.append(f"  {V_DIM}{c:<6}{V_RESET} {_bar(pct, bw)} "
+                for c, pct in zip(["cpu"] + cores, [overall_pct] + core_pcts):
+                    hist = peaks.setdefault(c, deque())
+                    hist.append((now, pct or 0.0))
+                    while hist and now - hist[0][0] > 60:
+                        hist.popleft()
+                    peak = max(v for _, v in hist)
+                    name = "all" if c == "cpu" else c
+                    core_lines.append(f"  {V_DIM}{name:<6}{V_RESET} {_cpu_bar(pct, peak)} "
                                        f"{V_WHITE}{(0.0 if pct is None else pct):5.1f}%{V_RESET}")
 
             # Uptime/tokens/temp ride in the open space to the right of the core bars -- only when there's
@@ -536,13 +605,15 @@ def research_main(title, state_path):
                     pct, label = 0.0, "queued"
                 lead = V_WHITE if i == current else V_DIM
                 marker = ">" if i == current else " "
-                out.append(f"  {lead}{marker} {kw[:28]:<28}{V_RESET} {_bar(pct, bw)} "
+                out.append(f"  {lead}{marker} {kw[:28]:<28}{V_RESET} {_fill_bar(pct, bw)} "
                            f"{V_WHITE}{pct:5.1f}%{V_RESET} {V_DIM}{label}{V_RESET}")
 
             overall_pct = max(0.0, min(100.0, elapsed / total * 100))
             out.append("")
-            out.append(f"  {V_RED}overall{V_RESET} {_bar(overall_pct, bw)} {V_WHITE}{overall_pct:5.1f}%{V_RESET}  "
+            out.append(f"  {V_RED}overall{V_RESET} {_fill_bar(overall_pct, bw)} {V_WHITE}{overall_pct:5.1f}%{V_RESET}  "
                        f"{V_DIM}{_fmt_time(elapsed)} / {_fmt_time(total)}{V_RESET}")
+            out.append("")
+            out.extend(_swirl(now, overall_pct / 100, max(20, cols - 4)))
             out.append("")
             out.append(f"  {V_DIM}tip: {_RESEARCH_TIPS[tip_i]}{V_RESET}")
 
@@ -553,7 +624,7 @@ def research_main(title, state_path):
                 print(f"\n{V_DIM}(research run finished; this window closes too){V_RESET}")
                 time.sleep(1.5)
                 return
-            time.sleep(0.5)
+            time.sleep(0.15)                            # quick enough for the swirl to move smoothly
     except KeyboardInterrupt:
         pass
     finally:
