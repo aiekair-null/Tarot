@@ -894,7 +894,7 @@ class Painter:
             self.intros = {n: self.np.asarray(img)}
         return self.intros[n]
 
-    def _boxes(self, img, lines, y, f, size, icons=None, anim=None):
+    def _boxes(self, img, lines, y, f, size, icons=None, anim=None, rects=None):
         """Each line in a white box, with its own (left, right) zodiac symbols from icons (one pair per line).
         anim (title draw-on): (letters shown, box on, icons shown); None draws everything.
         Leaves the count of emoji still to pop in self._pop_left."""
@@ -926,6 +926,8 @@ class Painter:
             left_chars -= len(ln)
             if box_on:
                 d.text((x0 + wl, y), part, fill=(0, 0, 0), font=f)
+                if rects is not None:                     # where this line's letters sit (for the shimmer)
+                    rects.append((int(x0 + wl), int(y - 4), int(x0 + wl + w + 2), int(y + size + 12)))
             elif part:
                 d.text((x0 + wl, y), part, fill=(255, 255, 255), font=f, stroke_width=3, stroke_fill=(40, 6, 20))
             ix = x0 + wl + w + 6
@@ -973,7 +975,10 @@ class Painter:
             letters = sum(len(ln) for ln in title_lines)
             anim = (int(letters * min(1.0, t / TITLE_WRITE)), t >= TITLE_WRITE,
                     int(max(0.0, t - TITLE_WRITE - 0.15) / ICON_POP))
-        y = self._boxes(img, title_lines, 270, f, size, icons[:len(title_lines)], anim)
+        rects = [] if t is None else None
+        y = self._boxes(img, title_lines, 270, f, size, icons[:len(title_lines)], anim, rects)
+        if rects is not None and self.sess.get("shimmer_title"):
+            self.shimmer_rects, self._shim = rects, None
         if t is not None:
             hook_anim = (10 ** 6, True, self._pop_left)
         if t is None or t >= TITLE_WRITE:
@@ -1046,6 +1051,32 @@ class Painter:
         if not out.flags.writeable:
             out = out.copy()
         out[:BAND][mask] = band[mask]
+        if getattr(self, "shimmer_rects", None) and self.clock >= TITLE_DONE:
+            out = self._shimmer(out, self.clock)
+        return out
+
+    SHIMMER = [(110, 0, 18), (190, 0, 35), (235, 30, 60), (255, 150, 0), (235, 30, 60), (190, 0, 35), (110, 0, 18)]
+
+    def _shimmer(self, out, t):
+        """The headline's letters (e.g. SCORPIO December MUST SEE!!!) shimmer: a red-to-gold band sweeps
+        across them, on the white box, while the box and the drawn zodiac symbols stay as they are."""
+        np = self.np
+        if self._shim is None:                            # letter coverage, measured once from the still title
+            self._shim = []
+            span0 = min(r[0] for r in self.shimmer_rects)
+            span = max(1, max(r[2] for r in self.shimmer_rects) - span0)
+            for x0, y0, x1, y1 in self.shimmer_rects:
+                region = self.base[y0:y1, x0:x1].astype(np.float32)
+                alpha = (255 - region.mean(axis=2)) / 255.0
+                alpha[region.min(axis=2) > 245] = 0          # pure white box: no letter here
+                u = (np.arange(x0, x1, dtype=np.float32) - span0) / span
+                self._shim.append((x0, y0, x1, y1, alpha[..., None], u))
+        stops = np.linspace(0, 1, len(self.SHIMMER))
+        pal = np.array(self.SHIMMER, np.float32)
+        for x0, y0, x1, y1, alpha, u in self._shim:
+            v = (u * 0.8 - t * 0.55) % 1.0                    # the band travels left to right, about 2 s a sweep
+            col = np.stack([np.interp(v, stops, pal[:, c]) for c in range(3)], -1)[None, :, :]
+            out[y0:y1, x0:x1] = (255 * (1 - alpha) + col * alpha).astype(np.uint8)
         return out
 
     def frame(self, content, cap=None, fade=1.0, held=None):

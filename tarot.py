@@ -1531,6 +1531,83 @@ def live_reading(reader):
                    "A Live Reading.", falls, live=True)
 
 
+def auto_live_session(reader, sign, element, domain="inner"):
+    """A Live Reading with nobody at the keyboard: the same steps as falling_ritual -- her own question, cards
+    falling out of the shuffle, each read against the sign -- with no screen or Enter presses. Returns the
+    session a video is made from."""
+    import live
+    from knowledge import fall_reading, pair_reading
+    deck = build_deck()
+    SYS.shuffle(deck)
+    fallen, slots, pairs, questions, log, asked = [], [], [], [None] * 6, [], []
+    while len(slots) < 6:
+        i = len(slots)
+        q, opener, feeling = live.next_question(i, fallen, reader.mem, SYS, asked)
+        asked.append(q)
+        questions[i] = q
+        passes = 1
+        while SYS.random() >= P_FALL:
+            passes += 1
+        k = 2 if SYS.random() < P_PAIR else 1
+        new = [(deck.pop(SYS.randrange(len(deck))), SYS.random() < 0.3) for _ in range(k)]
+        idx = list(range(len(fallen), len(fallen) + k))
+        fallen += new
+        slots.append(idx)
+        if k == 2:
+            pairs.append(tuple(idx))
+        texts = [fall_reading(c, r, i, q if j == 0 else None, domain, reader.mem, sign=sign, element=element)
+                 for j, (c, r) in enumerate(new)]
+        if k == 2:
+            texts.append(pair_reading(new[0][0], new[0][1], new[1][0], new[1][1], domain, reader.mem,
+                                      sign=sign, element=element))
+        if psyche.active():
+            texts = [psyche.dissociate(x, new) for x in texts]
+        log.append({"question": q, "opener": opener, "feeling": feeling, "passes": passes, "slot": i, "idx": idx,
+                    "cards": [list(x) for x in new], "text": " ".join(texts)})
+    import questions as Q
+    text = SYS.choice(Q.CLOSINGS)
+    plan = {"intro": "calm", "wash": "storm", "cut": "mystic", "reveal": "dread", "reading": "mystic"}
+    falls = {"pairs": pairs, "questions": questions, "log": log, "slots": slots}
+    heard = " ".join(e["text"] for e in log)
+    return {"date": time.strftime("%Y-%m-%d %H:%M"), "question": "A Live Reading",
+            "profile": f"sign: {sign} ({element})", "qa": [], "spirit_qs": [], "key": "falling", "spread": fallen,
+            "domain": domain, "reading": text, "plan": plan, "mind": reader.label, "falls": falls, "channeled": [],
+            "psy": psyche.active(), "interesting": psyche.interesting(text + " " + heard, fallen)}
+
+
+def zodiac_videos(reader, signs=None):
+    """Zodiac video mode: a 6-card Live Reading for every sign, one at a time, and a video after each. The
+    headline reads e.g. "SCORPIO December MUST SEE!!!" in a white box with the sign's drawn symbols on both
+    sides, and that line shimmers."""
+    import video
+    month = time.strftime("%B")
+    todo = [z for z in ZODIAC_MONTHS if not signs or z[1].lower() in signs]
+    fx.say(f"Zodiac videos: {len(todo)} six-card readings, one video each. Ctrl+C stops after the current one.",
+           "mystic", "fade")
+    made = []
+    try:
+        for n, (_, sign, element) in enumerate(todo, 1):
+            fx.say(f"{n}/{len(todo)}  {sign.upper()}: six cards fall...", "mystic", "fade")
+            sess = auto_live_session(reader, sign, element)
+            hook = list(video.make_hook(sess))
+            hook[2] = f"{sign.upper()} {month} MUST SEE!!!"
+            sess["hook"], sess["shimmer_title"] = hook, True
+            video.save_session(sess)
+            names = [f"{c}{' (reversed)' if r else ''}" for c, r in sess["spread"]]
+            reader.later(reader._reflect, f"A Live Reading for {sign}", [], names,
+                         " ".join(e["text"] for e in sess["falls"]["log"]))
+            path = video.make(sess, _ask, _note, _progress)
+            if path:
+                made.append(path)
+                fx.say(f"{sign.upper()} done: {path}", "hope", "fade")
+            else:
+                fx.say(f"The {sign} video didn't finish; going on to the next sign.", "dread", "fade")
+    except KeyboardInterrupt:
+        fx.say("Stopped.", "calm", "fade")
+    fx.say(f"Made {len(made)} of {len(todo)} zodiac videos. They're in {video.VIDEOS}.", "hope", "shimmer")
+    return made
+
+
 def finish_reading(reader, question, profile, qa, spirit_qs, key, spread, job, plan, domain, ctx, falls=None, live=False,
                    channeled=None):
     channeled = list(channeled or [])
@@ -2009,6 +2086,8 @@ def main():
         if not src:
             return print("No saved readings yet. Do a reading first.")
         return make_and_share(video.load_session(src))
+    if arg == "zodiac":                                # python3 tarot.py zodiac [sign ...] -> a video per sign
+        return zodiac_videos(Reader(), {a.lower() for a in sys.argv[2:]} or None)
     if arg == "intro":                                 # python3 tarot.py intro  -> Veyra introduces herself
         import promo
         path = promo.make(_ask, _note, _progress)
@@ -2059,7 +2138,8 @@ def main():
                    "5) Make a video of your last reading   6) Live Reading   7) Switch local model   "
                    f"8) Psilocybin mode [{'ON' if psyche.active() else 'off'}]   9) Control room (Ctrl+W anywhere)   "
                    "10) Your stars (star chart + today's horoscope)   11) Make a promo video   "
-                   "12) Fortune reading (cast the items)   13) Chat with Veyra   14) Intuition oracle", "hope", "type")
+                   "12) Fortune reading (cast the items)   13) Chat with Veyra   14) Intuition oracle   "
+                   "15) Zodiac videos (a 6-card reading + video for every sign)", "hope", "type")
             c = fx.prompt()
             if c == "1":
                 reading(reader)
@@ -2072,6 +2152,8 @@ def main():
                     t = reader.study_async(int(os.environ.get("TAROT_STUDY", "3")))
                     fx.run_with_animation(lambda: t.join(), 20, ("~ Veyra studies in the quiet ~",))
                     fx.say("Her notes are saved to memory.json.", "hope", "fade")
+            elif c == "15":
+                zodiac_videos(reader)
             elif c == "11":
                 promo_video(reader)
             elif c == "12":
