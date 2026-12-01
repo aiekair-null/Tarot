@@ -418,6 +418,9 @@ def vitals_main(title, state_path):
     last_tokens, last_tok_t = 0, time.time()
     cpu_hist, tok_hist = deque(maxlen=200), deque(maxlen=200)
     peaks = {}                                    # core -> deque of recent (time, pct), for the peak boxes
+    # time spent with the whole CPU pinned at 100%, kept in a side file so a reopened window doesn't lose it
+    pin_file = state_path.with_name("pinned.json")
+    pinned, pin_start, last_frame, last_save = 0.0, None, time.time(), 0.0
     res_idx = _RESOLUTIONS.index(0.5)
     interval = _RESOLUTIONS[res_idx]
 
@@ -452,6 +455,22 @@ def vitals_main(title, state_path):
 
             if overall_pct is not None:
                 cpu_hist.append(overall_pct)
+            if pin_start != st.get("start"):          # a new chat session (or first frame): load its tally
+                pin_start = st.get("start")
+                try:
+                    saved = json.loads(pin_file.read_text())
+                    pinned = saved["secs"] if saved.get("start") == pin_start else 0.0
+                except Exception:
+                    pinned = 0.0
+            if overall_pct is not None and overall_pct >= 99.0:
+                pinned += min(5.0, now - last_frame)
+            last_frame = now
+            if now - last_save > 3:
+                last_save = now
+                try:
+                    pin_file.write_text(json.dumps({"start": pin_start, "secs": pinned}))
+                except OSError:
+                    pass
             tok_hist.append(rate)
 
             cols = max(44, shutil.get_terminal_size((60, 20)).columns)
@@ -478,6 +497,7 @@ def vitals_main(title, state_path):
             temp = _cpu_temp()
             side_lines = [
                 f"{V_DIM}uptime{V_RESET} {V_WHITE}{_fmt_time(now - st.get('start', now))}{V_RESET}",
+                f"{V_DIM}at 100%{V_RESET} {V_RED if pinned else V_WHITE}{_fmt_time(pinned)}{V_RESET}",
                 f"{V_DIM}tokens{V_RESET} {V_WHITE}{tokens:,}{V_RESET} total",
                 f"{V_WHITE}{rate:.1f}{V_RESET} tok/s",
                 f"{V_DIM}temp{V_RESET}   {V_WHITE}{(f'{temp:.0f}C' if temp is not None else 'n/a')}{V_RESET}",
