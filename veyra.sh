@@ -36,10 +36,15 @@ if [ ! -f "$FONT_DIR/DejaVuSansMono.ttf" ]; then          # her bundled font, in
         fc-cache -f "$FONT_DIR" >/dev/null 2>&1
 fi
 if [ -n "$DISPLAY" ] && command -v xrdb >/dev/null; then  # every new xterm this session uses it, in UTF-8
-    printf '%s\n' 'XTerm*faceName: DejaVu Sans Mono' 'XTerm*faceSize: 11' 'XTerm*utf8: 1' 'XTerm*locale: true' \
-        'UXTerm*faceName: DejaVu Sans Mono' 'UXTerm*faceSize: 11' | xrdb -merge 2>/dev/null
+    printf '%s\n' 'XTerm*faceName: DejaVu Sans Mono' 'XTerm*faceSize: 10' 'XTerm*utf8: 1' 'XTerm*locale: true' \
+        'UXTerm*faceName: DejaVu Sans Mono' 'UXTerm*faceSize: 10' | xrdb -merge 2>/dev/null
 fi
-case "$TERM" in xterm*) printf '\033]50;xft:DejaVu Sans Mono:size=11\007' ;; esac   # this window too, if xterm allows
+# Open her in uxterm with that font -- the command that worked before:  uxterm -fa "DejaVu Sans Mono" -fs 10
+# (skipped if we're already in it, there's no desktop, or uxterm isn't installed; VEYRA_NO_UXTERM=1 turns it off)
+if [ -z "$VEYRA_IN_UXTERM" ] && [ -z "$VEYRA_NO_UXTERM" ] && [ -n "$DISPLAY" ] && command -v uxterm >/dev/null; then
+    VEYRA_IN_UXTERM=1 setsid -f uxterm -fa "DejaVu Sans Mono" -fs 10 -T "Veyra" -e bash "$HERE/veyra.sh" "$@" \
+        >/dev/null 2>&1 && exit 0
+fi
 
 if [ ! -x .venv/bin/python3 ]; then
     echo "First run: setting up her own Python $PY_VERSION (one time only)..."
