@@ -1329,7 +1329,9 @@ def _autowork(b, history, system, unicode_ok, hours, minutes, task, plan=None):
                 pass
 
 
-FIT_BUDGET = 14000                                   # ~4000 tokens she's guaranteed to still see, every turn
+# chat history she keeps in view each turn: ~14000 chars (~4000 tokens) at the default 8192-token context,
+# growing with TAROT_CTX so a bigger context actually means a longer memory of the conversation
+FIT_BUDGET = max(14000, int(int(os.environ.get("TAROT_CTX", "8192") or 8192) * 1.7))
 
 
 def fit(history, budget=FIT_BUDGET):
