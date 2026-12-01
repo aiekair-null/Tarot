@@ -39,27 +39,42 @@ KV_TYPES = {"f16": 1, "q8_0": 8, "q4_0": 2}          # TAROT_KV: the context cac
 
 
 def is_ps4():
-    """Running on a PS4 (Linux on its Jaguar APU)? Any one sign is enough: TAROT_DEVICE=ps4, a kernel named for
-    it, a Sony-made PCI device (its southbridge), or Jaguar cores."""
-    if os.environ.get("TAROT_DEVICE", "").lower() == "ps4":
-        return True
-    if os.environ.get("TAROT_DEVICE"):
+    """Running Linux on a PS4 (any model: original, Slim, Pro)? TAROT_DEVICE=ps4 forces it (anything else set
+    there rules it out). Otherwise any one of these, each seen on real PS4 Linux installs:
+      - DMI calls the machine a PlayStation 4 (newer kernels: "Sony Interactive Entertainment Inc. PlayStation 4")
+      - the CPU's model name starts with DG1 (DG1000.., DG1101.., DG1201.., DG1501.. -- never "Jaguar")
+      - a Sony-made PCI device (its Aeolia/Belize/Baikal southbridge) alongside an AMD family-22 (Jaguar) CPU;
+        a Sony device alone isn't enough, since a PS5 running Linux has those too (with a Zen 2 CPU)"""
+    dev = os.environ.get("TAROT_DEVICE", "").lower()
+    if dev:
+        return dev == "ps4"
+    if not sys.platform.startswith("linux"):
         return False
     try:
-        if "ps4" in os.uname().release.lower():
+        if "playstation 4" in Path("/sys/class/dmi/id/product_name").read_text().lower():
             return True
-    except AttributeError:
-        return False                                   # Windows
-    try:
-        for d in Path("/sys/bus/pci/devices").iterdir():
-            if (d / "vendor").read_text().strip().lower() == "0x104d":     # Sony
-                return True
     except OSError:
         pass
+    model, family = "", ""
     try:
-        return "jaguar" in Path("/proc/cpuinfo").read_text().lower()
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            k, _, v = line.partition(":")
+            k = k.strip()
+            if k == "model name" and not model:
+                model = v.strip()
+            elif k == "cpu family" and not family:
+                family = v.strip()
     except OSError:
-        return False
+        pass
+    if model.upper().startswith("DG1"):
+        return True
+    if family == "22":
+        try:
+            return any((d / "vendor").read_text().strip().lower() == "0x104d"
+                       for d in Path("/sys/bus/pci/devices").iterdir())
+        except OSError:
+            pass
+    return False
 
 
 PS4_DEFAULTS = {"TAROT_CTX": "12288", "TAROT_KV": "q8_0,q4_0"}   # fits beside an 8B Q4 in the PS4's shared 8 GB
