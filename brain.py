@@ -265,9 +265,12 @@ class Brain:
                     n_threads=int(os.environ.get("TAROT_THREADS", os.cpu_count() or 2)),
                     n_gpu_layers=int(os.environ.get("TAROT_GPU_LAYERS", "0")), verbose=False)
         extra = {}
-        kv = os.environ.get("TAROT_KV", "").lower()       # q8_0 halves the memory a long context costs
-        if kv in KV_TYPES:
-            extra.update(type_k=KV_TYPES[kv], type_v=KV_TYPES[kv], flash_attn=True)
+        # TAROT_KV: context-cache precision, like llama.cpp's -ctk/-ctv. "q8_0" sets both; "q8_0,q4_0" sets
+        # keys then values (keys are the sensitive half; values tolerate q4 better). q8_0 halves the memory.
+        kv = [k.strip() for k in os.environ.get("TAROT_KV", "").lower().split(",") if k.strip()]
+        kk, kvv = (kv + kv)[:2] if kv else (None, None)
+        if kk in KV_TYPES and kvv in KV_TYPES:
+            extra.update(type_k=KV_TYPES[kk], type_v=KV_TYPES[kvv], flash_attn=True)
         if "qwen3" in path.name.lower() and ctx > 32768:  # Qwen3 is trained to 32k; YaRN stretches it further
             extra.update(rope_scaling_type=2, yarn_orig_ctx=32768)
         try:
