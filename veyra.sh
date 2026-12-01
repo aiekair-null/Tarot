@@ -34,4 +34,5 @@ else
     source .venv/bin/activate
 fi
 
+python3 models.py pick || true                  # which downloaded model to think with (Enter keeps it)
 exec python3 tarot.py "$@"
