@@ -24,7 +24,11 @@ HOW = ("\nYOU CAN USE PROGRAMS ON THIS COMPUTER (Arch Linux, the person's own ac
        "where they can type if the program asks for input. Its output and exit code come back to you as "
        "RESULT. Look before you change anything (ls, cat, ip, nmcli, etc.), explain what a change will do "
        "before you ask to run it, one command at a time, and never use sudo or pacman unless they ask. If "
-       "they refuse, respect it and offer another way. If you need something only they know, just ask them.")
+       "they refuse, respect it and offer another way. If you need something only they know, just ask them.\n"
+       f"For drivers, hardware, kernel modules, services, packages, or anything else about running this Arch "
+       f"system, use {HERE / 'arch_guide.md'}: RUN: grep -n '^## ' on it to list its sections with line "
+       f"numbers, then RUN: sed -n 'A,Bp' on it to read just the section you need (A = its line, B = the "
+       f"next one's) -- a RESULT is cut off after about 3000 characters, so never cat the whole file.")
 
 HOW_OPEN = ("\nYOU CAN OPEN WINDOWS ON THEIR SCREEN. To show them a web page or start a program with a window, "
             "write ONE line and stop:\n"
@@ -165,13 +169,16 @@ def open_window_for(target):
             log.write(f"\n--- {argv[0]} ---\n".encode())
         except OSError:
             log = None
-    out = dict(quiet, stdout=log or subprocess.DEVNULL, stderr=log or subprocess.DEVNULL)
+    out = dict(quiet, stdout=log or subprocess.DEVNULL, stderr=log or subprocess.DEVNULL,
+               env=dict(os.environ, PYTHONUNBUFFERED="1"))
+    if log and shutil.which("stdbuf"):                    # most programs hold their output back when it isn't
+        argv = ["stdbuf", "-oL", "-eL", *argv]            # going to a terminal; this makes it come out per line
     p = subprocess.Popen(argv, **out)
     if log:
         log.close()                                       # the child already has its own dup of the fd
     time.sleep(1.5)
     if p.poll() is not None and p.returncode != 0:
-        return f"({argv[0]} closed straight away with exit code {p.returncode}; it may need options or a terminal)"
+        return f"({argv[-1] if argv[0] == 'stdbuf' else argv[0]} closed straight away with exit code {p.returncode}; it may need options or a terminal)"
     if log:
         where = " -- its text output appears in the Veyra-action window"
     elif err:
@@ -196,6 +203,29 @@ RED, BLUE, WHITE, DIM, RESET = "\x1b[38;5;203m", "\x1b[38;5;117m", "\x1b[38;5;23
 ACTION_TITLE = "Veyra-action"
 ACTION_STREAM = runner.SPOOL.parent / "action.log"
 ACTION_PIDFILE = ACTION_STREAM.with_suffix(".pid")
+
+
+def action_log(text):
+    """One line in the Veyra-action window: what she's doing right now, live. Never raises."""
+    try:
+        ACTION_STREAM.parent.mkdir(parents=True, exist_ok=True)
+        with open(ACTION_STREAM, "ab", buffering=0) as f:
+            f.write(f"{time.strftime('%H:%M:%S')}  {text}\n".encode("utf-8", "replace"))
+    except OSError:
+        pass
+
+
+def close_all_windows():
+    """Close every Veyra window (output, action, vitals, research) -- used when the input window closes."""
+    import signal
+    for pf in (runner.PIDFILE, ACTION_PIDFILE, VITALS_PIDFILE, RESEARCH_PIDFILE):
+        try:
+            pid = int(pf.read_text())
+            if pid != os.getpid() and runner.alive(pid):
+                os.kill(pid, signal.SIGTERM)
+            pf.unlink(missing_ok=True)
+        except (OSError, ValueError):
+            pass
 
 
 def _terms_for(title):

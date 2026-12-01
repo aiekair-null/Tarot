@@ -145,6 +145,7 @@ def _vitals_writer():
 def doing(what):
     """A little grey note, in parentheses, each time she starts a new thought or task."""
     _status(what)
+    hands.action_log(f"\x1b[38;5;245m{what}\x1b[0m")
     note(f"  ({what})")
 
 
@@ -159,12 +160,14 @@ def _tint(text, color):
 def good(what):
     """Like doing(), but light grey-green: something she asked leave for, or waited on, came back fine."""
     _status(what)
+    hands.action_log(f"{GOOD}ok: {what}{RESET}")
     _tint(f"  ({what})", GOOD)
 
 
 def bad(what):
     """Like doing(), but a legit grey-red: she was refused, or what she waited on went wrong."""
     _status(what)
+    hands.action_log(f"{BAD}no: {what}{RESET}")
     _tint(f"  ({what})", BAD)
 
 
@@ -314,6 +317,51 @@ def closing_rule():
             print(f"{DIM}" + ("· " * (width // 2 + 1))[:width] + f"{RESET}\n")
 
 
+_RESEARCH_ON = False                             # a research run is live, so its window should be up too
+_LEAVING = False
+
+
+def _lay_out(title):
+    """Put one reopened window back in its grid slot."""
+    if "square" not in _shape:
+        return
+    time.sleep(0.6)
+    g = _find_window(runner.TITLE)
+    sq, h_in = _shape["square"], _shape["h_in"]
+    x, y = (g[0], g[1]) if g else (_shape["x"], 0)
+    w = g[2] if g else sq
+    spots = {runner.TITLE: (x, y, sq, sq), hands.ACTION_TITLE: (x + w, y, sq, sq),
+             hands.VITALS_TITLE: (x + w, y + sq, sq, h_in)}
+    if title in spots:
+        _place(title, *spots[title])
+
+
+def _watch_windows():
+    """Every so often, check each of her windows is still open; reopen any that got closed by accident."""
+    checks = [("Veyra-output", hands.window_open, hands.open_window, runner.TITLE),
+              ("Veyra-action", hands.action_window_open, hands.open_action_window, hands.ACTION_TITLE),
+              ("Veyra-vitals", hands.vitals_window_open, hands.open_vitals_window, hands.VITALS_TITLE),
+              ("Veyra-research", hands.research_window_open, hands.open_research_window, None)]
+    while not _LEAVING:
+        time.sleep(12)
+        for name, is_open, opener, title in checks:
+            if _LEAVING or WIN is None:
+                break
+            if name == "Veyra-research" and not _RESEARCH_ON:
+                continue
+            if not is_open():
+                _status(f"reopening {name}")
+                hands.action_log(f"{BAD}{name} was closed -- reopening it{RESET}")
+                if not opener() and title:
+                    _lay_out(title)
+                _focus(INPUT_TITLE)
+
+
+def _on_close(*_):
+    """The input window was closed (SIGHUP) or the chat was killed: take every other window down with it."""
+    leave(_B[0] if _B else None)
+
+
 def open_her_window():
     """Open Veyra-output beside this window; her words go there. Falls back to this window if it can't."""
     global WIN
@@ -339,6 +387,7 @@ def open_her_window():
         else:
             _place_after_opening()
         threading.Thread(target=_keep_input_focused, args=(INPUT_TITLE,), daemon=True).start()
+        threading.Thread(target=_watch_windows, daemon=True).start()
     with OUT():
         print(f"{DIM}  ({time.strftime('%H:%M')} · chat opened){RESET}")
     print(f"   {DIM}her words appear in the Veyra-output window; type to her here{RESET}")
@@ -587,6 +636,32 @@ class Printer:
         self.w.flush()
 
 
+TYPING = False                                   # True during /autowork: keystrokes build a line for her
+_typed_buf, _typed_lines = [], queue.Queue()
+
+
+def _take_keys(chunk):
+    """While TYPING: echo what you type in this window and queue each finished line (Enter) for her."""
+    for ch in chunk.decode("utf-8", "replace"):
+        if ch in "\r\n":
+            line = "".join(_typed_buf).strip()
+            _typed_buf.clear()
+            sys.stdout.write("\n")
+            if line:
+                _typed_lines.put(line)
+                sys.stdout.write(f"{DIM}  (got it -- she'll take that next round){RESET}\n")
+        elif ch in "\x7f\b":
+            if _typed_buf:
+                _typed_buf.pop()
+                sys.stdout.write("\b \b")
+        elif ch.isprintable():
+            if not _typed_buf:
+                sys.stdout.write(f"\r{LILAC}you> {RESET}")
+            _typed_buf.append(ch)
+            sys.stdout.write(ch)
+    sys.stdout.flush()
+
+
 class Keys:
     """Lets Esc be read while she talks, without waiting for Enter."""
     def __enter__(self):
@@ -612,54 +687,54 @@ class Keys:
         while select.select([self.fd], [], [], 0)[0]:
             chunk = os.read(self.fd, 64)
             hit = hit or (bool(chunk) and set(chunk) == {0x1b})      # arrow keys send ESC [ A: not a hush
+            if TYPING and chunk and 0x1b not in chunk:
+                _take_keys(chunk)
         return hit
 
     def __exit__(self, *a):
         if self.old is not None:
             import termios
-            termios.tcflush(self.fd, termios.TCIFLUSH)
+            if not TYPING:                                    # while typing to her, keep what's half-typed
+                termios.tcflush(self.fd, termios.TCIFLUSH)
             termios.tcsetattr(self.fd, termios.TCSADRAIN, self.old)
 
 
-# The same rising-brightness shape as fx.py's SHEEN (the shimmer she reads cards with), kept to reds only.
+# Reds only: dark maroon up to a bright pink-white, the same rising shape as fx.py's SHEEN.
 THINK_SHEEN = [52, 88, 124, 160, 196, 203, 210, 217]
-
-# Plain ASCII stand-ins for the sparkle glyphs a letter flickers through before it settles. fx.py's card-
-# reading "glitch" reveal uses Unicode block/star characters (GLYPHS = "░▒▓◇◆✦✧⌬⍟∴∵") -- on a font missing
-# those, each one draws as an empty "tofu" box, the same reason the arrow's dash and tail were plain ASCII.
-THINK_GLYPHS = "*+%#=~.:"
+# Plain ASCII garble -- fx.py's Unicode sparkle glyphs draw as empty boxes on fonts that lack them.
+THINK_GLYPHS = "*+%#=~.:<>/\\|^!?;"
 THINK_WORD = "thinking"
 
 
 class Wave:
-    """While she thinks: the same sparkle-letters reveal she reads cards out loud with (fx.py's "glitch"
-    effect -- random glyphs settling left to right into real letters, the text shimmering through a color
-    gradient as it goes), recolored red here instead of her reading moods. A card reading resolves once and
-    stays resolved; a wait for her first token has no such fixed end, so this holds briefly once fully
-    settled, then scrambles and resolves again, on repeat, for as long as the wait lasts."""
-    RESOLVE = 1.4                                             # seconds to go from all-sparkle to fully settled
-    HOLD = 0.6                                                # seconds held settled before it scrambles again
-    CYCLE = RESOLVE + HOLD
+    """While she thinks: the whole line across the window is red, shimmering garble that keeps changing
+    (like the letters she reads cards with before they settle), and the word "thinking" scrolls through it,
+    bouncing from the left edge to the right and back for as long as the wait lasts."""
+    PASS = 2.4                                                # seconds for one left-to-right (or back) pass
 
     def __init__(self, unicode_ok):
-        self.word = THINK_WORD
-        self.t0 = time.time()
-        self.w = 0
+        self.t0, self.w, self.cells = time.time(), 0, []
 
     def tick(self):
-        n = len(self.word)
-        elapsed = (time.time() - self.t0) % self.CYCLE
-        p = min(1.0, elapsed / self.RESOLVE)                  # 0 -> 1 across the resolve phase, then holds at 1
-        shown = [self.word[i] if p >= (i + 1) / n else random.choice(THINK_GLYPHS) for i in range(n)]
-        k = (time.time() - self.t0) * 0.5                     # slow traveling phase, for the shimmer
-        painted = "".join(
-            f"\x1b[38;5;{THINK_SHEEN[int(((k + i * 0.15) % 1.0) * len(THINK_SHEEN))]}m{c}"
-            for i, c in enumerate(shown)
-        )
         W = max(20, cols() - 2)
+        if len(self.cells) != W:
+            self.cells = [random.choice(THINK_GLYPHS) for _ in range(W)]
+        for _ in range(max(1, W // 4)):                       # a quarter of the garble changes every frame
+            self.cells[random.randrange(W)] = random.choice(THINK_GLYPHS)
         self.w = W
-        pad = max(0, (W - n) // 2)
-        sys.stdout.write("\r" + " " * pad + painted + RESET)
+        t = time.time() - self.t0
+        n = len(THINK_WORD)
+        phase = (t / self.PASS) % 2.0
+        x = int((phase if phase < 1 else 2 - phase) * (W - n))   # bounce: 0 -> right edge -> 0
+        k = t * 0.6
+        out = ["\r"]
+        for i in range(W):
+            if x <= i < x + n:
+                out.append(f"\x1b[1;38;5;{(231, 217)[int(t * 6 + i) % 2]}m{THINK_WORD[i - x]}\x1b[22m")
+            else:
+                shade = THINK_SHEEN[int(((k + i * 0.04) % 1.0) * 5)]      # garble stays in the darker reds
+                out.append(f"\x1b[38;5;{shade}m{self.cells[i]}")
+        sys.stdout.write("".join(out) + RESET)
         sys.stdout.flush()
 
     def clear(self):
@@ -799,6 +874,16 @@ def _ask_ok(result):
     return result.startswith("(asked Claude:") and "couldn't" not in result
 
 
+def _act_result(tool, arg, result):
+    """The top of what came back from a tool call, so the Veyra-action window shows what she's working with."""
+    hands.action_log(f"{GOLD}{tool}{RESET} {arg[:90]}")
+    lines = [ln for ln in str(result or "").splitlines() if ln.strip()]
+    for ln in lines[:12]:
+        hands.action_log(f"  {ln[:160]}")
+    if len(lines) > 12:
+        hands.action_log(f"\x1b[38;5;245m  ...({len(lines) - 12} more lines){RESET}")
+
+
 def speak(b, msgs, unicode_ok, rounds=8):
     """Her answer, letting her search / read / watch / look / run / open up to `rounds` times before she
     replies. Each round's RESULT can be a couple thousand characters (a search hit, a page of text), and
@@ -905,6 +990,7 @@ def speak(b, msgs, unicode_ok, rounds=8):
                          "YOUTUBE": "she read the captions"}[tool]
                 (good if ok else bad)(found if ok else result[:70])
                 guard = OUTSIDE
+        _act_result(tool, arg, result)
         msgs += [{"role": "assistant", "content": text},
                  {"role": "user", "content": f"RESULT of {tool}: {arg}\n{result}\n\n{guard}(Now answer me from this. "
                                              "Look something else up only if you truly need to.)"}]
@@ -998,6 +1084,33 @@ def _new_research_notes(keywords):
         return path
     except OSError:
         return None
+
+
+def _pick_times(hours, minutes):
+    """Ask how long she may learn/work at most, and how often to check in. Enter keeps the shown default."""
+    def ask(label, default, unit):
+        while True:
+            try:
+                a = input(hands.rl_safe(f"{LILAC}  {label} [{default:g}{unit}]: {RESET}")).strip().lower()
+            except (EOFError, KeyboardInterrupt):
+                print()
+                return None
+            if not a:
+                return default
+            m = re.fullmatch(r"(\d+(?:\.\d+)?)\s*(h|hr|hrs|hours?|m|min|mins|minutes?)?", a)
+            if m:
+                v, u = float(m.group(1)), (m.group(2) or unit)[0]
+                v = v / 60 if (unit == "h" and u == "m") else v * 60 if (unit == "m" and u == "h") else v
+                if v > 0:
+                    return v
+            print(f"{DIM}    (a number, like 3 or 3h or 45m){RESET}")
+    h = ask("maximum learning time", hours, "h")
+    if h is None:
+        return None, None
+    m = ask("check in every", minutes, "m")
+    if m is None:
+        return None, None
+    return h, m
 
 
 def _autowork_setup():
@@ -1100,7 +1213,13 @@ def _autowork(b, history, system, unicode_ok, hours, minutes, task, plan=None):
     print(f"\n{DIM}  (autowork: running for up to {hours:g}h, she keeps working with no idle gap -- a real "
           f"status check-in every {minutes:g}m, Ctrl+C to stop early. Safe commands and writes run without "
           f"asking; anything riskier still waits for you.){RESET}\n")
+    global TYPING, _RESEARCH_ON
+    print(f"{DIM}  (type to her any time and press Enter -- she takes it next round; type stop to end the "
+          f"run){RESET}\n")
     hands.AUTO_SAFE = True
+    TYPING = True
+    while not _typed_lines.empty():
+        _typed_lines.get_nowait()
     extra_system = tooling.HOW                            # tool/README discovery helps any unattended run
     stop_rw = None
     start = time.time()
@@ -1118,6 +1237,7 @@ def _autowork(b, history, system, unicode_ok, hours, minutes, task, plan=None):
         err = hands.open_research_window()
         if err:
             print(f"{DIM}  (no research control room: {err}){RESET}")
+        _RESEARCH_ON = True
         extra_system += research.HOW
         stop_rw = threading.Event()
         threading.Thread(target=_research_writer, args=(plan, start, total_seconds, stop_rw), daemon=True).start()
@@ -1174,11 +1294,25 @@ def _autowork(b, history, system, unicode_ok, hours, minutes, task, plan=None):
                          "message and where things stand, then keep going with the task.")
                 else:
                     q = "Keep going with the task."
-            time.sleep(1.0)                                 # a one-second breather, not a 20-minute nap
+            with Keys() as k:                               # a one-second breather, still catching your typing
+                for _ in range(10):
+                    k.esc()
+                    time.sleep(0.1)
+            said = []
+            while not _typed_lines.empty():
+                said.append(_typed_lines.get_nowait())
+            if said and said[-1].lower() in ("stop", "/stop", "quit", "end"):
+                print(f"\n{DIM}  (autowork stopped at your word){RESET}")
+                break
+            if said:
+                q = ("The person just said, mid-run: " + " / ".join(said) + "\nAnswer them first, then "
+                     "carry on with the task.")
     except KeyboardInterrupt:
         print(f"\n{DIM}  (autowork stopped early){RESET}")
     finally:
         hands.AUTO_SAFE = False
+        TYPING = False
+        _RESEARCH_ON = False
         if stop_rw is not None:
             stop_rw.set()
             try:                                        # tell the research window to close, not just stop updating
@@ -1274,21 +1408,38 @@ def sleep_model(b):
 
 
 def leave(b=None):
+    global _LEAVING
+    _LEAVING = True                                       # the watchdog must not reopen what we're closing
     _vit["running"] = False
     _write_vitals()                                       # so the vitals window closes itself promptly
-    if b is not None:
-        sleep_model(b)
-    if WIN is not None:
-        with OUT():
-            print(f"\n{DIM}  She closes her eyes. The model is asleep and its memory is free.{RESET}")
-            if getattr(WIN, "mine", False):                 # close the window chat opened
+    try:
+        if b is not None:
+            sleep_model(b)
+    except Exception:
+        pass
+    try:
+        if WIN is not None:
+            with OUT():
+                print(f"\n{DIM}  She closes her eyes. The model is asleep and its memory is free.{RESET}")
                 sys.stdout.write(runner.QUIT.decode())
-    print(f"\n{DIM}She closes her eyes. The model is asleep and its memory is free.{RESET}")
-    sys.stdout.flush()
+        hands.action_log(runner.QUIT.decode())
+    except Exception:
+        pass
+    time.sleep(0.5)
+    hands.close_all_windows()                             # anything still up goes down with the input window
+    try:
+        print(f"\n{DIM}She closes her eyes. The model is asleep and its memory is free.{RESET}")
+        sys.stdout.flush()
+    except Exception:                                     # the input window itself may already be gone
+        pass
     os._exit(0)                                          # no lingering threads holding the model
 
 
 def main():
+    import signal
+    for sig in ("SIGHUP", "SIGTERM"):                     # closing the input window sends SIGHUP
+        if hasattr(signal, sig):
+            signal.signal(getattr(signal, sig), _on_close)
     try:
         _main()
     except KeyboardInterrupt:
@@ -1386,6 +1537,9 @@ def _main():
             if not task:
                 task, plan = _autowork_setup()
                 if not task:
+                    continue
+                hours, minutes = _pick_times(hours, minutes)
+                if hours is None:
                     continue
             _autowork(b, history, system, uni, hours, minutes, task, plan)
             continue

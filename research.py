@@ -2,6 +2,9 @@
 top of her normal instructions -- not shown the rest of the time, since it's specific to working a keyword
 list alone, possibly for hours, on topics that might be abstract or unusual rather than simple lookups."""
 
+from pathlib import Path
+_GUIDE = Path(__file__).resolve().parent / "learning_methods.md"
+
 HOW = ("\nYOU ARE RUNNING A RESEARCH SESSION ON YOUR OWN. This can run for hours on topics that may be "
        "abstract or unusual, not simple lookups -- treat precision and note-taking as seriously as the "
        "research itself, because nobody is here to catch what you lose track of or to re-explain what you "
@@ -41,6 +44,8 @@ HOW = ("\nYOU ARE RUNNING A RESEARCH SESSION ON YOUR OWN. This can run for hours
        "exactly where things stand without re-reading every raw finding above it.\n\n"
        "If an unusual topic calls for a specific technique you don't have a good instinct for -- how to "
        "weigh conflicting framings against each other, how to structure notes on something sprawling, how "
-       "to keep the actual question in view instead of chasing whatever's most available to search -- RUN: "
-       "cat learning_methods.md. It's a categorized reference of research and thinking techniques; read "
-       "only the section that fits what you're stuck on, not the whole file.")
+       "to keep the actual question in view instead of chasing whatever's most available to search -- use "
+       f"{_GUIDE}, a categorized reference of research and thinking techniques. It's too long to read in one "
+       f"go (a RESULT is cut off after about 3000 characters), so first RUN: grep -n '^## ' {_GUIDE} to see "
+       f"its sections with their line numbers, then RUN: sed -n 'A,Bp' {_GUIDE} with A = that section's line "
+       f"and B = the next section's line, to read just the one that fits what you're stuck on.")
