@@ -6,13 +6,9 @@ step() { echo; echo "== $1"; }
 
 step "Python packages"
 python3 -m pip install --upgrade pip -q
-python3 -m pip install -q -r requirements.txt || echo "(some packages did not install; Veyra will ask later)"
-
-step "Built-in AI engine (llama-cpp-python)"
-python3 -m pip install -q llama-cpp-python --prefer-binary \
-    --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu \
-  || python3 -m pip install -q llama-cpp-python \
-  || echo "(llama-cpp-python did not install; readings will use scripted knowledge)"
+# finds what's missing on this platform (Python packages, the AI engine -- built from source on CPUs without
+# AVX2 -- and system tools through this system's own package manager, always asking first)
+python3 doctor.py --yes || echo "(something is still missing; run: python3 doctor.py)"
 
 step "Free AI model"
 if [ -z "$1" ] && ls models/*.gguf >/dev/null 2>&1; then

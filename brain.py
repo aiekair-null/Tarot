@@ -35,6 +35,203 @@ CATALOG = {
 OLLAMA_PREFER = ("qwen3", "qwen2.5", "llama3", "gemma", "mistral", "phi")
 
 
+KV_TYPES = {"f16": 1, "q8_0": 8, "q4_0": 2}          # TAROT_KV: the context cache's precision (ggml type ids)
+
+
+def is_ps4():
+    """Running Linux on a PS4 (any model: original, Slim, Pro)? TAROT_DEVICE=ps4 forces it (anything else set
+    there rules it out). Otherwise any one of these, each seen on real PS4 Linux installs:
+      - DMI calls the machine a PlayStation 4 (newer kernels: "Sony Interactive Entertainment Inc. PlayStation 4")
+      - the CPU's model name starts with DG1 (DG1000.., DG1101.., DG1201.., DG1501.. -- never "Jaguar")
+      - a Sony-made PCI device (its Aeolia/Belize/Baikal southbridge) alongside an AMD family-22 (Jaguar) CPU;
+        a Sony device alone isn't enough, since a PS5 running Linux has those too (with a Zen 2 CPU)"""
+    dev = os.environ.get("TAROT_DEVICE", "").lower()
+    if dev:
+        return dev == "ps4"
+    if not sys.platform.startswith("linux"):
+        return False
+    try:
+        if "playstation 4" in Path("/sys/class/dmi/id/product_name").read_text().lower():
+            return True
+    except OSError:
+        pass
+    model, family = "", ""
+    try:
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            k, _, v = line.partition(":")
+            k = k.strip()
+            if k == "model name" and not model:
+                model = v.strip()
+            elif k == "cpu family" and not family:
+                family = v.strip()
+    except OSError:
+        pass
+    if model.upper().startswith("DG1"):
+        return True
+    if family == "22":
+        try:
+            return any((d / "vendor").read_text().strip().lower() == "0x104d"
+                       for d in Path("/sys/bus/pci/devices").iterdir())
+        except OSError:
+            pass
+    return False
+
+
+def gguf_shape(path):
+    """Layer count, KV-head count and key/value widths from a .gguf file's header, without loading the model:
+    what decides how many bytes each token of context costs. None if the file can't be read."""
+    import struct
+    want, got, arch = ("block_count", "attention.head_count_kv", "attention.head_count", "attention.key_length",
+                       "attention.value_length", "embedding_length", "context_length"), {}, None
+    sizes = {0: 1, 1: 1, 2: 2, 3: 2, 4: 4, 5: 4, 6: 4, 7: 1, 10: 8, 11: 8, 12: 8}
+    fmts = {0: "<B", 1: "<b", 2: "<H", 3: "<h", 4: "<I", 5: "<i", 6: "<f", 7: "<?", 10: "<Q", 11: "<q", 12: "<d"}
+    try:
+        with open(path, "rb") as f:
+            if f.read(4) != b"GGUF":
+                return None
+            version, = struct.unpack("<I", f.read(4))
+            if version < 2:
+                return None
+            _tensors, nkv = struct.unpack("<QQ", f.read(16))
+
+            def string():
+                n, = struct.unpack("<Q", f.read(8))
+                return f.read(n).decode("utf-8", "replace")
+
+            def value(t):
+                if t == 8:
+                    return string()
+                if t == 9:
+                    et, n = struct.unpack("<IQ", f.read(12))
+                    if et == 8:
+                        for _ in range(n):
+                            string()
+                    elif et == 9:
+                        raise ValueError("nested array")
+                    else:
+                        f.seek(sizes[et] * n, 1)
+                    return None
+                return struct.unpack(fmts[t], f.read(sizes[t]))[0]
+
+            for _ in range(nkv):
+                key = string()
+                t, = struct.unpack("<I", f.read(4))
+                v = value(t)
+                if key == "general.architecture":
+                    arch = v
+                elif arch and key.startswith(arch + ".") and key[len(arch) + 1:] in want:
+                    got[key[len(arch) + 1:]] = v
+                if arch and {"block_count", "attention.head_count_kv"} <= set(got) and \
+                        ("attention.key_length" in got or {"embedding_length", "attention.head_count"} <= set(got)) \
+                        and "context_length" in got:
+                    break
+    except (OSError, ValueError, KeyError, struct.error):
+        return None
+    if "block_count" not in got:
+        return None
+    heads = got.get("attention.head_count") or 1
+    kv_heads = got.get("attention.head_count_kv") or heads
+    head_dim = (got.get("embedding_length") or 0) // heads
+    return {"layers": got["block_count"], "kv_heads": kv_heads,
+            "k_dim": got.get("attention.key_length") or head_dim,
+            "v_dim": got.get("attention.value_length") or head_dim,
+            "trained_ctx": got.get("context_length")}
+
+
+AUTO_NOTE = ""                                       # set by auto_ctx when the model itself won't fit
+KV_BYTES = {"f16": 2.0, "q8_0": 34 / 32, "q4_0": 18 / 32}   # bytes per cached value, by cache type
+
+
+def mem_available_mb():
+    try:
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            if line.startswith("MemAvailable"):
+                return int(line.split()[1]) // 1024
+    except (OSError, ValueError, IndexError):
+        pass
+    return None
+
+
+def auto_ctx(path, kv="q8_0,q4_0", reserve_mb=500, compute_mb=450, low=2048):
+    """The biggest context that fits in memory right now: what's available, minus `reserve_mb` left for the
+    system, minus the model file and her working buffers, divided by what one token of cache costs for this
+    model and cache type. Rounded down to 1024; never past what the model was trained for (with YaRN, Qwen3
+    may go 4x that). None if it can't be worked out."""
+    shape, avail = gguf_shape(path), mem_available_mb()
+    if not shape or not avail:
+        return None
+    k, v = ([x.strip() for x in kv.split(",")] + [kv.split(",")[0].strip()])[:2]
+    per_token = shape["layers"] * shape["kv_heads"] * (shape["k_dim"] * KV_BYTES.get(k, 2.0) +
+                                                        shape["v_dim"] * KV_BYTES.get(v, 2.0))
+    free_mb = avail - reserve_mb - Path(path).stat().st_size / 2**20 - compute_mb
+    ctx = int(free_mb * 2**20 / per_token) // 1024 * 1024 if per_token else 0
+    global AUTO_NOTE
+    if ctx < low:
+        AUTO_NOTE = ("only {} MB free -- not enough for {} plus a usable context and your {} MB reserve. "
+                     "Pick a smaller model (the 3B fits easily) or free some memory.".format(
+                         avail, Path(path).name, reserve_mb))
+    cap = (shape.get("trained_ctx") or 32768) * (4 if "qwen3" in Path(path).name.lower() else 1)
+    return max(low, min(ctx, cap))
+
+
+def vulkan_status():
+    """(True, "") if her engine was built with GPU support and a real Vulkan GPU is present, else (False, reason
+    in the words fall.back.charlie shows). A software renderer (llvmpipe) doesn't count -- that's the CPU."""
+    try:
+        import llama_cpp
+        if not llama_cpp.llama_supports_gpu_offload():
+            return False, "VULKAN NOT INSTALLED"
+    except Exception:
+        return False, "VULKAN NOT INSTALLED"
+    import ctypes.util, shutil, subprocess
+    if not ctypes.util.find_library("vulkan") and not Path("/usr/lib/libvulkan.so.1").exists():
+        return False, "VULKAN NOT INSTALLED"
+    if not shutil.which("vulkaninfo"):
+        return True, ""                                # can't double-check; let the load itself decide
+    try:
+        out = subprocess.run(["vulkaninfo", "--summary"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                             universal_newlines=True, timeout=20).stdout
+    except Exception:
+        return True, ""
+    gpus = [l for l in out.splitlines() if "deviceType" in l and "CPU" not in l]
+    names = [l for l in out.splitlines() if "deviceName" in l and "llvmpipe" not in l.lower()]
+    return (True, "") if gpus and names else (False, "NO VULKAN GPU FOUND")
+
+
+def ps4_plan(chosen):
+    """The PS4 order: Vulkan + 8B, then Vulkan + 3B, then the CPU + 3B (fall.back.charlie). Returns
+    [(model path, gpu layers, fallback reason)] for the models that are actually downloaded."""
+    files = sorted(MODELS_DIR.glob("*.gguf")) if MODELS_DIR.exists() else []
+    pick = lambda tag: (chosen if tag in chosen.name.lower() else
+                        next((f for f in files if tag in f.name.lower()), None))
+    m8, m3 = pick("8b"), pick("3b")
+    small = m3 or (min(files, key=lambda f: f.stat().st_size) if files else chosen)
+    ok, reason = vulkan_status()
+    plan = []
+    if ok:
+        plan += [(m, -1, "") for m in (m8, m3) if m]
+    return plan + [(small, 0, reason or "VULKAN FAILED")]
+
+
+def charlie(reason, out=None, secs=3.0):
+    """fall.back.charlie: flashing red letters with yellow !!!! flashing on both sides, for when the PS4 had to
+    drop to the CPU and the 3B. Flashes for `secs` (letters and bangs taking turns), then stays on screen with
+    the terminal's own blink."""
+    import time as _t
+    out = out or sys.stdout
+    text, bang = f"fall.back.charlie initiated, [{reason}]", "!!!!"
+    R, Y, OFF, X = "\x1b[1;38;5;196m", "\x1b[1;38;5;226m", "\x1b[38;5;52m", "\x1b[0m"
+    frames = int(secs / 0.25)
+    for i in range(frames):
+        lit = i % 2 == 0
+        out.write("\r  " + (Y if not lit else OFF) + bang + "  " + (R if lit else OFF) + text + "  " +
+                  (Y if not lit else OFF) + bang + X)
+        out.flush()
+        _t.sleep(0.25)
+    out.write("\r  \x1b[5m" + Y + bang + "  " + R + text + "  " + Y + bang + X + "\n")
+    out.flush()
+
+
 def find_gguf():
     """The GGUF to load: TAROT_GGUF, then the explicit 8B default, then active.txt."""
     p = os.environ.get("TAROT_GGUF")
@@ -211,6 +408,7 @@ class Brain:
     def __init__(self, connect=True):
         self.lock = threading.RLock()
         self.kind, self.label, self.err = "none", "scripted knowledge (no model)", ""
+        self.fallback, self.load_errors, self.on_gpu = "", [], False
         self.llm = self.client = None
         self.url = self.model = ""
         self.progress = 0
@@ -253,16 +451,51 @@ class Brain:
             raise RuntimeError("no .gguf in models/ (run: python models.py download)")
         self.progress, self.load_stage = 25, "finding the familiar pages"
         try:
-            from llama_cpp import Llama
+            from llama_cpp import Llama  # noqa: F401
         except Exception:                     # missing, or installed but its DLL will not load
             raise RuntimeError("llama-cpp-python not installed (run: bash setup_local.sh)")
-        self.progress, self.load_stage = 45, "warming the candle"
-        self.llm = Llama(model_path=str(path), n_ctx=int(os.environ.get("TAROT_CTX", "8192")),
-                         n_threads=int(os.environ.get("TAROT_THREADS", os.cpu_count() or 2)),
-                         n_gpu_layers=int(os.environ.get("TAROT_GPU_LAYERS", "0")), verbose=False)
+        self.fallback = ""
+        attempts = ps4_plan(path) if DEVICE == "ps4" else \
+            [(path, int(os.environ.get("TAROT_GPU_LAYERS", "0")), "")]
+        errors = []
+        for model, gpu_layers, fallback in attempts:
+            where = "the graphics chip (Vulkan)" if gpu_layers else "the CPU"
+            self.progress, self.load_stage = 45, f"warming the candle: {model.name} on {where}"
+            try:
+                self.llm = self._load(model, gpu_layers)
+            except Exception as e:                    # out of graphics memory, driver trouble, ...
+                errors.append(f"{model.name} on {where}: {e}")
+                self.llm = None
+                continue
+            path, self.fallback, self.on_gpu = model, fallback, bool(gpu_layers)
+            break
+        if self.llm is None:
+            raise RuntimeError("couldn't load any model -- " + "; ".join(errors))
+        self.load_errors = errors
         self.progress, self.load_stage = 100, "Veyra is awake"
-        self.label = f"built-in {path.name}"
+        self.label = f"built-in {path.name}" + (" on Vulkan" if self.on_gpu else "")
         return True
+
+    def _load(self, path, gpu_layers):
+        from llama_cpp import Llama
+        ctx = (auto_ctx(path, os.environ.get("TAROT_KV") or "f16", int(os.environ.get("TAROT_RESERVE_MB", "500")))
+               if CTX_AUTO else None) or int(os.environ.get("TAROT_CTX", "8192"))
+        base = dict(model_path=str(path), n_ctx=ctx,
+                    n_threads=int(os.environ.get("TAROT_THREADS", os.cpu_count() or 2)),
+                    n_gpu_layers=gpu_layers, verbose=False)
+        extra = {}
+        # TAROT_KV: context-cache precision, like llama.cpp's -ctk/-ctv. "q8_0" sets both; "q8_0,q4_0" sets
+        # keys then values (keys are the sensitive half; values tolerate q4 better). q8_0 halves the memory.
+        kv = [k.strip() for k in os.environ.get("TAROT_KV", "").lower().split(",") if k.strip()]
+        kk, kvv = (kv + kv)[:2] if kv else (None, None)
+        if kk in KV_TYPES and kvv in KV_TYPES:
+            extra.update(type_k=KV_TYPES[kk], type_v=KV_TYPES[kvv], flash_attn=True)
+        if "qwen3" in path.name.lower() and ctx > 32768:  # Qwen3 is trained to 32k; YaRN stretches it further
+            extra.update(rope_scaling_type=2, yarn_orig_ctx=32768)
+        try:
+            return Llama(**base, **extra)
+        except TypeError:                                 # an older engine without those options
+            return Llama(**base)
 
     def _try_ollama(self):
         names = ollama_models()
@@ -408,3 +641,22 @@ class Brain:
             self.err = str(e)[:200]
             self.kind, self.label = "none", "scripted knowledge (model failed)"
             return False, self.err
+
+
+# --- device defaults, decided once at import (after find_gguf exists)
+PS4_DEFAULTS = {"TAROT_KV": "q8_0,q4_0"}              # keys are the sensitive half; values tolerate q4 better
+DEVICE = "ps4" if is_ps4() else ""
+if DEVICE == "ps4":
+    for _k, _v in PS4_DEFAULTS.items():
+        os.environ.setdefault(_k, _v)                   # anything you set yourself still wins
+    os.environ.setdefault("TAROT_CTX", "auto")
+    os.environ.setdefault("TAROT_RESERVE_MB", "800")    # Vulkan + OS safety margin on the PS4 (600-800 MB)
+CTX_AUTO = os.environ.get("TAROT_CTX", "").lower() == "auto"   # re-sized per model as it loads (see _load)
+if CTX_AUTO:                                            # size the context to the memory actually free now
+    try:
+        _g = find_gguf()
+        _c = auto_ctx(_g, os.environ.get("TAROT_KV") or "f16",
+                      int(os.environ.get("TAROT_RESERVE_MB", "500"))) if _g else None
+    except Exception:
+        _c = None
+    os.environ["TAROT_CTX"] = str(_c or 8192)

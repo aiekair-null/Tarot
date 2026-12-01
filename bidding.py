@@ -1329,7 +1329,9 @@ def _autowork(b, history, system, unicode_ok, hours, minutes, task, plan=None):
                 pass
 
 
-FIT_BUDGET = 14000                                   # ~4000 tokens she's guaranteed to still see, every turn
+# chat history she keeps in view each turn: ~14000 chars (~4000 tokens) at the default 8192-token context,
+# growing with TAROT_CTX so a bigger context actually means a longer memory of the conversation
+FIT_BUDGET = max(14000, int(int(os.environ.get("TAROT_CTX", "8192") or 8192) * 1.7))
 
 
 def fit(history, budget=FIT_BUDGET):
@@ -1493,7 +1495,11 @@ def _main():
     history, prompt, uni = [], "What is thy bidding?", utf8()
     low_room_warned = False                          # so the "my head's getting full" nudge fires once, not every turn
     once = " ".join(sys.argv[1:]).strip()
+    charlie_shown = False
     while True:
+        if not charlie_shown and ready.is_set() and getattr(b, "fallback", ""):
+            charlie_shown = True
+            brain.charlie(b.fallback)
         if once:
             q = once
         else:
@@ -1527,6 +1533,9 @@ def _main():
         if not ready.is_set():
             doing("she is waking her model; one moment")
             ready.wait()
+            if not charlie_shown and getattr(b, "fallback", ""):
+                charlie_shown = True
+                brain.charlie(b.fallback)
         if b.kind == "none":
             with OUT():
                 print(f"{LILAC}{diagnose(None, 'Her model would not wake: ' + (b.err or 'no model installed'), 'waking her model')}{RESET}\n")
