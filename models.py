@@ -55,6 +55,9 @@ def pick():
         cur = cur.name if cur else None
     except Exception:
         cur = None
+    if brain.DEVICE == "ps4":
+        print("\n  PS4 detected: context {} tokens, cache {} (set TAROT_CTX / TAROT_KV to change)".format(
+            os.environ.get("TAROT_CTX"), os.environ.get("TAROT_KV")))
     print("\n  Models she has:")
     for i, f in enumerate(files, 1):
         key, desc = names.get(f.name, ("", ""))

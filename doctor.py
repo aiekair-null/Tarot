@@ -307,6 +307,14 @@ def main():
         D, X, "AVX2" if "avx2" in FLAGS else ("AVX only" if "avx" in FLAGS else (ARCH if not X86 else "no AVX")),
         "" if not need_source_build() else Y + " (engine must be built for this CPU)" + X,
         D, X, PM or "none found", D, X, "yes" if DESKTOP else "no (her extra windows need one)"))
+    try:
+        sys.path.insert(0, HERE)
+        import brain
+        if brain.DEVICE == "ps4":
+            say("  " + G + "PS4" + X + "   detected: she'll use a {}-token context with a {} cache".format(
+                os.environ.get("TAROT_CTX"), os.environ.get("TAROT_KV")))
+    except Exception:
+        pass
     if ram and ram < 7:
         say("  " + Y + "note" + X + "  with {:.0f} GB of memory, the 3B model fits; the 8B (~5-6 GB) likely won't "
             "run well".format(ram))

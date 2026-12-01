@@ -38,6 +38,37 @@ OLLAMA_PREFER = ("qwen3", "qwen2.5", "llama3", "gemma", "mistral", "phi")
 KV_TYPES = {"f16": 1, "q8_0": 8, "q4_0": 2}          # TAROT_KV: the context cache's precision (ggml type ids)
 
 
+def is_ps4():
+    """Running on a PS4 (Linux on its Jaguar APU)? Any one sign is enough: TAROT_DEVICE=ps4, a kernel named for
+    it, a Sony-made PCI device (its southbridge), or Jaguar cores."""
+    if os.environ.get("TAROT_DEVICE", "").lower() == "ps4":
+        return True
+    if os.environ.get("TAROT_DEVICE"):
+        return False
+    try:
+        if "ps4" in os.uname().release.lower():
+            return True
+    except AttributeError:
+        return False                                   # Windows
+    try:
+        for d in Path("/sys/bus/pci/devices").iterdir():
+            if (d / "vendor").read_text().strip().lower() == "0x104d":     # Sony
+                return True
+    except OSError:
+        pass
+    try:
+        return "jaguar" in Path("/proc/cpuinfo").read_text().lower()
+    except OSError:
+        return False
+
+
+PS4_DEFAULTS = {"TAROT_CTX": "12288", "TAROT_KV": "q8_0,q4_0"}   # fits beside an 8B Q4 in the PS4's shared 8 GB
+DEVICE = "ps4" if is_ps4() else ""
+if DEVICE == "ps4":
+    for _k, _v in PS4_DEFAULTS.items():
+        os.environ.setdefault(_k, _v)                   # anything you set yourself still wins
+
+
 def find_gguf():
     """The GGUF to load: TAROT_GGUF, then the explicit 8B default, then active.txt."""
     p = os.environ.get("TAROT_GGUF")
