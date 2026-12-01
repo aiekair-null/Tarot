@@ -570,6 +570,7 @@ if DEVICE == "ps4":
     for _k, _v in PS4_DEFAULTS.items():
         os.environ.setdefault(_k, _v)                   # anything you set yourself still wins
     os.environ.setdefault("TAROT_CTX", "auto")
+    os.environ.setdefault("TAROT_RESERVE_MB", "800")    # Vulkan + OS safety margin on the PS4 (600-800 MB)
 if os.environ.get("TAROT_CTX", "").lower() == "auto":   # size the context to the memory actually free now
     try:
         _g = find_gguf()
