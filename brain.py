@@ -138,6 +138,7 @@ def gguf_shape(path):
             "trained_ctx": got.get("context_length")}
 
 
+AUTO_NOTE = ""                                       # set by auto_ctx when the model itself won't fit
 KV_BYTES = {"f16": 2.0, "q8_0": 34 / 32, "q4_0": 18 / 32}   # bytes per cached value, by cache type
 
 
@@ -164,6 +165,11 @@ def auto_ctx(path, kv="q8_0,q4_0", reserve_mb=500, compute_mb=450, low=2048):
                                                         shape["v_dim"] * KV_BYTES.get(v, 2.0))
     free_mb = avail - reserve_mb - Path(path).stat().st_size / 2**20 - compute_mb
     ctx = int(free_mb * 2**20 / per_token) // 1024 * 1024 if per_token else 0
+    global AUTO_NOTE
+    if ctx < low:
+        AUTO_NOTE = ("only {} MB free -- not enough for {} plus a usable context and your {} MB reserve. "
+                     "Pick a smaller model (the 3B fits easily) or free some memory.".format(
+                         avail, Path(path).name, reserve_mb))
     cap = (shape.get("trained_ctx") or 32768) * (4 if "qwen3" in Path(path).name.lower() else 1)
     return max(low, min(ctx, cap))
 
