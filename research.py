@@ -49,3 +49,18 @@ HOW = ("\nYOU ARE RUNNING A RESEARCH SESSION ON YOUR OWN. This can run for hours
        f"go (a RESULT is cut off after about 3000 characters), so first RUN: grep -n '^## ' {_GUIDE} to see "
        f"its sections with their line numbers, then RUN: sed -n 'A,Bp' {_GUIDE} with A = that section's line "
        f"and B = the next section's line, to read just the one that fits what you're stuck on.")
+
+
+def search(query, n=4):
+    """Web search for the card reader (agent.py, fortune.py). Uses the `ddgs` package (pip install ddgs)."""
+    try:
+        from ddgs import DDGS
+    except ImportError:
+        try:
+            from duckduckgo_search import DDGS
+        except ImportError:
+            return []
+    try:
+        return [f"{r.get('title', '')}: {r.get('body', '')}"[:400] for r in DDGS().text(query, max_results=n)]
+    except Exception:
+        return []

@@ -3,6 +3,7 @@
   python models.py                  show what's installed and what's free to download
     python models.py download [key]   download a free built-in model (medium = default | qwen3-8b | small | llama)
   python models.py use <key|file>   switch the built-in model
+  python models.py pick             list downloaded models and choose one (veyra.sh asks this each start)
     python models.py download qwen3-8b   install Qwen3-8B (about 5 GB)
     python models.py use qwen3-8b         select it for the next launch
   python models.py hf [word]        (optional, PAID) list Hugging Face router models"""
@@ -43,6 +44,33 @@ def status():
     print(f"\nVeyra will use: {b.label}" + (f"   ({b.err})" if not b.online and b.err else ""))
 
 
+def pick():
+    """List the models already downloaded, mark the current one, and ask which to use (Enter keeps it)."""
+    files = sorted(brain.MODELS_DIR.glob("*.gguf")) if brain.MODELS_DIR.exists() else []
+    if not files or not sys.stdin.isatty():
+        return
+    names = {v[1]: (k, v[3]) for k, v in brain.CATALOG.items()}
+    try:
+        cur = brain.find_gguf()
+        cur = cur.name if cur else None
+    except Exception:
+        cur = None
+    print("\n  Models she has:")
+    for i, f in enumerate(files, 1):
+        key, desc = names.get(f.name, ("", ""))
+        mark = "*" if f.name == cur else " "
+        size = f.stat().st_size / 1e9
+        print(f"   {mark} {i}) {key or f.stem}  ({size:.1f} GB){'  - ' + desc if desc else ''}")
+    try:
+        a = input(f"  Which one? [Enter = keep {names.get(cur, (cur,))[0] or cur}]: ").strip()
+    except (EOFError, KeyboardInterrupt):
+        print()
+        return
+    if a.isdigit() and 1 <= int(a) <= len(files):
+        brain.ACTIVE.write_text(files[int(a) - 1].name)
+        print("  Veyra will think with", files[int(a) - 1].name)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if not a:
@@ -52,6 +80,8 @@ if __name__ == "__main__":
         if key not in brain.CATALOG:
             sys.exit(f"choose one of: {', '.join(brain.CATALOG)}")
         print("saved:", brain.download(key))
+    elif a[0] == "pick":
+        pick()
     elif a[0] == "use" and len(a) > 1:
         f = brain.CATALOG[a[1]][1] if a[1] in brain.CATALOG else a[1]
         if not (brain.MODELS_DIR / f).exists():
