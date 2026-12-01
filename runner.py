@@ -270,16 +270,17 @@ def _bar(pct, width):
     return V_RED + "#" * fill + V_DIM + "-" * (width - fill) + V_RESET
 
 
+PEAK_HOLD = 2.5                                  # seconds an emptied box keeps its [ ] after a spike
 V_GREEN, V_YELLOW = "\x1b[38;5;46m", "\x1b[38;5;226m"
 
 
 def _cpu_bar(pct, peak):
     """{[|||||][|||||][|||||][|||||]} -- 20 ticks of 5% each, in 4 boxes of 5. Ticks show usage now; a box
-    stays drawn once usage has reached into it (recent peak), so you can see where it maxed out. Green under
-    50%, yellow at 50-51%, red past 51%. The outer {} always show the whole bar's length."""
+    keeps its [ ] drawn for a couple of seconds after usage drops back out of it, so you can see it was pinned.
+    Green under 51%, yellow 51-76%, red past 76%. The outer {} always show the whole bar's length."""
     pct = 0.0 if pct is None else max(0.0, min(100.0, pct))
     ticks = int(pct // 5)
-    color = V_GREEN if pct < 50 else V_YELLOW if pct <= 51 else V_RED
+    color = V_GREEN if pct < 51 else V_YELLOW if pct <= 76 else V_RED
     peak_boxes = min(4, int(max(pct, peak or 0.0) + 24.999) // 25)
     out = [V_DIM + "{"]
     for b in range(4):
@@ -465,7 +466,7 @@ def vitals_main(title, state_path):
                 for c, pct in zip(["cpu"] + cores, [overall_pct] + core_pcts):
                     hist = peaks.setdefault(c, deque())
                     hist.append((now, pct or 0.0))
-                    while hist and now - hist[0][0] > 60:
+                    while hist and now - hist[0][0] > PEAK_HOLD:
                         hist.popleft()
                     peak = max(v for _, v in hist)
                     name = "all" if c == "cpu" else c
