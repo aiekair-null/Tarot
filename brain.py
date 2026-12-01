@@ -77,11 +77,95 @@ def is_ps4():
     return False
 
 
-PS4_DEFAULTS = {"TAROT_CTX": "12288", "TAROT_KV": "q8_0,q4_0"}   # fits beside an 8B Q4 in the PS4's shared 8 GB
-DEVICE = "ps4" if is_ps4() else ""
-if DEVICE == "ps4":
-    for _k, _v in PS4_DEFAULTS.items():
-        os.environ.setdefault(_k, _v)                   # anything you set yourself still wins
+def gguf_shape(path):
+    """Layer count, KV-head count and key/value widths from a .gguf file's header, without loading the model:
+    what decides how many bytes each token of context costs. None if the file can't be read."""
+    import struct
+    want, got, arch = ("block_count", "attention.head_count_kv", "attention.head_count", "attention.key_length",
+                       "attention.value_length", "embedding_length", "context_length"), {}, None
+    sizes = {0: 1, 1: 1, 2: 2, 3: 2, 4: 4, 5: 4, 6: 4, 7: 1, 10: 8, 11: 8, 12: 8}
+    fmts = {0: "<B", 1: "<b", 2: "<H", 3: "<h", 4: "<I", 5: "<i", 6: "<f", 7: "<?", 10: "<Q", 11: "<q", 12: "<d"}
+    try:
+        with open(path, "rb") as f:
+            if f.read(4) != b"GGUF":
+                return None
+            version, = struct.unpack("<I", f.read(4))
+            if version < 2:
+                return None
+            _tensors, nkv = struct.unpack("<QQ", f.read(16))
+
+            def string():
+                n, = struct.unpack("<Q", f.read(8))
+                return f.read(n).decode("utf-8", "replace")
+
+            def value(t):
+                if t == 8:
+                    return string()
+                if t == 9:
+                    et, n = struct.unpack("<IQ", f.read(12))
+                    if et == 8:
+                        for _ in range(n):
+                            string()
+                    elif et == 9:
+                        raise ValueError("nested array")
+                    else:
+                        f.seek(sizes[et] * n, 1)
+                    return None
+                return struct.unpack(fmts[t], f.read(sizes[t]))[0]
+
+            for _ in range(nkv):
+                key = string()
+                t, = struct.unpack("<I", f.read(4))
+                v = value(t)
+                if key == "general.architecture":
+                    arch = v
+                elif arch and key.startswith(arch + ".") and key[len(arch) + 1:] in want:
+                    got[key[len(arch) + 1:]] = v
+                if arch and {"block_count", "attention.head_count_kv"} <= set(got) and \
+                        ("attention.key_length" in got or {"embedding_length", "attention.head_count"} <= set(got)) \
+                        and "context_length" in got:
+                    break
+    except (OSError, ValueError, KeyError, struct.error):
+        return None
+    if "block_count" not in got:
+        return None
+    heads = got.get("attention.head_count") or 1
+    kv_heads = got.get("attention.head_count_kv") or heads
+    head_dim = (got.get("embedding_length") or 0) // heads
+    return {"layers": got["block_count"], "kv_heads": kv_heads,
+            "k_dim": got.get("attention.key_length") or head_dim,
+            "v_dim": got.get("attention.value_length") or head_dim,
+            "trained_ctx": got.get("context_length")}
+
+
+KV_BYTES = {"f16": 2.0, "q8_0": 34 / 32, "q4_0": 18 / 32}   # bytes per cached value, by cache type
+
+
+def mem_available_mb():
+    try:
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            if line.startswith("MemAvailable"):
+                return int(line.split()[1]) // 1024
+    except (OSError, ValueError, IndexError):
+        pass
+    return None
+
+
+def auto_ctx(path, kv="q8_0,q4_0", reserve_mb=500, compute_mb=450, low=2048):
+    """The biggest context that fits in memory right now: what's available, minus `reserve_mb` left for the
+    system, minus the model file and her working buffers, divided by what one token of cache costs for this
+    model and cache type. Rounded down to 1024; never past what the model was trained for (with YaRN, Qwen3
+    may go 4x that). None if it can't be worked out."""
+    shape, avail = gguf_shape(path), mem_available_mb()
+    if not shape or not avail:
+        return None
+    k, v = ([x.strip() for x in kv.split(",")] + [kv.split(",")[0].strip()])[:2]
+    per_token = shape["layers"] * shape["kv_heads"] * (shape["k_dim"] * KV_BYTES.get(k, 2.0) +
+                                                        shape["v_dim"] * KV_BYTES.get(v, 2.0))
+    free_mb = avail - reserve_mb - Path(path).stat().st_size / 2**20 - compute_mb
+    ctx = int(free_mb * 2**20 / per_token) // 1024 * 1024 if per_token else 0
+    cap = (shape.get("trained_ctx") or 32768) * (4 if "qwen3" in Path(path).name.lower() else 1)
+    return max(low, min(ctx, cap))
 
 
 def find_gguf():
@@ -471,3 +555,20 @@ class Brain:
             self.err = str(e)[:200]
             self.kind, self.label = "none", "scripted knowledge (model failed)"
             return False, self.err
+
+
+# --- device defaults, decided once at import (after find_gguf exists)
+PS4_DEFAULTS = {"TAROT_KV": "q8_0,q4_0"}              # keys are the sensitive half; values tolerate q4 better
+DEVICE = "ps4" if is_ps4() else ""
+if DEVICE == "ps4":
+    for _k, _v in PS4_DEFAULTS.items():
+        os.environ.setdefault(_k, _v)                   # anything you set yourself still wins
+    os.environ.setdefault("TAROT_CTX", "auto")
+if os.environ.get("TAROT_CTX", "").lower() == "auto":   # size the context to the memory actually free now
+    try:
+        _g = find_gguf()
+        _c = auto_ctx(_g, os.environ.get("TAROT_KV") or "f16",
+                      int(os.environ.get("TAROT_RESERVE_MB", "500"))) if _g else None
+    except Exception:
+        _c = None
+    os.environ["TAROT_CTX"] = str(_c or 8192)
