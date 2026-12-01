@@ -1390,7 +1390,9 @@ def transcript(sess):
 def compose(p, titles, pop, scenes, sc, t, sess, cuts, cap, fade):
     """One finished frame: the scene or a cutaway, title cards, word pops and the cuts between them."""
     import edit
-    p.clock = t                                    # the headline draws itself on over the first seconds
+    p.clock = t                                    # the headline draws itself on over the first seconds,
+    if sess.get("title_from_start"):              # unless it must be whole in frame 1 (the Facebook preview)
+        p.clock = t + TITLE_DONE
     name, local = sc["name"], t - sc["start"]
     cut = next((c for c in cuts if c[0] <= t < c[1]), None)
     if name.startswith(("txin", "living")):

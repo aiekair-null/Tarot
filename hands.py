@@ -234,7 +234,8 @@ def _terms_for(title):
             ("urxvt", ["-title", title, "-e"]), ("xfce4-terminal", ["-T", title, "-x"]),
             ("gnome-terminal", ["--title", title, "--"]), ("konsole", ["-e"]),
             ("terminator", ["-T", title, "-x"]), ("st", ["-t", title, "-e"]),
-            ("uxterm", ["-T", title, "-e"]), ("xterm", ["-T", title, "-e"])]
+            ("uxterm", ["-fa", "DejaVu Sans Mono", "-fs", "11", "-T", title, "-e"]),
+            ("xterm", ["-u8", "-fa", "DejaVu Sans Mono", "-fs", "11", "-T", title, "-e"])]
 
 
 TERMS = _terms_for("Veyra-output")             # kept for anything that still reads this name directly

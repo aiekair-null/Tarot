@@ -21,6 +21,26 @@ if [ "$1" = "--install" ]; then
 fi
 
 cd "$HERE"
+
+# --- UTF-8: a locale that speaks it, and a terminal font that can draw it (no boxes for her symbols) ---
+utf8=$(locale -a 2>/dev/null | grep -iE '^(en_US|C)\.utf-?8$' | head -1)
+[ -z "$utf8" ] && utf8=$(locale -a 2>/dev/null | grep -iE 'utf-?8' | head -1)
+if [ -n "$utf8" ]; then
+    export LANG="$utf8" LC_ALL="$utf8"
+else
+    echo "(no UTF-8 locale on this system; to add one, as root: uncomment en_US.UTF-8 in /etc/locale.gen and run locale-gen)"
+fi
+FONT_DIR="$HOME/.local/share/fonts"
+if [ ! -f "$FONT_DIR/DejaVuSansMono.ttf" ]; then          # her bundled font, installed for you only (no root)
+    mkdir -p "$FONT_DIR" && cp assets/DejaVuSansMono*.ttf "$FONT_DIR/" && command -v fc-cache >/dev/null &&
+        fc-cache -f "$FONT_DIR" >/dev/null 2>&1
+fi
+if [ -n "$DISPLAY" ] && command -v xrdb >/dev/null; then  # every new xterm this session uses it, in UTF-8
+    printf '%s\n' 'XTerm*faceName: DejaVu Sans Mono' 'XTerm*faceSize: 11' 'XTerm*utf8: 1' 'XTerm*locale: true' \
+        'UXTerm*faceName: DejaVu Sans Mono' 'UXTerm*faceSize: 11' | xrdb -merge 2>/dev/null
+fi
+case "$TERM" in xterm*) printf '\033]50;xft:DejaVu Sans Mono:size=11\007' ;; esac   # this window too, if xterm allows
+
 if [ ! -x .venv/bin/python3 ]; then
     echo "First run: setting up her own Python $PY_VERSION (one time only)..."
     if ! command -v uv >/dev/null 2>&1; then

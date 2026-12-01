@@ -1591,7 +1591,7 @@ def zodiac_videos(reader, signs=None):
             sess = auto_live_session(reader, sign, element)
             hook = list(video.make_hook(sess))
             hook[2] = f"{sign.upper()} {month} MUST SEE!!!"
-            sess["hook"], sess["shimmer_title"] = hook, True
+            sess["hook"], sess["shimmer_title"], sess["title_from_start"] = hook, True, True
             video.save_session(sess)
             names = [f"{c}{' (reversed)' if r else ''}" for c, r in sess["spread"]]
             reader.later(reader._reflect, f"A Live Reading for {sign}", [], names,
