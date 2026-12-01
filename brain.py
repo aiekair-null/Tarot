@@ -35,6 +35,9 @@ CATALOG = {
 OLLAMA_PREFER = ("qwen3", "qwen2.5", "llama3", "gemma", "mistral", "phi")
 
 
+KV_TYPES = {"f16": 1, "q8_0": 8, "q4_0": 2}          # TAROT_KV: the context cache's precision (ggml type ids)
+
+
 def find_gguf():
     """The GGUF to load: TAROT_GGUF, then the explicit 8B default, then active.txt."""
     p = os.environ.get("TAROT_GGUF")
@@ -257,9 +260,20 @@ class Brain:
         except Exception:                     # missing, or installed but its DLL will not load
             raise RuntimeError("llama-cpp-python not installed (run: bash setup_local.sh)")
         self.progress, self.load_stage = 45, "warming the candle"
-        self.llm = Llama(model_path=str(path), n_ctx=int(os.environ.get("TAROT_CTX", "8192")),
-                         n_threads=int(os.environ.get("TAROT_THREADS", os.cpu_count() or 2)),
-                         n_gpu_layers=int(os.environ.get("TAROT_GPU_LAYERS", "0")), verbose=False)
+        ctx = int(os.environ.get("TAROT_CTX", "8192"))
+        base = dict(model_path=str(path), n_ctx=ctx,
+                    n_threads=int(os.environ.get("TAROT_THREADS", os.cpu_count() or 2)),
+                    n_gpu_layers=int(os.environ.get("TAROT_GPU_LAYERS", "0")), verbose=False)
+        extra = {}
+        kv = os.environ.get("TAROT_KV", "").lower()       # q8_0 halves the memory a long context costs
+        if kv in KV_TYPES:
+            extra.update(type_k=KV_TYPES[kv], type_v=KV_TYPES[kv], flash_attn=True)
+        if "qwen3" in path.name.lower() and ctx > 32768:  # Qwen3 is trained to 32k; YaRN stretches it further
+            extra.update(rope_scaling_type=2, yarn_orig_ctx=32768)
+        try:
+            self.llm = Llama(**base, **extra)
+        except (TypeError, ValueError):                   # an older engine without those options
+            self.llm = Llama(**base)
         self.progress, self.load_stage = 100, "Veyra is awake"
         self.label = f"built-in {path.name}"
         return True

@@ -34,5 +34,6 @@ else
     source .venv/bin/activate
 fi
 
+python3 doctor.py --quick || true                # anything she can't start without? offers to install it
 python3 models.py pick || true                  # which downloaded model to think with (Enter keeps it)
 exec python3 tarot.py "$@"
