@@ -247,7 +247,7 @@ class Reader:
             return None
         return self._ask(
             f"The spirits are speaking through you. An omen arrived: \"{omen}\"\n"
-            f"These threads rose from your grimoire and memory:\n{spirit.describe(chosen)}\n"
+            f"These threads rose from your memory and your learning:\n{spirit.describe(chosen)}\n"
             f"Context: {context}\nRun them through these skills: {', '.join(skills)}. Weave the omen and the "
             "threads into one message of at most 2 sentences that fits this reading: strange, kind, specific, "
             "keeping the omen's imagery. No explanation, no lists, no quotation marks.",
@@ -265,7 +265,7 @@ class Reader:
             self.mem.setdefault("channelings", []).append(msg[:200])
             self.mem["channelings"] = self.mem["channelings"][-20:]
         self._save()
-        return {"message": msg, "mood": rng.choice(list(MOODS)), "source": "her grimoire and memory",
+        return {"message": msg, "mood": rng.choice(list(MOODS)), "source": "her memory and learning",
                 "threads": [k for k, _, _ in chosen]}
 
     # ---- the reading ------------------------------------------------------------------

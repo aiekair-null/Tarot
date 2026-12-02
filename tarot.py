@@ -1228,7 +1228,7 @@ def falling_ritual(scr, reader, plan, domain, concern, start, zodiac_sign=None, 
     SYS.shuffle(deck)
     st = {"fallen": [], "slots": [], "pairs": [], "pass_t0": ui.now(), "pass_n": 12,
             "page": [], "questions": [None] * 6}
-    log, asked = [], []
+    log, asked, used = [], [], set()
 
     def pages(text):
         room = max(3, ui.h - ui.fall_text_y() - 3)
@@ -1287,10 +1287,10 @@ def falling_ritual(scr, reader, plan, domain, concern, start, zodiac_sign=None, 
         if k == 2:
             st["pairs"].append(tuple(idx))
         texts = [fall_reading(c, r, i, q if j == 0 else None, domain, reader.mem,
-                              sign=zodiac_sign, element=element) for j, (c, r) in enumerate(new)]
+                              sign=zodiac_sign, element=element, used=used) for j, (c, r) in enumerate(new)]
         if k == 2:
             texts.append(pair_reading(new[0][0], new[0][1], new[1][0], new[1][1], domain, reader.mem,
-                                      sign=zodiac_sign, element=element))
+                                      sign=zodiac_sign, element=element, used=used))
         if psyche.active():
             texts = [psyche.dissociate(x, new) for x in texts]
         log.append({"question": q, "opener": opener, "feeling": feeling, "passes": passes,
@@ -1455,7 +1455,7 @@ def choose_style():
 
 
 FIRST_MEETING = ("We haven't met before, so I need to get to know you a little better before I can make "
-                 "this super personal. Tonight I'll read from the cards and my grimoire. Everything you share, "
+                 "this super personal. Tonight I'll read from the cards and everything I know. Everything you share, "
                  "and every reading after this one, I'll remember.")
 
 
@@ -1539,7 +1539,7 @@ def auto_live_session(reader, sign, element, domain="inner"):
     from knowledge import fall_reading, pair_reading
     deck = build_deck()
     SYS.shuffle(deck)
-    fallen, slots, pairs, questions, log, asked = [], [], [], [None] * 6, [], []
+    fallen, slots, pairs, questions, log, asked, used = [], [], [], [None] * 6, [], [], set()
     while len(slots) < 6:
         i = len(slots)
         q, opener, feeling = live.next_question(i, fallen, reader.mem, SYS, asked)
@@ -1555,11 +1555,11 @@ def auto_live_session(reader, sign, element, domain="inner"):
         slots.append(idx)
         if k == 2:
             pairs.append(tuple(idx))
-        texts = [fall_reading(c, r, i, q if j == 0 else None, domain, reader.mem, sign=sign, element=element)
+        texts = [fall_reading(c, r, i, q if j == 0 else None, domain, reader.mem, sign=sign, element=element, used=used)
                  for j, (c, r) in enumerate(new)]
         if k == 2:
             texts.append(pair_reading(new[0][0], new[0][1], new[1][0], new[1][1], domain, reader.mem,
-                                      sign=sign, element=element))
+                                      sign=sign, element=element, used=used))
         if psyche.active():
             texts = [psyche.dissociate(x, new) for x in texts]
         log.append({"question": q, "opener": opener, "feeling": feeling, "passes": passes, "slot": i, "idx": idx,
@@ -1654,7 +1654,7 @@ def finish_reading(reader, question, profile, qa, spirit_qs, key, spread, job, p
         ans = ask()
         if ans:
             reader.later(reader.feedback, ans)      # she learns in the background
-            fx.say("She nods, and writes it down in the margins of her grimoire.", "calm", "fade")
+            fx.say("She nods, and writes it down in the margins of her notes.", "calm", "fade")
     fx.say("Would you like this reading as a video, to keep or to share? [y/N]", "hope", "fade")
     if fx.prompt().lower().startswith("y"):
         make_and_share(sess)

@@ -418,7 +418,7 @@ def _element_fall_note(sign, element, card, rev):
     return note + "."
 
 
-def fall_reading(card, rev, i, question=None, domain="inner", mem=None, rng=None, sign=None, element=None):
+def fall_reading(card, rev, i, question=None, domain="inner", mem=None, rng=None, sign=None, element=None, used=None):
     """What Veyra says the moment a card falls out of the shuffle."""
     rng = rng or random.SystemRandom()
     label = SPREADS["falling"]["positions"][i][0]
@@ -428,7 +428,7 @@ def fall_reading(card, rev, i, question=None, domain="inner", mem=None, rng=None
     notes = (mem or {}).get("learned", {}).get(card, [])
     if notes:                                          # what she has written herself comes first
         n = notes[-1].strip()
-        parts.append(f"My grimoire says: {n}" + ("" if n.endswith((".", "!", "?")) else "."))
+        parts.append(f"What I have learned about this card: {n}" + ("" if n.endswith((".", "!", "?")) else "."))
     pm = position_meaning(card, rev, label, domain)
     parts.append(pm)
     element_note = _element_fall_note(sign, element, card, rev)
@@ -436,7 +436,8 @@ def fall_reading(card, rev, i, question=None, domain="inner", mem=None, rng=None
         parts.append(f"Zodiac lens: {element_note}")
     if question:
         ans = (f"{f['rev']}; face that, then {f['advice']}" if rev and card not in RELIEF else f["advice"])
-        parts.append(f"To \"{question.strip()}\" it answers: {ans[:1].upper() + ans[1:]}.")
+        first = question.strip().split("?")[0].strip() + "?"        # she may have asked several; the card answers the first
+        parts.append(f"To \"{first}\" it answers: {ans[:1].upper() + ans[1:]}.")
     sc = scene(f, domain)
     if sc.lower() in pm.lower():                       # the position already painted this scene; don't repeat it
         pass
@@ -446,11 +447,16 @@ def fall_reading(card, rev, i, question=None, domain="inner", mem=None, rng=None
         parts.append(f"Picture {sc}, but stalled or turned inward.")
     else:
         parts.append(rng.choice(SCENES).format(scene=sc))
+    try:                                              # what she knows from the old traditions: a different handful each time
+        import occult
+        parts += occult.lines(card, rev, domain, rng, n=rng.choice([3, 4, 4, 5]), used=used)
+    except Exception:
+        pass
     parts.append(f"It asks you: {f['ask']}")
     return " ".join(parts)
 
 
-def pair_reading(a, ra, b, rb, domain="inner", mem=None, rng=None, sign=None, element=None):
+def pair_reading(a, ra, b, rb, domain="inner", mem=None, rng=None, sign=None, element=None, used=None):
     """Two cards that fell out together are one answer."""
     rng = rng or random.SystemRandom()
     fa, fb = facts(a), facts(b)
@@ -463,7 +469,12 @@ def pair_reading(a, ra, b, rb, domain="inner", mem=None, rng=None, sign=None, el
             f"Picture it: {sa}, while {sb}. Their shared counsel: {fa['advice']}, and {fb['advice']}.")
     hit = (mem or {}).get("combos", {}).get(" + ".join(sorted([a, b])))
     if hit:
-        text += f" I have seen these two together before: {hit}"
+        text += f" These two have met before, and I noted: {hit}"
+    try:
+        import occult
+        text += " " + " ".join(occult.pair_lines(a, b, rng, n=3, used=used))
+    except Exception:
+        pass
     if element:
         lenses = [note for card, rev in ((a, ra), (b, rb))
                   if (note := _element_fall_note(sign, element, card, rev))]
@@ -477,6 +488,14 @@ def position_notes(key, spread, domain):
     sp = SPREADS[key]
     return "\n".join(f"{i}. {label}: {c}{' (reversed)' if r else ''} -> {position_meaning(c, r, label, domain)}"
                      for i, ((label, _), (c, r)) in enumerate(zip(sp["positions"], spread), 1))
+
+
+def _occult_block(spread, doms):
+    try:
+        import occult
+        return "\n" + occult.model_notes(spread, doms[0] if doms else "inner")
+    except Exception:
+        return ""
 
 
 def lore_context(spread, question, qa_text="", mem=None):
@@ -520,4 +539,4 @@ def lore_context(spread, question, qa_text="", mem=None):
                 extra.append(f"Learned pairing {names[i]} + {names[j]}: {hit}")
     return ("Scenario library (adapt, do not recite):\n" + "\n".join(out) +
             ("\n" + "\n".join(extra) if extra else "") +
-            "\nQuestions these cards ask: " + " | ".join(asks[:5]) + "\n" + REVERSAL)
+            "\nQuestions these cards ask: " + " | ".join(asks[:5]) + "\n" + REVERSAL + _occult_block(spread, doms))

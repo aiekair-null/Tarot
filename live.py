@@ -134,16 +134,47 @@ OPENERS = ["Veyra asks the deck:", "She whispers to the cards:", "The spirits as
 
 
 def load_bank():
-    """The question bank: live_questions.json if present (created with the defaults the first time)."""
+    """Every question she can ask: live_questions.json (yours, created with the defaults the first time) plus the
+    large built-in bank in question_bank.py. Yours are added to it, never replaced by it."""
+    bank = {k: list(v) for k, v in DEFAULT_BANK.items()}
     try:
         if BANK_PATH.exists():
             data = json.loads(BANK_PATH.read_text())
             if isinstance(data, dict) and data:
-                return {k: [q for q in v if isinstance(q, str)] for k, v in data.items() if isinstance(v, list)}
-        BANK_PATH.write_text(json.dumps(DEFAULT_BANK, indent=1))
+                bank = {k: [q for q in v if isinstance(q, str)] for k, v in data.items() if isinstance(v, list)}
+        else:
+            BANK_PATH.write_text(json.dumps(DEFAULT_BANK, indent=1))
     except Exception:
         pass
-    return DEFAULT_BANK
+    try:
+        import question_bank as QB
+        for k, v in QB.BANK.items():
+            have = set(bank.setdefault(k, []))
+            bank[k] += [q for q in v if q not in have]
+    except Exception:
+        pass
+    return bank
+
+
+def _generated(theme, rng):
+    """A fresh question built from a stem, a subject and a time frame (thousands of combinations)."""
+    try:
+        import question_bank as QB
+        return rng.choice(QB.STEMS[theme]).format(s=rng.choice(QB.SUBJECTS), f=rng.choice(QB.FRAMES)).replace("  ", " ").replace(" ?", "?")
+    except Exception:
+        return None
+
+
+def _occult_slots(rng, fallen):
+    """Slots for questions that borrow from her occult library: planet, element, day, herb, stone, moon."""
+    try:
+        from occult_data import PLANETS, HERBS, CRYSTALS, MOON, ELEMENT_QUARTERS
+        planet = rng.choice(list(PLANETS))
+        return {"planet": "the Sun" if planet == "Sun" else "the Moon" if planet == "Moon" else planet, "day": PLANETS[planet][0],
+                "element": rng.choice(list(ELEMENT_QUARTERS)), "herb": rng.choice(list(HERBS)), "stone": rng.choice(list(CRYSTALS)),
+                "moon": rng.choice(MOON)[0]}
+    except Exception:
+        return {"planet": "Saturn", "day": "Saturday", "element": "water", "herb": "rosemary", "stone": "obsidian", "moon": "new moon"}
 
 
 def sense(fallen):
@@ -166,22 +197,50 @@ def sense(fallen):
     return key, None
 
 
+def _one(themes, bank, rng, feeling, prev, taken):
+    """One question for a role: a written one or one built from stems, with the occult slots filled in."""
+    pool = [q for t in themes for q in bank.get(t, []) if (prev or "{prev}" not in q) and q not in taken]
+    if rng.random() < 0.4:
+        q = _generated(rng.choice(themes), rng)
+    else:
+        q = None
+    q = q or (rng.choice(pool) if pool else rng.choice([x for t in themes for x in bank.get(t, [])] or ["What must be seen?"]))
+    slots = _occult_slots(rng, prev)
+    q = q.format(you="you", your="your", yourself="yourself", feeling=feeling,
+                 prev=(prev.replace("The ", "") if prev else "last card"), **slots)
+    for a, b in ((r"\bdoes you\b", "do you"), (r"\bhas you\b", "have you"), (r"\bis you\b", "are you")):
+        q = re.sub(a, b, q)
+    return q
+
+
 def next_question(i, fallen, mem=None, rng=None, asked=()):
-    """Veyra's own question for fall number i (0-5), shaped by what has fallen and her memory."""
+    """Veyra's own questions for fall number i (0-5): one main question, and often one or two more she asks the
+    cards while the deck shuffles, shaped by what has fallen, her memory, and her occult library. Every reading differs."""
     rng = rng or random.SystemRandom()
     bank = load_bank()
     key, _ = sense(fallen)
     feeling = rng.choice(FEELINGS.get(key, FEELINGS["start"]))
     prev = fallen[-1][0] if fallen else None
     themes = ROLES[min(i, 5)]
-    pool = [q for t in themes for q in bank.get(t, [])]
-    pool = [q for q in pool if (prev or "{prev}" not in q) and q not in asked] or [q for t in themes for q in bank.get(t, [])]
-    q = rng.choice(pool) if pool else "What must be seen?"
-    q = q.format(you="you", your="your", yourself="yourself", feeling=feeling,
-                 prev=(prev.replace("The ", "") if prev else "last card"))
-    q = re.sub(r"\bdoes you\b", "do you", q)
-    q = re.sub(r"\bhas you\b", "have you", q)
-    q = re.sub(r"\bis you\b", "are you", q)
+    seen = " ".join(asked)
+    taken = {q for q in (x for t in bank.values() for x in t) if q in seen}
+    parts = []
+    for _ in range(6):                                      # a question not yet asked in this reading
+        q = _one(themes, bank, rng, feeling, prev, taken)
+        if q not in seen and q not in parts:
+            parts.append(q)
+            break
+    extra_roll = rng.random()
+    want = 1 + (extra_roll < 0.75) + (extra_roll < 0.3)      # one to three questions at each position
+    others = [t for r in ROLES for t in r if t not in themes]
+    for n in range(want - 1):
+        pool_themes = themes if n == 0 else themes + rng.sample(others, 2)       # the later ones range wider
+        for _ in range(6):
+            q = _one(pool_themes, bank, rng, feeling, prev, taken)
+            if q not in seen and q not in parts:
+                parts.append(q)
+                break
+    q = " ".join(parts) or "What must be seen?"
     threads = (mem or {}).get("focus", [])
     if threads and rng.random() < 0.18:                     # now and then, one of her own memory threads
         q = q.rstrip("?") + f", and how does {threads[0].rstrip('.').lower()} touch it?"

@@ -1324,7 +1324,7 @@ def cutaway_content(p, shot, t, c0, sc, sess):
         ui.gcenter(ui.h // 2 + 5, "the veil thins...", local * 0.6, "channel")
     elif shot == "veyra":
         ui.mood = ui.plan["intro"]
-        ui.intro_frame("", lines=["", "", "she turns a page", "in her grimoire..."], footer="")
+        ui.intro_frame("", lines=["", "", "she turns a page", "in her notes..."], footer="")
     elif shot == "stars":
         ui.scr.erase()
         ui.stars(140, 11, "mystic")

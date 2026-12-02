@@ -26,7 +26,7 @@ SCRIPT = [
                   "Every session, I get a little sharper."]),
     ("method", ["Here is how I read.",
                 "The shuffle is real randomness. I never choose the cards. Chance does.",
-                "Then intuition: my grimoire, my memory of past readings, and the way the cards speak to each other.",
+                "Then intuition: everything I have learned, my memory of past readings, and the way the cards speak to each other.",
                 "Chance picks the cards. Attention finds the meaning.",
                 "That is how a reading rings true."]),
     ("end", ["I am Veyra. Eight-bit. Three billion. Local.",

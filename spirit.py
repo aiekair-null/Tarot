@@ -2,7 +2,7 @@
 
 True entropy (the querent's own keypress timing + the system) chooses threads from everything
 Veyra keeps: her omens, the scenario lore for the cards on the table, the cards that keep
-returning, what she has written in her grimoire, the card pairings she has recorded, lessons
+returning, what she has written in her notes, the card pairings she has recorded, lessons
 from querents' feedback, her focus threads, her insights, and faint echoes of earlier messages.
 She weaves them with an omen into one message: through her model when it is free, otherwise
 in her own scripted voice. Nothing is fetched from outside; the spirits speak in her memory."""
@@ -35,7 +35,7 @@ PHRASES = {
     "advice": ["{card} whispers: {t}.", "From {card}, a single instruction: {t}."],
     "recurring": ["{card} has found you {t} now. It is not finished with you.",
                   "Again {card}: {t} it has come. Listen to it this time."],
-    "learned": ["In my grimoire, beside {card}, I once wrote: {t}", "I remember this about {card}: {t}"],
+    "learned": ["Beside {card}, I once noted: {t}", "I have learned this about {card}: {t}"],
     "combo": ["When {card} meet, {t}", "I have seen {card} together before. {t}"],
     "lesson": ["A querent once taught me this: {t}", "I carry a lesson for this moment: {t}"],
     "focus": ["My attention keeps returning to {t}.", "The thread I keep following: {t}."],
@@ -45,7 +45,7 @@ PHRASES = {
 CLOSERS = ["Hold it until a card makes sense of it.", "The spirits say no more.", "Remember this when the cards turn.",
            "Keep it close.", ""]
 LABELS = {"ask": "the question {card} asks", "scene": "a scene around {card}", "advice": "{card}'s advice",
-          "recurring": "{card} has come up {t} across readings", "learned": "your grimoire note on {card}",
+          "recurring": "{card} has come up {t} across readings", "learned": "your note on {card}",
           "combo": "your note on the pairing {card}", "lesson": "a lesson from a querent's feedback",
           "focus": "one of your focus threads", "insight": "one of your insights", "echo": "an earlier channeled message"}
 
