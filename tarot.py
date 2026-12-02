@@ -1575,27 +1575,66 @@ def auto_live_session(reader, sign, element, domain="inner"):
             "psy": psyche.active(), "interesting": psyche.interesting(text + " " + heard, fallen)}
 
 
-def zodiac_videos(reader, signs=None):
+def auto_celtic_session(reader, sign, element, domain="inner"):
+    """A ten-card Celtic Cross for one sign with nobody at the keyboard: she asks the deck her own questions at each
+    position, reads every card against the sign and her occult knowledge, and returns the session a video is made from."""
+    import live, occult, questions as Q
+    from knowledge import (position_meaning, tone, impression, _celtic_pairs, _element_fall_note, facts)
+    from spreads import SPREADS
+    deck = build_deck()
+    SYS.shuffle(deck)
+    sp = SPREADS["celtic"]
+    spread = [(deck.pop(SYS.randrange(len(deck))), SYS.random() < 0.3) for _ in sp["positions"]]
+    used, asked, qs = set(), [], []
+    paras = [f"[mood=mystic fx=fade] A ten-card Celtic Cross for {sign}. {impression(spread)}"]
+    for i, ((label, _), (card, rev)) in enumerate(zip(sp["positions"], spread)):
+        q, _, _ = live.next_question(i, spread[:i], reader.mem, SYS, asked, roles=live.CELTIC_ROLES)
+        asked.append(q)
+        qs.append(q)
+        first = q.split("?")[0].strip() + "?"
+        f = facts(card)
+        ans = f"{f['rev']}; face that, then {f['advice']}" if rev else f["advice"]
+        mood, fxn = tone(card, rev)
+        body = [position_meaning(card, rev, label, domain)]
+        note = _element_fall_note(sign, element, card, rev)
+        if note:
+            body.append(f"Zodiac lens: {note}")
+        body.append(f"I asked the deck: {q} To \"{first}\" it answers: {ans[:1].upper() + ans[1:]}.")
+        body += occult.lines(card, rev, domain, SYS, n=SYS.choice([2, 3]), used=used)
+        paras.append(f"[mood={mood} fx={fxn}] {label.upper()}: {card}{' (reversed)' if rev else ''}. " + " ".join(body))
+    paras.append("[mood=storm fx=pulse] " + " ".join(f"{t}: {s}" for t, s in _celtic_pairs(spread, domain)))
+    paras += ["[CHANNEL]", f"[mood=calm fx=fade] A question to carry home: {facts(spread[-1][0])['ask']}",
+              f"[mood=hope fx=shimmer] {SYS.choice(Q.CLOSINGS)}"]
+    text = "\n\n".join(paras)
+    plan = {"intro": "calm", "wash": "storm", "cut": "mystic", "reveal": "dread", "reading": "mystic"}
+    return {"date": time.strftime("%Y-%m-%d %H:%M"), "question": f"A Celtic Cross for {sign}",
+            "profile": f"sign: {sign} ({element})", "qa": [], "spirit_qs": qs, "key": "celtic", "spread": spread,
+            "domain": domain, "reading": text, "plan": plan, "mind": reader.label, "falls": None, "channeled": [],
+            "psy": psyche.active(), "interesting": psyche.interesting(text, spread)}
+
+
+def zodiac_videos(reader, signs=None, cards=10):
     """Zodiac video mode: a 6-card Live Reading for every sign, one at a time, and a video after each. The
     headline reads e.g. "SCORPIO December MUST SEE!!!" in a white box with the sign's drawn symbols on both
     sides, and that line shimmers."""
     import video
     month = time.strftime("%B")
     todo = [z for z in ZODIAC_MONTHS if not signs or z[1].lower() in signs]
-    fx.say(f"Zodiac videos: {len(todo)} six-card readings, one video each. Ctrl+C stops after the current one.",
+    word = "ten-card Celtic Cross" if cards == 10 else "six-card"
+    fx.say(f"Zodiac videos: {len(todo)} {word} readings, one video each. Ctrl+C stops after the current one.",
            "mystic", "fade")
     made = []
     try:
         for n, (_, sign, element) in enumerate(todo, 1):
-            fx.say(f"{n}/{len(todo)}  {sign.upper()}: six cards fall...", "mystic", "fade")
-            sess = auto_live_session(reader, sign, element)
+            fx.say(f"{n}/{len(todo)}  {sign.upper()}: {'ten cards are laid' if cards == 10 else 'six cards fall'}...", "mystic", "fade")
+            sess = auto_celtic_session(reader, sign, element) if cards == 10 else auto_live_session(reader, sign, element)
             hook = list(video.make_hook(sess))
             hook[2] = f"{sign.upper()} {month} MUST SEE!!!"
             sess["hook"], sess["shimmer_title"], sess["title_from_start"] = hook, True, True
             video.save_session(sess)
             names = [f"{c}{' (reversed)' if r else ''}" for c, r in sess["spread"]]
-            reader.later(reader._reflect, f"A Live Reading for {sign}", [], names,
-                         " ".join(e["text"] for e in sess["falls"]["log"]))
+            reader.later(reader._reflect, sess["question"], [], names,
+                         sess["reading"] if cards == 10 else " ".join(e["text"] for e in sess["falls"]["log"]))
             path = video.make(sess, _ask, _note, _progress)
             if path:
                 made.append(path)
@@ -2086,8 +2125,8 @@ def main():
         if not src:
             return print("No saved readings yet. Do a reading first.")
         return make_and_share(video.load_session(src))
-    if arg == "zodiac":                                # python3 tarot.py zodiac [sign ...] -> a video per sign
-        return zodiac_videos(Reader(), {a.lower() for a in sys.argv[2:]} or None)
+    if arg in ("zodiac", "zodiac6"):                   # python3 tarot.py zodiac [sign ...] -> a ten-card video per sign (zodiac6: six cards)
+        return zodiac_videos(Reader(), {a.lower() for a in sys.argv[2:]} or None, 6 if arg == "zodiac6" else 10)
     if arg == "intro":                                 # python3 tarot.py intro  -> Veyra introduces herself
         import promo
         path = promo.make(_ask, _note, _progress)
@@ -2139,7 +2178,7 @@ def main():
                    f"8) Psilocybin mode [{'ON' if psyche.active() else 'off'}]   9) Control room (Ctrl+W anywhere)   "
                    "10) Your stars (star chart + today's horoscope)   11) Make a promo video   "
                    "12) Fortune reading (cast the items)   13) Chat with Veyra   14) Intuition oracle   "
-                   "15) Zodiac videos (a 6-card reading + video for every sign)", "hope", "type")
+                   "15) Zodiac videos (a 10-card Celtic Cross + video for every sign)", "hope", "type")
             c = fx.prompt()
             if c == "1":
                 reading(reader)

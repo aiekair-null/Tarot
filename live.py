@@ -213,7 +213,11 @@ def _one(themes, bank, rng, feeling, prev, taken):
     return q
 
 
-def next_question(i, fallen, mem=None, rng=None, asked=()):
+CELTIC_ROLES = [["energy", "heart"], ["block", "shadow"], ["hidden", "shadow"], ["healing", "heart"], ["growth", "spirit"],
+                ["action", "outcome"], ["strength", "spirit"], ["support", "hidden"], ["heart", "shadow"], ["outcome", "healing"]]
+
+
+def next_question(i, fallen, mem=None, rng=None, asked=(), roles=None):
     """Veyra's own questions for fall number i (0-5): one main question, and often one or two more she asks the
     cards while the deck shuffles, shaped by what has fallen, her memory, and her occult library. Every reading differs."""
     rng = rng or random.SystemRandom()
@@ -221,7 +225,8 @@ def next_question(i, fallen, mem=None, rng=None, asked=()):
     key, _ = sense(fallen)
     feeling = rng.choice(FEELINGS.get(key, FEELINGS["start"]))
     prev = fallen[-1][0] if fallen else None
-    themes = ROLES[min(i, 5)]
+    roles = roles or ROLES
+    themes = roles[min(i, len(roles) - 1)]
     seen = " ".join(asked)
     taken = {q for q in (x for t in bank.values() for x in t) if q in seen}
     parts = []
@@ -232,7 +237,7 @@ def next_question(i, fallen, mem=None, rng=None, asked=()):
             break
     extra_roll = rng.random()
     want = 1 + (extra_roll < 0.75) + (extra_roll < 0.3)      # one to three questions at each position
-    others = [t for r in ROLES for t in r if t not in themes]
+    others = [t for r in roles for t in r if t not in themes]
     for n in range(want - 1):
         pool_themes = themes if n == 0 else themes + rng.sample(others, 2)       # the later ones range wider
         for _ in range(6):
