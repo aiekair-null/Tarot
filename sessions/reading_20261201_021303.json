@@ -1,0 +1,222 @@
+{
+ "date": "2026-12-01 02:13",
+ "question": "A Live Reading",
+ "profile": "sign: Scorpio (water)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "falling",
+ "spread": [
+  [
+   "Page of Swords",
+   false
+  ],
+  [
+   "Four of Cups",
+   true
+  ],
+  [
+   "King of Wands",
+   false
+  ],
+  [
+   "The High Priestess",
+   false
+  ],
+  [
+   "Two of Cups",
+   false
+  ],
+  [
+   "Five of Swords",
+   false
+  ],
+  [
+   "Eight of Swords",
+   true
+  ]
+ ],
+ "domain": "inner",
+ "reading": "Thank you for trusting the table. The rest of the story is yours to write.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": {
+  "pairs": [
+   [
+    3,
+    4
+   ]
+  ],
+  "questions": [
+   "What energy is gathering around you right now?",
+   "What old belief about money or worth is still in charge?",
+   "What is happening beneath the surface of this?",
+   "What will help most in the days ahead, and how does truth vs self-preservation touch it?",
+   "How can you move forward without forcing it?",
+   "What is ready to be released for good?"
+  ],
+  "log": [
+   {
+    "question": "What energy is gathering around you right now?",
+    "opener": "She whispers to the cards:",
+    "feeling": "unsettled",
+    "passes": 5,
+    "slot": 0,
+    "idx": [
+     0
+    ],
+    "cards": [
+     [
+      "Page of Swords",
+      false
+     ]
+    ],
+    "text": "The Page of Swords falls. My grimoire says: Reversed Page of Swords: A former colleague, despite initial disagreements, now approaches you seeking guidance on a complex project with an open mind and a willingness to learn from all perspectives. The first card out of the deck names your concern: curiosity, mental agility, vigilance, watchfulness. In your life it looks like curiosity, a restless mind. Zodiac lens: Scorpio's water element meets the Air (intellect, conflict) current of Swords; upright, this current can move openly. To \"What energy is gathering around you right now?\" it answers: Ask questions and stay alert. It asks you: What question do you want to ask but have been afraid to?"
+   },
+   {
+    "question": "What old belief about money or worth is still in charge?",
+    "opener": "She whispers to the cards:",
+    "feeling": "overthinking",
+    "passes": 3,
+    "slot": 1,
+    "idx": [
+     1
+    ],
+    "cards": [
+     [
+      "Four of Cups",
+      true
+     ]
+    ],
+    "text": "The Four of Cups falls upside down. My grimoire says: A messy office party where Jessica feels left out and struggles to find a place within her team. For this card, upside down is relief: awakening, accepting the offered cup. Zodiac lens: Scorpio's water element resonates with the Water (emotion, relationships) current of Cups; reversed, this current turns inward or slows. To \"What old belief about money or worth is still in charge?\" it answers: Look up and notice what is being offered. Picture the weight lifting from contemplation, numbness, a sulk. It asks you: What offer have you not looked at because you were sulking?"
+   },
+   {
+    "question": "What is happening beneath the surface of this?",
+    "opener": "She whispers to the cards:",
+    "feeling": "stuck in your head",
+    "passes": 2,
+    "slot": 2,
+    "idx": [
+     2
+    ],
+    "cards": [
+     [
+      "King of Wands",
+      false
+     ]
+    ],
+    "text": "The King of Wands falls. What you cannot see yet: leadership with heart, honor. Zodiac lens: Scorpio's water element challenges the Fire (action, passion) current of Wands; upright, this current can move openly. To \"What is happening beneath the surface of this?\" it answers: Lead with vision and take the first step. It asks you: What vision are you willing to stand behind?"
+   },
+   {
+    "question": "What will help most in the days ahead, and how does truth vs self-preservation touch it?",
+    "opener": "Veyra turns the question over:",
+    "feeling": "overthinking",
+    "passes": 5,
+    "slot": 3,
+    "idx": [
+     3,
+     4
+    ],
+    "cards": [
+     [
+      "The High Priestess",
+      false
+     ],
+     [
+      "Two of Cups",
+      false
+     ]
+    ],
+    "text": "The High Priestess falls. What helps you: intuition, sacred knowledge, divine feminine, subconscious. Lean on dreams, gut knowing, the pull to be still and listen. Zodiac lens: Scorpio's water element grounds this Major Arcana lesson in intuition; upright, this current can move openly. To \"What will help most in the days ahead, and how does truth vs self-preservation touch it?\" it answers: Wait, watch, and trust what you sense before you act. It asks you: What do you already know but have not admitted? The Two of Cups falls. My grimoire says: A newlywed couple navigating their first months together, finding harmony in shared goals and individual desires. What helps you: partnership, mutual attraction, connection, unity. Lean on harmony, mutual recognition. Zodiac lens: Scorpio's water element resonates with the Water (emotion, relationships) current of Cups; upright, this current can move openly. It asks you: Is the giving and receiving equal? Two cards fell together: The High Priestess and the Two of Cups. They are one answer. A Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands. Together: intuition meets partnership. Picture it: dreams, gut knowing, the pull to be still and listen, while harmony, mutual recognition. Their shared counsel: wait, watch, and trust what you sense before you act, and meet the other person halfway. Through the zodiac lens: Scorpio's water element grounds this Major Arcana lesson in intuition; upright, this current can move openly. Scorpio's water element resonates with the Water (emotion, relationships) current of Cups; upright, this current can move openly."
+   },
+   {
+    "question": "How can you move forward without forcing it?",
+    "opener": "Veyra turns the question over:",
+    "feeling": "longing",
+    "passes": 2,
+    "slot": 4,
+    "idx": [
+     5
+    ],
+    "cards": [
+     [
+      "Five of Swords",
+      false
+     ]
+    ],
+    "text": "The Five of Swords falls. What to do next: ask whether winning is worth the cost. Zodiac lens: Scorpio's water element meets the Air (intellect, conflict) current of Swords; upright, this current can move openly. To \"How can you move forward without forcing it?\" it answers: Ask whether winning is worth the cost. Picture it: pride, a bitter victory. It asks you: What is winning costing you?"
+   },
+   {
+    "question": "What is ready to be released for good?",
+    "opener": "Card, tell us:",
+    "feeling": "sharp-edged",
+    "passes": 3,
+    "slot": 5,
+    "idx": [
+     6
+    ],
+    "cards": [
+     [
+      "Eight of Swords",
+      true
+     ]
+    ],
+    "text": "The Eight of Swords falls upside down. For this card, upside down is relief: seeing the exit, the blindfold off, release. Zodiac lens: Scorpio's water element meets the Air (intellect, conflict) current of Swords; reversed, this current turns inward or slows. To \"What is ready to be released for good?\" it answers: Notice the exit; the bindings are looser than they feel. Picture the weight lifting from a mind-made prison. It asks you: What is the bind made of, and is the door actually locked?"
+   }
+  ],
+  "slots": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ]
+  ]
+ },
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "The Page of Swords falls.",
+  "The Four of Cups falls upside down.",
+  "Zodiac lens: Scorpio's water element challenges the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "The High Priestess falls.",
+  "The Five of Swords falls.",
+  "It asks you: What is winning costing you?",
+  "The Eight of Swords falls upside down.",
+  "It asks you: What is the bind made of, and is the door actually locked?"
+ ],
+ "hook": [
+  [
+   "\u264f",
+   "\u264b",
+   "\u2653"
+  ],
+  [
+   "\u264a",
+   "\u2650",
+   "\u2651"
+  ],
+  "SCORPIO December MUST SEE!!!",
+  "Six cards fell - most of them pointed to the heart"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

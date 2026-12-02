@@ -1,0 +1,222 @@
+{
+ "date": "2026-12-01 02:20",
+ "question": "A Live Reading",
+ "profile": "sign: Sagittarius (fire)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "falling",
+ "spread": [
+  [
+   "The Chariot",
+   true
+  ],
+  [
+   "Six of Wands",
+   false
+  ],
+  [
+   "Six of Swords",
+   false
+  ],
+  [
+   "The Tower",
+   false
+  ],
+  [
+   "Three of Wands",
+   false
+  ],
+  [
+   "Four of Pentacles",
+   true
+  ],
+  [
+   "Eight of Swords",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "I return the cards to the deck and the choice to you. Go gently.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": {
+  "pairs": [
+   [
+    1,
+    2
+   ]
+  ],
+  "questions": [
+   "What energy is gathering around you right now?",
+   "What part of yourself is asking to be forgiven?",
+   "Where are you being guided, if you would only follow?",
+   "What strength have you forgotten you have?",
+   "What should you begin, and what should you let go?",
+   "What needs healing so this can move?"
+  ],
+  "log": [
+   {
+    "question": "What energy is gathering around you right now?",
+    "opener": "Veyra asks the deck:",
+    "feeling": "searching",
+    "passes": 1,
+    "slot": 0,
+    "idx": [
+     0
+    ],
+    "cards": [
+     [
+      "The Chariot",
+      true
+     ]
+    ],
+    "text": "The Chariot falls upside down. My grimoire says: A runner training for a marathon, pushing through pain to reach the finish line. The first card fell upside down: your concern is tangled in losing control, aggression, spinning wheels, no clear direction. Zodiac lens: Sagittarius' fire element grounds this Major Arcana lesson in lack of control; reversed, this current turns inward or slows. To \"What energy is gathering around you right now?\" it answers: Losing control, aggression, spinning wheels, no clear direction; face that, then commit to one direction and drive through. Picture steering opposing impulses with will, but stalled or turned inward. It asks you: What are the two forces pulling you, and who is holding the reins?"
+   },
+   {
+    "question": "What part of yourself is asking to be forgiven?",
+    "opener": "Card, tell us:",
+    "feeling": "in a big season",
+    "passes": 2,
+    "slot": 1,
+    "idx": [
+     1,
+     2
+    ],
+    "cards": [
+     [
+      "Six of Wands",
+      false
+     ],
+     [
+      "Six of Swords",
+      false
+     ]
+    ],
+    "text": "The Six of Wands falls. My grimoire says: Reversed Six of Wands: Facing a recent professional setback, you feel the weight of your achievements slipping away as peers and superiors start to overlook your contributions. What stands in the way: public recognition, pushed too far. Confidence earned, the victory lap is what pushes back. Zodiac lens: Sagittarius' fire element resonates with the Fire (action, passion) current of Wands; upright, this current can move openly. To \"What part of yourself is asking to be forgiven?\" it answers: Step forward and accept the recognition. It asks you: What victory have you not allowed yourself to feel? The Six of Swords falls. My grimoire says: Someone moving away from unresolved emotions and conflicts after a turbulent marriage dissolution. What stands in the way: transition, pushed too far. Healing passage is what pushes back. Zodiac lens: Sagittarius' fire element harmonizes with the Air (intellect, conflict) current of Swords; upright, this current can move openly. It asks you: What would you leave behind to cross the water? Two cards fell together: the Six of Wands and the Six of Swords. They are one answer. Wands and Swords are elementally friendly: they reinforce each other. Together: public recognition meets transition. Picture it: confidence earned, the victory lap, while healing passage. Their shared counsel: step forward and accept the recognition, and move toward calmer waters. Through the zodiac lens: Sagittarius' fire element resonates with the Fire (action, passion) current of Wands; upright, this current can move openly. Sagittarius' fire element harmonizes with the Air (intellect, conflict) current of Swords; upright, this current can move openly."
+   },
+   {
+    "question": "Where are you being guided, if you would only follow?",
+    "opener": "She whispers to the cards:",
+    "feeling": "quietly happy",
+    "passes": 1,
+    "slot": 2,
+    "idx": [
+     3
+    ],
+    "cards": [
+     [
+      "The Tower",
+      false
+     ]
+    ],
+    "text": "The Tower falls. My grimoire says: A sudden upheaval at work due to a miscommunication that exposes false foundations. What you cannot see yet: an awakening that clears false foundations. Zodiac lens: Sagittarius' fire element grounds this Major Arcana lesson in sudden upheaval; upright, this current can move openly. To \"Where are you being guided, if you would only follow?\" it answers: Let the false structure fall instead of propping it up. It asks you: What was built on a lie, and what is already shaking?"
+   },
+   {
+    "question": "What strength have you forgotten you have?",
+    "opener": "Card, tell us:",
+    "feeling": "open",
+    "passes": 2,
+    "slot": 3,
+    "idx": [
+     4
+    ],
+    "cards": [
+     [
+      "Three of Wands",
+      false
+     ]
+    ],
+    "text": "The Three of Wands falls. What helps you: expansion, foresight, overseas opportunities, enterprise. Lean on foresight, patience watching the horizon. Zodiac lens: Sagittarius' fire element resonates with the Fire (action, passion) current of Wands; upright, this current can move openly. To \"What strength have you forgotten you have?\" it answers: Look further ahead and prepare for growth. It asks you: What are you waiting to see arrive?"
+   },
+   {
+    "question": "What should you begin, and what should you let go?",
+    "opener": "Veyra asks the deck:",
+    "feeling": "hopeful",
+    "passes": 2,
+    "slot": 4,
+    "idx": [
+     5
+    ],
+    "cards": [
+     [
+      "Four of Pentacles",
+      true
+     ]
+    ],
+    "text": "The Four of Pentacles falls upside down. My grimoire says: A business meeting where a team member holds onto old contracts, causing delays and misunderstandings. What to do next: watch for greediness; then protect what matters, but do not grip too tight. Zodiac lens: Sagittarius' fire element meets the Earth (wealth, work) current of Pentacles; reversed, this current turns inward or slows. To \"What should you begin, and what should you let go?\" it answers: Letting go, spending freely, generosity or reckless loosening; face that, then protect what matters, but do not grip too tight. Picture the grip of security, but stalled or turned inward. It asks you: What are you gripping, and what is it protecting you from?"
+   },
+   {
+    "question": "What needs healing so this can move?",
+    "opener": "Veyra turns the question over:",
+    "feeling": "quietly happy",
+    "passes": 1,
+    "slot": 5,
+    "idx": [
+     6
+    ],
+    "cards": [
+     [
+      "Eight of Swords",
+      false
+     ]
+    ],
+    "text": "The Eight of Swords falls. Where it settles: freedom once you see your own power. Zodiac lens: Sagittarius' fire element harmonizes with the Air (intellect, conflict) current of Swords; upright, this current can move openly. To \"What needs healing so this can move?\" it answers: Notice the exit; the bindings are looser than they feel. Picture it: a mind-made prison. It asks you: What is the bind made of, and is the door actually locked?"
+   }
+  ],
+  "slots": [
+   [
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ]
+  ]
+ },
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Zodiac lens: Sagittarius' fire element resonates with the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "Through the zodiac lens: Sagittarius' fire element resonates with the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "Sagittarius' fire element harmonizes with the Air (intellect, conflict) current of Swords; upright, this current can move openly.",
+  "Zodiac lens: Sagittarius' fire element resonates with the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "The Four of Pentacles falls upside down.",
+  "Zodiac lens: Sagittarius' fire element meets the Earth (wealth, work) current of Pentacles; reversed, this current turns inward or slows.",
+  "The Eight of Swords falls.",
+  "It asks you: What is the bind made of, and is the door actually locked?"
+ ],
+ "hook": [
+  [
+   "\u2650",
+   "\u2648",
+   "\u264c"
+  ],
+  [
+   "\u264d",
+   "\u264f",
+   "\u2652"
+  ],
+  "SAGITTARIUS December MUST SEE!!!",
+  "A reading about what you've been carrying, and how to set it down"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

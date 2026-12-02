@@ -1,0 +1,222 @@
+{
+ "date": "2026-12-01 01:40",
+ "question": "A Live Reading",
+ "profile": "sign: Cancer (water)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "falling",
+ "spread": [
+  [
+   "Death",
+   true
+  ],
+  [
+   "Two of Cups",
+   false
+  ],
+  [
+   "The World",
+   false
+  ],
+  [
+   "Ten of Wands",
+   false
+  ],
+  [
+   "Ten of Cups",
+   false
+  ],
+  [
+   "Five of Cups",
+   true
+  ],
+  [
+   "Three of Wands",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "Thank you for trusting the table. The rest of the story is yours to write.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": {
+  "pairs": [
+   [
+    4,
+    5
+   ]
+  ],
+  "questions": [
+   "What has been quietly shaping your days, and how does truth vs self-preservation touch it?",
+   "What part of yourself is asking to be forgiven?",
+   "What is happening beneath the surface of this?",
+   "What will help most in the days ahead?",
+   "What needs to be said out loud, and to whom?",
+   "What is ready to be released for good?"
+  ],
+  "log": [
+   {
+    "question": "What has been quietly shaping your days, and how does truth vs self-preservation touch it?",
+    "opener": "Veyra turns the question over:",
+    "feeling": "on the edge of something",
+    "passes": 1,
+    "slot": 0,
+    "idx": [
+     0
+    ],
+    "cards": [
+     [
+      "Death",
+      true
+     ]
+    ],
+    "text": "Death falls upside down. My grimoire says: A friend's departure that clears the way for a deeper relationship. The first card fell upside down: your concern is tangled in clinging to what is over, stagnation, fear of the ending. Zodiac lens: Cancer's water element grounds this Major Arcana lesson in resistance to change; reversed, this current turns inward or slows. To \"What has been quietly shaping your days, and how does truth vs self-preservation touch it?\" it answers: Clinging to what is over, stagnation, fear of the ending; face that, then let the ending happen so the new can begin. Picture grief followed by rebirth; shedding an identity, but stalled or turned inward. It asks you: What is already over that you are still holding onto?"
+   },
+   {
+    "question": "What part of yourself is asking to be forgiven?",
+    "opener": "Veyra asks the deck:",
+    "feeling": "pulled by fate",
+    "passes": 1,
+    "slot": 1,
+    "idx": [
+     1
+    ],
+    "cards": [
+     [
+      "Two of Cups",
+      false
+     ]
+    ],
+    "text": "The Two of Cups falls. My grimoire says: A newlywed couple navigating their first months together, finding harmony in shared goals and individual desires. What stands in the way: partnership, pushed too far. Harmony, mutual recognition is what pushes back. Zodiac lens: Cancer's water element resonates with the Water (emotion, relationships) current of Cups; upright, this current can move openly. To \"What part of yourself is asking to be forgiven?\" it answers: Meet the other person halfway. It asks you: Is the giving and receiving equal?"
+   },
+   {
+    "question": "What is happening beneath the surface of this?",
+    "opener": "Veyra turns the question over:",
+    "feeling": "hopeful",
+    "passes": 2,
+    "slot": 2,
+    "idx": [
+     2
+    ],
+    "cards": [
+     [
+      "The World",
+      false
+     ]
+    ],
+    "text": "The World falls. My grimoire says: The World (Upright): You have successfully completed a major project at work, and now as you look back on the journey, you feel an overwhelming sense of pride and satisfaction. The clients are pleased with your final product, and your colleagues have praised your dedication. As you celebrate this ac. What you cannot see yet: integration, wholeness, the end of a chapter. Zodiac lens: Cancer's water element grounds this Major Arcana lesson in completion; upright, this current can move openly. To \"What is happening beneath the surface of this?\" it answers: Finish what you started and celebrate it. It asks you: What is one piece away from finished?"
+   },
+   {
+    "question": "What will help most in the days ahead?",
+    "opener": "The spirits ask through her:",
+    "feeling": "hopeful",
+    "passes": 3,
+    "slot": 3,
+    "idx": [
+     3
+    ],
+    "cards": [
+     [
+      "Ten of Wands",
+      false
+     ]
+    ],
+    "text": "The Ten of Wands falls. My grimoire says: In the upcoming weeks, Jessica faces a project at work that requires significant effort and resources but lacks clear guidance or support from her team. She feels overwhelmed by the demands and fears making mistakes if she tries to tackle everything on her own. This scenario mirrors the Ten of Wands. What helps you: burden, responsibility, heavy workload, stress. Lean on carrying too much; unwilling to ask for help. Zodiac lens: Cancer's water element challenges the Fire (action, passion) current of Wands; upright, this current can move openly. To \"What will help most in the days ahead?\" it answers: Put something down and ask for help. It asks you: What can you put down today?"
+   },
+   {
+    "question": "What needs to be said out loud, and to whom?",
+    "opener": "Veyra turns the question over:",
+    "feeling": "open",
+    "passes": 5,
+    "slot": 4,
+    "idx": [
+     4,
+     5
+    ],
+    "cards": [
+     [
+      "Ten of Cups",
+      false
+     ],
+     [
+      "Five of Cups",
+      true
+     ]
+    ],
+    "text": "The Ten of Cups falls. My grimoire says: Disillusionment or unmet emotional needs from relationships that once provided fulfillment; the risk of clinging too tightly out of fear of loss. What to do next: invest in the people who feel like home. Zodiac lens: Cancer's water element resonates with the Water (emotion, relationships) current of Cups; upright, this current can move openly. To \"What needs to be said out loud, and to whom?\" it answers: Invest in the people who feel like home. Picture it: emotional completeness. It asks you: What does a good life look like when you describe it without anyone else? The Five of Cups falls upside down. My grimoire says: A messy office party where Jessica feels left out, struggling to find a place within the team. For this card, upside down is relief: forgiveness, healing, turning to the cups still standing. Zodiac lens: Cancer's water element resonates with the Water (emotion, relationships) current of Cups; reversed, this current turns inward or slows. Picture the weight lifting from looking at what spilled and not at what remains. It asks you: What remains standing that you have not yet turned around to see? Two cards fell together: the Ten of Cups and the Five of Cups (upside down). They are one answer. Both Cups: they amplify each other, doubling the theme of feelings and relationships. Together: divine love meets acceptance. Picture it: emotional completeness, while forgiveness, healing, turning to the cups still standing. Their shared counsel: invest in the people who feel like home, and grieve, then turn toward what remains. Through the zodiac lens: Cancer's water element resonates with the Water (emotion, relationships) current of Cups; upright, this current can move openly. Cancer's water element resonates with the Water (emotion, relationships) current of Cups; reversed, this current turns inward or slows."
+   },
+   {
+    "question": "What is ready to be released for good?",
+    "opener": "Card, tell us:",
+    "feeling": "lighter than before",
+    "passes": 1,
+    "slot": 5,
+    "idx": [
+     6
+    ],
+    "cards": [
+     [
+      "Three of Wands",
+      false
+     ]
+    ],
+    "text": "The Three of Wands falls. Where it settles: expansion; what you sent out comes back. Zodiac lens: Cancer's water element challenges the Fire (action, passion) current of Wands; upright, this current can move openly. To \"What is ready to be released for good?\" it answers: Look further ahead and prepare for growth. In plain life, that is foresight, patience watching the horizon. It asks you: What are you waiting to see arrive?"
+   }
+  ],
+  "slots": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6
+   ]
+  ]
+ },
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "This scenario mirrors the Ten of Wands.",
+  "Zodiac lens: Cancer's water element challenges the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "The Five of Cups falls upside down.",
+  "It asks you: What remains standing that you have not yet turned around to see?",
+  "Two cards fell together: the Ten of Cups and the Five of Cups (upside down).",
+  "The Three of Wands falls.",
+  "Zodiac lens: Cancer's water element challenges the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "It asks you: What are you waiting to see arrive?"
+ ],
+ "hook": [
+  [
+   "\u264b",
+   "\u264f",
+   "\u2653"
+  ],
+  [
+   "\u2652",
+   "\u2649",
+   "\u264c"
+  ],
+  "CANCER December MUST SEE!!!",
+  "A reading about the people who feel like home"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

@@ -1,0 +1,207 @@
+{
+ "date": "2026-12-01 00:58",
+ "question": "A Live Reading",
+ "profile": "sign: Aquarius (air)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "falling",
+ "spread": [
+  [
+   "Page of Cups",
+   false
+  ],
+  [
+   "King of Wands",
+   false
+  ],
+  [
+   "Two of Swords",
+   false
+  ],
+  [
+   "The Magician",
+   true
+  ],
+  [
+   "Six of Cups",
+   false
+  ],
+  [
+   "Queen of Swords",
+   true
+  ]
+ ],
+ "domain": "inner",
+ "reading": "I return the cards to the deck and the choice to you. Go gently.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": {
+  "pairs": [],
+  "questions": [
+   "What is really asking for attention in your life this week?",
+   "What would you admit if no one were listening?",
+   "How is this season meant to change you?",
+   "What do you do better than you believe?",
+   "What would the bravest version of you do next?",
+   "How do you make peace with what has been?"
+  ],
+  "log": [
+   {
+    "question": "What is really asking for attention in your life this week?",
+    "opener": "Card, tell us:",
+    "feeling": "searching",
+    "passes": 3,
+    "slot": 0,
+    "idx": [
+     0
+    ],
+    "cards": [
+     [
+      "Page of Cups",
+      false
+     ]
+    ],
+    "text": "The Page of Cups falls. My grimoire says: Reversed in a recent professional setback, the querent clings to old routines and emotional walls instead of embracing new ideas or nurturing creative projects that could rejuvenate their career path. The first card out of the deck names your concern: creative opportunity, intuitive message, inner child. In your life it looks like gentle intuition, a dreamy idea. Zodiac lens: Aquarius' air element meets the Water (emotion, relationships) current of Cups; upright, this current can move openly. To \"What is really asking for attention in your life this week?\" it answers: Listen to the soft message or the creative nudge. It asks you: What is the tender message you keep ignoring?"
+   },
+   {
+    "question": "What would you admit if no one were listening?",
+    "opener": "The spirits ask through her:",
+    "feeling": "longing",
+    "passes": 2,
+    "slot": 1,
+    "idx": [
+     1
+    ],
+    "cards": [
+     [
+      "King of Wands",
+      false
+     ]
+    ],
+    "text": "The King of Wands falls. What stands in the way: natural leader, pushed too far. Leadership with heart, honor is what pushes back. Zodiac lens: Aquarius' air element harmonizes with the Fire (action, passion) current of Wands; upright, this current can move openly. To \"What would you admit if no one were listening?\" it answers: Lead with vision and take the first step. It asks you: What vision are you willing to stand behind?"
+   },
+   {
+    "question": "How is this season meant to change you?",
+    "opener": "Card, tell us:",
+    "feeling": "longing",
+    "passes": 1,
+    "slot": 2,
+    "idx": [
+     2
+    ],
+    "cards": [
+     [
+      "Two of Swords",
+      false
+     ]
+    ],
+    "text": "The Two of Swords falls. My grimoire says: A business decision is weighed down by indecision, as if two paths are equally appealing but neither fully satisfying. What you cannot see yet: blindfolded neutrality, avoiding feeling. Zodiac lens: Aquarius' air element resonates with the Air (intellect, conflict) current of Swords; upright, this current can move openly. To \"How is this season meant to change you?\" it answers: Take off the blindfold and decide. It asks you: What are you refusing to look at to keep the peace?"
+   },
+   {
+    "question": "What do you do better than you believe?",
+    "opener": "She whispers to the cards:",
+    "feeling": "emotional",
+    "passes": 3,
+    "slot": 3,
+    "idx": [
+     3
+    ],
+    "cards": [
+     [
+      "The Magician",
+      true
+     ]
+    ],
+    "text": "The Magician falls upside down. Help is there but blocked: smooth talker with a hidden angle; scattered talent; a plan that is all show. Clear the way and it reaches you. Zodiac lens: Aquarius' air element grounds this Major Arcana lesson in manipulation; reversed, this current turns inward or slows. To \"What do you do better than you believe?\" it answers: Smooth talker with a hidden angle; scattered talent; a plan that is all show; face that, then use what is already in your hands and say clearly what you want. Picture realizing you already hold everything needed; will turned into action, but stalled or turned inward. It asks you: What resources are you overlooking in your own hands?"
+   },
+   {
+    "question": "What would the bravest version of you do next?",
+    "opener": "She whispers to the cards:",
+    "feeling": "tender",
+    "passes": 1,
+    "slot": 4,
+    "idx": [
+     4
+    ],
+    "cards": [
+     [
+      "Six of Cups",
+      false
+     ]
+    ],
+    "text": "The Six of Cups falls. My grimoire says: Nostalgia, comfort in memories; a call to revisit what once brought joy but may now hinder growth. What to do next: draw on the sweetness of the past without living there. Zodiac lens: Aquarius' air element meets the Water (emotion, relationships) current of Cups; upright, this current can move openly. To \"What would the bravest version of you do next?\" it answers: Draw on the sweetness of the past without living there. Here is how it might look this month: memories, innocence, healing the inner child. It asks you: What from the past is calling, and is it nourishment or avoidance?"
+   },
+   {
+    "question": "How do you make peace with what has been?",
+    "opener": "She whispers to the cards:",
+    "feeling": "longing",
+    "passes": 2,
+    "slot": 5,
+    "idx": [
+     5
+    ],
+    "cards": [
+     [
+      "Queen of Swords",
+      true
+     ]
+    ],
+    "text": "The Queen of Swords falls upside down. Where it settles if nothing shifts: coldness, bitterness, overly critical, harsh words. Steer it: set clear boundaries and speak directly. Zodiac lens: Aquarius' air element resonates with the Air (intellect, conflict) current of Swords; reversed, this current turns inward or slows. To \"How do you make peace with what has been?\" it answers: Bitterness, cold distance, cutting words; face that, then set clear boundaries and speak directly. Picture clarity with a scar behind it, but stalled or turned inward. It asks you: What boundary are you willing to hold with honesty?"
+   }
+  ],
+  "slots": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ]
+ },
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Zodiac lens: Aquarius' air element harmonizes with the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "It asks you: What vision are you willing to stand behind?",
+  "It asks you: What are you refusing to look at to keep the peace?",
+  "The Magician falls upside down.",
+  "It asks you: What resources are you overlooking in your own hands?",
+  "It asks you: What from the past is calling, and is it nourishment or avoidance?",
+  "The Queen of Swords falls upside down.",
+  "It asks you: What boundary are you willing to hold with honesty?"
+ ],
+ "hook": [
+  [
+   "\u2652",
+   "\u264a",
+   "\u264e"
+  ],
+  [
+   "\u264b",
+   "\u2650",
+   "\u264f"
+  ],
+  "AQUARIUS December MUST SEE!!!",
+  "A reading about the people who feel like home"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

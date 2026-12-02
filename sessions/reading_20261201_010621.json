@@ -1,0 +1,236 @@
+{
+ "date": "2026-12-01 01:06",
+ "question": "A Live Reading",
+ "profile": "sign: Pisces (water)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "falling",
+ "spread": [
+  [
+   "Seven of Swords",
+   false
+  ],
+  [
+   "The Sun",
+   true
+  ],
+  [
+   "Six of Swords",
+   false
+  ],
+  [
+   "Three of Cups",
+   false
+  ],
+  [
+   "Ace of Wands",
+   true
+  ],
+  [
+   "Knight of Cups",
+   true
+  ],
+  [
+   "Knight of Wands",
+   false
+  ],
+  [
+   "Strength",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "I return the cards to the deck and the choice to you. Go gently.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": {
+  "pairs": [
+   [
+    0,
+    1
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "questions": [
+   "What story is your heart telling right now?",
+   "What part of yourself is asking to be forgiven?",
+   "What does your higher self want you to remember?",
+   "What will help most in the days ahead?",
+   "What should you begin, and what should you let go?",
+   "What needs healing so this can move, and how does intuition vs routine touch it?"
+  ],
+  "log": [
+   {
+    "question": "What story is your heart telling right now?",
+    "opener": "Veyra asks the deck:",
+    "feeling": "on the edge of something",
+    "passes": 3,
+    "slot": 0,
+    "idx": [
+     0,
+     1
+    ],
+    "cards": [
+     [
+      "Seven of Swords",
+      false
+     ],
+     [
+      "The Sun",
+      true
+     ]
+    ],
+    "text": "The Seven of Swords falls. My grimoire says: Reversed Seven of Swords: An old business partner, now estranged and known for his deceptions, suddenly approaches you with a proposal that seems too good to be true. Despite your initial reluctance, he convinces you to invest in an undisclosed project, leading you down a path fraught with hidden mo. The first card out of the deck names your concern: deception, strategy, stealth, getting away with it. In your life it looks like self-deception, strategy. Zodiac lens: Pisces' water element meets the Air (intellect, conflict) current of Swords; upright, this current can move openly. To \"What story is your heart telling right now?\" it answers: Be strategic, but stay honest. It asks you: Where are you being less than fully honest, with them or yourself? The Sun falls upside down. The first card fell upside down: your concern is tangled in a dimmed joy, temporary sadness, over-optimism. Zodiac lens: Pisces' water element grounds this Major Arcana lesson in temporary sadness; reversed, this current turns inward or slows. Picture vitality, confidence, being truly seen, but stalled or turned inward. It asks you: What would feel like pure daylight for you right now? Two cards fell together: the Seven of Swords and The Sun (upside down). They are one answer. A Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands. Together: deception meets temporary sadness. Picture it: self-deception, strategy, while a dimmed joy, temporary sadness, over-optimism. Their shared counsel: be strategic, but stay honest, and be open, be seen, enjoy it. Through the zodiac lens: Pisces' water element meets the Air (intellect, conflict) current of Swords; upright, this current can move openly. Pisces' water element grounds this Major Arcana lesson in temporary sadness; reversed, this current turns inward or slows."
+   },
+   {
+    "question": "What part of yourself is asking to be forgiven?",
+    "opener": "The spirits ask through her:",
+    "feeling": "worried",
+    "passes": 5,
+    "slot": 1,
+    "idx": [
+     2
+    ],
+    "cards": [
+     [
+      "Six of Swords",
+      false
+     ]
+    ],
+    "text": "The Six of Swords falls. My grimoire says: Someone moving away from unresolved emotions and conflicts after a turbulent marriage dissolution. What stands in the way: transition, pushed too far. Healing passage is what pushes back. Zodiac lens: Pisces' water element meets the Air (intellect, conflict) current of Swords; upright, this current can move openly. To \"What part of yourself is asking to be forgiven?\" it answers: Move toward calmer waters. It asks you: What would you leave behind to cross the water?"
+   },
+   {
+    "question": "What does your higher self want you to remember?",
+    "opener": "The spirits ask through her:",
+    "feeling": "stuck in your head",
+    "passes": 1,
+    "slot": 2,
+    "idx": [
+     3
+    ],
+    "cards": [
+     [
+      "Three of Cups",
+      false
+     ]
+    ],
+    "text": "The Three of Cups falls. My grimoire says: In the midst of a challenging project at work, Jessica leaned on her closest friends for support and celebrated their collective successes with heartfelt gatherings, finding solace in the camaraderie that brought them all closer. What you cannot see yet: community, joy with others. Zodiac lens: Pisces' water element resonates with the Water (emotion, relationships) current of Cups; upright, this current can move openly. To \"What does your higher self want you to remember?\" it answers: Lean on friends and celebrate together. It asks you: Who nourishes you, and who drains you?"
+   },
+   {
+    "question": "What will help most in the days ahead?",
+    "opener": "Veyra turns the question over:",
+    "feeling": "hopeful",
+    "passes": 3,
+    "slot": 3,
+    "idx": [
+     4
+    ],
+    "cards": [
+     [
+      "Ace of Wands",
+      true
+     ]
+    ],
+    "text": "The Ace of Wands falls upside down. My grimoire says: A flame flickers, casting shadows on the path ahead. The reversal suggests a need to reassess or redirect the energy towards healing rather than seeking new beginnings. Help is there but blocked: delays, fizzled spark, missed opening. Clear the way and it reaches you. Zodiac lens: Pisces' water element challenges the Fire (action, passion) current of Wands; reversed, this current turns inward or slows. To \"What will help most in the days ahead?\" it answers: Delays, fizzled spark, missed opening; face that, then act on the spark now while it is hot. Picture creative fire, a surge of motivation, but stalled or turned inward. It asks you: What are you eager to begin?"
+   },
+   {
+    "question": "What should you begin, and what should you let go?",
+    "opener": "Veyra asks the deck:",
+    "feeling": "quietly happy",
+    "passes": 2,
+    "slot": 4,
+    "idx": [
+     5
+    ],
+    "cards": [
+     [
+      "Knight of Cups",
+      true
+     ]
+    ],
+    "text": "The Knight of Cups falls upside down. My grimoire says: Dreams, emotional sensitivity; the need for creative expression and idealism without becoming lost within it. What to do next: watch for moodiness; then follow your heart, but check that it is real. Zodiac lens: Pisces' water element resonates with the Water (emotion, relationships) current of Cups; reversed, this current turns inward or slows. To \"What should you begin, and what should you let go?\" it answers: A moody lover, unrealistic romance, a charmer who disappoints; face that, then follow your heart, but check that it is real. Picture idealism, a dreamy quest, but stalled or turned inward. It asks you: Is it romance you want, or the feeling of being chosen?"
+   },
+   {
+    "question": "What needs healing so this can move, and how does intuition vs routine touch it?",
+    "opener": "Card, tell us:",
+    "feeling": "quietly happy",
+    "passes": 2,
+    "slot": 5,
+    "idx": [
+     6,
+     7
+    ],
+    "cards": [
+     [
+      "Knight of Wands",
+      false
+     ],
+     [
+      "Strength",
+      false
+     ]
+    ],
+    "text": "The Knight of Wands falls. My grimoire says: Upright: A sudden opportunity presents itself in a competitive job interview, offering the chance to showcase her passion and drive. She feels an urgent need to seize this moment before it slips away. Where it settles: fast, adventurous change. Zodiac lens: Pisces' water element challenges the Fire (action, passion) current of Wands; upright, this current can move openly. To \"What needs healing so this can move, and how does intuition vs routine touch it?\" it answers: Act boldly but do not burn out. Here is how it might look this month: restless energy, craving adventure. It asks you: Where are you rushing because you are afraid to stand still? Strength falls. My grimoire says: .. Where it settles: you master it quietly, without force. Zodiac lens: Pisces' water element grounds this Major Arcana lesson in courage; upright, this current can move openly. Picture it: courage that is gentle; taming fear and anger. It asks you: Where would gentleness succeed where force has failed? Two cards fell together: the Knight of Wands and Strength. They are one answer. A Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands. Together: action meets courage. Picture it: restless energy, craving adventure, while courage that is gentle; taming fear and anger. Their shared counsel: act boldly but do not burn out, and meet it with patience and gentle courage. Through the zodiac lens: Pisces' water element challenges the Fire (action, passion) current of Wands; upright, this current can move openly. Pisces' water element grounds this Major Arcana lesson in courage; upright, this current can move openly."
+   }
+  ],
+  "slots": [
+   [
+    0,
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ],
+   [
+    6,
+    7
+   ]
+  ]
+ },
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "The Seven of Swords falls.",
+  "The Sun falls upside down.",
+  "Two cards fell together: the Seven of Swords and The Sun (upside down).",
+  "The Ace of Wands falls upside down.",
+  "Zodiac lens: Pisces' water element challenges the Fire (action, passion) current of Wands; reversed, this current turns inward or slows.",
+  "The Knight of Cups falls upside down.",
+  "The Knight of Wands falls.",
+  "Zodiac lens: Pisces' water element challenges the Fire (action, passion) current of Wands; upright, this current can move openly."
+ ],
+ "hook": [
+  [
+   "\u2653",
+   "\u264b",
+   "\u264f"
+  ],
+  [
+   "\u264d",
+   "\u2652",
+   "\u2648"
+  ],
+  "PISCES December MUST SEE!!!",
+  "Some cards are heavy - and heavy cards still show the way through"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

@@ -1,0 +1,222 @@
+{
+ "date": "2026-12-01 01:58",
+ "question": "A Live Reading",
+ "profile": "sign: Virgo (earth)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "falling",
+ "spread": [
+  [
+   "The Hermit",
+   false
+  ],
+  [
+   "The Tower",
+   false
+  ],
+  [
+   "Seven of Wands",
+   false
+  ],
+  [
+   "Eight of Swords",
+   false
+  ],
+  [
+   "Three of Cups",
+   false
+  ],
+  [
+   "The High Priestess",
+   false
+  ],
+  [
+   "Four of Pentacles",
+   true
+  ]
+ ],
+ "domain": "inner",
+ "reading": "The spirits have said their piece. Carry what helps; leave the rest on the cloth.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": {
+  "pairs": [
+   [
+    4,
+    5
+   ]
+  ],
+  "questions": [
+   "What has been quietly shaping your days?",
+   "Which mask have you worn so long it feels like a face?",
+   "What is your intuition trying to say?",
+   "What strength have you forgotten you have?",
+   "How can you move forward without forcing it, and how does truth vs self-preservation touch it?",
+   "How does this settle when the dust clears?"
+  ],
+  "log": [
+   {
+    "question": "What has been quietly shaping your days?",
+    "opener": "Let the next card answer:",
+    "feeling": "searching",
+    "passes": 1,
+    "slot": 0,
+    "idx": [
+     0
+    ],
+    "cards": [
+     [
+      "The Hermit",
+      false
+     ]
+    ],
+    "text": "The Hermit falls. My grimoire says: A person in a tumultuous divorce, seeking quiet reflection to find their own path. The first card out of the deck names your concern: soul-searching, introspection, solitude, inner guidance. In your life it looks like a retreat, a search for your own light. Zodiac lens: Virgo's earth element grounds this Major Arcana lesson in soul-searching; upright, this current can move openly. To \"What has been quietly shaping your days?\" it answers: Step back and find your own answer in the quiet. It asks you: What answer would you hear if the noise stopped for a week?"
+   },
+   {
+    "question": "Which mask have you worn so long it feels like a face?",
+    "opener": "Let the next card answer:",
+    "feeling": "pulled by fate",
+    "passes": 4,
+    "slot": 1,
+    "idx": [
+     1
+    ],
+    "cards": [
+     [
+      "The Tower",
+      false
+     ]
+    ],
+    "text": "The Tower falls. What stands in the way: sudden upheaval, pushed too far. An awakening that clears false foundations is what pushes back. Zodiac lens: Virgo's earth element grounds this Major Arcana lesson in sudden upheaval; upright, this current can move openly. To \"Which mask have you worn so long it feels like a face?\" it answers: Let the false structure fall instead of propping it up. It asks you: What was built on a lie, and what is already shaking?"
+   },
+   {
+    "question": "What is your intuition trying to say?",
+    "opener": "Let the next card answer:",
+    "feeling": "in a big season",
+    "passes": 6,
+    "slot": 2,
+    "idx": [
+     2
+    ],
+    "cards": [
+     [
+      "Seven of Wands",
+      false
+     ]
+    ],
+    "text": "The Seven of Wands falls. My grimoire says: Reversed: A recent disagreement with a colleague at work led to an argument over project priorities. Despite feeling defensive and standing firm, the conversation left her emotionally drained and questioning whether she was truly justified in holding her ground. The Seven of Wands Tarot card has ill. What you cannot see yet: standing your ground when challenged. Zodiac lens: Virgo's earth element meets the Fire (action, passion) current of Wands; upright, this current can move openly. To \"What is your intuition trying to say?\" it answers: Hold your ground and defend what matters. It asks you: What is worth defending, and what are you only defending out of habit?"
+   },
+   {
+    "question": "What strength have you forgotten you have?",
+    "opener": "Veyra asks the deck:",
+    "feeling": "in a big season",
+    "passes": 1,
+    "slot": 3,
+    "idx": [
+     3
+    ],
+    "cards": [
+     [
+      "Eight of Swords",
+      false
+     ]
+    ],
+    "text": "The Eight of Swords falls. What helps you: restriction, self-imprisonment, victim mindset. Lean on a mind-made prison. Zodiac lens: Virgo's earth element challenges the Air (intellect, conflict) current of Swords; upright, this current can move openly. To \"What strength have you forgotten you have?\" it answers: Notice the exit; the bindings are looser than they feel. It asks you: What is the bind made of, and is the door actually locked?"
+   },
+   {
+    "question": "How can you move forward without forcing it, and how does truth vs self-preservation touch it?",
+    "opener": "She whispers to the cards:",
+    "feeling": "worried",
+    "passes": 4,
+    "slot": 4,
+    "idx": [
+     4,
+     5
+    ],
+    "cards": [
+     [
+      "Three of Cups",
+      false
+     ],
+     [
+      "The High Priestess",
+      false
+     ]
+    ],
+    "text": "The Three of Cups falls. My grimoire says: In the midst of a challenging project at work, Jessica leaned on her closest friends for support and celebrated their collective successes with heartfelt gatherings, finding solace in the camaraderie that brought them all closer. What to do next: lean on friends and celebrate together. Zodiac lens: Virgo's earth element harmonizes with the Water (emotion, relationships) current of Cups; upright, this current can move openly. To \"How can you move forward without forcing it, and how does truth vs self-preservation touch it?\" it answers: Lean on friends and celebrate together. Picture it: community, joy with others. It asks you: Who nourishes you, and who drains you? The High Priestess falls. What to do next: wait, watch, and trust what you sense before you act. Zodiac lens: Virgo's earth element grounds this Major Arcana lesson in intuition; upright, this current can move openly. Picture it: dreams, gut knowing, the pull to be still and listen. It asks you: What do you already know but have not admitted? Two cards fell together: the Three of Cups and The High Priestess. They are one answer. A Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands. Together: celebration meets intuition. Picture it: community, joy with others, while dreams, gut knowing, the pull to be still and listen. Their shared counsel: lean on friends and celebrate together, and wait, watch, and trust what you sense before you act. Through the zodiac lens: Virgo's earth element harmonizes with the Water (emotion, relationships) current of Cups; upright, this current can move openly. Virgo's earth element grounds this Major Arcana lesson in intuition; upright, this current can move openly."
+   },
+   {
+    "question": "How does this settle when the dust clears?",
+    "opener": "Let the next card answer:",
+    "feeling": "pulled by fate",
+    "passes": 1,
+    "slot": 5,
+    "idx": [
+     6
+    ],
+    "cards": [
+     [
+      "Four of Pentacles",
+      true
+     ]
+    ],
+    "text": "The Four of Pentacles falls upside down. My grimoire says: A business meeting where a team member holds onto old contracts, causing delays and misunderstandings. Where it settles if nothing shifts: greediness, financial insecurity, letting go. Steer it: protect what matters, but do not grip too tight. Zodiac lens: Virgo's earth element resonates with the Earth (wealth, work) current of Pentacles; reversed, this current turns inward or slows. To \"How does this settle when the dust clears?\" it answers: Letting go, spending freely, generosity or reckless loosening; face that, then protect what matters, but do not grip too tight. Picture the grip of security, but stalled or turned inward. It asks you: What are you gripping, and what is it protecting you from?"
+   }
+  ],
+  "slots": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6
+   ]
+  ]
+ },
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "The Seven of Wands falls.",
+  "Zodiac lens: Virgo's earth element meets the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "The Eight of Swords falls.",
+  "It asks you: What is the bind made of, and is the door actually locked?",
+  "The High Priestess falls.",
+  "Two cards fell together: the Three of Cups and The High Priestess.",
+  "The Four of Pentacles falls upside down.",
+  "It asks you: What are you gripping, and what is it protecting you from?"
+ ],
+ "hook": [
+  [
+   "\u264d",
+   "\u2649",
+   "\u2651"
+  ],
+  [
+   "\u264e",
+   "\u2650",
+   "\u264f"
+  ],
+  "VIRGO December MUST SEE!!!",
+  "If this found you, sit with it a moment"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

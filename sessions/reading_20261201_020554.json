@@ -1,0 +1,207 @@
+{
+ "date": "2026-12-01 02:05",
+ "question": "A Live Reading",
+ "profile": "sign: Libra (air)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "falling",
+ "spread": [
+  [
+   "Two of Swords",
+   true
+  ],
+  [
+   "Three of Wands",
+   false
+  ],
+  [
+   "Knight of Swords",
+   false
+  ],
+  [
+   "The Star",
+   false
+  ],
+  [
+   "The Sun",
+   false
+  ],
+  [
+   "The Devil",
+   true
+  ]
+ ],
+ "domain": "inner",
+ "reading": "The cards are gathered with gratitude. What they showed is a lantern, not a cage; walk where it lights.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": {
+  "pairs": [],
+  "questions": [
+   "What is the real wish underneath the worry?",
+   "What keeps you from feeling less anxious, and how does truth vs self-preservation touch it?",
+   "What is your intuition trying to say, and how does truth vs self-preservation touch it?",
+   "What talent is waiting to be used, and how does truth vs self-preservation touch it?",
+   "How can you move forward without forcing it?",
+   "Where is this heading if you keep walking this path?"
+  ],
+  "log": [
+   {
+    "question": "What is the real wish underneath the worry?",
+    "opener": "Veyra turns the question over:",
+    "feeling": "searching",
+    "passes": 5,
+    "slot": 0,
+    "idx": [
+     0
+    ],
+    "cards": [
+     [
+      "Two of Swords",
+      true
+     ]
+    ],
+    "text": "The Two of Swords falls upside down. My grimoire says: A business decision is weighed down by indecision, as if two paths are equally appealing but neither fully satisfying. For this card, upside down is relief: forced choice, information overload, the blindfold coming off. Zodiac lens: Libra's air element resonates with the Air (intellect, conflict) current of Swords; reversed, this current turns inward or slows. To \"What is the real wish underneath the worry?\" it answers: Take off the blindfold and decide. Picture the weight lifting from blindfolded neutrality, avoiding feeling. It asks you: What are you refusing to look at to keep the peace?"
+   },
+   {
+    "question": "What keeps you from feeling less anxious, and how does truth vs self-preservation touch it?",
+    "opener": "Veyra turns the question over:",
+    "feeling": "anxious",
+    "passes": 1,
+    "slot": 1,
+    "idx": [
+     1
+    ],
+    "cards": [
+     [
+      "Three of Wands",
+      false
+     ]
+    ],
+    "text": "The Three of Wands falls. What stands in the way: expansion, pushed too far. Foresight, patience watching the horizon is what pushes back. Zodiac lens: Libra's air element harmonizes with the Fire (action, passion) current of Wands; upright, this current can move openly. To \"What keeps you from feeling less anxious, and how does truth vs self-preservation touch it?\" it answers: Look further ahead and prepare for growth. It asks you: What are you waiting to see arrive?"
+   },
+   {
+    "question": "What is your intuition trying to say, and how does truth vs self-preservation touch it?",
+    "opener": "Veyra asks the deck:",
+    "feeling": "stuck in your head",
+    "passes": 1,
+    "slot": 2,
+    "idx": [
+     2
+    ],
+    "cards": [
+     [
+      "Knight of Swords",
+      false
+     ]
+    ],
+    "text": "The Knight of Swords falls. My grimoire says: Action driven by inspiration and intuition rather than logic\u2014a bold leap into the unknown with hope as your compass. What you cannot see yet: racing thoughts, ambition without a pause. Zodiac lens: Libra's air element resonates with the Air (intellect, conflict) current of Swords; upright, this current can move openly. To \"What is your intuition trying to say, and how does truth vs self-preservation touch it?\" it answers: Act decisively, but think before you charge. It asks you: What are you charging toward without thinking about the cost?"
+   },
+   {
+    "question": "What talent is waiting to be used, and how does truth vs self-preservation touch it?",
+    "opener": "The spirits ask through her:",
+    "feeling": "overthinking",
+    "passes": 4,
+    "slot": 3,
+    "idx": [
+     3
+    ],
+    "cards": [
+     [
+      "The Star",
+      false
+     ]
+    ],
+    "text": "The Star falls. My grimoire says: In the midst of a long, grueling job search that feels like an endless storm, Jessica finds herself at a crossroads where she must either give up or persevere. The Star shows her that with faith and patience, she can find a glimmer of calm and hope amidst the chaos. What helps you: hope, faith, purpose, renewal, spiritual blessing. Lean on faith, calm after storm, being open and seen. Zodiac lens: Libra's air element grounds this Major Arcana lesson in hope; upright, this current can move openly. To \"What talent is waiting to be used, and how does truth vs self-preservation touch it?\" it answers: Keep faith and let yourself heal. It asks you: What small light can you still see ahead?"
+   },
+   {
+    "question": "How can you move forward without forcing it?",
+    "opener": "The spirits ask through her:",
+    "feeling": "anxious",
+    "passes": 8,
+    "slot": 4,
+    "idx": [
+     4
+    ],
+    "cards": [
+     [
+      "The Sun",
+      false
+     ]
+    ],
+    "text": "The Sun falls. What to do next: be open, be seen, enjoy it. Zodiac lens: Libra's air element grounds this Major Arcana lesson in joy; upright, this current can move openly. To \"How can you move forward without forcing it?\" it answers: Be open, be seen, enjoy it. Here is how it might look this month: vitality, confidence, being truly seen. It asks you: What would feel like pure daylight for you right now?"
+   },
+   {
+    "question": "Where is this heading if you keep walking this path?",
+    "opener": "The spirits ask through her:",
+    "feeling": "hopeful",
+    "passes": 1,
+    "slot": 5,
+    "idx": [
+     5
+    ],
+    "cards": [
+     [
+      "The Devil",
+      true
+     ]
+    ],
+    "text": "The Devil falls upside down. For this card, upside down is relief: breaking free, naming the chain, early recovery from a hold. Zodiac lens: Libra's air element grounds this Major Arcana lesson in breaking free; reversed, this current turns inward or slows. To \"Where is this heading if you keep walking this path?\" it answers: Name what binds you and loosen its grip. Picture the weight lifting from shadow, patterns you feel unable to leave. It asks you: What do you tell yourself you cannot leave, and is the chain truly locked?"
+   }
+  ],
+  "slots": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ]
+ },
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "The Two of Swords falls upside down.",
+  "The Three of Wands falls.",
+  "Zodiac lens: Libra's air element harmonizes with the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "The Knight of Swords falls.",
+  "The Star shows her that with faith and patience, she can find a glimmer of calm and hope amidst the chaos.",
+  "It asks you: What small light can you still see ahead?",
+  "The Devil falls upside down.",
+  "It asks you: What do you tell yourself you cannot leave, and is the chain truly locked?"
+ ],
+ "hook": [
+  [
+   "\u264e",
+   "\u264a",
+   "\u2652"
+  ],
+  [
+   "\u264d",
+   "\u264b",
+   "\u2653"
+  ],
+  "LIBRA December MUST SEE!!!",
+  "The deck chose these cards, not me"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

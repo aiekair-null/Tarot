@@ -1,0 +1,222 @@
+{
+ "date": "2026-12-01 01:24",
+ "question": "A Live Reading",
+ "profile": "sign: Taurus (earth)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "falling",
+ "spread": [
+  [
+   "Justice",
+   false
+  ],
+  [
+   "Seven of Wands",
+   true
+  ],
+  [
+   "Three of Wands",
+   true
+  ],
+  [
+   "Eight of Cups",
+   false
+  ],
+  [
+   "Eight of Swords",
+   false
+  ],
+  [
+   "The Magician",
+   true
+  ],
+  [
+   "Three of Swords",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "The cards are gathered with gratitude. What they showed is a lantern, not a cage; walk where it lights.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": {
+  "pairs": [
+   [
+    5,
+    6
+   ]
+  ],
+  "questions": [
+   "What is at the heart of feeling curious?",
+   "What part of yourself is asking to be forgiven?",
+   "What is moving behind the scenes, unseen?",
+   "What strength have you forgotten you have?",
+   "What would make you proud of how this was handled?",
+   "What is ready to be released for good?"
+  ],
+  "log": [
+   {
+    "question": "What is at the heart of feeling curious?",
+    "opener": "Veyra asks the deck:",
+    "feeling": "curious",
+    "passes": 1,
+    "slot": 0,
+    "idx": [
+     0
+    ],
+    "cards": [
+     [
+      "Justice",
+      false
+     ]
+    ],
+    "text": "Justice falls. My grimoire says: The need to weigh decisions carefully and act with integrity guides you. The first card out of the deck names your concern: fairness, truth, cause and effect, legal matters. In your life it looks like honest self-assessment; owning consequences. Zodiac lens: Taurus' earth element grounds this Major Arcana lesson in fairness; upright, this current can move openly. To \"What is at the heart of feeling curious?\" it answers: Be honest, weigh it fairly, accept the consequences. It asks you: What truth have you not yet accounted for?"
+   },
+   {
+    "question": "What part of yourself is asking to be forgiven?",
+    "opener": "The spirits ask through her:",
+    "feeling": "at a crossroads",
+    "passes": 1,
+    "slot": 1,
+    "idx": [
+     1
+    ],
+    "cards": [
+     [
+      "Seven of Wands",
+      true
+     ]
+    ],
+    "text": "The Seven of Wands falls upside down. My grimoire says: Reversed: A recent disagreement with a colleague at work led to an argument over project priorities. Despite feeling defensive and standing firm, the conversation left her emotionally drained and questioning whether she was truly justified in holding her ground. The Seven of Wands Tarot card has ill. What stands in the way: feeling overwhelmed, giving in, burnout from defense. Zodiac lens: Taurus' earth element meets the Fire (action, passion) current of Wands; reversed, this current turns inward or slows. To \"What part of yourself is asking to be forgiven?\" it answers: Feeling overwhelmed, giving in, burnout from defense; face that, then hold your ground and defend what matters. Picture standing your ground when challenged, but stalled or turned inward. It asks you: What is worth defending, and what are you only defending out of habit?"
+   },
+   {
+    "question": "What is moving behind the scenes, unseen?",
+    "opener": "Card, tell us:",
+    "feeling": "in a big season",
+    "passes": 2,
+    "slot": 2,
+    "idx": [
+     2
+    ],
+    "cards": [
+     [
+      "Three of Wands",
+      true
+     ]
+    ],
+    "text": "The Three of Wands falls upside down. Hidden from you, and turned inward: delays, obstacles in expansion, plans not materializing. Zodiac lens: Taurus' earth element meets the Fire (action, passion) current of Wands; reversed, this current turns inward or slows. To \"What is moving behind the scenes, unseen?\" it answers: Delays, obstacles in expansion, plans not materializing; face that, then look further ahead and prepare for growth. Picture foresight, patience watching the horizon, but stalled or turned inward. It asks you: What are you waiting to see arrive?"
+   },
+   {
+    "question": "What strength have you forgotten you have?",
+    "opener": "She whispers to the cards:",
+    "feeling": "fired up",
+    "passes": 1,
+    "slot": 3,
+    "idx": [
+     3
+    ],
+    "cards": [
+     [
+      "Eight of Cups",
+      false
+     ]
+    ],
+    "text": "The Eight of Cups falls. My grimoire says: Reversed: After a decade-long career in corporate law, she feels stuck and unfulfilled, yearning for new experiences but hesitant to leave behind what's familiar. What helps you: walking away, disillusionment, leaving behind. Lean on seeking something deeper, a pilgrimage. Zodiac lens: Taurus' earth element harmonizes with the Water (emotion, relationships) current of Cups; upright, this current can move openly. To \"What strength have you forgotten you have?\" it answers: Walk away from what no longer feeds you. It asks you: What have you outgrown but not yet left?"
+   },
+   {
+    "question": "What would make you proud of how this was handled?",
+    "opener": "Veyra asks the deck:",
+    "feeling": "driven",
+    "passes": 14,
+    "slot": 4,
+    "idx": [
+     4
+    ],
+    "cards": [
+     [
+      "Eight of Swords",
+      false
+     ]
+    ],
+    "text": "The Eight of Swords falls. What to do next: notice the exit; the bindings are looser than they feel. Zodiac lens: Taurus' earth element challenges the Air (intellect, conflict) current of Swords; upright, this current can move openly. To \"What would make you proud of how this was handled?\" it answers: Notice the exit; the bindings are looser than they feel. In plain life, that is a mind-made prison. It asks you: What is the bind made of, and is the door actually locked?"
+   },
+   {
+    "question": "What is ready to be released for good?",
+    "opener": "She whispers to the cards:",
+    "feeling": "weighed down",
+    "passes": 2,
+    "slot": 5,
+    "idx": [
+     5,
+     6
+    ],
+    "cards": [
+     [
+      "The Magician",
+      true
+     ],
+     [
+      "Three of Swords",
+      false
+     ]
+    ],
+    "text": "The Magician falls upside down. Where it settles if nothing shifts: manipulation, poor planning, wasted talent. Steer it: use what is already in your hands and say clearly what you want. Zodiac lens: Taurus' earth element grounds this Major Arcana lesson in manipulation; reversed, this current turns inward or slows. To \"What is ready to be released for good?\" it answers: Smooth talker with a hidden angle; scattered talent; a plan that is all show; face that, then use what is already in your hands and say clearly what you want. Picture realizing you already hold everything needed; will turned into action, but stalled or turned inward. It asks you: What resources are you overlooking in your own hands? The Three of Swords falls. My grimoire says: Past disappointments linger, creating a cloud over the current path forward. Where it settles: a painful truth, then release. Zodiac lens: Taurus' earth element challenges the Air (intellect, conflict) current of Swords; upright, this current can move openly. In plain life, that is grief spoken plainly. It asks you: What pain is asking to be felt? Two cards fell together: The Magician (upside down) and the Three of Swords. They are one answer. A Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands. Together: manipulation meets heartbreak. Picture it: smooth talker with a hidden angle; scattered talent; a plan that is all show, while grief spoken plainly. Their shared counsel: use what is already in your hands and say clearly what you want, and let yourself feel the hurt so it can heal. Through the zodiac lens: Taurus' earth element grounds this Major Arcana lesson in manipulation; reversed, this current turns inward or slows. Taurus' earth element challenges the Air (intellect, conflict) current of Swords; upright, this current can move openly."
+   }
+  ],
+  "slots": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5,
+    6
+   ]
+  ]
+ },
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Zodiac lens: Taurus' earth element meets the Fire (action, passion) current of Wands; reversed, this current turns inward or slows.",
+  "The Three of Wands falls upside down.",
+  "Zodiac lens: Taurus' earth element meets the Fire (action, passion) current of Wands; reversed, this current turns inward or slows.",
+  "The Eight of Swords falls.",
+  "It asks you: What is the bind made of, and is the door actually locked?",
+  "The Magician falls upside down.",
+  "The Three of Swords falls.",
+  "Two cards fell together: The Magician (upside down) and the Three of Swords."
+ ],
+ "hook": [
+  [
+   "\u2649",
+   "\u264d",
+   "\u2651"
+  ],
+  [
+   "\u2648",
+   "\u2652",
+   "\u2650"
+  ],
+  "TAURUS December MUST SEE!!!",
+  "A reading about what you've been carrying, and how to set it down"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

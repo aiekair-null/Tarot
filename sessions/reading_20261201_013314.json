@@ -1,0 +1,207 @@
+{
+ "date": "2026-12-01 01:33",
+ "question": "A Live Reading",
+ "profile": "sign: Gemini (air)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "falling",
+ "spread": [
+  [
+   "Ace of Wands",
+   true
+  ],
+  [
+   "Eight of Cups",
+   false
+  ],
+  [
+   "Seven of Swords",
+   false
+  ],
+  [
+   "Queen of Swords",
+   false
+  ],
+  [
+   "King of Swords",
+   false
+  ],
+  [
+   "Page of Cups",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "Thank you for trusting the table. The rest of the story is yours to write.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": {
+  "pairs": [],
+  "questions": [
+   "Why does this moment feel so curious?",
+   "What fear is dressed up as common sense?",
+   "What is moving behind the scenes, unseen?",
+   "What do you do better than you believe, and how does truth vs self-preservation touch it?",
+   "What would make you proud of how this was handled?",
+   "What is ready to be released for good?"
+  ],
+  "log": [
+   {
+    "question": "Why does this moment feel so curious?",
+    "opener": "Card, tell us:",
+    "feeling": "curious",
+    "passes": 3,
+    "slot": 0,
+    "idx": [
+     0
+    ],
+    "cards": [
+     [
+      "Ace of Wands",
+      true
+     ]
+    ],
+    "text": "The Ace of Wands falls upside down. My grimoire says: A flame flickers, casting shadows on the path ahead. The reversal suggests a need to reassess or redirect the energy towards healing rather than seeking new beginnings. The first card fell upside down: your concern is tangled in delays, fizzled spark, missed opening. Zodiac lens: Gemini's air element harmonizes with the Fire (action, passion) current of Wands; reversed, this current turns inward or slows. To \"Why does this moment feel so curious?\" it answers: Delays, fizzled spark, missed opening; face that, then act on the spark now while it is hot. Picture creative fire, a surge of motivation, but stalled or turned inward. It asks you: What are you eager to begin?"
+   },
+   {
+    "question": "What fear is dressed up as common sense?",
+    "opener": "Card, tell us:",
+    "feeling": "fired up",
+    "passes": 9,
+    "slot": 1,
+    "idx": [
+     1
+    ],
+    "cards": [
+     [
+      "Eight of Cups",
+      false
+     ]
+    ],
+    "text": "The Eight of Cups falls. My grimoire says: Reversed: After a decade-long career in corporate law, she feels stuck and unfulfilled, yearning for new experiences but hesitant to leave behind what's familiar. What stands in the way: walking away, pushed too far. Seeking something deeper, a pilgrimage is what pushes back. Zodiac lens: Gemini's air element meets the Water (emotion, relationships) current of Cups; upright, this current can move openly. To \"What fear is dressed up as common sense?\" it answers: Walk away from what no longer feeds you. It asks you: What have you outgrown but not yet left?"
+   },
+   {
+    "question": "What is moving behind the scenes, unseen?",
+    "opener": "Veyra turns the question over:",
+    "feeling": "weighed down",
+    "passes": 6,
+    "slot": 2,
+    "idx": [
+     2
+    ],
+    "cards": [
+     [
+      "Seven of Swords",
+      false
+     ]
+    ],
+    "text": "The Seven of Swords falls. My grimoire says: Reversed Seven of Swords: An old business partner, now estranged and known for his deceptions, suddenly approaches you with a proposal that seems too good to be true. Despite your initial reluctance, he convinces you to invest in an undisclosed project, leading you down a path fraught with hidden mo. What you cannot see yet: self-deception, strategy. Zodiac lens: Gemini's air element resonates with the Air (intellect, conflict) current of Swords; upright, this current can move openly. To \"What is moving behind the scenes, unseen?\" it answers: Be strategic, but stay honest. It asks you: Where are you being less than fully honest, with them or yourself?"
+   },
+   {
+    "question": "What do you do better than you believe, and how does truth vs self-preservation touch it?",
+    "opener": "Veyra asks the deck:",
+    "feeling": "tired of carrying it",
+    "passes": 6,
+    "slot": 3,
+    "idx": [
+     3
+    ],
+    "cards": [
+     [
+      "Queen of Swords",
+      false
+     ]
+    ],
+    "text": "The Queen of Swords falls. What helps you: clear boundaries, direct communication, objectivity. Lean on clarity with a scar behind it. Zodiac lens: Gemini's air element resonates with the Air (intellect, conflict) current of Swords; upright, this current can move openly. To \"What do you do better than you believe, and how does truth vs self-preservation touch it?\" it answers: Set clear boundaries and speak directly. It asks you: What boundary are you willing to hold with honesty?"
+   },
+   {
+    "question": "What would make you proud of how this was handled?",
+    "opener": "She whispers to the cards:",
+    "feeling": "weighed down",
+    "passes": 2,
+    "slot": 4,
+    "idx": [
+     4
+    ],
+    "cards": [
+     [
+      "King of Swords",
+      false
+     ]
+    ],
+    "text": "The King of Swords falls. My grimoire says: .. What to do next: decide with logic and fairness. Zodiac lens: Gemini's air element resonates with the Air (intellect, conflict) current of Swords; upright, this current can move openly. To \"What would make you proud of how this was handled?\" it answers: Decide with logic and fairness. A scene comes to me: intellect used with ethics. It asks you: Can you be fair and kind at once?"
+   },
+   {
+    "question": "What is ready to be released for good?",
+    "opener": "Let the next card answer:",
+    "feeling": "uneasy",
+    "passes": 5,
+    "slot": 5,
+    "idx": [
+     5
+    ],
+    "cards": [
+     [
+      "Page of Cups",
+      false
+     ]
+    ],
+    "text": "The Page of Cups falls. My grimoire says: Reversed in a recent professional setback, the querent clings to old routines and emotional walls instead of embracing new ideas or nurturing creative projects that could rejuvenate their career path. Where it settles: a sweet surprise or tender news. Zodiac lens: Gemini's air element meets the Water (emotion, relationships) current of Cups; upright, this current can move openly. To \"What is ready to be released for good?\" it answers: Listen to the soft message or the creative nudge. Here is how it might look this month: gentle intuition, a dreamy idea. It asks you: What is the tender message you keep ignoring?"
+   }
+  ],
+  "slots": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ]
+ },
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "The Ace of Wands falls upside down.",
+  "Zodiac lens: Gemini's air element harmonizes with the Fire (action, passion) current of Wands; reversed, this current turns inward or slows.",
+  "The Seven of Swords falls.",
+  "The Queen of Swords falls.",
+  "It asks you: What boundary are you willing to hold with honesty?",
+  "The King of Swords falls.",
+  "It asks you: Can you be fair and kind at once?",
+  "It asks you: What is the tender message you keep ignoring?"
+ ],
+ "hook": [
+  [
+   "\u264a",
+   "\u264e",
+   "\u2652"
+  ],
+  [
+   "\u264b",
+   "\u264d",
+   "\u2650"
+  ],
+  "GEMINI December MUST SEE!!!",
+  "Six cards fell on their own - a few of them asked for honesty"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

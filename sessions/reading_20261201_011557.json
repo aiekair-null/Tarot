@@ -1,0 +1,222 @@
+{
+ "date": "2026-12-01 01:15",
+ "question": "A Live Reading",
+ "profile": "sign: Aries (fire)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "falling",
+ "spread": [
+  [
+   "Queen of Cups",
+   false
+  ],
+  [
+   "Five of Swords",
+   true
+  ],
+  [
+   "Ten of Cups",
+   false
+  ],
+  [
+   "Seven of Swords",
+   false
+  ],
+  [
+   "Nine of Swords",
+   false
+  ],
+  [
+   "Knight of Cups",
+   true
+  ],
+  [
+   "King of Swords",
+   true
+  ]
+ ],
+ "domain": "inner",
+ "reading": "The cards are gathered with gratitude. What they showed is a lantern, not a cage; walk where it lights.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": {
+  "pairs": [
+   [
+    5,
+    6
+   ]
+  ],
+  "questions": [
+   "What is the real wish underneath the worry, and how does truth vs deception touch it?",
+   "Which mask have you worn so long it feels like a face?",
+   "What does the spirit world see that you cannot?",
+   "What have you survived that proves you can handle this?",
+   "How can you move forward without forcing it?",
+   "What does recovery look like from here?"
+  ],
+  "log": [
+   {
+    "question": "What is the real wish underneath the worry, and how does truth vs deception touch it?",
+    "opener": "Veyra turns the question over:",
+    "feeling": "searching",
+    "passes": 2,
+    "slot": 0,
+    "idx": [
+     0
+    ],
+    "cards": [
+     [
+      "Queen of Cups",
+      false
+     ]
+    ],
+    "text": "The Queen of Cups falls. My grimoire says: An individual grappling with deep intuition and compassionate boundaries. The first card out of the deck names your concern: compassion, warmth, emotional stability, intuition. In your life it looks like deep intuition, compassion with boundaries. Zodiac lens: Aries' fire element challenges the Water (emotion, relationships) current of Cups; upright, this current can move openly. To \"What is the real wish underneath the worry, and how does truth vs deception touch it?\" it answers: Lead with compassion and keep your boundaries. It asks you: Who needs your compassion, and have you left any for yourself?"
+   },
+   {
+    "question": "Which mask have you worn so long it feels like a face?",
+    "opener": "She whispers to the cards:",
+    "feeling": "emotional",
+    "passes": 1,
+    "slot": 1,
+    "idx": [
+     1
+    ],
+    "cards": [
+     [
+      "Five of Swords",
+      true
+     ]
+    ],
+    "text": "The Five of Swords falls upside down. For this card, upside down is relief: reconciliation, regret, making amends. Zodiac lens: Aries' fire element harmonizes with the Air (intellect, conflict) current of Swords; reversed, this current turns inward or slows. To \"Which mask have you worn so long it feels like a face?\" it answers: Ask whether winning is worth the cost. Picture the weight lifting from pride, a bitter victory. It asks you: What is winning costing you?"
+   },
+   {
+    "question": "What does the spirit world see that you cannot?",
+    "opener": "The spirits ask through her:",
+    "feeling": "longing",
+    "passes": 4,
+    "slot": 2,
+    "idx": [
+     2
+    ],
+    "cards": [
+     [
+      "Ten of Cups",
+      false
+     ]
+    ],
+    "text": "The Ten of Cups falls. My grimoire says: Disillusionment or unmet emotional needs from relationships that once provided fulfillment; the risk of clinging too tightly out of fear of loss. What you cannot see yet: emotional completeness. Zodiac lens: Aries' fire element challenges the Water (emotion, relationships) current of Cups; upright, this current can move openly. To \"What does the spirit world see that you cannot?\" it answers: Invest in the people who feel like home. It asks you: What does a good life look like when you describe it without anyone else?"
+   },
+   {
+    "question": "What have you survived that proves you can handle this?",
+    "opener": "She whispers to the cards:",
+    "feeling": "tender",
+    "passes": 5,
+    "slot": 3,
+    "idx": [
+     3
+    ],
+    "cards": [
+     [
+      "Seven of Swords",
+      false
+     ]
+    ],
+    "text": "The Seven of Swords falls. My grimoire says: Reversed Seven of Swords: An old business partner, now estranged and known for his deceptions, suddenly approaches you with a proposal that seems too good to be true. Despite your initial reluctance, he convinces you to invest in an undisclosed project, leading you down a path fraught with hidden mo. What helps you: deception, strategy, stealth, getting away with it. Lean on self-deception, strategy. Zodiac lens: Aries' fire element harmonizes with the Air (intellect, conflict) current of Swords; upright, this current can move openly. To \"What have you survived that proves you can handle this?\" it answers: Be strategic, but stay honest. It asks you: Where are you being less than fully honest, with them or yourself?"
+   },
+   {
+    "question": "How can you move forward without forcing it?",
+    "opener": "Veyra asks the deck:",
+    "feeling": "full-hearted",
+    "passes": 1,
+    "slot": 4,
+    "idx": [
+     4
+    ],
+    "cards": [
+     [
+      "Nine of Swords",
+      false
+     ]
+    ],
+    "text": "The Nine of Swords falls. My grimoire says: A young woman feels overwhelmed by a project, trapped in negative self-talk about her abilities. What to do next: say the worry out loud to someone you trust. Zodiac lens: Aries' fire element harmonizes with the Air (intellect, conflict) current of Swords; upright, this current can move openly. To \"How can you move forward without forcing it?\" it answers: Say the worry out loud to someone you trust. A scene comes to me: worry in the dark. It asks you: What do you worry about at 3 a.m., and who have you told?"
+   },
+   {
+    "question": "What does recovery look like from here?",
+    "opener": "Card, tell us:",
+    "feeling": "sharp-edged",
+    "passes": 3,
+    "slot": 5,
+    "idx": [
+     5,
+     6
+    ],
+    "cards": [
+     [
+      "Knight of Cups",
+      true
+     ],
+     [
+      "King of Swords",
+      true
+     ]
+    ],
+    "text": "The Knight of Cups falls upside down. My grimoire says: Dreams, emotional sensitivity; the need for creative expression and idealism without becoming lost within it. Where it settles if nothing shifts: moodiness, unrealistic romantic ideals, deceit. Steer it: follow your heart, but check that it is real. Zodiac lens: Aries' fire element challenges the Water (emotion, relationships) current of Cups; reversed, this current turns inward or slows. To \"What does recovery look like from here?\" it answers: A moody lover, unrealistic romance, a charmer who disappoints; face that, then follow your heart, but check that it is real. Picture idealism, a dreamy quest, but stalled or turned inward. It asks you: Is it romance you want, or the feeling of being chosen? The King of Swords falls upside down. My grimoire says: .. Where it settles if nothing shifts: manipulation, abuse of power, cruelty, rigidity. Steer it: decide with logic and fairness. Zodiac lens: Aries' fire element harmonizes with the Air (intellect, conflict) current of Swords; reversed, this current turns inward or slows. Picture intellect used with ethics, but stalled or turned inward. It asks you: Can you be fair and kind at once? Two cards fell together: the Knight of Cups (upside down) and the King of Swords (upside down). They are one answer. Cups and Swords are neutral elements: they coexist and need you to link them. Together: moodiness meets manipulation. Picture it: a moody lover, unrealistic romance, a charmer who disappoints, while cruelty, a manipulative authority, cold abuse of power. Their shared counsel: follow your heart, but check that it is real, and decide with logic and fairness. Through the zodiac lens: Aries' fire element challenges the Water (emotion, relationships) current of Cups; reversed, this current turns inward or slows. Aries' fire element harmonizes with the Air (intellect, conflict) current of Swords; reversed, this current turns inward or slows."
+   }
+  ],
+  "slots": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5,
+    6
+   ]
+  ]
+ },
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Zodiac lens: Aries' fire element challenges the Water (emotion, relationships) current of Cups; upright, this current can move openly.",
+  "Zodiac lens: Aries' fire element challenges the Water (emotion, relationships) current of Cups; upright, this current can move openly.",
+  "Zodiac lens: Aries' fire element harmonizes with the Air (intellect, conflict) current of Swords; upright, this current can move openly.",
+  "Zodiac lens: Aries' fire element harmonizes with the Air (intellect, conflict) current of Swords; upright, this current can move openly.",
+  "The Knight of Cups falls upside down.",
+  "The King of Swords falls upside down.",
+  "Two cards fell together: the Knight of Cups (upside down) and the King of Swords (upside down).",
+  "Aries' fire element harmonizes with the Air (intellect, conflict) current of Swords; reversed, this current turns inward or slows."
+ ],
+ "hook": [
+  [
+   "\u2648",
+   "\u264c",
+   "\u2650"
+  ],
+  [
+   "\u264a",
+   "\u2653",
+   "\u2651"
+  ],
+  "ARIES December MUST SEE!!!",
+  "Six cards fell on their own - a few of them asked for honesty"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

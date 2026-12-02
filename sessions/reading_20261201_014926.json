@@ -1,0 +1,207 @@
+{
+ "date": "2026-12-01 01:49",
+ "question": "A Live Reading",
+ "profile": "sign: Leo (fire)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "falling",
+ "spread": [
+  [
+   "Knight of Wands",
+   false
+  ],
+  [
+   "Five of Wands",
+   false
+  ],
+  [
+   "Seven of Swords",
+   true
+  ],
+  [
+   "Five of Cups",
+   false
+  ],
+  [
+   "Two of Cups",
+   true
+  ],
+  [
+   "Queen of Pentacles",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "The cards are gathered with gratitude. What they showed is a lantern, not a cage; walk where it lights.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": {
+  "pairs": [],
+  "questions": [
+   "Where is love moving in your life, and where has it gone still?",
+   "What stands between you and what you want?",
+   "What is your intuition trying to say, and how does truth vs self-preservation touch it?",
+   "Where can you find rest while feeling restless?",
+   "What should you begin, and what should you let go?",
+   "What needs healing so this can move?"
+  ],
+  "log": [
+   {
+    "question": "Where is love moving in your life, and where has it gone still?",
+    "opener": "Veyra asks the deck:",
+    "feeling": "searching",
+    "passes": 1,
+    "slot": 0,
+    "idx": [
+     0
+    ],
+    "cards": [
+     [
+      "Knight of Wands",
+      false
+     ]
+    ],
+    "text": "The Knight of Wands falls. My grimoire says: Upright: A sudden opportunity presents itself in a competitive job interview, offering the chance to showcase her passion and drive. She feels an urgent need to seize this moment before it slips away. The first card out of the deck names your concern: action, adventure, impulsiveness, high energy. In your life it looks like restless energy, craving adventure. Zodiac lens: Leo's fire element resonates with the Fire (action, passion) current of Wands; upright, this current can move openly. To \"Where is love moving in your life, and where has it gone still?\" it answers: Act boldly but do not burn out. It asks you: Where are you rushing because you are afraid to stand still?"
+   },
+   {
+    "question": "What stands between you and what you want?",
+    "opener": "Let the next card answer:",
+    "feeling": "restless",
+    "passes": 1,
+    "slot": 1,
+    "idx": [
+     1
+    ],
+    "cards": [
+     [
+      "Five of Wands",
+      false
+     ]
+    ],
+    "text": "The Five of Wands falls. My grimoire says: A young man is involved in a heated argument with his friends, each holding a wand symbolizing their differing opinions. The conflict feels like it's tearing them apart. What stands in the way: competition, pushed too far. Inner conflict, voices arguing is what pushes back. Zodiac lens: Leo's fire element resonates with the Fire (action, passion) current of Wands; upright, this current can move openly. To \"What stands between you and what you want?\" it answers: Treat the conflict as healthy competition, not war. It asks you: What argument is really about something else?"
+   },
+   {
+    "question": "What is your intuition trying to say, and how does truth vs self-preservation touch it?",
+    "opener": "Card, tell us:",
+    "feeling": "impatient",
+    "passes": 4,
+    "slot": 2,
+    "idx": [
+     2
+    ],
+    "cards": [
+     [
+      "Seven of Swords",
+      true
+     ]
+    ],
+    "text": "The Seven of Swords falls upside down. My grimoire says: Reversed Seven of Swords: An old business partner, now estranged and known for his deceptions, suddenly approaches you with a proposal that seems too good to be true. Despite your initial reluctance, he convinces you to invest in an undisclosed project, leading you down a path fraught with hidden mo. For this card, upside down is relief: coming clean, caught in a lie, conscience. Zodiac lens: Leo's fire element harmonizes with the Air (intellect, conflict) current of Swords; reversed, this current turns inward or slows. To \"What is your intuition trying to say, and how does truth vs self-preservation touch it?\" it answers: Be strategic, but stay honest. Picture the weight lifting from self-deception, strategy. It asks you: Where are you being less than fully honest, with them or yourself?"
+   },
+   {
+    "question": "Where can you find rest while feeling restless?",
+    "opener": "Veyra turns the question over:",
+    "feeling": "restless",
+    "passes": 1,
+    "slot": 3,
+    "idx": [
+     3
+    ],
+    "cards": [
+     [
+      "Five of Cups",
+      false
+     ]
+    ],
+    "text": "The Five of Cups falls. My grimoire says: A messy office party where Jessica feels left out, struggling to find a place within the team. What helps you: regret, loss, disappointment, mourning the past. Lean on looking at what spilled and not at what remains. Zodiac lens: Leo's fire element challenges the Water (emotion, relationships) current of Cups; upright, this current can move openly. To \"Where can you find rest while feeling restless?\" it answers: Grieve, then turn toward what remains. It asks you: What remains standing that you have not yet turned around to see?"
+   },
+   {
+    "question": "What should you begin, and what should you let go?",
+    "opener": "Veyra turns the question over:",
+    "feeling": "restless",
+    "passes": 1,
+    "slot": 4,
+    "idx": [
+     4
+    ],
+    "cards": [
+     [
+      "Two of Cups",
+      true
+     ]
+    ],
+    "text": "The Two of Cups falls upside down. My grimoire says: A newlywed couple navigating their first months together, finding harmony in shared goals and individual desires. What to do next: watch for disconnection; then meet the other person halfway. Zodiac lens: Leo's fire element challenges the Water (emotion, relationships) current of Cups; reversed, this current turns inward or slows. To \"What should you begin, and what should you let go?\" it answers: Imbalance, a bond breaking, miscommunication; face that, then meet the other person halfway. Picture harmony, mutual recognition, but stalled or turned inward. It asks you: Is the giving and receiving equal?"
+   },
+   {
+    "question": "What needs healing so this can move?",
+    "opener": "Card, tell us:",
+    "feeling": "driven",
+    "passes": 1,
+    "slot": 5,
+    "idx": [
+     5
+    ],
+    "cards": [
+     [
+      "Queen of Pentacles",
+      false
+     ]
+    ],
+    "text": "The Queen of Pentacles falls. My grimoire says: Upright Queen of Pentacles: A single mother working two jobs uses her evenings to knit blankets for a local shelter, yet neglects her own health\u2014until she realizes that true nurturing begins with tending the soil of self-care. Where it settles: comfort, security, a nurturing home. Zodiac lens: Leo's fire element meets the Earth (wealth, work) current of Pentacles; upright, this current can move openly. To \"What needs healing so this can move?\" it answers: Care for yourself as well as others. In plain life, that is being grounded and nurturing. It asks you: How do you take care of yourself while taking care of others?"
+   }
+  ],
+  "slots": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ]
+ },
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Zodiac lens: Leo's fire element resonates with the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "Zodiac lens: Leo's fire element resonates with the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "The Seven of Swords falls upside down.",
+  "Zodiac lens: Leo's fire element challenges the Water (emotion, relationships) current of Cups; upright, this current can move openly.",
+  "The Two of Cups falls upside down.",
+  "Zodiac lens: Leo's fire element challenges the Water (emotion, relationships) current of Cups; reversed, this current turns inward or slows.",
+  "The Queen of Pentacles falls.",
+  "Zodiac lens: Leo's fire element meets the Earth (wealth, work) current of Pentacles; upright, this current can move openly."
+ ],
+ "hook": [
+  [
+   "\u264c",
+   "\u2648",
+   "\u2650"
+  ],
+  [
+   "\u2653",
+   "\u2651",
+   "\u264b"
+  ],
+  "LEO December MUST SEE!!!",
+  "Six cards fell - most of them pointed to the heart"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}
