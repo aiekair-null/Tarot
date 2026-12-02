@@ -1585,17 +1585,22 @@ def render(sess, out_path, voice_kind, say=print, progress=None):
     return out_path
 
 
-def named_path(caption):
-    """VIDEOS/<caption>.mp4: every video is named after its caption headline (a number is added if it is taken)."""
-    name = re.sub(r"[^A-Za-z0-9 '!&+-]", "", re.sub(r"\s+", " ", str(caption))).strip(" .-")[:90].strip()
-    name = name or "Veyra reading"
+def file_name(caption, reel=False):
+    """The first four words of the caption headline, then REEL or FULL: e.g. 'TAURUS December MUST SEE!!! REEL'."""
+    words = re.sub(r"[^A-Za-z0-9 '!&+-]", "", re.sub(r"\s+", " ", str(caption))).split()[:4]
+    return " ".join(words + ["REEL" if reel else "FULL"])
+
+
+def named_path(caption, reel=False):
+    """VIDEOS/<first four words> <REEL|FULL>.mp4 (a number is added if the name is taken)."""
+    name = file_name(caption, reel) if str(caption).strip() else ("Veyra reading " + ("REEL" if reel else "FULL"))
     out, n = VIDEOS / f"{name}.mp4", 2
     while out.exists():
         out, n = VIDEOS / f"{name} ({n}).mp4", n + 1
     return out
 
 
-def make(sess, ask=None, say=None, progress=None, suffix=""):
+def make(sess, ask=None, say=None, progress=None):
     """Check what is needed (asking before installing anything), then render. Returns a path or None."""
     import deps
     ask, say = ask or deps.default_ask, say or deps.default_say
@@ -1606,7 +1611,7 @@ def make(sess, ask=None, say=None, progress=None, suffix=""):
     voice = deps.ensure_voice(ask, say)
     if not sess.get("hook"):                       # fix the headline now so the file is named after what the video shows
         sess["hook"] = list(make_hook(sess))
-    out = named_path(sess["hook"][2] + suffix)
+    out = named_path(sess["hook"][2], bool(sess.get("reel")))
     try:
         return render(sess, out, voice, say, progress)
     except Exception as e:

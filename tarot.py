@@ -1647,7 +1647,7 @@ REELS = os.environ.get("TAROT_REELS", "1") != "0"     # zodiac / predictive / fo
 
 def _video_and_reel(sess, label):
     """The full video, then (unless TAROT_REELS=0) a short Reel cut of the same reading: the cold open, the key card,
-    the call to action. Both are named after the caption; the Reel ends in ' REEL'. Returns the paths made."""
+    the call to action. Both are named for the caption's first four words, then FULL or REEL. Returns the paths made."""
     import video, hooks
     sess.setdefault("opening", hooks.opening(sess))      # one opening line, shared by the full video and its Reel
     made = []
@@ -1658,7 +1658,7 @@ def _video_and_reel(sess, label):
     else:
         fx.say(f"The {label} video didn't finish; going on.", "dread", "fade")
     if REELS and sess.get("opening"):
-        reel = video.make(dict(sess, reel=True), _ask, _note, _progress, suffix=" REEL")
+        reel = video.make(dict(sess, reel=True), _ask, _note, _progress)
         if reel:
             made.append(reel)
             fx.say(f"{label} Reel done: {reel}", "hope", "fade")
@@ -2209,7 +2209,7 @@ def main():
             return print("No saved readings yet. Do a reading first.")
         s = video.load_session(src)
         s["reel"] = True
-        path = video.make(s, _ask, _note, _progress, suffix=" REEL")
+        path = video.make(s, _ask, _note, _progress)
         return share_menu(path) if path else None
     if arg == "predict":                               # python3 tarot.py predict [sign ...] -> predictive videos, its own run
         return predictive_videos(Reader(), {a.lower() for a in sys.argv[2:]} or None)

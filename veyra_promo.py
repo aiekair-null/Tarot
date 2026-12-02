@@ -1264,7 +1264,7 @@ def main():
     ov = os.path.join(tmp, "crt.png"); crt_overlay(ov, scale)
     stamp = time.strftime("%Y%m%d_%H%M%S")
     cap = f"{HOROSCOPE['sign']}, read from the sky" if HOROSCOPE else "Veyra is growing"   # the video is named after its caption
-    cap = re.sub(r"[^A-Za-z0-9 '!&+,-]", "", cap).strip() or "Veyra"
+    cap = " ".join(re.sub(r"[^A-Za-z0-9 '!&+-]", "", cap).split()[:4] + ["FULL"])   # first four words, then FULL
     out = os.path.join(a.out, f"{cap}.mp4")
     if os.path.exists(out):
         out = os.path.join(a.out, f"{cap} ({stamp}).mp4")
