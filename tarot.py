@@ -1487,8 +1487,10 @@ FIRST_MEETING = ("We haven't met before, so I need to get to know you a little b
                  "and every reading after this one, I'll remember.")
 
 
-def reading(reader):
-    style = choose_style()
+def reading(reader, style="ask"):
+    """A reading. style: "three", "celtic", "falling", None (Veyra chooses) or "ask" (she asks which)."""
+    if style == "ask":
+        style = choose_style()
     if style == "falling":
         return live_reading(reader)
     name = {"three": "Three-Card", "celtic": "Celtic Cross"}.get(style, "Reading")
@@ -2276,6 +2278,94 @@ def _check_utf8():
         time.sleep(2.5)
 
 
+def do_action(reader, act):
+    """Run one choice from the main menu. Returns "stop" when Veyra should close."""
+    if act == "ask":
+        reading(reader)
+    elif act in ("three", "celtic", "live", "choose"):
+        if act == "live":
+            live_reading(reader)
+        else:
+            reading(reader, None if act == "choose" else act)
+    elif act == "predict":
+        predictive_reading(reader)
+    elif act in ("oracle1", "oracle3"):
+        import oracle
+        try:
+            oracle.run(reader.brain, 3 if act == "oracle3" else 1, ready=reader.brain_ready)
+        except SystemExit:
+            pass
+        portrait(reader.label)
+    elif act == "fortune":
+        import fortune
+        fortune.fortune_reading(reader)
+    elif act == "stars":
+        stars_menu(reader)
+    elif act == "chat":
+        import fortune
+        fortune.chat_mode(reader)
+    elif act in ("video_last", "reel_last"):
+        import video
+        src = video.latest_session()
+        if not src:
+            fx.say("There is no saved reading yet. Begin one first.", "calm", "fade")
+        elif act == "video_last":
+            make_and_share(video.load_session(src))
+        else:
+            s = video.load_session(src)
+            s["reel"] = True
+            path = video.make(s, _ask, _note, _progress)
+            if path:
+                fx.say(f"The Reel is ready: {path}", "hope", "shimmer")
+                share_menu(path)
+    elif act == "promo":
+        promo_video(reader)
+    elif act == "share":
+        import video
+        vids = sorted(video.VIDEOS.glob("*.mp4"), key=lambda p: p.stat().st_mtime) if video.VIDEOS.exists() else []
+        if vids:
+            share_menu(vids[-1])
+        else:
+            fx.say("No videos yet. Make one from the VIDEO menu.", "calm", "fade")
+    elif act == "model":
+        if _model_mode():
+            return "stop"
+    elif act == "psy":
+        if psyche.toggle():
+            fx.banner("~ psyche engaged · dissociate() online ~", "mystic", 30)
+        else:
+            fx.say("The colours settle. Psilocybin mode is off.", "calm", "fade")
+    elif act == "control":
+        import control
+        curses.wrapper(control.room)
+    elif act in ("study3", "study10"):
+        if not reader.online:
+            fx.say("Study needs a model. Run: bash setup_local.sh", "grief", "type")
+        else:
+            n = 10 if act == "study10" else int(os.environ.get("TAROT_STUDY", "3"))
+            t = reader.study_async(n)
+            fx.run_with_animation(lambda: t.join(), 20, ("~ Veyra studies in the quiet ~",))
+            fx.say("Her notes are saved to memory.json.", "hope", "fade")
+    elif act == "grimoire":
+        curses.wrapper(grimoire_screen)
+    return None
+
+
+LEGACY = {"1": "ask", "2": "grimoire", "3": "study3", "4": "leave", "5": "video_last", "6": "live", "7": "model",
+          "8": "psy", "9": "control", "10": "stars", "11": "promo", "12": "fortune", "13": "chat", "14": "oracle1",
+          "15": "predict", "q": "leave", "quit": "leave", "exit": "leave"}
+
+
+def legacy_menu():
+    """The numbered menu, for a terminal where the tile menu cannot draw."""
+    fx.say("1) Begin a reading   2) Open the grimoire   3) Let Veyra study   4) Leave   "
+           "5) Make a video of your last reading   6) Live Reading   7) Switch local model   "
+           f"8) Psilocybin mode [{'ON' if psyche.active() else 'off'}]   9) Control room (Ctrl+W anywhere)   "
+           "10) Your stars   11) Make a promo video   12) Fortune reading   13) Chat with Veyra   "
+           "14) Intuition oracle   15) Predictive reading", "hope", "type")
+    return LEGACY.get(fx.prompt().strip().lower())
+
+
 def main():
     try:
         locale.setlocale(locale.LC_ALL, "")
@@ -2361,71 +2451,17 @@ def main():
         live_reading(reader)
     else:
         while True:
-            fx.say("1) Begin a reading   2) Open the grimoire   3) Let Veyra study   4) Leave   "
-                   "5) Make a video of your last reading   6) Live Reading   7) Switch local model   "
-                   f"8) Psilocybin mode [{'ON' if psyche.active() else 'off'}]   9) Control room (Ctrl+W anywhere)   "
-                   "10) Your stars (star chart + today's horoscope)   11) Make a promo video   "
-                   "12) Fortune reading (cast the items)   13) Chat with Veyra   14) Intuition oracle   "
-                   "15) Predictive reading   (each reading mode starts on the zodiac screen: pick your sign, or AUTOMATIC for every sign with videos)",
-                   "hope", "type")
-            c = fx.prompt()
-            if c == "1":
-                reading(reader)
-            elif c == "2":
-                curses.wrapper(grimoire_screen)
-            elif c == "3":
-                if not reader.online:
-                    fx.say("Study needs a model. Run: bash setup_local.sh", "grief", "type")
-                else:
-                    t = reader.study_async(int(os.environ.get("TAROT_STUDY", "3")))
-                    fx.run_with_animation(lambda: t.join(), 20, ("~ Veyra studies in the quiet ~",))
-                    fx.say("Her notes are saved to memory.json.", "hope", "fade")
-            elif c == "15":
-                predictive_reading(reader)
-            elif c == "11":
-                promo_video(reader)
-            elif c == "12":
-                import fortune
-                fortune.fortune_reading(reader)
-            elif c == "13":
-                import fortune
-                fortune.chat_mode(reader)
-            elif c == "14":
-                import oracle
-                fx.say("1 card or 3? (Enter = 1)", "hope", "type")
-                spread = 3 if fx.prompt().strip().startswith("3") else 1
-                try:
-                    oracle.run(reader.brain, spread, ready=reader.brain_ready)
-                except SystemExit:
-                    pass
-                portrait(reader.label)
-            elif c == "10":
-                stars_menu(reader)
-            elif c in ("4", "q", "quit", "exit"):
-                break
-            elif c == "6":
-                live_reading(reader)
-            elif c == "8":
-                if psyche.toggle():
-                    fx.banner("~ psyche engaged · dissociate() online ~", "mystic", 30)
-                else:
-                    fx.say("The colours settle. Psilocybin mode is off.", "calm", "fade")
-            elif c == "9":
-                import control
-                curses.wrapper(control.room)
-            elif c == "7":
-                if _model_mode():
-                    break
-            elif c == "5":
-                import video
-                src = video.latest_session()
-                if src:
-                    make_and_share(video.load_session(src))
-                else:
-                    fx.say("There is no saved reading yet. Begin one first.", "calm", "fade")
-            else:
+            try:
+                import menu
+                act = menu.choose(psyche.active())
+            except Exception:                              # no curses here: the old numbered menu
+                act = legacy_menu()
+            if act is None:
                 continue
-            fx.say("Another, or are we done?", "calm", "fade")
+            if act == "leave":
+                break
+            if do_action(reader, act) == "stop":
+                break
     if any(t.is_alive() for t in getattr(reader, "_bg", [])):
         fx.run_with_animation(lambda: reader.settle(120), 10,
                               ("~ Veyra finishes her notes (Ctrl-C to skip) ~", "~ the ink dries ~"))
