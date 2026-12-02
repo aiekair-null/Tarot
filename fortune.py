@@ -201,6 +201,106 @@ def narrate(reader, prompt, fallback, mood, title="~ Veyra reads the cast ~"):
     return text
 
 
+def piece_notes(pl, rng=None):
+    """For each piece on the table, a fresh handful of what she knows: its Jungian symbol, planet, seals, spirits,
+    timing, herbs and stones (occult.py), never repeating a line within one cast."""
+    import occult
+    rng = rng or SYS
+    used = set()
+    return {o["name"]: occult.item_lines(o["name"], o["turned"], "inner", rng, n=rng.choice([2, 3]), used=used) for o in pl}
+
+
+def scripted(pl, facts, loner, heart, sign, element, cur, group, notes, rng=None):
+    """The whole fortune in her own scripted voice (no model needed): the heart, every piece with what she knows
+    about it, how they touch, what is leaving and coming read backward from the future, the sky, one thing to do."""
+    import occult, jung_data as J
+    rng = rng or SYS
+    s = cur or {}
+    state = lambda o: "turned over" if o["turned"] else "upright"
+    mean = lambda o: I.ITEMS[o["name"]][4 if o["turned"] else 3]
+    paras = [f"The {heart['name']} lies at the heart of your cast, {state(heart)}: {mean(heart)}. "
+             f"It is {I.ITEMS[heart['name']][5]}. " + " ".join(notes.get(heart["name"], []))]
+    for o in pl:
+        if o is heart:
+            continue
+        extra = " It lies apart from the rest: the part of your life standing back." if o is loner else ""
+        paras.append(f"The {o['name']} fell {state(o)} in the place of {ZONES[o['zone']]}: {mean(o)}, "
+                     f"{I.ITEMS[o['name']][5]}.{extra} " + " ".join(notes.get(o["name"], [])[:2]))
+    if facts:
+        paras.append(f"{facts[0][:1].upper() + facts[0][1:]}" + (f", and {'; '.join(facts[1:3])}" if len(facts) > 1 else "") +
+                     ". Pieces that touch speak as one. " + rng.choice(J.SYNCHRONICITY))
+    else:
+        paras.append("None of the pieces touch: each part of your life is speaking on its own right now. " + rng.choice(J.SYNCHRONICITY))
+    left = [o for o in pl if o["zone"] == "left"]
+    right = [o for o in pl if o["zone"] == "right"]
+    if left or right:
+        lw = f"Leaving you: the {left[0]['name']}, {mean(left[0])}. " if left else ""
+        rw = f"Coming toward you: the {right[0]['name']}, {mean(right[0])}. " if right else ""
+        back = (f"Read it backward and the {right[0]['name']} is already pulling on everything on the table. " if right else "")
+        paras.append(lw + rw + back + rng.choice(J.RETRO))
+    benefit, warn = s.get("benefit", []), s.get("warn", [])
+    if s:
+        tone = ("kind" if astro.element_effect(element, cur) > 0 else "testing" if astro.element_effect(element, cur) < 0 else "even-handed")
+        paras.append(f"{s.get('summary', '')} The signs that gain are {', '.join(benefit) or 'many'}; take care, {', '.join(warn) or 'all of us'}. "
+                     f"As {'an' if sign[:1] in 'AEIOU' else 'a'} {sign}, you meet this sky through {element}, and today it is {tone} to you.")
+    paras.append("This week: " + occult.ritual(heart["name"], heart["turned"], "inner", rng, occult.item_info(heart["name"])).split(": ", 1)[-1])
+    return "\n".join(p.strip() for p in paras if p.strip())
+
+
+def auto_session(reader, sign, element, group=None, cur=None, W=96, H=30):
+    """A fortune cast for one sign with nobody at the keyboard: the pieces chosen, cast on the table, read in her own
+    voice with everything she knows. Returns the session a video is made from."""
+    reader._day = cur
+    group = group or SYS.randint(1, 4)
+    names = pick_items(group, reader, element)
+    pl = cast(names, W, H)
+    facts, loner, heart = interactions(pl, W, H)
+    reader.mem["last_cast"] = {"group": group, "items": names}
+    notes = piece_notes(pl)
+    text = scripted(pl, facts, loner, heart, sign, element, cur, group, notes)
+    s = cur or {}
+    return {"date": time.strftime("%Y-%m-%d %H:%M"), "question": f"A fortune cast for {sign} from {I.GROUPS[group][0]}",
+            "profile": f"sign: {sign} ({element})", "qa": [], "spirit_qs": [], "key": "fortune", "spread": [],
+            "domain": "inner", "reading": text, "plan": None, "mind": getattr(reader, "label", ""), "falls": None,
+            "channeled": [], "psy": False, "interesting": [],
+            "fortune": {"group": group, "group_name": I.GROUPS[group][0], "W": W, "H": H,
+                        "pieces": [{"name": o["name"], "x": o["x"], "y": o["y"], "turned": o["turned"]} for o in pl],
+                        "heart": heart["name"], "loner": loner["name"], "notes": notes,
+                        "sky": (f"the Moon is a {s['phase']} in {s['moon']}, and the Sun is in {s['sun']}. "
+                                f"Favoured today: {', '.join(s['benefit'])}." if s.get("phase") else "")}}
+
+
+def fortune_videos(reader, signs=None):
+    """Fortune mode, automatic: a six-piece cast for every sign, one at a time, a video (and a Reel) after each.
+    The headline reads e.g. "LEO December FORTUNE!!!" and shimmers, whole in the first frame."""
+    import tarot, video
+    month = time.strftime("%B")
+    todo = [z for z in tarot.ZODIAC_MONTHS if not signs or z[1].lower() in signs]
+    cur = _today()
+    fx.say(f"Fortune videos: {len(todo)} signs, a six-piece cast each, one video each. Ctrl+C stops after the current one.",
+           "mystic", "fade")
+    made, groups = [], list(I.GROUPS)
+    SYS.shuffle(groups)
+    try:
+        for n, (_, sign, element) in enumerate(todo, 1):
+            group = groups[(n - 1) % len(groups)]                 # the four groups take turns across the signs
+            fx.say(f"{n}/{len(todo)}  {sign.upper()}: six pieces from {I.GROUPS[group][0]} fall...", "mystic", "fade")
+            sess = auto_session(reader, sign, element, group, cur)
+            hook = list(video.make_hook(sess))
+            hook[2] = f"{sign.upper()} {month} FORTUNE!!!"
+            sess["hook"], sess["shimmer_title"], sess["title_from_start"] = hook, True, True
+            video.save_session(sess)
+            try:
+                reader._save()
+            except Exception:
+                pass
+            made += tarot._video_and_reel(sess, f"{sign.upper()} fortune")
+    except KeyboardInterrupt:
+        fx.say("Stopped.", "calm", "fade")
+    fx.say(f"Made {len(made)} fortune videos (full readings + Reels). They're in {video.VIDEOS}.", "hope", "shimmer")
+    return made
+
+
 # ---------------------------------------------------------------- the whole reading
 def fortune_reading(reader):
     import tarot
@@ -235,8 +335,13 @@ def fortune_reading(reader):
     lines = "\n".join("- " + describe(o, loner, heart) for o in pl)
     touch = "; ".join(facts) or "none of the pieces touch"
     s = cur or {}
+    notes = piece_notes(pl)
+    import jung_data as J
+    lore = "\n".join(f"- {nm}: " + " ".join(ns) for nm, ns in notes.items())
     prompt = (f"A FORTUNE CAST. The querent is a {sign} ({element}). They chose the group {I.GROUPS[group][0]}.\n"
               f"Pieces and how they fell:\n{lines}\nHow they lie together: {touch}.\n"
+              f"What you know about these pieces (Jung, planets, seals, timing; weave some in, in your own words, never say "
+              f"'grimoire'):\n{lore}\nDepth and time: {SYS.choice(J.SYNCHRONICITY)} {SYS.choice(J.RETRO)}\n"
               f"{astro.note(cur) if cur else ''}\n"
               "Write the reading as Veyra in 4 short paragraphs (about 250 words in all): (1) the heart of the cast and what the "
               "pieces that touch or cover each other say together, (2) what is leaving and what is coming, (3) the sky you worked "
@@ -251,6 +356,7 @@ def fortune_reading(reader):
                 f"As a {sign}, you meet this sky through {element}, and the sky is "
                 f"{'kind' if cur and astro.element_effect(element, cur) > 0 else 'testing' if cur and astro.element_effect(element, cur) < 0 else 'even-handed'} to it.\n"
                 "This week, do the one small thing the pieces point at, and let the rest settle.")
+    fallback = scripted(pl, facts, loner, heart, sign, element, cur, group, notes)
     text = narrate(reader, prompt, fallback, mood)
     if auto_index is not None:
         reader.mem["next_zodiac_index"] = (auto_index + 1) % len(tarot.ZODIAC_MONTHS)
@@ -264,7 +370,7 @@ def fortune_reading(reader):
             "channeled": [], "psy": False, "interesting": [],
             "fortune": {"group": group, "group_name": I.GROUPS[group][0], "W": W, "H": H,
                         "pieces": [{"name": o["name"], "x": o["x"], "y": o["y"], "turned": o["turned"]} for o in pl],
-                        "heart": heart["name"], "loner": loner["name"],
+                        "heart": heart["name"], "loner": loner["name"], "notes": notes,
                         "sky": (f"the Moon is a {s['phase']} in {s['moon']}, and the Sun is in {s['sun']}. "
                                 f"Favoured today: {', '.join(s['benefit'])}." if s.get("phase") else "")}}
     try:

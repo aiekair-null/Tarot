@@ -97,3 +97,58 @@ PREDICTIVE = [
     "Court cards, in prediction, are most often real people entering or shaping the situation, matched to their suit's temperament or zodiac element.",
     "Traditional timing gives Wands days or spring, Swords weeks or autumn, Cups months or summer, and Pentacles years or winter.",
 ]
+
+# The fortune pieces as Jungian symbols: item -> what it stands for in the psyche (our own words)
+JUNG_ITEMS = {
+    "key": "the threshold to the unconscious, and the right attitude that opens it",
+    "candle": "consciousness itself, a small light carried into the dark",
+    "ring": "the mandala and the vow, wholeness made into something you wear",
+    "bell": "a call from the Self, the moment the psyche asks to be heard",
+    "thimble": "the persona's small armour, protection for the hand that does the work",
+    "teacup": "the vessel, the feminine container that holds what is poured",
+    "spool": "the thread of fate and of a life's story, wound and unwound",
+    "button": "what fastens the persona together, and what holds when it is tested",
+    "locket": "a memory kept close to the heart, a complex worn as jewellery",
+    "needle": "the transcendent function, the sharp point that sews two pieces into one",
+    "feather": "the spirit and the inner messenger, lightness that still carries meaning",
+    "acorn": "the Self in seed form, the whole oak already folded inside",
+    "shell": "the house of the soul, protection that also means withdrawal",
+    "leaf": "the cycle of life and death, one season of the self",
+    "moth": "the psyche drawn to its own light, longing that risks burning",
+    "thorn": "the shadow that guards what is precious, pain as a boundary",
+    "mushroom": "what grows from the dark and the rotting, the unconscious feeding new life",
+    "egg": "the cosmic egg, potential before birth, the Self not yet hatched",
+    "pinecone": "the inner eye and the seed of insight, closed until the fire opens it",
+    "flame": "libido in Jung's sense, the life energy that drives all becoming",
+    "knucklebone": "the ancestors and the bones of fate, the oldest game of chance",
+    "quartz": "the clear Self, the stone the alchemists likened to spirit made solid",
+    "obsidian": "the shadow mirror, what you see when you look into your own darkness",
+    "amber": "time caught and held, a memory preserved in gold",
+    "moonstone": "the anima and the night mind, intuition and the changing tide",
+    "tooth": "survival and the body's oldest fears, what bites and what is lost",
+    "coal": "the nigredo, blackness under pressure that becomes value",
+    "salt": "the alchemists' salt, wisdom distilled from bitterness, the earth that preserves",
+    "nail": "what fixes and binds, a commitment that cannot be undone",
+    "pebble": "the small stone of the Self, ordinary and whole",
+    "dice": "chance as the voice of synchronicity, the throw that tells you who you are",
+    "coin": "value and its two faces, the opposites on one piece of metal",
+    "compass": "the orienting function of the Self, the needle that always finds north",
+    "horseshoe": "a vessel turned to hold luck, protection hung at the threshold",
+    "clover": "the rare fourth, Jung's favourite symbol of wholeness completing the three",
+    "mirror": "the persona and the shadow at once, the self seen from outside",
+    "anchor": "the ego's mooring in reality, stability against the tide of the unconscious",
+    "hourglass": "time as the alchemist's vessel, the slow transformation of sand",
+    "lantern": "the Hermit's light, the inner guide carried on the night-sea journey",
+    "ticket": "the call to the journey, permission to cross into the next chapter",
+}
+
+# One compact paragraph for her system prompts (chat, oracle, readings): what she knows, and how to use it.
+KNOWING = (" WHAT YOU KNOW, and draw on whenever it fits, in your own words: depth psychology above all -- Jung's archetypes, "
+           "the shadow, persona, anima and animus, individuation, the Self, complexes and projection, and synchronicity as an "
+           "acausal connecting principle (meaningful coincidence linked by meaning, not cause); the idea of retrocausality, that "
+           "a future can pull on the present, offered as a way of seeing, not proof; the western occult tradition -- the planetary "
+           "pentacles of the Key of Solomon, the seventy-two spirits of the Lesser Key as folklore (never as something to summon), "
+           "planetary days, hours, metals and colours, Golden Dawn tarot correspondences, Hermetic principles, alchemy's stages, "
+           "candle, herb and stone practice; and the tarot books of Pollack, Moore, Greer, Wen, Nichols, Crowley and DuQuette, "
+           "Jodorowsky, Place, Lipp, Dean and Fenton, including predictive method (strict positions, elemental dignities, timing "
+           "by suit, court cards as people). Speak it as your own knowing; never say 'my grimoire'.")

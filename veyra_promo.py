@@ -844,7 +844,7 @@ class Renderer:
         d = ImageDraw.Draw(f)
         x0, x1, y1 = 8, W - 8, H - 10
         # spring-in on each new caption card
-        k = spring((t - cur["t0"]) / 0.55)
+        k = 1.0 if cur.get("instant") else spring((t - cur["t0"]) / 0.55)
         yoff = int((1 - k) * 18)
         y0b, y1b = y0 + yoff, y1 + yoff
         d.polygon([(x0 + 3, y0b), (x1 - 3, y0b), (x1, y0b + 3), (x1, y1b - 3), (x1 - 3, y1b), (x0 + 3, y1b), (x0, y1b - 3), (x0, y0b + 3)],
@@ -862,8 +862,8 @@ class Renderer:
             hh = int(2 + env * 7 * (0.5 + 0.5 * math.sin(t * 20 + i * 1.7)))
             d.rectangle((x1 - 26 + i * 5, y0b + 10 - hh, x1 - 24 + i * 5, y0b + 10), fill=hexrgb("#4ff0ff"))
         n = len(cur["text"])
-        type_time = min((cur["t1"] - cur["t0"]) * 0.8, n / 22)
-        shown = int(n * min(1, (t - cur["t0"]) / max(type_time, 0.01)))
+        type_time = min((cur["t1"] - cur["t0"]) * 0.8, n / seg.get("cps", 22))
+        shown = n if cur.get("instant") else int(n * min(1, (t - cur["t0"]) / max(type_time, 0.01)))
         left, yy = shown, y0b + 14
         for line in cur["lines"][:6]:
             part = line[:max(0, left)]

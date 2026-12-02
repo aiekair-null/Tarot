@@ -1637,9 +1637,32 @@ def auto_predict_session(reader, sign, element, area, question, domain="inner"):
     text = "\n\n".join(paras)
     plan = {"intro": "calm", "wash": "storm", "cut": "mystic", "reveal": "dread", "reading": "mystic"}
     return {"date": time.strftime("%Y-%m-%d %H:%M"), "question": question, "profile": f"sign: {sign} ({element})",
-            "qa": [], "spirit_qs": [], "key": "predict", "spread": spread, "domain": domain, "reading": text, "plan": plan,
+            "qa": [], "spirit_qs": [], "key": "predict", "area": area, "spread": spread, "domain": domain, "reading": text, "plan": plan,
             "mind": reader.label, "falls": None, "channeled": [], "psy": psyche.active(),
             "interesting": psyche.interesting(text, spread)}
+
+
+REELS = os.environ.get("TAROT_REELS", "1") != "0"     # zodiac / predictive / fortune runs also make a short Reel of each
+
+
+def _video_and_reel(sess, label):
+    """The full video, then (unless TAROT_REELS=0) a short Reel cut of the same reading: the cold open, the key card,
+    the call to action. Both are named after the caption; the Reel ends in ' REEL'. Returns the paths made."""
+    import video, hooks
+    sess.setdefault("opening", hooks.opening(sess))      # one opening line, shared by the full video and its Reel
+    made = []
+    path = video.make(sess, _ask, _note, _progress)
+    if path:
+        made.append(path)
+        fx.say(f"{label} done: {path}", "hope", "fade")
+    else:
+        fx.say(f"The {label} video didn't finish; going on.", "dread", "fade")
+    if REELS and sess.get("opening"):
+        reel = video.make(dict(sess, reel=True), _ask, _note, _progress, suffix=" REEL")
+        if reel:
+            made.append(reel)
+            fx.say(f"{label} Reel done: {reel}", "hope", "fade")
+    return made
 
 
 def predictive_videos(reader, signs=None):
@@ -1662,12 +1685,7 @@ def predictive_videos(reader, signs=None):
                 sess["hook"], sess["shimmer_title"], sess["title_from_start"] = hook, True, True
                 video.save_session(sess)
                 reader.later(reader._reflect, sess["question"], [], [f"{c}{' (reversed)' if r else ''}" for c, r in sess["spread"]], sess["reading"])
-                path = video.make(sess, _ask, _note, _progress)
-                if path:
-                    made.append(path)
-                    fx.say(f"{sign.upper()} {area} done: {path}", "hope", "fade")
-                else:
-                    fx.say(f"That {sign} video didn't finish; going on.", "dread", "fade")
+                made += _video_and_reel(sess, f"{sign.upper()} {area}")
     except KeyboardInterrupt:
         fx.say("Stopped.", "calm", "fade")
     fx.say(f"Made {len(made)} predictive videos. They're in {video.VIDEOS}.", "hope", "shimmer")
@@ -1696,15 +1714,10 @@ def zodiac_videos(reader, signs=None, cards=10):
             names = [f"{c}{' (reversed)' if r else ''}" for c, r in sess["spread"]]
             reader.later(reader._reflect, sess["question"], [], names,
                          sess["reading"] if cards == 10 else " ".join(e["text"] for e in sess["falls"]["log"]))
-            path = video.make(sess, _ask, _note, _progress)
-            if path:
-                made.append(path)
-                fx.say(f"{sign.upper()} done: {path}", "hope", "fade")
-            else:
-                fx.say(f"The {sign} video didn't finish; going on to the next sign.", "dread", "fade")
+            made += _video_and_reel(sess, sign.upper())
     except KeyboardInterrupt:
         fx.say("Stopped.", "calm", "fade")
-    fx.say(f"Made {len(made)} of {len(todo)} zodiac videos. They're in {video.VIDEOS}.", "hope", "shimmer")
+    fx.say(f"Made {len(made)} videos for {len(todo)} signs (full readings + Reels). They're in {video.VIDEOS}.", "hope", "shimmer")
     return made
 
 
@@ -2186,6 +2199,18 @@ def main():
         if not src:
             return print("No saved readings yet. Do a reading first.")
         return make_and_share(video.load_session(src))
+    if arg == "fortunes":                              # python3 tarot.py fortunes [sign ...] -> a fortune cast + video per sign
+        import fortune
+        return fortune.fortune_videos(Reader(), {a.lower() for a in sys.argv[2:]} or None)
+    if arg == "reel":                                  # python3 tarot.py reel [session.json] -> a short Reel of a reading
+        import video
+        src = sys.argv[2] if len(sys.argv) > 2 else video.latest_session()
+        if not src:
+            return print("No saved readings yet. Do a reading first.")
+        s = video.load_session(src)
+        s["reel"] = True
+        path = video.make(s, _ask, _note, _progress, suffix=" REEL")
+        return share_menu(path) if path else None
     if arg == "predict":                               # python3 tarot.py predict [sign ...] -> predictive videos, its own run
         return predictive_videos(Reader(), {a.lower() for a in sys.argv[2:]} or None)
     if arg in ("zodiac", "zodiac6"):                   # python3 tarot.py zodiac [sign ...] -> a ten-card video per sign (zodiac6: six cards)
@@ -2241,7 +2266,8 @@ def main():
                    f"8) Psilocybin mode [{'ON' if psyche.active() else 'off'}]   9) Control room (Ctrl+W anywhere)   "
                    "10) Your stars (star chart + today's horoscope)   11) Make a promo video   "
                    "12) Fortune reading (cast the items)   13) Chat with Veyra   14) Intuition oracle   "
-                   "15) Zodiac videos (a 10-card Celtic Cross + video for every sign)   16) Predictive videos (2-3 questions per sign, a video each)", "hope", "type")
+                   "15) Zodiac videos (a 10-card Celtic Cross + video for every sign)   16) Predictive videos (2-3 questions per sign, a video each)   "
+                   "17) Fortune videos (a six-piece cast + video for every sign)", "hope", "type")
             c = fx.prompt()
             if c == "1":
                 reading(reader)
@@ -2258,6 +2284,9 @@ def main():
                 zodiac_videos(reader)
             elif c == "16":
                 predictive_videos(reader)
+            elif c == "17":
+                import fortune
+                fortune.fortune_videos(reader)
             elif c == "11":
                 promo_video(reader)
             elif c == "12":

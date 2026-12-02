@@ -83,9 +83,9 @@ def f_planet(ci, rev, dom, rng):
         return None
     day, metal, col, inc, stone, num, ang, olym, th, nature = PLANETS[p]
     return rng.choice([
-        f"The old tables give this card to {_the(p)}, {nature}. Its day is {day}, its metal {metal}, its colour {col}.",
+        f"The old tables give this {ci.get('noun', 'card')} to {_the(p)}, {nature}. Its day is {day}, its metal {metal}, its colour {col}.",
         f"{_cap(_the(p))} stands behind this one. {_cap(_the(p))} is {nature}; its stones are {stone}, and its number is {num}.",
-        f"In the planetary scheme this card carries {_the(p)}: {day}, {metal}, {col}, and the smell of {inc.split(',')[0]}."])
+        f"In the planetary scheme this {ci.get('noun', 'card')} carries {_the(p)}: {day}, {metal}, {col}, and the smell of {inc.split(',')[0]}."])
 
 
 def f_decan(ci, rev, dom, rng):
@@ -133,7 +133,7 @@ def f_goetia(ci, rev, dom, rng):
     return rng.choice([
         f"One name from the Solomonic lists suits this: {n}, {_a(rank.lower())} said to be for {office}. Treat it as old folklore, a mirror, not a command.",
         f"The old catalogues of spirits name {n}, {_a(rank.lower())} whose office is {office}. I mention it as lore, not as an invitation.",
-        f"In the lists of seventy-two, {n} the {rank.lower()} stands for {office}; it works well as a symbol for what this card stirs."])
+        f"In the lists of seventy-two, {n} the {rank.lower()} stands for {office}; it works well as a symbol for what this {ci.get('noun', 'card')} stirs."])
 
 
 def f_olympic(ci, rev, dom, rng):
@@ -154,7 +154,7 @@ def f_timing(ci, rev, dom, rng):
     day = PLANETS[p][0]
     return rng.choice([
         f"If you wish to work with it, the tradition says to begin on {day}, {_hour_phrase(p, rng)}.",
-        f"The best time to act on this card is {day}, {_hour_phrase(p, rng)}; planetary hours are the oldest clock in magic.",
+        f"The best time to act on this {ci.get('noun', 'card')} is {day}, {_hour_phrase(p, rng)}; planetary hours are the oldest clock in magic.",
         f"Choose {day}, {_hour_phrase(p, rng)}, to give its work the right wind."])
 
 
@@ -218,6 +218,9 @@ def f_day(ci, rev, dom, rng):
 
 def f_jung(ci, rev, dom, rng):
     c = ci["card"]
+    if c in J.JUNG_ITEMS:
+        return rng.choice([f"As a symbol, Jung would see in the {c} {J.JUNG_ITEMS[c]}.", f"In depth psychology the {c} is {J.JUNG_ITEMS[c]}.",
+                           f"The {c} is an old image of {J.JUNG_ITEMS[c]}."]) + (" Turned over, that image is in shadow." if rev else "")
     if c in J.JUNG_MAJOR:
         arch, task = J.JUNG_MAJOR[c]
         return rng.choice([f"In Jungian terms this is {arch}; it asks you {task}.", f"Sallie Nichols' Jungian reading would call it {arch}, and its work for you is {task}.",
@@ -244,10 +247,10 @@ def f_predict(ci, rev, dom, rng):
 JUNGIAN = [f_jung, f_sync, f_retro]
 
 
-def ritual(card, rev, domain, rng=None):
-    """One small, symbolic working for this card, fitted to its theme (never a promise)."""
+def ritual(card, rev, domain, rng=None, ci=None):
+    """One small, symbolic working for this card (or piece), fitted to its theme (never a promise)."""
     rng = rng or random.SystemRandom()
-    ci = info(card, rev, rng)
+    ci = ci or info(card, rev, rng)
     ts = [t for t in themes_for(ci, domain) if t in THEME_WORKING]
     key = THEME_WORKING[rng.choice(ts)] if ts else DOMAIN_WORKING.get(domain, "clarity")
     if rev:
@@ -262,21 +265,26 @@ FACETS = [f_planet, f_decan, f_letter, f_seph, f_pentacle, f_goetia, f_olympic, 
 GENERIC = {f_seals, f_divine, f_day, f_hermetic, f_alchemy, f_book, f_predict}
 
 
-def lines(card, rev=False, domain="inner", rng=None, n=4, used=None, working=True):
+def lines(card, rev=False, domain="inner", rng=None, n=4, used=None, working=True, ci=None):
     """About n different things she knows about this card, never the same set twice. `used` (a set the
     caller keeps across the whole reading) stops a repeat within one reading."""
     rng = rng or random.SystemRandom()
     used = used if used is not None else set()
-    ci = info(card, rev, rng)
+    ci = ci or info(card, rev, rng)
     out_first = []
-    if rng.random() < 0.9:                         # Jung, synchronicity and retrocausality come first, most of the time
-        for fn in rng.sample(JUNGIAN, rng.choice([1, 2])):
-            s = fn(ci, rev, domain, rng)
-            if s and s not in used:
-                used.add(s)
-                out_first.append(s)
-    specific = [f for f in FACETS if f not in GENERIC]
-    generic = [f for f in FACETS if f in GENERIC]
+    piece = ci.get("noun") == "piece"
+    if piece:                                      # a fortune piece: its own Jungian symbol first, synchronicity now and then
+        firsts = [f_jung] + ([f_sync] if rng.random() < 0.4 else [])
+    else:                                          # Jung, synchronicity and retrocausality come first, most of the time
+        firsts = rng.sample(JUNGIAN, rng.choice([1, 2])) if rng.random() < 0.9 else []
+    for fn in firsts:
+        s = fn(ci, rev, domain, rng)
+        if s and s not in used:
+            used.add(s)
+            out_first.append(s)
+    facets = [f for f in FACETS if not (piece and f in (f_predict, f_book, f_divine, f_day))]
+    specific = [f for f in facets if f not in GENERIC]
+    generic = [f for f in facets if f in GENERIC]
     rng.shuffle(specific)
     rng.shuffle(generic)
     order = specific[:]
@@ -292,7 +300,7 @@ def lines(card, rev=False, domain="inner", rng=None, n=4, used=None, working=Tru
             used.add(s)
             out.append(s)
     if working and rng.random() < 0.6:
-        w = ritual(card, rev, domain, rng)
+        w = ritual(card, rev, domain, rng, ci)
         if w not in used:
             used.add(w)
             out.append(w)
@@ -330,3 +338,36 @@ def size():
     """How much she knows, for a count: facts across the library."""
     return {"spirits": len(GOETIA), "pentacles": sum(len(v) for v in PENTACLES.values()), "herbs": len(HERBS), "stones": len(CRYSTALS),
             "workings": sum(len(v) for v in WORKINGS.values()), "decans": sum(len(v) for v in DECANS.values())}
+
+
+# ---------------------------------------------------------------- the fortune pieces
+MODERN = {"Neptune": ("Jupiter", "Pisces"), "Pluto": ("Mars", "Scorpio"), "Uranus": ("Saturn", "Aquarius")}
+
+
+def item_info(name):
+    """A fortune piece in the same shape as info(): its element and its planet (outer planets folded back into the seven)."""
+    import items as I
+    _, el, planet = I.ITEMS[name][:3]
+    p = planet.split("'s ")[-1].strip()
+    modern = None
+    if p in MODERN:
+        modern, p = p, MODERN[p][0]
+    return {"card": name, "planet": p if p in PLANETS else "Mercury", "sign": None, "element": el, "letter": None,
+            "path": None, "seph": None, "suit": None, "noun": "piece", "modern": modern}
+
+
+def item_lines(name, turned=False, domain="inner", rng=None, n=3, used=None, working=False):
+    """What she knows about a fortune piece: Jung's reading of the symbol, its planet and element, seals,
+    spirits, timing, herbs and stones, a fresh handful every time (never repeating within one reading)."""
+    rng = rng or random.SystemRandom()
+    ci = item_info(name)
+    out = []
+    if ci["modern"] and rng.random() < 0.5:
+        m = ci["modern"]
+        s = (f"Modern astrology gives the {name} to {m}; the older tables, which know only seven planets, "
+             f"hand {MODERN[m][1]} to {ci['planet']}.")
+        if used is None or s not in used:
+            out.append(s)
+            if used is not None:
+                used.add(s)
+    return out + lines(name, turned, domain, rng, n, used, working, ci)

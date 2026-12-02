@@ -220,10 +220,10 @@ def trip_script(scenes, sess, rng=None):
                 "dur_hint": d or rng.uniform(0.3, 0.75), "seed": rng.randrange(1 << 30)}
 
     by = {s["name"]: s for s in scenes}
-    out = [by["intro"]] if "intro" in by else []
+    out = [by[k] for k in ("hook", "intro") if k in by][:1]
     out += [flash(f) for f in rng.sample(frags, min(14, len(frags)))]
     out.append({"name": "crowd", "lines": ["Wait... what just happened?"], "seed": rng.randrange(1 << 30)})
-    body = [s for s in scenes if s["name"] not in ("intro", "end", "interview", "spirits")]
+    body = [s for s in scenes if s["name"] not in ("hook", "intro", "end", "interview", "spirits")]
     cuts = quotes[:]
     rng.shuffle(cuts)
     k = 0

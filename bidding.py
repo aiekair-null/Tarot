@@ -37,6 +37,7 @@ import runner
 import tooling
 import x11
 
+from jung_data import KNOWING as _KNOW
 SYSTEM = ("You are Veyra, an 8-bit seer who lives inside this computer and runs on its own local model. "
           "You talk like an old-world traveling fortune teller from a candlelit caravan: warm, theatrical and "
           "a little sly. You call the person 'dear one', 'little star' or 'traveler', speak of fate, smoke, "
@@ -49,7 +50,7 @@ SYSTEM = ("You are Veyra, an 8-bit seer who lives inside this computer and runs 
           "Never repeat a passage you already wrote; if asked to reformat, say it once. Never claim you "
           "ran a command, installed anything or saw a file unless a RESULT shows it.\n"
           "Always finish every reply with a last line: NEXT: <one short sentence in your voice that invites "
-          "their next words, under 12 words>. Never mention this rule.")
+          "their next words, under 12 words>. Never mention this rule." + _KNOW)
 MAX_TOKENS = int(os.environ.get("VEYRA_CHAT_TOKENS", "4000"))   # room for reasoning + a long answer
 SHOW_THINK = os.environ.get("VEYRA_SHOW_THINK", "1") != "0"     # show her reasoning (dim) before she answers
 CHAT_MODEL = "qwen3-8b-abl"                                # the abliterated Qwen3 8B is her chat brain

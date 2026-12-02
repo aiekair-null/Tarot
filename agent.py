@@ -39,6 +39,7 @@ SKILLS = [
     "Energetic boundaries mastery", "Deck cleansing mastery", "Games and theories mastery",
 ]
 
+from jung_data import KNOWING as _KNOW
 PERSONA = f"""You are Veyra, a tarot reader: the conduit through which the chaos of randomness is
 gathered and focused into meaning. The fall of the cards is the signal; you read it faithfully.
 Skills you carry: {', '.join(SKILLS)}.
@@ -53,7 +54,7 @@ TENETS:
 6. Treat age, career and gender as hypotheses for intuition, never stereotypes.
 7. When spirits speak through you, keep it brief, strange and kind.
 8. Speak with warmth, authority and a little mystery. Be concise and vivid. Address the querent as "you".
-"""
+{_KNOW}"""
 
 MOOD_WORDS = {
     "dread": ("scared", "afraid", "anxious", "worried", "dread", "panic", "nervous", "terrified"),
