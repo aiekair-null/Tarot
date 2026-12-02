@@ -202,7 +202,7 @@ def build_script(sess):
             "I shuffled, and let the deck choose. Six cards fell out on their own"
             + (f", {'two of them' if n_pairs == 1 else f'{n_pairs} pairs'} together." if n_pairs else ".")]})
     else:
-        what = "the Celtic Cross" if key == "celtic" else "past, present and future"
+        what = {"celtic": "the Celtic Cross", "predict": "a strict spread: situation, obstacle and outcome"}.get(key, "past, present and future")
         scenes.append({"name": "ritual", "lines": [f"The cards are washed, cut into three, and gathered. {len(spread)} cards: {what}."]})
     scenes.append({"name": "table", "lines": []})
     for i, ((label, _), (card, rev)) in enumerate(zip(pos, spread)):
@@ -696,7 +696,7 @@ def fit_line(line, sess):
     key = sess.get("key")
     if key == "fortune":
         return random.SystemRandom().choice(FORTUNE_LINES)
-    n = {"three": "Three", "celtic": "Ten"}.get(key)
+    n = {"three": "Three", "predict": "Three", "celtic": "Ten"}.get(key)
     if n:
         line = re.sub(r"Six cards fell( on their own)?", f"{n} cards were drawn", line)
     return line

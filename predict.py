@@ -209,13 +209,18 @@ def jung_pass(celtic, rng):
     return "In the Jungian view: " + "; ".join(bits) + ". " + rng.choice(J.JUNG_GENERAL) + " " + rng.choice(J.SYNCHRONICITY)
 
 
-def section(deck, celtic, sign, element, rng, take, used=None):
+def section(deck, celtic, sign, element, rng, take, used=None, spreads=True):
     """The whole predictive part for a sign: Jung, the timeline, retrocausality, then two or three strict spreads.
     `take` draws one (card, reversed) from the deck. Returns (paragraphs, [(question, cards)])."""
     paras = ["[mood=mystic fx=fade] " + jung_pass(celtic, rng),
              "[mood=storm fx=pulse] " + timeline(celtic),
              "[mood=channel fx=shimmer] " + retrocausal(celtic, rng)]
     asked = []
+    for k, (area, q) in (enumerate(pick_questions(sign, element, celtic, rng), 1) if spreads else []):
+        cards = [take() for _ in range(3)]
+        asked.append((q, cards))
+        paras.append(f"[mood=mystic fx=type] PREDICTION {k} ({area}): " + read_spread(q, area, cards, sign, rng, used))
+    return paras, asked
     for k, (area, q) in enumerate(pick_questions(sign, element, celtic, rng), 1):
         cards = [take() for _ in range(3)]
         asked.append((q, cards))

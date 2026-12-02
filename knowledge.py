@@ -181,6 +181,9 @@ ANY_POSITION = {
     "As a person": ("{Person}.", "{Person}, turned inward or off-balance: {rev}."),
     "As feelings": ("Feels like {inner}.", "Feels like {rev}."),
     "As the outcome": ("{Outcome}.", "{Kwr}; unless the pattern shifts."),
+    "The Situation": ("The situation as it stands: {kw}.", "The situation is held back or hidden: {rev}."),
+    "The Obstacle": ("What tests it: {kw}, in the way.", "The obstacle is loosening, or turned inward: {rev}."),
+    "The Outcome": ("{Outcome}.", "{Kwr}; unless the pattern shifts."),
 }
 
 
