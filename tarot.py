@@ -1600,9 +1600,13 @@ def auto_celtic_session(reader, sign, element, domain="inner"):
         if note:
             body.append(f"Zodiac lens: {note}")
         body.append(f"I asked the deck: {q} To \"{first}\" it answers: {ans[:1].upper() + ans[1:]}.")
-        body += occult.lines(card, rev, domain, SYS, n=SYS.choice([2, 3]), used=used)
+        body += occult.lines(card, rev, domain, SYS, n=1, used=used, working=False)
         paras.append(f"[mood={mood} fx={fxn}] {label.upper()}: {card}{' (reversed)' if rev else ''}. " + " ".join(body))
     paras.append("[mood=storm fx=pulse] " + " ".join(f"{t}: {s}" for t, s in _celtic_pairs(spread, domain)))
+    import predict                                   # the predictive part: Jung, the timeline, the backward read, 2-3 strict spreads
+    pp, preds = predict.section(deck, spread, sign, element, SYS,
+                                lambda: (deck.pop(SYS.randrange(len(deck))), SYS.random() < 0.3), used)
+    paras += pp
     paras += ["[CHANNEL]", f"[mood=calm fx=fade] A question to carry home: {facts(spread[-1][0])['ask']}",
               f"[mood=hope fx=shimmer] {SYS.choice(Q.CLOSINGS)}"]
     text = "\n\n".join(paras)
@@ -1610,7 +1614,8 @@ def auto_celtic_session(reader, sign, element, domain="inner"):
     return {"date": time.strftime("%Y-%m-%d %H:%M"), "question": f"A Celtic Cross for {sign}",
             "profile": f"sign: {sign} ({element})", "qa": [], "spirit_qs": qs, "key": "celtic", "spread": spread,
             "domain": domain, "reading": text, "plan": plan, "mind": reader.label, "falls": None, "channeled": [],
-            "psy": psyche.active(), "interesting": psyche.interesting(text, spread)}
+            "psy": psyche.active(), "interesting": psyche.interesting(text, spread),
+            "predictions": [[q, [list(c) for c in cs]] for q, cs in preds]}
 
 
 def zodiac_videos(reader, signs=None, cards=10):

@@ -4,6 +4,7 @@ single time. She states these as what she knows -- never as 'my grimoire' -- and
 readings of the same card match. Pure functions; true randomness comes from the caller's rng."""
 import random
 from occult_data import *
+import jung_data as J
 from knowledge import split
 
 ELEMENT_PLANETS = {"fire": ["Mars", "Sun"], "water": ["Moon", "Venus"], "air": ["Mercury", "Jupiter"], "earth": ["Saturn", "Venus"]}
@@ -215,6 +216,34 @@ def f_day(ci, rev, dom, rng):
     return f"Each weekday has its own work: {day}, under {planet}, is for {uses}."
 
 
+def f_jung(ci, rev, dom, rng):
+    c = ci["card"]
+    if c in J.JUNG_MAJOR:
+        arch, task = J.JUNG_MAJOR[c]
+        return rng.choice([f"In Jungian terms this is {arch}; it asks you {task}.", f"Sallie Nichols' Jungian reading would call it {arch}, and its work for you is {task}.",
+                           f"Depth psychology sees {arch} here, and its invitation is {task}."]) + (" Reversed, that work is being resisted or turned inward." if rev else "")
+    return rng.choice(J.JUNG_GENERAL)
+
+
+def f_sync(ci, rev, dom, rng):
+    return rng.choice(J.SYNCHRONICITY)
+
+
+def f_retro(ci, rev, dom, rng):
+    return rng.choice(J.RETRO)
+
+
+def f_book(ci, rev, dom, rng):
+    return rng.choice(J.BOOKS)
+
+
+def f_predict(ci, rev, dom, rng):
+    return rng.choice(J.PREDICTIVE)
+
+
+JUNGIAN = [f_jung, f_sync, f_retro]
+
+
 def ritual(card, rev, domain, rng=None):
     """One small, symbolic working for this card, fitted to its theme (never a promise)."""
     rng = rng or random.SystemRandom()
@@ -227,10 +256,10 @@ def ritual(card, rev, domain, rng=None):
 
 
 FACETS = [f_planet, f_decan, f_letter, f_seph, f_pentacle, f_goetia, f_olympic, f_timing, f_moon, f_candle, f_herb, f_crystal,
-          f_hermetic, f_alchemy, f_quarter, f_seals, f_divine, f_day]
+          f_hermetic, f_alchemy, f_quarter, f_seals, f_divine, f_day, f_book, f_predict]
 
 
-GENERIC = {f_seals, f_divine, f_day, f_hermetic, f_alchemy}
+GENERIC = {f_seals, f_divine, f_day, f_hermetic, f_alchemy, f_book, f_predict}
 
 
 def lines(card, rev=False, domain="inner", rng=None, n=4, used=None, working=True):
@@ -239,6 +268,13 @@ def lines(card, rev=False, domain="inner", rng=None, n=4, used=None, working=Tru
     rng = rng or random.SystemRandom()
     used = used if used is not None else set()
     ci = info(card, rev, rng)
+    out_first = []
+    if rng.random() < 0.9:                         # Jung, synchronicity and retrocausality come first, most of the time
+        for fn in rng.sample(JUNGIAN, rng.choice([1, 2])):
+            s = fn(ci, rev, domain, rng)
+            if s and s not in used:
+                used.add(s)
+                out_first.append(s)
     specific = [f for f in FACETS if f not in GENERIC]
     generic = [f for f in FACETS if f in GENERIC]
     rng.shuffle(specific)
@@ -246,7 +282,8 @@ def lines(card, rev=False, domain="inner", rng=None, n=4, used=None, working=Tru
     order = specific[:]
     for g in generic[:2]:                          # a general piece of lore now and then, never crowding the card's own
         order.insert(rng.randrange(1, len(order) + 1) if rng.random() < 0.5 else len(order), g)
-    out = []
+    out = list(out_first)
+    n += len(out_first)
     for fn in order:
         if len(out) >= n:
             break

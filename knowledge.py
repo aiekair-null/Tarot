@@ -493,7 +493,11 @@ def position_notes(key, spread, domain):
 def _occult_block(spread, doms):
     try:
         import occult
-        return "\n" + occult.model_notes(spread, doms[0] if doms else "inner")
+        import jung_data as J, random as _r
+        r = _r.SystemRandom()
+        return ("\n" + occult.model_notes(spread, doms[0] if doms else "inner") +
+                "\nDepth and time (use at least one, in your own words): " + r.choice(J.SYNCHRONICITY) + " " + r.choice(J.RETRO) + " " + r.choice(J.JUNG_GENERAL) +
+                "\nPredictive method (strict positions, elemental dignities, movement vs waiting, court cards as people, timing by suit): " + " ".join(r.sample(J.PREDICTIVE, 3)))
     except Exception:
         return ""
 
