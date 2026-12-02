@@ -440,7 +440,7 @@ class UI:
         """One frame of the laid spread: cards before `upto` face up, `flip` = (index, frame 0-8)."""
         pos = SPREADS[key]["positions"]
         n = len(spread)
-        if key == "three":
+        if key in ("three", "predict"):
             top = max(2, (self.h - BH - 6) // 2 + 1)
             lay = [(top, self.w // 2 + (k - 1) * (BW + 3) - BW // 2) for k in range(3)]
             self.scr.erase()
@@ -1228,7 +1228,7 @@ def falling_ritual(scr, reader, plan, domain, concern, start, zodiac_sign=None, 
     SYS.shuffle(deck)
     st = {"fallen": [], "slots": [], "pairs": [], "pass_t0": ui.now(), "pass_n": 12,
             "page": [], "questions": [None] * 6}
-    log, asked = [], []
+    log, asked, used = [], [], set()
 
     def pages(text):
         room = max(3, ui.h - ui.fall_text_y() - 3)
@@ -1287,10 +1287,10 @@ def falling_ritual(scr, reader, plan, domain, concern, start, zodiac_sign=None, 
         if k == 2:
             st["pairs"].append(tuple(idx))
         texts = [fall_reading(c, r, i, q if j == 0 else None, domain, reader.mem,
-                              sign=zodiac_sign, element=element) for j, (c, r) in enumerate(new)]
+                              sign=zodiac_sign, element=element, used=used) for j, (c, r) in enumerate(new)]
         if k == 2:
             texts.append(pair_reading(new[0][0], new[0][1], new[1][0], new[1][1], domain, reader.mem,
-                                      sign=zodiac_sign, element=element))
+                                      sign=zodiac_sign, element=element, used=used))
         if psyche.active():
             texts = [psyche.dissociate(x, new) for x in texts]
         log.append({"question": q, "opener": opener, "feeling": feeling, "passes": passes,
@@ -1347,7 +1347,7 @@ def show_table(key, spread, falls=None):
             fx.print_cells(block, 2)
         print()
         return
-    if key == "three" and cols >= 3 * (BW + 2) + 2:
+    if key in ("three", "predict") and cols >= 3 * (BW + 2) + 2:
         blocks = [art.card_cells(c, r, BW, BH) for c, r in spread]
         labels = "".join(p[0].upper().center(BW + 2) for p in pos)
         fx.show(labels, "hope", max(0, (shutil.get_terminal_size((80, 24)).columns - len(labels)) // 2))
@@ -1455,7 +1455,7 @@ def choose_style():
 
 
 FIRST_MEETING = ("We haven't met before, so I need to get to know you a little better before I can make "
-                 "this super personal. Tonight I'll read from the cards and my grimoire. Everything you share, "
+                 "this super personal. Tonight I'll read from the cards and everything I know. Everything you share, "
                  "and every reading after this one, I'll remember.")
 
 
@@ -1539,7 +1539,7 @@ def auto_live_session(reader, sign, element, domain="inner"):
     from knowledge import fall_reading, pair_reading
     deck = build_deck()
     SYS.shuffle(deck)
-    fallen, slots, pairs, questions, log, asked = [], [], [], [None] * 6, [], []
+    fallen, slots, pairs, questions, log, asked, used = [], [], [], [None] * 6, [], [], set()
     while len(slots) < 6:
         i = len(slots)
         q, opener, feeling = live.next_question(i, fallen, reader.mem, SYS, asked)
@@ -1555,11 +1555,11 @@ def auto_live_session(reader, sign, element, domain="inner"):
         slots.append(idx)
         if k == 2:
             pairs.append(tuple(idx))
-        texts = [fall_reading(c, r, i, q if j == 0 else None, domain, reader.mem, sign=sign, element=element)
+        texts = [fall_reading(c, r, i, q if j == 0 else None, domain, reader.mem, sign=sign, element=element, used=used)
                  for j, (c, r) in enumerate(new)]
         if k == 2:
             texts.append(pair_reading(new[0][0], new[0][1], new[1][0], new[1][1], domain, reader.mem,
-                                      sign=sign, element=element))
+                                      sign=sign, element=element, used=used))
         if psyche.active():
             texts = [psyche.dissociate(x, new) for x in texts]
         log.append({"question": q, "opener": opener, "feeling": feeling, "passes": passes, "slot": i, "idx": idx,
@@ -1575,36 +1575,149 @@ def auto_live_session(reader, sign, element, domain="inner"):
             "psy": psyche.active(), "interesting": psyche.interesting(text + " " + heard, fallen)}
 
 
-def zodiac_videos(reader, signs=None):
+def auto_celtic_session(reader, sign, element, domain="inner"):
+    """A ten-card Celtic Cross for one sign with nobody at the keyboard: she asks the deck her own questions at each
+    position, reads every card against the sign and her occult knowledge, and returns the session a video is made from."""
+    import live, occult, questions as Q
+    from knowledge import (position_meaning, tone, impression, _celtic_pairs, _element_fall_note, facts)
+    from spreads import SPREADS
+    deck = build_deck()
+    SYS.shuffle(deck)
+    sp = SPREADS["celtic"]
+    spread = [(deck.pop(SYS.randrange(len(deck))), SYS.random() < 0.3) for _ in sp["positions"]]
+    used, asked, qs = set(), [], []
+    paras = [f"[mood=mystic fx=fade] A ten-card Celtic Cross for {sign}. {impression(spread)}"]
+    for i, ((label, _), (card, rev)) in enumerate(zip(sp["positions"], spread)):
+        q, _, _ = live.next_question(i, spread[:i], reader.mem, SYS, asked, roles=live.CELTIC_ROLES)
+        asked.append(q)
+        qs.append(q)
+        first = q.split("?")[0].strip() + "?"
+        f = facts(card)
+        ans = f"{f['rev']}; face that, then {f['advice']}" if rev else f["advice"]
+        mood, fxn = tone(card, rev)
+        body = [position_meaning(card, rev, label, domain)]
+        note = _element_fall_note(sign, element, card, rev)
+        if note:
+            body.append(f"Zodiac lens: {note}")
+        body.append(f"I asked the deck: {q} To \"{first}\" it answers: {ans[:1].upper() + ans[1:]}.")
+        body += occult.lines(card, rev, domain, SYS, n=1, used=used, working=False)
+        paras.append(f"[mood={mood} fx={fxn}] {label.upper()}: {card}{' (reversed)' if rev else ''}. " + " ".join(body))
+    paras.append("[mood=storm fx=pulse] " + " ".join(f"{t}: {s}" for t, s in _celtic_pairs(spread, domain)))
+    import predict                                   # the predictive part: Jung, the timeline, the backward read, 2-3 strict spreads
+    paras += predict.section(deck, spread, sign, element, SYS, None, used, spreads=False)[0]
+    paras += ["[CHANNEL]", f"[mood=calm fx=fade] A question to carry home: {facts(spread[-1][0])['ask']}",
+              f"[mood=hope fx=shimmer] {SYS.choice(Q.CLOSINGS)}"]
+    text = "\n\n".join(paras)
+    plan = {"intro": "calm", "wash": "storm", "cut": "mystic", "reveal": "dread", "reading": "mystic"}
+    return {"date": time.strftime("%Y-%m-%d %H:%M"), "question": f"A Celtic Cross for {sign}",
+            "profile": f"sign: {sign} ({element})", "qa": [], "spirit_qs": qs, "key": "celtic", "spread": spread,
+            "domain": domain, "reading": text, "plan": plan, "mind": reader.label, "falls": None, "channeled": [],
+            "psy": psyche.active(), "interesting": psyche.interesting(text, spread)}
+
+
+def auto_predict_session(reader, sign, element, area, question, domain="inner"):
+    """One predictive reading with nobody at the keyboard: a strict three-card spread (situation, obstacle, outcome)
+    for a question Veyra picked, read with elemental dignities, movement, court people, timing, a lean, Jung and a
+    backward (retrocausal) pass. Returns the session a video is made from."""
+    import predict, occult, questions as Q
+    from knowledge import facts, tone
+    deck = build_deck()
+    SYS.shuffle(deck)
+    spread = [(deck.pop(SYS.randrange(len(deck))), SYS.random() < 0.3) for _ in range(3)]
+    used = set()
+    paras = [f"[mood=mystic fx=fade] A predictive reading for {sign}. Veyra's question: {question}"]
+    for (label, (card, rev)) in zip(("THE SITUATION", "THE OBSTACLE", "THE OUTCOME"), spread):
+        mood, fxn = tone(card, rev)
+        body = occult.lines(card, rev, area if area in ("love", "work", "money") else "inner", SYS, n=1, used=used, working=False)
+        paras.append(f"[mood={mood} fx={fxn}] {label}: {card}{' (reversed)' if rev else ''}. " + " ".join(body))
+    paras.append("[mood=storm fx=pulse] " + predict.read_spread(question, area, spread, sign, SYS, used))
+    paras.append("[mood=mystic fx=shimmer] " + predict.jung_pass(spread, SYS))
+    paras += ["[CHANNEL]", f"[mood=calm fx=fade] A question to carry home: {facts(spread[-1][0])['ask']}",
+              f"[mood=hope fx=shimmer] {SYS.choice(Q.CLOSINGS)}"]
+    text = "\n\n".join(paras)
+    plan = {"intro": "calm", "wash": "storm", "cut": "mystic", "reveal": "dread", "reading": "mystic"}
+    return {"date": time.strftime("%Y-%m-%d %H:%M"), "question": question, "profile": f"sign: {sign} ({element})",
+            "qa": [], "spirit_qs": [], "key": "predict", "area": area, "spread": spread, "domain": domain, "reading": text, "plan": plan,
+            "mind": reader.label, "falls": None, "channeled": [], "psy": psyche.active(),
+            "interesting": psyche.interesting(text, spread)}
+
+
+REELS = os.environ.get("TAROT_REELS", "1") != "0"     # zodiac / predictive / fortune runs also make a short Reel of each
+
+
+def _video_and_reel(sess, label):
+    """The full video, then (unless TAROT_REELS=0) a short Reel cut of the same reading: the cold open, the key card,
+    the call to action. Both are named for the caption's first four words, then FULL or REEL. Returns the paths made."""
+    import video, hooks
+    sess.setdefault("opening", hooks.opening(sess))      # one opening line, shared by the full video and its Reel
+    made = []
+    path = video.make(sess, _ask, _note, _progress)
+    if path:
+        made.append(path)
+        fx.say(f"{label} done: {path}", "hope", "fade")
+    else:
+        fx.say(f"The {label} video didn't finish; going on.", "dread", "fade")
+    if REELS and sess.get("opening"):
+        reel = video.make(dict(sess, reel=True), _ask, _note, _progress)
+        if reel:
+            made.append(reel)
+            fx.say(f"{label} Reel done: {reel}", "hope", "fade")
+    return made
+
+
+def predictive_videos(reader, signs=None):
+    """Predictive mode, its own run: for every sign Veyra picks two or three questions (from the sign's element and a
+    first look at what the cards are doing), draws a strict three-card spread for each, and makes a video of each."""
+    import video, predict
+    month = time.strftime("%B")
+    todo = [z for z in ZODIAC_MONTHS if not signs or z[1].lower() in signs]
+    fx.say(f"Predictive videos: {len(todo)} signs, two or three questions each, one video per question. Ctrl+C stops after the current one.",
+           "mystic", "fade")
+    made = []
+    try:
+        for n, (_, sign, element) in enumerate(todo, 1):
+            deck = [(c, False) for c in SYS.sample(build_deck(), 10)]            # a first look picks the questions
+            for area, question in predict.pick_questions(sign, element, deck, SYS):
+                fx.say(f"{n}/{len(todo)}  {sign.upper()} ({area}): {question}", "mystic", "fade")
+                sess = auto_predict_session(reader, sign, element, area, question)
+                hook = list(video.make_hook(sess))
+                hook[2], hook[3] = f"{sign.upper()} {month} {area.upper()} PREDICTION!!!", question
+                sess["hook"], sess["shimmer_title"], sess["title_from_start"] = hook, True, True
+                video.save_session(sess)
+                reader.later(reader._reflect, sess["question"], [], [f"{c}{' (reversed)' if r else ''}" for c, r in sess["spread"]], sess["reading"])
+                made += _video_and_reel(sess, f"{sign.upper()} {area}")
+    except KeyboardInterrupt:
+        fx.say("Stopped.", "calm", "fade")
+    fx.say(f"Made {len(made)} predictive videos. They're in {video.VIDEOS}.", "hope", "shimmer")
+    return made
+
+
+def zodiac_videos(reader, signs=None, cards=10):
     """Zodiac video mode: a 6-card Live Reading for every sign, one at a time, and a video after each. The
     headline reads e.g. "SCORPIO December MUST SEE!!!" in a white box with the sign's drawn symbols on both
     sides, and that line shimmers."""
     import video
     month = time.strftime("%B")
     todo = [z for z in ZODIAC_MONTHS if not signs or z[1].lower() in signs]
-    fx.say(f"Zodiac videos: {len(todo)} six-card readings, one video each. Ctrl+C stops after the current one.",
+    word = "ten-card Celtic Cross" if cards == 10 else "six-card"
+    fx.say(f"Zodiac videos: {len(todo)} {word} readings, one video each. Ctrl+C stops after the current one.",
            "mystic", "fade")
     made = []
     try:
         for n, (_, sign, element) in enumerate(todo, 1):
-            fx.say(f"{n}/{len(todo)}  {sign.upper()}: six cards fall...", "mystic", "fade")
-            sess = auto_live_session(reader, sign, element)
+            fx.say(f"{n}/{len(todo)}  {sign.upper()}: {'ten cards are laid' if cards == 10 else 'six cards fall'}...", "mystic", "fade")
+            sess = auto_celtic_session(reader, sign, element) if cards == 10 else auto_live_session(reader, sign, element)
             hook = list(video.make_hook(sess))
             hook[2] = f"{sign.upper()} {month} MUST SEE!!!"
             sess["hook"], sess["shimmer_title"], sess["title_from_start"] = hook, True, True
             video.save_session(sess)
             names = [f"{c}{' (reversed)' if r else ''}" for c, r in sess["spread"]]
-            reader.later(reader._reflect, f"A Live Reading for {sign}", [], names,
-                         " ".join(e["text"] for e in sess["falls"]["log"]))
-            path = video.make(sess, _ask, _note, _progress)
-            if path:
-                made.append(path)
-                fx.say(f"{sign.upper()} done: {path}", "hope", "fade")
-            else:
-                fx.say(f"The {sign} video didn't finish; going on to the next sign.", "dread", "fade")
+            reader.later(reader._reflect, sess["question"], [], names,
+                         sess["reading"] if cards == 10 else " ".join(e["text"] for e in sess["falls"]["log"]))
+            made += _video_and_reel(sess, sign.upper())
     except KeyboardInterrupt:
         fx.say("Stopped.", "calm", "fade")
-    fx.say(f"Made {len(made)} of {len(todo)} zodiac videos. They're in {video.VIDEOS}.", "hope", "shimmer")
+    fx.say(f"Made {len(made)} videos for {len(todo)} signs (full readings + Reels). They're in {video.VIDEOS}.", "hope", "shimmer")
     return made
 
 
@@ -1654,7 +1767,7 @@ def finish_reading(reader, question, profile, qa, spirit_qs, key, spread, job, p
         ans = ask()
         if ans:
             reader.later(reader.feedback, ans)      # she learns in the background
-            fx.say("She nods, and writes it down in the margins of her grimoire.", "calm", "fade")
+            fx.say("She nods, and writes it down in the margins of her notes.", "calm", "fade")
     fx.say("Would you like this reading as a video, to keep or to share? [y/N]", "hope", "fade")
     if fx.prompt().lower().startswith("y"):
         make_and_share(sess)
@@ -2086,8 +2199,22 @@ def main():
         if not src:
             return print("No saved readings yet. Do a reading first.")
         return make_and_share(video.load_session(src))
-    if arg == "zodiac":                                # python3 tarot.py zodiac [sign ...] -> a video per sign
-        return zodiac_videos(Reader(), {a.lower() for a in sys.argv[2:]} or None)
+    if arg == "fortunes":                              # python3 tarot.py fortunes [sign ...] -> a fortune cast + video per sign
+        import fortune
+        return fortune.fortune_videos(Reader(), {a.lower() for a in sys.argv[2:]} or None)
+    if arg == "reel":                                  # python3 tarot.py reel [session.json] -> a short Reel of a reading
+        import video
+        src = sys.argv[2] if len(sys.argv) > 2 else video.latest_session()
+        if not src:
+            return print("No saved readings yet. Do a reading first.")
+        s = video.load_session(src)
+        s["reel"] = True
+        path = video.make(s, _ask, _note, _progress)
+        return share_menu(path) if path else None
+    if arg == "predict":                               # python3 tarot.py predict [sign ...] -> predictive videos, its own run
+        return predictive_videos(Reader(), {a.lower() for a in sys.argv[2:]} or None)
+    if arg in ("zodiac", "zodiac6"):                   # python3 tarot.py zodiac [sign ...] -> a ten-card video per sign (zodiac6: six cards)
+        return zodiac_videos(Reader(), {a.lower() for a in sys.argv[2:]} or None, 6 if arg == "zodiac6" else 10)
     if arg == "intro":                                 # python3 tarot.py intro  -> Veyra introduces herself
         import promo
         path = promo.make(_ask, _note, _progress)
@@ -2139,7 +2266,8 @@ def main():
                    f"8) Psilocybin mode [{'ON' if psyche.active() else 'off'}]   9) Control room (Ctrl+W anywhere)   "
                    "10) Your stars (star chart + today's horoscope)   11) Make a promo video   "
                    "12) Fortune reading (cast the items)   13) Chat with Veyra   14) Intuition oracle   "
-                   "15) Zodiac videos (a 6-card reading + video for every sign)", "hope", "type")
+                   "15) Zodiac videos (a 10-card Celtic Cross + video for every sign)   16) Predictive videos (2-3 questions per sign, a video each)   "
+                   "17) Fortune videos (a six-piece cast + video for every sign)", "hope", "type")
             c = fx.prompt()
             if c == "1":
                 reading(reader)
@@ -2154,6 +2282,11 @@ def main():
                     fx.say("Her notes are saved to memory.json.", "hope", "fade")
             elif c == "15":
                 zodiac_videos(reader)
+            elif c == "16":
+                predictive_videos(reader)
+            elif c == "17":
+                import fortune
+                fortune.fortune_videos(reader)
             elif c == "11":
                 promo_video(reader)
             elif c == "12":

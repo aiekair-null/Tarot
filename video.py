@@ -121,12 +121,74 @@ def tts_text(s):
     return re.sub(r"[\[\]*_#]", "", s)
 
 
+def open_scene(sess):
+    """The cold open: the key card falls in the first second and the reading's most urgent line is on screen at once
+    (hooks.py). None for readings without cards."""
+    try:
+        import hooks
+        op = sess.get("opening") or hooks.opening(sess)
+    except Exception:
+        op = None
+    if not op:
+        return None
+    sess["opening"] = op
+    bridge = op["reel_bridge"] if sess.get("reel") else op["bridge"]
+    sc = {"name": "hook", "hook_cards": [tuple(c) for c in op["cards"]], "label": op["label"], "lines": [op["line"], bridge]}
+    if "piece" in op:
+        sc["piece"] = op["piece"]
+    return sc
+
+
+REEL_ENDS = ["Want the whole spread? Watch the full reading, or book your own.", "That's one card. The full reading has the rest.",
+             "The rest of the cards are in the full reading. Want yours? Book a reading."]
+
+
+FORTUNE_REEL_ENDS = ["That's one piece. The full reading has the other five.", "Five more pieces fell. Watch the full reading, or book your own.",
+                     "Want your own table cast? Book a reading."]
+
+
+def verdict_lines(sess):
+    """A predictive reading's answer in its own words: the lean, the timing, the movement."""
+    sents = _sentences(re.sub(r"\[[^\]]*\]", " ", sess.get("reading", "")))
+    return [s for s in sents if re.match(r"(The answer|Timing:|Movement:|Situation to Obstacle|Obstacle to Outcome)", s)][:4]
+
+
+def reel_cut(scenes, sess, hook):
+    """The short Reel: the cold open, the key card's reading (trimmed), the answer for a prediction, and the call to action."""
+    kind = sess.get("key")
+    if kind == "falling":
+        want = "read0"
+    else:
+        spread = sess.get("spread") or []
+        want = f"card{len(spread) - 1 if kind in ('predict', 'three') else 0}"
+    body = next((dict(s) for s in scenes if s["name"] == want), None)
+    out = [hook]
+    if body:
+        ls = body["lines"]
+        keep = ls[:2] + [l for l in ls[2:] if "answers:" in l or l.startswith(("It asks you", "I asked the deck"))]
+        words, trimmed = 0, []
+        for l in keep:
+            if words > 85:
+                break
+            trimmed.append(l)
+            words += len(l.split())
+        body["lines"], body["up"] = trimmed or ls[:2], True
+        out.append(body)
+    if kind == "predict":
+        v = verdict_lines(sess)
+        if v:
+            out.append({"name": "table", "verdict": True, "lines": v[:2]})
+    out.append({"name": "end", "lines": [random.SystemRandom().choice(REEL_ENDS)]})
+    return out
+
+
 def live_script(sess):
     """Replay each of the six fall positions: question, shuffle, fall, reading."""
     import questions as Q
     log = sess["falls"]["log"]
-    scenes = [{"name": "intro", "lines": ["I am Veyra. This is a Live Reading.",
-                                          "I ask the deck my own questions, and it answers by letting cards fall."]}]
+    hook = open_scene(sess)
+    scenes = [hook] if hook else [{"name": "intro", "lines": ["I am Veyra. This is a Live Reading.",
+                                                              "I ask the deck my own questions, and it answers by letting cards fall."]}]
     for n, e in enumerate(log):
         scenes.append({"name": f"ask{n}", "event": n, "passes": e.get("passes", 1),
                        "lines": [f"{e['opener']} {e['question']}"]})
@@ -137,6 +199,8 @@ def live_script(sess):
             [random.SystemRandom().choice(Q.CLOSINGS)]
     scenes.append({"name": "table", "lines": ["All six positions are filled. Paired falls may mean more than six cards."]})
     scenes.append({"name": "end", "lines": close})
+    if sess.get("reel") and hook:
+        return reel_cut(scenes, sess, hook)
     return scenes
 
 
@@ -146,8 +210,9 @@ def fortune_script(sess):
     f = sess["fortune"]
     sents = reading_sentences(sess.get("reading", ""))
     used = set()
-    scenes = [{"name": "intro", "lines": ["I am Veyra. This is a Fortune Reading.",
-                                          f"No cards today: six pieces from {f['group_name']}, and where they fall."]}]
+    hook = open_scene(sess)
+    scenes = [hook] if hook else [{"name": "intro", "lines": ["I am Veyra. This is a Fortune Reading.",
+                                                              f"No cards today: six pieces from {f['group_name']}, and where they fall."]}]
     if f.get("sky"):
         scenes.append({"name": "sky", "lines": [f"Before we begin: {f['sky']}"]})
     scenes.append({"name": "cast", "lines": ["I let them fall, and read the table."]})
@@ -156,10 +221,20 @@ def fortune_script(sess):
         head = f"The {o['name']}, {'turned over: ' + shadow if o['turned'] else 'upright: ' + light}."
         mine = [x for x in sents if x not in used and re.search(r"\b" + re.escape(o["name"]) + r"s?\b", x, re.I)][:2]
         used.update(mine)
-        scenes.append({"name": f"piece{i}", "piece": i, "lines": [head] + mine})
+        mine = [x for x in mine if (shadow if o["turned"] else light) not in x] or mine[:1]        # the head already says it
+        lore = [x for x in (f.get("notes") or {}).get(o["name"], [])
+                if not any(_sentences(x)[0] in m or m in x for m in mine)][:2]                    # Jung, planets, seals
+        scenes.append({"name": f"piece{i}", "piece": i, "lines": [head] + mine + lore})
     rest = [x for x in sents if x not in used]
     close = rest[-2:] if rest else ["The pieces have spoken. Let the rest settle."]
     scenes.append({"name": "end", "lines": close})
+    if sess.get("reel") and hook:
+        body = next((dict(s) for s in scenes if s.get("piece") == hook.get("piece") and s["name"].startswith("piece")), None)
+        out = [hook]
+        if body:
+            body["lines"] = body["lines"][:4]
+            out.append(body)
+        return out + [{"name": "end", "lines": [random.SystemRandom().choice(FORTUNE_REEL_ENDS)]}]
     return scenes
 
 
@@ -169,7 +244,8 @@ def build_script(sess):
     if sess.get("key") == "fortune":
         return fortune_script(sess)
     if sess.get("key") == "falling" and (sess.get("falls") or {}).get("log"):
-        return edit.weave_in(live_script(sess), sess)
+        sc_ = live_script(sess)
+        return sc_ if sess.get("reel") else edit.weave_in(sc_, sess)
     from knowledge import position_meaning
     from spreads import SPREADS
     from spirit import named
@@ -178,7 +254,8 @@ def build_script(sess):
     pos = SPREADS[key]["positions"]
     sents = reading_sentences(sess.get("reading", ""))
     used = set()
-    scenes = [{"name": "intro", "lines": ["I am Veyra. I turn chance into meaning."]}]
+    hook = open_scene(sess)
+    scenes = [hook] if hook else [{"name": "intro", "lines": ["I am Veyra. I turn chance into meaning."]}]
     told = [f"Tonight's question: {sess['question'].strip().rstrip('.')}" + ("" if sess["question"].strip().endswith("?") else ".")]
     prof = dict(p.split(": ", 1) for p in sess.get("profile", "").split(", ") if ": " in p)
     if prof.get("age"):
@@ -202,7 +279,7 @@ def build_script(sess):
             "I shuffled, and let the deck choose. Six cards fell out on their own"
             + (f", {'two of them' if n_pairs == 1 else f'{n_pairs} pairs'} together." if n_pairs else ".")]})
     else:
-        what = "the Celtic Cross" if key == "celtic" else "past, present and future"
+        what = {"celtic": "the Celtic Cross", "predict": "a strict spread: situation, obstacle and outcome"}.get(key, "past, present and future")
         scenes.append({"name": "ritual", "lines": [f"The cards are washed, cut into three, and gathered. {len(spread)} cards: {what}."]})
     scenes.append({"name": "table", "lines": []})
     for i, ((label, _), (card, rev)) in enumerate(zip(pos, spread)):
@@ -226,11 +303,15 @@ def build_script(sess):
                 pr = _sentences(pair_reading(spread[a][0], spread[a][1], card, rev, dom))
                 lines += [pr[0], pr[3] if len(pr) > 3 else pr[-1]]
         scenes.append({"name": f"card{i}", "card": i, "lines": lines})
+    if key == "predict" and verdict_lines(sess):            # the answer: lean, timing, movement, over the three cards
+        scenes.append({"name": "table", "verdict": True, "lines": verdict_lines(sess)})
     close = [s for s in sents if s not in used and s.endswith("?")][-1:]
     close += [s for s in sents if s not in used and re.search(r"thank|grateful|gratitude", s, re.I)][:1]
     if not close:
         close = [random.SystemRandom().choice(Q.CLOSINGS)]
     scenes.append({"name": "end", "lines": close})
+    if sess.get("reel") and hook:
+        return reel_cut(scenes, sess, hook)
     return edit.weave_in(scenes, sess)
 
 
@@ -463,6 +544,8 @@ def plan(scenes, voice, say=print):
         trip = psyche.scene_time(sc, speech)
         if trip:
             dur, lead = trip
+        elif sc["name"] == "hook":                 # the cold open: no lead-in, straight to the card and the line
+            dur, lead = max(2.6, speech + 0.4), 0.0
         elif sc["name"] == "intro":
             dur, lead = max(5.0, speech + 1.6), 0.8
         elif sc["name"] == "table":
@@ -476,7 +559,7 @@ def plan(scenes, voice, say=print):
         elif sc["name"].startswith("card"):
             dur, lead = 0.6 + speech + 0.6, 0.45
         elif sc["name"] == "ritual":
-            dur, lead = max(6.5, speech + 1.5), 0.6
+            dur, lead = max(3.0, speech + 0.9), 0.3
         elif sc["name"] == "cast":
             dur, lead = max(6 * 0.5 + 2.5, speech + 1.2), 0.4
         elif sc["name"].startswith("piece"):
@@ -696,7 +779,7 @@ def fit_line(line, sess):
     key = sess.get("key")
     if key == "fortune":
         return random.SystemRandom().choice(FORTUNE_LINES)
-    n = {"three": "Three", "celtic": "Ten"}.get(key)
+    n = {"three": "Three", "predict": "Three", "celtic": "Ten"}.get(key)
     if n:
         line = re.sub(r"Six cards fell( on their own)?", f"{n} cards were drawn", line)
     return line
@@ -1131,7 +1214,7 @@ def scene_content(p, sc, t, sess):
     name, local = sc["name"], t - sc["start"]
     if name.startswith("tx"):
         size = LARGE
-    elif name in ("intro", "end") or (key in ("celtic", "falling") and (name == "table" or name.startswith("card"))) \
+    elif name in ("intro", "hook", "end") or (key in ("celtic", "falling") and (name == "table" or name.startswith("card"))) \
             or name.startswith(("ask", "drop", "read")):
         size = WIDE
     elif name == "interview" or name.startswith(("crowd", "flash")):
@@ -1150,7 +1233,7 @@ def scene_content(p, sc, t, sess):
         return ras.render(scr)
     if name.startswith("tx"):
         transmission_frame(ui, sc, local)
-    elif name == "intro":
+    elif name in ("intro", "hook"):
         ui.mood = ui.plan["intro"]
         ui.intro_frame("", footer="")
     elif name == "interview":
@@ -1324,7 +1407,7 @@ def cutaway_content(p, shot, t, c0, sc, sess):
         ui.gcenter(ui.h // 2 + 5, "the veil thins...", local * 0.6, "channel")
     elif shot == "veyra":
         ui.mood = ui.plan["intro"]
-        ui.intro_frame("", lines=["", "", "she turns a page", "in her grimoire..."], footer="")
+        ui.intro_frame("", lines=["", "", "she turns a page", "in her notes..."], footer="")
     elif shot == "stars":
         ui.scr.erase()
         ui.stars(140, 11, "mystic")
@@ -1441,8 +1524,8 @@ def render(sess, out_path, voice_kind, say=print, progress=None):
     if trip and sess.get("key") != "fortune":   # psilocybin mode: the fast-cut trip
         script = psyche.trip_script(script, sess)
     scenes, events, total = plan(script, voice, say)
-    flips = [sc["start"] + (REVEAL_AT if sc["name"].startswith("drop") else 0)
-             for sc in scenes if sc["name"].startswith(("card", "drop"))]
+    flips = [sc["start"] + (REVEAL_AT if sc["name"].startswith("drop") else 0.25 if sc["name"] == "hook" else 0)
+             for sc in scenes if sc["name"].startswith(("card", "drop")) or sc["name"] == "hook"]
     cuts = edit.plan_cuts(scenes, events, sess, calm=not trip)
     sfx = []
     for sc in scenes:
@@ -1502,6 +1585,21 @@ def render(sess, out_path, voice_kind, say=print, progress=None):
     return out_path
 
 
+def file_name(caption, reel=False):
+    """The first four words of the caption headline, then REEL or FULL: e.g. 'TAURUS December MUST SEE!!! REEL'."""
+    words = re.sub(r"[^A-Za-z0-9 '!&+-]", "", re.sub(r"\s+", " ", str(caption))).split()[:4]
+    return " ".join(words + ["REEL" if reel else "FULL"])
+
+
+def named_path(caption, reel=False):
+    """VIDEOS/<first four words> <REEL|FULL>.mp4 (a number is added if the name is taken)."""
+    name = file_name(caption, reel) if str(caption).strip() else ("Veyra reading " + ("REEL" if reel else "FULL"))
+    out, n = VIDEOS / f"{name}.mp4", 2
+    while out.exists():
+        out, n = VIDEOS / f"{name} ({n}).mp4", n + 1
+    return out
+
+
 def make(sess, ask=None, say=None, progress=None):
     """Check what is needed (asking before installing anything), then render. Returns a path or None."""
     import deps
@@ -1511,7 +1609,9 @@ def make(sess, ask=None, say=None, progress=None):
     if not deps.ensure_ffmpeg(ask, say):
         return None
     voice = deps.ensure_voice(ask, say)
-    out = VIDEOS / f"veyra_{time.strftime('%Y%m%d_%H%M%S')}.mp4"
+    if not sess.get("hook"):                       # fix the headline now so the file is named after what the video shows
+        sess["hook"] = list(make_hook(sess))
+    out = named_path(sess["hook"][2], bool(sess.get("reel")))
     try:
         return render(sess, out, voice, say, progress)
     except Exception as e:

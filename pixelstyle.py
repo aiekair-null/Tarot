@@ -82,6 +82,7 @@ def card_back():
 
 
 BAND_Y = 23                       # the headline band sits under the header bar
+TYPE_CPS = float(os.environ.get("TAROT_TYPE_CPS", "45"))   # caption typing speed in readings (the promo keeps its own)
 REVEAL_AT = 0.5                   # Live Readings: seconds a fallen card stays face down before she turns it
 CTAS = [("BOOK A", "LIVE READING"), ("ASK VEYRA", "YOUR QUESTION"), ("WANT YOURS?", "BOOK A READING"),
         ("YOUR TURN", "SIT WITH VEYRA")]
@@ -113,7 +114,7 @@ def item_image(name, turned=False):
     return _ITEMS[key]
 
 
-def headline_band(hook, t):
+def headline_band(hook, t, ink=(26, 10, 46)):
     """The title caption: the title in white boxes with drawn zodiac signs either side of every line
     (W x 50, RGBA). t is seconds into the video: letters type on, then the boxes, then the signs pop in."""
     import video
@@ -148,7 +149,7 @@ def headline_band(hook, t):
             part = ln if box else ""
         if box and part:
             d.rounded_rectangle((x0 - 4, y, x0 + tw + wl + wr + 3, y + lh + 2), 3, fill=(246, 240, 255, 255))
-            put_text(im, x0 + wl, y + 2, part, (26, 10, 46), scale=sc_, shadow=None)
+            put_text(im, x0 + wl, y + 2, part, ink, scale=sc_, shadow=None)
         elif part:
             put_text(im, x0 + wl, y + 2, part, WHITE, scale=sc_)
         order = list(range(len(spr_l)))[::-1]
@@ -176,6 +177,11 @@ class Look:
         self.back = card_back()
         self.events = sorted(events, key=lambda e: e[0])
         self.chunks = self._chunks()
+        hook = next((s for s in scenes if s["name"] == "hook"), None)
+        if hook:                                          # the opening line is whole on screen from its first frame
+            for c in self.chunks:
+                if hook["start"] <= c["t0"] < hook["start"] + hook["dur"]:
+                    c["instant"] = True
         self.spread = [tuple(c) for c in self.sess.get("spread") or []]
         try:
             from spreads import SPREADS
@@ -209,11 +215,13 @@ class Look:
     # ---- captions: every voiced line becomes typed caption cards
     def _chunks(self):
         out = []
+        hook = next((s for s in self.scenes if s["name"] == "hook"), None)
         for at, cap, audio, dur in self.events:
+            whole = bool(hook) and hook["start"] <= at < hook["start"] + hook["dur"]    # the opening claim is never split
             sents = [s for s in VP.re.split(r"(?<=[.!?])\s+", VP.latin1(cap)) if s]
             parts, cur = [], ""
             for s in sents:
-                if len(cur) + len(s) + 1 > 118 and cur:
+                if len(cur) + len(s) + 1 > (230 if whole else 118) and cur:
                     parts.append(cur); cur = s
                 else:
                     cur = (cur + " " + s).strip()
@@ -493,7 +501,11 @@ class Look:
         lt, name, env = t - sc["start"], sc["name"], self.env(t)
         R, f = self.R, Image.new("RGB", (W, H))
         cap_y = 344
-        if name in ("intro", "hello") or (sc is self.scenes[0] and not name.startswith(("card", "drop"))):
+        if name == "hook" and self.fortune:                 # the cold open of a cast: the heart piece grows big at once
+            self.fortune_scene(f, t, lt, env, dict(sc, name="piecehook"))
+        elif name == "hook":                                # the cold open: the key card falls, the line is already there
+            self.card_scene(f, t, lt, env, sc["hook_cards"], sc.get("label", ""), [], "drop")
+        elif name in ("intro", "hello") or (sc is self.scenes[0] and not name.startswith(("card", "drop"))):
             self.title(f, t, lt, env)
             cap_y = 352
         elif name == "end":
@@ -508,7 +520,7 @@ class Look:
             cards, label, before = self.scene_cards(sc)
             if cards:
                 mode = ("down" if name.startswith("ask") else "turn" if name.startswith("drop")
-                        else "up" if name.startswith("read") else "drop")
+                        else "up" if name.startswith("read") or sc.get("up") else "drop")
                 self.card_scene(f, t, lt, env, cards, label, before, mode)
             else:
                 R.sanctum(f, t, None, env)
@@ -518,7 +530,7 @@ class Look:
                     crop = f.crop((W // 2 - cw // 2, 150 - chh // 2, W // 2 - cw // 2 + cw, 150 - chh // 2 + chh))
                     f.paste(crop.resize((W, 276), Image.NEAREST), (0, 20))
                 R.header(f, t, "LIVE")
-        R.caption(f, t, {"chunks": self.chunks}, env, y0=cap_y)
+        R.caption(f, t, {"chunks": self.chunks, "cps": TYPE_CPS}, env, y0=cap_y)
         R.progress(f, t)
         arr = np.asarray(f).astype(np.float32)
         lum = arr.max(axis=2)
@@ -545,16 +557,35 @@ class Look:
 
     # ---- the headline, kept once it has finished drawing
     def band(self, t):
+        """The headline. With title_from_start (zodiac, predictive, fortune runs) it is whole in frame 1 for the feed
+        preview; with shimmer_title its letters shimmer red to gold while the white boxes and signs stay still."""
         import video
         if self.hook is None:
             return None
+        if self.sess.get("title_from_start"):
+            t = t + video.TITLE_DONE + 30
         done = t >= video.TITLE_DONE
-        if done and self._band_done is not None:
+        shimmer = done and self.sess.get("shimmer_title")
+        if done and self._band_done is None:
+            self._band_done = headline_band(self.hook, t, MARK if shimmer else (26, 10, 46))
+            if shimmer:
+                a = np.array(self._band_done)
+                self._mask = (a[..., 0] == MARK[0]) & (a[..., 1] == MARK[1]) & (a[..., 2] == MARK[2])
+                self._u = np.broadcast_to(np.arange(W, dtype=np.float32)[None, :] / W, self._mask.shape)[self._mask]
+                self._arr = a
+        if not done:
+            return headline_band(self.hook, t)
+        if not shimmer:
             return self._band_done
-        im = headline_band(self.hook, t)
-        if done:
-            self._band_done = im
-        return im
+        v = (self._u * 0.8 - t * 0.55) % 1.0                 # the band of colour travels left to right
+        stops = np.linspace(0, 1, len(SHIMMER))
+        a = self._arr.copy()
+        a[self._mask, :3] = np.stack([np.interp(v, stops, SHIMMER[:, c]) for c in range(3)], -1).astype(np.uint8)
+        return Image.fromarray(a, "RGBA")
+
+
+MARK = (1, 2, 3)                                             # the headline's letters, found again for the shimmer
+SHIMMER = np.array([(110, 0, 18), (190, 0, 35), (235, 30, 60), (255, 150, 0), (235, 30, 60), (190, 0, 35), (110, 0, 18)], np.float32)
 
 
 def encode(scenes, events, total, wav, out_path, sess=None, fps=15, progress=None):

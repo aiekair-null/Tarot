@@ -1,6 +1,6 @@
 """Veyra introduces herself: a short brand reel (540x960 by default, TAROT_VIDEO_RES=1080 for 1080x1920) in the same 8-bit style as the readings.
 
-    python3 tarot.py intro       -> videos/veyra_intro.mp4, then the save / share menu
+    python3 tarot.py intro       -> videos/MEET VEYRA.mp4, then the save / share menu
 """
 import math, random, subprocess, tempfile
 from pathlib import Path
@@ -26,7 +26,7 @@ SCRIPT = [
                   "Every session, I get a little sharper."]),
     ("method", ["Here is how I read.",
                 "The shuffle is real randomness. I never choose the cards. Chance does.",
-                "Then intuition: my grimoire, my memory of past readings, and the way the cards speak to each other.",
+                "Then intuition: everything I have learned, my memory of past readings, and the way the cards speak to each other.",
                 "Chance picks the cards. Attention finds the meaning.",
                 "That is how a reading rings true."]),
     ("end", ["I am Veyra. Eight-bit. Three billion. Local.",
@@ -200,6 +200,6 @@ def make(ask=None, say=None, progress=None):
         return None
     voice = deps.ensure_voice(ask, say)
     try:
-        return render(video.VIDEOS / "veyra_intro.mp4", voice, say, progress)
+        return render(video.named_path(HOOK[1]), voice, say, progress)
     except Exception as e:
         say(f"The video could not be finished: {str(e)[:200]}")

@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-01 22:02",
+ "question": "Will a debt or burden lift, and by what date?",
+ "profile": "sign: Leo (fire)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "predict",
+ "spread": [
+  [
+   "Nine of Pentacles",
+   true
+  ],
+  [
+   "Eight of Pentacles",
+   true
+  ],
+  [
+   "Queen of Pentacles",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A predictive reading for Leo. Veyra's question: Will a debt or burden lift, and by what date?\n\n[mood=grief fx=fade] THE SITUATION: Nine of Pentacles (reversed). Reading backward from the outcome, ask what each earlier card would have to be doing for the last card to be where this is going. Carry rose quartz this week, a stone of tenderness and self-love.\n\n[mood=storm fx=type] THE OBSTACLE: Eight of Pentacles (reversed). Jung and the physicist Wolfgang Pauli explored synchronicity together; both suspected that mind and matter are two faces of one deeper order. Memory works a little this way: a later event changes what an earlier one meant, so the story you will tell in a year is already pulling at the one you live now. The Key of Solomon gives Sun its own pentacles; one of them is a seal for light in the mind and clear vision.\n\n[mood=mystic fx=type] THE OUTCOME: Queen of Pentacles. Retrocausality is the idea that effects can run backward in time; some readings of physics, such as time-symmetric and transactional interpretations, allow it. Jung's word for it was synchronicity: a meaningful coincidence between an inner state and an outer event, linked by meaning and not by any cause we can trace. Carry garnet this week, a stone of stamina and devotion.\n\n[mood=storm fx=pulse] Question: Will a debt or burden lift, and by what date? Situation: Nine of Pentacles (reversed), overspending, an image of wealth, loneliness in luxury. Obstacle: Eight of Pentacles (reversed), perfectionism, dull routine, shoddy work. Outcome: Queen of Pentacles, practicality. Situation to Obstacle: earth with earth reinforces itself, so the movement is smooth. Obstacle to Outcome: earth with earth reinforces itself, so the movement is smooth. Queen of Pentacles is a person, most likely a mature person who holds the feeling of the room and works through care, practical, grounded, reliable, with the temperament of earth; look for an earth sign or someone who behaves like one. The answer is mixed: it can go either way, and your choices matter. Timing: on the scale of years, or around winter. Read backward, the Queen of Pentacles is an attractor already pulling on the Nine of Pentacles and the Eight of Pentacles; ask what each would have to do for the Queen of Pentacles to be where this is going.\n\n[mood=mystic fx=shimmer] The anima and animus are the inner figures of the opposite side of the psyche; we often meet them first as projections onto other people.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: How do you take care of yourself while taking care of others?\n\n[mood=hope fx=shimmer] Thank you for trusting the table. The rest of the story is yours to write.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "t",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "THE SITUATION: Nine of Pentacles (reversed).",
+  "THE OBSTACLE: Eight of Pentacles (reversed).",
+  "The Key of Solomon gives Sun its own pentacles; one of them is a seal for light in the mind and clear vision.",
+  "Question: Will a debt or burden lift, and by what date?",
+  "Situation: Nine of Pentacles (reversed), overspending, an image of wealth, loneliness in luxury.",
+  "Obstacle: Eight of Pentacles (reversed), perfectionism, dull routine, shoddy work.",
+  "Outcome: Queen of Pentacles, practicality.",
+  "A question to carry home: How do you take care of yourself while taking care of others?"
+ ],
+ "hook": [
+  [
+   "\u264c",
+   "\u2648",
+   "\u2650"
+  ],
+  [
+   "\u264d",
+   "\u264e",
+   "\u2652"
+  ],
+  "LEO December MONEY PREDICTION!!!",
+  "Will a debt or burden lift, and by what date?"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-01 22:02",
+ "question": "Will a trip or a relocation come, and when?",
+ "profile": "sign: Leo (fire)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "predict",
+ "spread": [
+  [
+   "The Lovers",
+   false
+  ],
+  [
+   "Three of Wands",
+   false
+  ],
+  [
+   "Seven of Wands",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A predictive reading for Leo. Veyra's question: Will a trip or a relocation come, and when?\n\n[mood=hope fx=shimmer] THE SITUATION: The Lovers. Because it fell upright, the waxing crescent suits it: the first pull of growth; take one small action toward the wish, light a candle for it.\n\n[mood=mystic fx=type] THE OBSTACLE: Three of Wands. Another retrocausal habit is to ask 'what is this card for?' instead of 'what caused it?': the end it serves, which is the old idea of final cause, the one Jung called finalism. The anima and animus are the inner figures of the opposite side of the psyche; we often meet them first as projections onto other people. Choose Sunday, when the Sun rules the hour, to give its work the right wind.\n\n[mood=mystic fx=type] THE OUTCOME: Seven of Wands. Jung's word for it was synchronicity: a meaningful coincidence between an inner state and an outer event, linked by meaning and not by any cause we can trace. Reading backward from the outcome, ask what each earlier card would have to be doing for the last card to be where this is going. The decan that rules it lies in Leo: fire, fixed, herb of marigold, stone of citrine. Notice your heart and spine; it often knows first.\n\n[mood=storm fx=pulse] Question: Will a trip or a relocation come, and when? Situation: The Lovers, love. Obstacle: Three of Wands, expansion. Outcome: Seven of Wands, defense. Obstacle to Outcome: fire with fire reinforces itself, so the movement is smooth. Movement: Three of Wands is moving fast. The answer leans toward yes. Timing: on the scale of days, or around spring; with Three of Wands in the line it comes sooner than you expect. Read backward, the Seven of Wands is an attractor already pulling on The Lovers and the Three of Wands; ask what each would have to do for the Seven of Wands to be where this is going. A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say.\n\n[mood=mystic fx=shimmer] In the Jungian view: The Lovers is the meeting of anima and animus, the conjunction of opposites; its task for you is to choose from the whole heart, not one part of it. Jung noticed that dreams and symbols compensate: they show what consciousness has left out, so ask what a card is leaving in the room. Jung thought of time as partly a matter of meaning, so the question is not only what comes next, but what this moment belongs with.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: What is worth defending, and what are you only defending out of habit?\n\n[mood=hope fx=shimmer] This reading is a signpost. You are the traveler. Thank you for sitting with me.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "t",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Veyra's question: Will a trip or a relocation come, and when?",
+  "Choose Sunday, when the Sun rules the hour, to give its work the right wind.",
+  "Question: Will a trip or a relocation come, and when?",
+  "Obstacle to Outcome: fire with fire reinforces itself, so the movement is smooth.",
+  "Movement: Three of Wands is moving fast.",
+  "Timing: on the scale of days, or around spring; with Three of Wands in the line it comes sooner than you expect.",
+  "In the Jungian view: The Lovers is the meeting of anima and animus, the conjunction of opposites; its task for you is to choose from the whole heart, not one part of it.",
+  "A question to carry home: What is worth defending, and what are you only defending out of habit?"
+ ],
+ "hook": [
+  [
+   "\u264c",
+   "\u2648",
+   "\u2650"
+  ],
+  [
+   "\u2652",
+   "\u2649",
+   "\u2653"
+  ],
+  "LEO December JOURNEY PREDICTION!!!",
+  "Will a trip or a relocation come, and when?"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

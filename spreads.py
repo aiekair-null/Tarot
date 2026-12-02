@@ -47,6 +47,17 @@ SPREADS = {
             "environment)."
         ),
     },
+    "predict": {
+        "name": "Predictive Spread (Situation, Obstacle, Outcome)",
+        "use": "A concrete question about what comes next: strict positions, elemental dignities, timing by suit.",
+        "positions": [
+            ("The Situation", "the fixed reality as it stands now"),
+            ("The Obstacle", "what delays, blocks or tests it"),
+            ("The Outcome", "where it leads, and roughly when"),
+        ],
+        "guide": "Each slot is a fixed reality. Read neighbours by element (fire+air, water+earth reinforce; fire+water, air+earth weaken), "
+                 "note fast and waiting cards, read courts as real people, and time the outcome by its suit.",
+    },
     "falling": {
          "name": "Live Reading (six positions fill from the shuffle)",
         "use": "Veyra asks the deck her own questions; cards fall out of the shuffle one at a time "
