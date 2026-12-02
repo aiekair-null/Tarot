@@ -240,9 +240,10 @@ def scripted(pl, facts, loner, heart, sign, element, cur, group, notes, rng=None
         paras.append(lw + rw + back + rng.choice(J.RETRO))
     benefit, warn = s.get("benefit", []), s.get("warn", [])
     if s:
-        tone = ("kind" if astro.element_effect(element, cur) > 0 else "testing" if astro.element_effect(element, cur) < 0 else "even-handed")
-        paras.append(f"{s.get('summary', '')} The signs that gain are {', '.join(benefit) or 'many'}; take care, {', '.join(warn) or 'all of us'}. "
-                     f"As {'an' if sign[:1] in 'AEIOU' else 'a'} {sign}, you meet this sky through {element}, and today it is {tone} to you.")
+        tone = ("even-handed" if not element else "kind" if astro.element_effect(element, cur) > 0 else "testing" if astro.element_effect(element, cur) < 0 else "even-handed")
+        paras.append(f"{s.get('summary', '')} The signs that gain are {', '.join(benefit) or 'many'}; take care, {', '.join(warn) or 'all of us'}."
+                     + (f" As {'an' if sign[:1] in 'AEIOU' else 'a'} {sign}, you meet this sky through {element}, and today it is {tone} to you."
+                        if sign and element else ""))
     paras.append("This week: " + occult.ritual(heart["name"], heart["turned"], "inner", rng, occult.item_info(heart["name"])).split(": ", 1)[-1])
     return "\n".join(p.strip() for p in paras if p.strip())
 
@@ -260,7 +261,7 @@ def auto_session(reader, sign, element, group=None, cur=None, W=96, H=30):
     text = scripted(pl, facts, loner, heart, sign, element, cur, group, notes)
     s = cur or {}
     return {"date": time.strftime("%Y-%m-%d %H:%M"), "question": f"A fortune cast for {sign} from {I.GROUPS[group][0]}",
-            "profile": f"sign: {sign} ({element})", "qa": [], "spirit_qs": [], "key": "fortune", "spread": [],
+            "profile": f"sign: {sign} ({element})" if sign else "", "qa": [], "spirit_qs": [], "key": "fortune", "spread": [],
             "domain": "inner", "reading": text, "plan": None, "mind": getattr(reader, "label", ""), "falls": None,
             "channeled": [], "psy": False, "interesting": [],
             "fortune": {"group": group, "group_name": I.GROUPS[group][0], "W": W, "H": H,
@@ -304,6 +305,10 @@ def fortune_videos(reader, signs=None):
 # ---------------------------------------------------------------- the whole reading
 def fortune_reading(reader):
     import tarot
+    month, sign, element, auto_index = tarot.choose_zodiac(reader, "Fortune reading: choose your sign, or AUTOMATIC for every sign")
+    if sign == tarot.AUTOMATIC:
+        return fortune_videos(reader)
+    # NONE on the zodiac screen: a normal fortune with no zodiac lens (sign and element stay None)
     cur = _today()
     reader._day = cur
     mood = (cur or {}).get("mood", "mystic")
@@ -320,7 +325,6 @@ def fortune_reading(reader):
         if c.lower() in ("q", "quit", "back"):
             return
     group = int(c)
-    month, sign, element, auto_index = tarot.choose_zodiac(reader)
     names = pick_items(group, reader, element)
     fx.say(f"From {I.GROUPS[group][0]} I choose what feels significant today. I will not give you the same set twice in a row.",
            mood, "fade")
@@ -338,7 +342,8 @@ def fortune_reading(reader):
     notes = piece_notes(pl)
     import jung_data as J
     lore = "\n".join(f"- {nm}: " + " ".join(ns) for nm, ns in notes.items())
-    prompt = (f"A FORTUNE CAST. The querent is a {sign} ({element}). They chose the group {I.GROUPS[group][0]}.\n"
+    who = f"The querent is a {sign} ({element})." if sign else "No zodiac lens tonight: read the cast for the person, not a sign."
+    prompt = (f"A FORTUNE CAST. {who} They chose the group {I.GROUPS[group][0]}.\n"
               f"Pieces and how they fell:\n{lines}\nHow they lie together: {touch}.\n"
               f"What you know about these pieces (Jung, planets, seals, timing; weave some in, in your own words, never say "
               f"'grimoire'):\n{lore}\nDepth and time: {SYS.choice(J.SYNCHRONICITY)} {SYS.choice(J.RETRO)}\n"
@@ -346,16 +351,9 @@ def fortune_reading(reader):
               "Write the reading as Veyra in 4 short paragraphs (about 250 words in all): (1) the heart of the cast and what the "
               "pieces that touch or cover each other say together, (2) what is leaving and what is coming, (3) the sky you worked "
               "out yourself: what it is doing now and over the next few days, name the signs that benefit and the signs that should take "
-              f"care (say how {sign} fares), and how the elements of the pieces meet today's sky, (4) one clear thing to do this "
+              f"care{f' (say how {sign} fares)' if sign else ''}, and how the elements of the pieces meet today's sky, (4) one clear thing to do this "
               "week. Use ONLY the pieces listed. Plain prose, no headings, no lists, no brackets.")
     benefit, warn = s.get("benefit", []), s.get("warn", [])
-    fallback = (f"The {heart['name']} lies at the heart of your cast, and it speaks of {I.ITEMS[heart['name']][4 if heart['turned'] else 3]}. "
-                f"{(touch[0].upper() + touch[1:]) + '. ' if facts else ''}"
-                f"The {loner['name']} lies apart: that is the part of your life that is standing back from the rest.\n"
-                f"{s.get('summary', '')} The signs that gain are {', '.join(benefit) or 'many'}; take care, {', '.join(warn) or 'all of us'}. "
-                f"As a {sign}, you meet this sky through {element}, and the sky is "
-                f"{'kind' if cur and astro.element_effect(element, cur) > 0 else 'testing' if cur and astro.element_effect(element, cur) < 0 else 'even-handed'} to it.\n"
-                "This week, do the one small thing the pieces point at, and let the rest settle.")
     fallback = scripted(pl, facts, loner, heart, sign, element, cur, group, notes)
     text = narrate(reader, prompt, fallback, mood)
     if auto_index is not None:
