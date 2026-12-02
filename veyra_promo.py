@@ -1263,7 +1263,11 @@ def main():
     scale = a.res // W
     ov = os.path.join(tmp, "crt.png"); crt_overlay(ov, scale)
     stamp = time.strftime("%Y%m%d_%H%M%S")
-    out = os.path.join(a.out, f"veyra_{'horoscope' if HOROSCOPE else 'promo'}_{stamp}.mp4")
+    cap = f"{HOROSCOPE['sign']}, read from the sky" if HOROSCOPE else "Veyra is growing"   # the video is named after its caption
+    cap = re.sub(r"[^A-Za-z0-9 '!&+,-]", "", cap).strip() or "Veyra"
+    out = os.path.join(a.out, f"{cap}.mp4")
+    if os.path.exists(out):
+        out = os.path.join(a.out, f"{cap} ({stamp}).mp4")
     cmd = [ff, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(a.fps), "-i", "-",
            "-i", ov, "-i", wav_path,
            "-filter_complex", f"[0:v]scale={W * scale}:{H * scale}:flags=neighbor[s];[s][1:v]overlay=0:0,format=yuv420p[v]",

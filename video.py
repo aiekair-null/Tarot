@@ -1502,6 +1502,16 @@ def render(sess, out_path, voice_kind, say=print, progress=None):
     return out_path
 
 
+def named_path(caption):
+    """VIDEOS/<caption>.mp4: every video is named after its caption headline (a number is added if it is taken)."""
+    name = re.sub(r"[^A-Za-z0-9 '!&+-]", "", re.sub(r"\s+", " ", str(caption))).strip(" .-")[:90].strip()
+    name = name or "Veyra reading"
+    out, n = VIDEOS / f"{name}.mp4", 2
+    while out.exists():
+        out, n = VIDEOS / f"{name} ({n}).mp4", n + 1
+    return out
+
+
 def make(sess, ask=None, say=None, progress=None):
     """Check what is needed (asking before installing anything), then render. Returns a path or None."""
     import deps
@@ -1511,7 +1521,9 @@ def make(sess, ask=None, say=None, progress=None):
     if not deps.ensure_ffmpeg(ask, say):
         return None
     voice = deps.ensure_voice(ask, say)
-    out = VIDEOS / f"veyra_{time.strftime('%Y%m%d_%H%M%S')}.mp4"
+    if not sess.get("hook"):                       # fix the headline now so the file is named after what the video shows
+        sess["hook"] = list(make_hook(sess))
+    out = named_path(sess["hook"][2])
     try:
         return render(sess, out, voice, say, progress)
     except Exception as e:
