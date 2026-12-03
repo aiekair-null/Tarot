@@ -2356,6 +2356,9 @@ def _do_action(reader, act):
     elif act == "chat":
         import fortune
         fortune.chat_mode(reader)
+    elif act == "bidding":                         # her full chat (veyra chat): its own program, windows and all
+        import subprocess
+        subprocess.call([sys.executable, str(Path(__file__).with_name("bidding.py"))])
     elif act in ("video_last", "reel_last"):
         import video
         src = video.latest_session()
