@@ -189,7 +189,7 @@ def timeline(celtic):
 
 def retrocausal(celtic, rng):
     """Read the Celtic Cross from the end: the final card as an attractor that shapes everything before it."""
-    out, oro = celtic[9]
+    out, oro = celtic[-1]
     f = facts(out)
     first = celtic[0][0]
     return (f"Now the backward reading. {_cap(card_name(out))}{' (reversed)' if oro else ''}, {f['kr1' if oro else 'k1']}, is the attractor: "
@@ -212,9 +212,10 @@ def jung_pass(celtic, rng):
 def section(deck, celtic, sign, element, rng, take, used=None, spreads=True):
     """The whole predictive part for a sign: Jung, the timeline, retrocausality, then two or three strict spreads.
     `take` draws one (card, reversed) from the deck. Returns (paragraphs, [(question, cards)])."""
-    paras = ["[mood=mystic fx=fade] " + jung_pass(celtic, rng),
-             "[mood=storm fx=pulse] " + timeline(celtic),
-             "[mood=channel fx=shimmer] " + retrocausal(celtic, rng)]
+    paras = ["[mood=mystic fx=fade] " + jung_pass(celtic, rng)]
+    if len(celtic) >= 10:                                    # the Celtic Cross timeline: positions 4, 6 and 10
+        paras.append("[mood=storm fx=pulse] " + timeline(celtic))
+    paras.append("[mood=channel fx=shimmer] " + retrocausal(celtic, rng))
     asked = []
     for k, (area, q) in (enumerate(pick_questions(sign, element, celtic, rng), 1) if spreads else []):
         cards = [take() for _ in range(3)]
