@@ -43,11 +43,12 @@ fi
 # Open her in uxterm with that font, maximized -- the command that worked before:  uxterm -fa "DejaVu Sans Mono" -fs 10
 # (skipped if we're already in it, there's no desktop, or uxterm isn't installed; VEYRA_NO_UXTERM=1 turns it off)
 if [ -z "$VEYRA_IN_UXTERM" ] && [ -z "$VEYRA_NO_UXTERM" ] && [ -n "$DISPLAY" ] && command -v uxterm >/dev/null; then
-    VEYRA_IN_UXTERM=1 setsid -f uxterm -maximized -fa "DejaVu Sans Mono" -fs 10 -T "Veyra" -e bash "$HERE/veyra.sh" "$@" \
+    case "${1:-}" in chat|bid|out|web|tv) MAX="" ;; *) MAX="-maximized" ;; esac   # her chat lays out its own windows
+    VEYRA_IN_UXTERM=1 setsid -f uxterm $MAX -fa "DejaVu Sans Mono" -fs 10 -T "Veyra" -e bash "$HERE/veyra.sh" "$@" \
         >/dev/null 2>&1 && exit 0
 fi
 # Her window opens maximized (-maximized above); if the window manager ignored that, ask it again by window id
-if [ -n "$VEYRA_IN_UXTERM" ] && [ -n "$WINDOWID" ]; then
+if [ -n "$VEYRA_IN_UXTERM" ] && [ -n "$WINDOWID" ] && ! [[ "${1:-}" =~ ^(chat|bid|out|web|tv)$ ]]; then
     if command -v wmctrl >/dev/null; then
         wmctrl -i -r "$WINDOWID" -b add,maximized_vert,maximized_horz 2>/dev/null
     elif command -v xdotool >/dev/null; then

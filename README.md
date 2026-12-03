@@ -237,7 +237,7 @@ Keys: ← → card · ↑ ↓ scroll · r reverse · w c s p jump to a suit · 0
 ## Settings (environment variables)
 
 `TAROT_BACKEND` (auto, llama, ollama, openai, hf, none) · `TAROT_GGUF` (path to any .gguf) ·
-`TAROT_THREADS` · `TAROT_CTX` (default 8192) · `TAROT_WAIT_LIMIT` (default 20 s) · `TAROT_OLLAMA_MODEL` · `TAROT_ADAPTIVE=0`
+`TAROT_THREADS` · `TAROT_CTX` (default `auto`: the biggest context that fits in free memory; a number fixes it) · `TAROT_WAIT_LIMIT` (default 20 s) · `TAROT_OLLAMA_MODEL` · `TAROT_ADAPTIVE=0`
 (scripted questions only) · `TAROT_FAST=1` (skip animation delays) · `TAROT_LIVE_RESEARCH=0` ·
 `TAROT_VIDEO_RES` (540 or 1080, default 540) · `TAROT_BLOCKS=0` (terminal font has no ▀▄█ block glyphs:
 the art shows as gaps with tiny hex digits in it; better yet, switch the terminal to DejaVu Sans Mono).

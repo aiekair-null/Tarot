@@ -143,15 +143,15 @@ def find_window(title):
         return None
 
 
-def _moveresize_message(win, x, y, w, h):
+def _moveresize_message(win, x, y, w, h, gravity=10):
     """A _NET_MOVERESIZE_WINDOW client message to the root window -- the same EWMH request wmctrl's -e sends,
-    so the window manager (not us) actually performs the move/resize, respecting its own constraints."""
+    so the window manager (not us) actually performs the move/resize, respecting its own constraints.
+    gravity 10 (static): x, y is where the window's own content goes; 1 (north-west): where its frame goes."""
     from Xlib import X
     from Xlib.protocol import event
     d = _connect()
-    STATIC_GRAVITY = 10
     SOURCE_APPLICATION = 1
-    flags = STATIC_GRAVITY | (0xF << 8) | (SOURCE_APPLICATION << 12)
+    flags = gravity | (0xF << 8) | (SOURCE_APPLICATION << 12)
     ev = event.ClientMessage(window=win, client_type=_atom("_NET_MOVERESIZE_WINDOW"),
                               data=(32, [flags, x, y, w, h]))
     mask = X.SubstructureRedirectMask | X.SubstructureNotifyMask
@@ -174,6 +174,72 @@ def place(title, x, y, w, h):
     try:                                                   # fallback for a bare X session with no WM at all
         win.configure(x=x, y=y, width=w, height=h)
         d.flush()
+        return True
+    except Exception:
+        return False
+
+
+def work_area():
+    """(x, y, w, h) of the usable screen -- the whole screen minus panels and bars (_NET_WORKAREA) -- or the
+    whole screen if the window manager doesn't say, or None with no display."""
+    d = _connect()
+    if d is None:
+        return None
+    try:
+        prop = d.screen().root.get_full_property(_atom("_NET_WORKAREA"), 0)
+        if prop and prop.value is not None and len(prop.value) >= 4:
+            x, y, w, h = (int(v) for v in prop.value[:4])
+            if w > 0 and h > 0:
+                return x, y, w, h
+    except Exception:
+        pass
+    size = display_size()
+    return (0, 0) + size if size else None
+
+
+def frame_extents(title):
+    """(left, right, top, bottom) of the window manager's frame around this window (title bar, borders), or zeros."""
+    win = _find(title)
+    if win is None:
+        return 0, 0, 0, 0
+    try:
+        prop = win.get_full_property(_atom("_NET_FRAME_EXTENTS"), 0)
+        if prop and prop.value is not None and len(prop.value) >= 4:
+            return tuple(int(v) for v in prop.value[:4])
+    except Exception:
+        pass
+    return 0, 0, 0, 0
+
+
+def unmaximize(title):
+    """Take a window out of the maximized state, so it can be moved and sized."""
+    from Xlib import X
+    from Xlib.protocol import event
+    d = _connect()
+    win = _find(title)
+    if d is None or win is None:
+        return False
+    try:
+        ev = event.ClientMessage(window=win, client_type=_atom("_NET_WM_STATE"),
+                                  data=(32, [0, _atom("_NET_WM_STATE_MAXIMIZED_VERT"),
+                                             _atom("_NET_WM_STATE_MAXIMIZED_HORZ"), 1, 0]))
+        d.screen().root.send_event(ev, event_mask=X.SubstructureRedirectMask | X.SubstructureNotifyMask)
+        d.flush()
+        return True
+    except Exception:
+        return False
+
+
+def place_frame(title, x, y, w, h):
+    """Put this window, frame and all, exactly into the screen rectangle (x, y, w, h): its title bar and borders
+    are counted in, so windows laid side by side touch without overlapping."""
+    d = _connect()
+    win = _find(title)
+    if d is None or win is None:
+        return False
+    l, r, t, b = frame_extents(title)
+    try:
+        _moveresize_message(win, x, y, max(60, w - l - r), max(40, h - t - b), gravity=1)
         return True
     except Exception:
         return False
