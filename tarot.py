@@ -19,6 +19,7 @@ from knowledge import card_profile, position_meaning, detect_domains, parse_sign
 import questions as Q
 
 SYS = random.SystemRandom()
+os.environ.setdefault("ESCDELAY", "25")          # a bare Esc is answered at once, not after a second
 ENTER = (10, 13, curses.KEY_ENTER)
 BW, BH = 22, 15          # big card
 MW, MH = 11, 5           # mini card (Celtic table)
@@ -1084,8 +1085,14 @@ class FitScreen:
                 pass
         self.real.refresh()
 
+    esc_back = True                                  # a bare Esc steps back one level (see fx.Back)
+
     def getch(self):
         k = self.real.getch()
+        if k == 27 and self.esc_back:
+            import control
+            if not control.IN_ROOM:
+                raise fx.Back()
         if k == 23:                                  # Ctrl+W: the control room (the model pauses)
             import control
             if not control.IN_ROOM:
@@ -1204,7 +1211,7 @@ def zodiac_picker(scr, next_index, title="choose your zodiac sign", automatic=Tr
         elif key in ENTER:
             return options[selected]
         elif key in (ord("q"), ord("Q"), 27):
-            return None
+            raise fx.Back()
 
 
 def choose_zodiac(reader, title="choose your zodiac sign", automatic=True):
@@ -1223,6 +1230,17 @@ def choose_zodiac(reader, title="choose your zodiac sign", automatic=True):
     index = next_index if cycle else selected % len(ZODIAC_MONTHS)
     month, sign, element = ZODIAC_MONTHS[index]
     return month, sign, element, index if cycle else None
+
+
+def stepping(pick, body):
+    """One level of a mode: pick() is a choice screen, body(choice) the rest. Esc inside body comes back to pick;
+    Esc on pick itself goes back to whatever came before (fx.Back propagates)."""
+    while True:
+        chosen = pick()
+        try:
+            return body(chosen)
+        except fx.Back:
+            continue
 
 
 def _advance_cycle(reader, auto_index):
@@ -1488,13 +1506,23 @@ FIRST_MEETING = ("We haven't met before, so I need to get to know you a little b
 
 
 def reading(reader, style="ask"):
-    """A reading. style: "three", "celtic", "falling", None (Veyra chooses) or "ask" (she asks which)."""
-    if style == "ask":
-        style = choose_style()
-    if style == "falling":
-        return live_reading(reader)
-    name = {"three": "Three-Card", "celtic": "Celtic Cross"}.get(style, "Reading")
-    month, zsign, zel, auto_index = choose_zodiac(reader, f"{name}: choose your sign, or AUTOMATIC for every sign")
+    """A reading. style: "three", "celtic", "falling", None (Veyra chooses) or "ask" (she asks which).
+    Esc steps back: from the questions to the zodiac screen, from there to the spread question (or the menu)."""
+    while True:
+        st = choose_style() if style == "ask" else style
+        try:
+            if st == "falling":
+                return live_reading(reader)
+            name = {"three": "Three-Card", "celtic": "Celtic Cross"}.get(st, "Reading")
+            return stepping(lambda: choose_zodiac(reader, f"{name}: choose your sign, or AUTOMATIC for every sign"),
+                            lambda z: _reading_body(reader, st, *z))
+        except fx.Back:
+            if style != "ask":
+                raise
+            print()
+
+
+def _reading_body(reader, style, month, zsign, zel, auto_index):
     if zsign == AUTOMATIC:
         return zodiac_videos(reader, None, 3 if style == "three" else 10)
     _advance_cycle(reader, auto_index)
@@ -1543,7 +1571,11 @@ def reading(reader, style="ask"):
 
 def live_reading(reader):
     """Live Reading: no questions for you. Veyra asks the deck her own, and six cards fall."""
-    month, sign, element, auto_index = choose_zodiac(reader, "Live Reading: choose your sign, or AUTOMATIC for every sign")
+    return stepping(lambda: choose_zodiac(reader, "Live Reading: choose your sign, or AUTOMATIC for every sign"),
+                    lambda z: _live_body(reader, *z))
+
+
+def _live_body(reader, month, sign, element, auto_index):
     if sign == AUTOMATIC:
         return zodiac_videos(reader, None, 6)
     fx.say("A Live Reading. You do not need to ask anything: I will put my own questions to the deck, "
@@ -1720,8 +1752,12 @@ def predictive_reading(reader):
     """Predictive mode, run normally: your sign, then two or three questions about what is coming (yours, or Veyra picks
     them), a strict three-card spread for each, read with dignities, movement, people, timing, a lean and a backward
     pass. Or, asked first, a zodiac run of the same for every sign."""
+    return stepping(lambda: choose_zodiac(reader, "Predictive reading: choose your sign, or AUTOMATIC for every sign"),
+                    lambda z: _predict_body(reader, *z))
+
+
+def _predict_body(reader, month, sign, element, auto_index):
     import predict, video
-    month, sign, element, auto_index = choose_zodiac(reader, "Predictive reading: choose your sign, or AUTOMATIC for every sign")
     if sign == AUTOMATIC:
         return predictive_videos(reader)
     pick_el = element or SYS.choice(["fire", "earth", "air", "water"])      # NONE: no lens; questions from any element
@@ -2279,7 +2315,21 @@ def _check_utf8():
 
 
 def do_action(reader, act):
-    """Run one choice from the main menu. Returns "stop" when Veyra should close."""
+    """Run one choice from the main menu. Returns "stop" when Veyra should close. Esc inside a mode steps back
+    through it, level by level, and finally to the menu with that tile's modes open again."""
+    try:
+        return _do_action(reader, act)
+    except fx.Back:
+        print()
+        try:
+            import menu
+            menu._last["reopen"] = True
+        except Exception:
+            pass
+        return None
+
+
+def _do_action(reader, act):
     if act == "ask":
         reading(reader)
     elif act in ("three", "celtic", "live", "choose"):

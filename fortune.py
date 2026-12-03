@@ -304,8 +304,14 @@ def fortune_videos(reader, signs=None):
 
 # ---------------------------------------------------------------- the whole reading
 def fortune_reading(reader):
+    """A fortune cast. Esc steps back: from the cast to the choice of group, from there to the zodiac screen."""
     import tarot
-    month, sign, element, auto_index = tarot.choose_zodiac(reader, "Fortune reading: choose your sign, or AUTOMATIC for every sign")
+    return tarot.stepping(lambda: tarot.choose_zodiac(reader, "Fortune reading: choose your sign, or AUTOMATIC for every sign"),
+                          lambda z: _fortune_after_sign(reader, *z))
+
+
+def _fortune_after_sign(reader, month, sign, element, auto_index):
+    import tarot
     if sign == tarot.AUTOMATIC:
         return fortune_videos(reader)
     # NONE on the zodiac screen: a normal fortune with no zodiac lens (sign and element stay None)
@@ -316,15 +322,22 @@ def fortune_reading(reader):
         fx.say(f"Before we begin: {cur['summary']}", mood, "fade")
         if cur.get("events"):
             fx.say("What the sky is doing now and in the next few days: " + "; ".join(cur["events"]) + ".", mood, "fade")
-    fx.say("A fortune reading. I keep four groups of small things. Which will you have?", "hope", "type")
-    for g, (name, about, its) in I.GROUPS.items():
-        fx.say(f"{g}) {name} — {about}", "calm", "fade")
-    c = ""
-    while c not in ("1", "2", "3", "4"):
-        c = fx.prompt("hope")
-        if c.lower() in ("q", "quit", "back"):
-            return
-    group = int(c)
+    def pick_group():
+        fx.say("A fortune reading. I keep four groups of small things. Which will you have?  (Esc: back)", "hope", "type")
+        for g, (name, about, its) in I.GROUPS.items():
+            fx.say(f"{g}) {name} — {about}", "calm", "fade")
+        c = ""
+        while c not in ("1", "2", "3", "4"):
+            c = fx.prompt("hope")
+            if c.lower() in ("q", "quit", "back"):
+                raise fx.Back()
+        return int(c)
+
+    return tarot.stepping(pick_group, lambda group: _fortune_cast(reader, month, sign, element, auto_index, cur, mood, group))
+
+
+def _fortune_cast(reader, month, sign, element, auto_index, cur, mood, group):
+    import tarot
     names = pick_items(group, reader, element)
     fx.say(f"From {I.GROUPS[group][0]} I choose what feels significant today. I will not give you the same set twice in a row.",
            mood, "fade")

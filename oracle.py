@@ -81,8 +81,11 @@ def reveal(px):
 
 
 def ask(prompt):
+    """A line from you. Esc steps back (fx.Back): out of the oracle, to the menu."""
+    import fx
     try:
-        return input(bidding.hands.rl_safe(prompt)).strip()
+        a = fx.read_line(prompt)
+        return a.replace("\x17", "").strip()
     except (EOFError, KeyboardInterrupt):
         print()
         raise SystemExit

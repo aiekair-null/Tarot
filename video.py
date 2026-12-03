@@ -154,7 +154,15 @@ def verdict_lines(sess):
 
 
 def reel_cut(scenes, sess, hook):
-    """The short Reel: the cold open, the key card's reading (trimmed), the answer for a prediction, and the call to action."""
+    """The short Reel (reels.py): two elements of the reading, how they meet each other and the zodiac sign.
+    Falls back to the key card's own reading, trimmed, if the reading has no two elements to set together."""
+    try:
+        import reels
+        out = reels.script(sess, hook)
+        if out:
+            return out
+    except Exception:
+        pass
     kind = sess.get("key")
     if kind == "falling":
         want = "read0"
@@ -229,6 +237,13 @@ def fortune_script(sess):
     close = rest[-2:] if rest else ["The pieces have spoken. Let the rest settle."]
     scenes.append({"name": "end", "lines": close})
     if sess.get("reel") and hook:
+        try:
+            import reels
+            out = reels.script(sess, hook)
+            if out:
+                return out
+        except Exception:
+            pass
         body = next((dict(s) for s in scenes if s.get("piece") == hook.get("piece") and s["name"].startswith("piece")), None)
         out = [hook]
         if body:
@@ -1524,8 +1539,8 @@ def render(sess, out_path, voice_kind, say=print, progress=None):
     if trip and sess.get("key") != "fortune":   # psilocybin mode: the fast-cut trip
         script = psyche.trip_script(script, sess)
     scenes, events, total = plan(script, voice, say)
-    flips = [sc["start"] + (REVEAL_AT if sc["name"].startswith("drop") else 0.25 if sc["name"] == "hook" else 0)
-             for sc in scenes if sc["name"].startswith(("card", "drop")) or sc["name"] == "hook"]
+    flips = [sc["start"] + (REVEAL_AT if sc["name"].startswith("drop") else 0.25 if sc["name"] in ("hook", "reel_b") else 0)
+             for sc in scenes if sc["name"].startswith(("card", "drop")) or sc["name"] in ("hook", "reel_b")]
     cuts = edit.plan_cuts(scenes, events, sess, calm=not trip)
     sfx = []
     for sc in scenes:
