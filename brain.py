@@ -495,7 +495,10 @@ class Brain:
             extra.update(rope_scaling_type=2, yarn_orig_ctx=32768)
         try:
             return Llama(**base, **extra)
-        except TypeError:                                 # an older engine without those options
+        except TypeError:                                 # an older engine without those options: a full-size
+            if CTX_AUTO:                                  # cache, so the context is re-sized to still fit
+                base["n_ctx"] = auto_ctx(path, "f16", int(os.environ.get("TAROT_RESERVE_MB", "500"))) or 8192
+                self.ctx = base["n_ctx"]
             return Llama(**base)
 
     def _try_ollama(self):
@@ -651,6 +654,7 @@ if DEVICE == "ps4":
     for _k, _v in PS4_DEFAULTS.items():
         os.environ.setdefault(_k, _v)                   # anything you set yourself still wins
     os.environ.setdefault("TAROT_RESERVE_MB", "800")    # Vulkan + OS safety margin on the PS4 (600-800 MB)
+os.environ.setdefault("TAROT_KV", "q8_0")               # every machine: context cache at 8 bits, half the memory (PS4: q8_0,q4_0)
 os.environ.setdefault("TAROT_CTX", "auto")              # every machine: the biggest context that fits (TAROT_CTX=N to fix it)
 CTX_AUTO = os.environ.get("TAROT_CTX", "").lower() == "auto"   # re-sized per model as it loads (see _load)
 if CTX_AUTO:                                            # size the context to the memory actually free now
