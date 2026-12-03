@@ -275,10 +275,21 @@ PEAK_HOLD = 2.5                                  # seconds an emptied box keeps 
 V_GREEN, V_YELLOW = "\x1b[38;5;46m", "\x1b[38;5;226m"
 
 
+SHIMMER = os.environ.get("VEYRA_CPU_SHIMMER") == "1"     # the red/white shimmer past 90% is off unless asked for
+
+
+def _box_edges():
+    """The [ ] of the four boxes, by where each sits: 0-25% and 25-50% green, 50-75% yellow, 75-100% red."""
+    return [V_GREEN, V_GREEN, V_YELLOW, V_RED]
+
+
 def _cpu_bar(pct, peak):
     """{[|||||][|||||][|||||][|||||]} -- 20 ticks of 5% each, in 4 boxes of 5. Ticks show usage now; a box
     keeps its [ ] drawn for a couple of seconds after usage drops back out of it, so you can see it was pinned.
-    Green under 51%, yellow 51-76%, red past 76%. The outer {} always show the whole bar's length."""
+    Green under 51%, yellow 51-76%, red past 76%. Each box's [ ] is coloured by where that box sits on the bar
+    (green, green, yellow, red). The outer {} always show the whole bar's length."""
+    global BOX_EDGE
+    BOX_EDGE = _box_edges()
     pct = 0.0 if pct is None else max(0.0, min(100.0, pct))
     ticks = int(pct // 5)
     color = V_GREEN if pct < 51 else V_YELLOW if pct <= 76 else V_RED
@@ -288,13 +299,14 @@ def _cpu_bar(pct, peak):
         if b >= peak_boxes:
             out.append(" " * 7)
             continue
-        if pct >= 90:                                  # nearly pinned: the ticks shimmer red and white
+        if pct >= 90 and SHIMMER:                      # (off by default) nearly pinned: red and white shimmer
             ph = time.time() * 6
             inside = "".join(f"\x1b[38;5;{_HOT[int(ph + b * 5 + t) % len(_HOT)]}m|" if b * 5 + t < ticks else " "
                              for t in range(5))
         else:
             inside = color + "".join("|" if b * 5 + t < ticks else " " for t in range(5))
-        out.append(f"{V_DIM}[{inside}{V_DIM}]")
+        edge = BOX_EDGE[b]                             # each box's [ ] in the colour of where it sits on the bar
+        out.append(f"{edge}[{inside}{edge}]")
     out.append(V_DIM + "}" + V_RESET)
     return "".join(out)
 
@@ -536,7 +548,7 @@ def vitals_main(title, state_path):
                 time.sleep(1.2)
                 return
 
-            hot = any((v or 0) >= 90 for v in [overall_pct] + core_pcts)
+            hot = SHIMMER and any((v or 0) >= 90 for v in [overall_pct] + core_pcts)
             wait = min(interval, 0.12) if hot else interval      # redraw fast enough to shimmer while hot
             if raw_fd is not None:
                 try:

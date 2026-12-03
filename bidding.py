@@ -226,67 +226,111 @@ def _keep_input_focused(title):
 
 
 def _shape_before_opening():
-    """Title and resize THIS window (to an exact 10-row height, by its own font) before her window opens, and
-    work out where both windows should sit. Needs an X11 display, talked to directly via python-xlib (x11.py
-    -- a plain `pip install`, never pacman). Returns why it didn't happen, or "" on success, so
-    open_her_window() can tell you instead of silently doing nothing."""
+    """Title and resize THIS window (to an exact 10-row height, by its own font) before her windows open, and
+    read the screen they will share. Needs an X11 display, talked to directly via python-xlib (x11.py -- a plain
+    `pip install`, never pacman). Returns why it didn't happen, or "" on success, so open_her_window() can tell
+    you instead of silently doing nothing."""
     if os.environ.get("VEYRA_BIG") == "0":
         return "VEYRA_BIG=0"
+    reason = x11.ensure(why="Arranging her windows")
+    if reason:
+        return reason
+    x11.unmaximize(INPUT_TITLE)
     try:
         sys.stdout.write(f"\x1b]0;{INPUT_TITLE}\x07\x1b[8;{INPUT_ROWS};100t")
         sys.stdout.flush()
     except Exception:
         pass
-    reason = x11.ensure(why="Arranging her windows into a grid")
-    if reason:
-        return reason
-    size = _display_size()
-    if not size:
+    area = x11.work_area()
+    if not area:
         return "couldn't read the screen size"
-    sw, sh = size
     time.sleep(0.3)                                          # let the row-resize above actually land
     g = _find_window(INPUT_TITLE)
-    h_in = g[3] if g else max(150, sh // 6)                   # a reasonable guess if we can't measure it
-    # a 2x2 grid: output + action squares on top, input + vitals (both h_in tall) underneath them
-    square = max(100, min(sh - h_in, sw // 2))
-    _shape.update(square=square, x=(sw - 2 * square) // 2, h_in=h_in, sw=sw)
+    l, r, t, bo = x11.frame_extents(INPUT_TITLE)
+    h_in = (g[3] if g else max(150, area[3] // 6)) + t + bo  # the top row: her input window's own height, frame and all
+    _shape.update(area=area, top=h_in)
     return ""
 
 
-def _dock_rectangle_to_square(square, h_in):
-    """While chat runs: if Veyra-output (the top-left square) moves, slide the other three windows (input,
-    action, vitals) to stay docked in a grid around it. Moving any of the other three on its own never moves
-    the rest back."""
-    last = None
+DOCK_PREF = Path(__file__).with_name("windows.json")       # remembers whether her windows are fixed together
+
+
+def _dock_on():
+    if os.environ.get("VEYRA_DOCK") in ("0", "1"):
+        return os.environ["VEYRA_DOCK"] == "1"
+    try:
+        return bool(json.loads(DOCK_PREF.read_text()).get("dock"))
+    except Exception:
+        return False
+
+
+def _set_dock(on):
+    try:
+        DOCK_PREF.write_text(json.dumps({"dock": bool(on)}))
+    except Exception:
+        pass
+    _shape["dock"] = bool(on)
+
+
+def _layout():
+    """Where each window goes: the two small ones (input, vitals) across the top, her big output window under
+    them on the left and the action window on the right, together filling the usable screen."""
+    X, Y, W, H = _shape["area"]
+    top, half = _shape["top"], W // 2
+    return {INPUT_TITLE: (X, Y, half, top), hands.VITALS_TITLE: (X + half, Y, W - half, top),
+            runner.TITLE: (X, Y + top, half, H - top), hands.ACTION_TITLE: (X + half, Y + top, W - half, H - top)}
+
+
+def _lay_out_windows():
+    """Put each window in its place as it appears (they open one by one), then once more after the window
+    manager has had its say about where new windows go."""
+    spots, done = _layout(), set()
+    for _ in range(25):
+        for title, rect in spots.items():
+            if title not in done and _find_window(title):
+                x11.place_frame(title, *rect)
+                done.add(title)
+        if len(done) == len(spots):
+            break
+        time.sleep(0.2)
+    time.sleep(0.8)
+    for title, rect in spots.items():
+        if _find_window(title):
+            x11.place_frame(title, *rect)
+
+
+def _dock_to_output():
+    """The window lock (off unless you turn it on: /dock in the chat, or VEYRA_DOCK=1): while it is on, moving her
+    big output window carries the other three with it, at the same spacing. Moving one of the small ones on its
+    own just moves that one, and the lock remembers it there."""
+    others = (INPUT_TITLE, hands.VITALS_TITLE, hands.ACTION_TITLE)
+    base, rel = None, {}
     while WIN is not None:
         time.sleep(0.4)
+        if not _shape.get("dock"):
+            base = None
+            continue
         g = _find_window(runner.TITLE)
-        if g and (g[0], g[1]) != last:
-            last = (g[0], g[1])
-            x, y = g[0], g[1]
-            _place(INPUT_TITLE, x, y + g[3], g[2], h_in)
-            ax = x + g[2]
-            if hands.action_window_open():
-                _place(hands.ACTION_TITLE, ax, y, square, square)
-            if hands.vitals_window_open():
-                _place(hands.VITALS_TITLE, ax, y + square, square, h_in)
+        if not g:
+            continue
+        if base is None or (g[0], g[1]) == base:
+            base = (g[0], g[1])
+            rel = {t: _find_window(t) for t in others}
+            continue
+        dx, dy = g[0] - base[0], g[1] - base[1]
+        for t, r in rel.items():
+            if r:
+                _place(t, r[0] + dx, r[1] + dy, r[2], r[3])
+        base = None                                              # re-read everyone's spot on the next look
 
 
 def _place_after_opening():
-    """Her window exists now: lay out the 2x2 grid -- output (top-left) and action (top-right) as matching
-    squares, input (bottom-left) and vitals (bottom-right) as matching h_in-tall rectangles beneath them --
-    then start watching so the other three follow if the output square is moved."""
-    if "square" not in _shape:
+    """Her windows exist now (or are about to): lay them out, and start the (optional) window lock."""
+    if "area" not in _shape:
         return
-    square, x, h_in = _shape["square"], _shape["x"], _shape["h_in"]
-    _place(runner.TITLE, x, 0, square, square)
-    _place(INPUT_TITLE, x, square, square, h_in)
-    ax = x + square
-    if hands.action_window_open():
-        _place(hands.ACTION_TITLE, ax, 0, square, square)
-    if hands.vitals_window_open():
-        _place(hands.VITALS_TITLE, ax, square, square, h_in)
-    threading.Thread(target=_dock_rectangle_to_square, args=(square, h_in), daemon=True).start()
+    _shape["dock"] = _dock_on()
+    threading.Thread(target=_lay_out_windows, daemon=True).start()
+    threading.Thread(target=_dock_to_output, daemon=True).start()
 
 
 def veyra_band(unicode_ok):
@@ -402,7 +446,7 @@ def open_her_window():
         if verr:
             print(f"   {DIM}(no vitals window: {verr}){RESET}")
         if shape_skip:
-            print(f"   {DIM}(her window won't be shaped into a square: {shape_skip}){RESET}")
+            print(f"   {DIM}(her windows won't be arranged: {shape_skip}){RESET}")
         else:
             _place_after_opening()
         threading.Thread(target=_keep_input_focused, args=(INPUT_TITLE,), daemon=True).start()
@@ -1504,7 +1548,8 @@ def _main():
     print(f"   {DIM}Esc hushes her mid-answer  ·  !command runs it in her window  ·  "
           f"/autowork [Nh] [Mm] has her work unattended, checking in on her own (menu includes a "
           f"research mode: pick platforms, give keywords)  ·  /summarize sums up the chat so you can start "
-          f"fresh without losing it  ·  type quit (or Ctrl+C) to leave{RESET}\n")
+          f"fresh without losing it  ·  /dock fixes her windows together (again to free them)  ·  "
+          f"Esc or quit to leave{RESET}\n")
     ready = threading.Event()
 
     def _wake():
@@ -1573,6 +1618,11 @@ def _main():
                 if hours is None:
                     continue
             _autowork(b, history, system, uni, hours, minutes, task, plan)
+            continue
+        if q.lower() in ("/dock", "/lock", "/fixed", "/free", "/unlock", "/undock"):
+            on = q.lower() in ("/dock", "/lock", "/fixed") if q.lower() != "/dock" or not _shape.get("dock") else False
+            _set_dock(on)
+            print(f"{DIM}  {'windows fixed together: move the big window and the others follow (/dock again to free them)' if on else 'windows move freely (/dock fixes them together again)'}{RESET}")
             continue
         if q.lower() in ("/summarize", "/summary"):
             if not history:
