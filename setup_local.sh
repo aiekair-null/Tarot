@@ -11,11 +11,16 @@ python3 -m pip install --upgrade pip -q
 python3 doctor.py --yes || echo "(something is still missing; run: python3 doctor.py)"
 
 step "Free AI model"
-if [ -z "$1" ] && ls models/*.gguf >/dev/null 2>&1; then
+if [ -z "$1" ] && ls models/*.gguf 2>/dev/null | grep -qv "Qwen2.5-3B-Instruct-abliterated"; then
     echo "already have one (keeping her current model; to fetch another: python3 models.py download <name>)"
 else
     python3 models.py download "${1:-medium}" || echo "(model download failed; run: python3 models.py download)"
 fi
+
+step "Research helper (3B abliterated, 1.9 GB; skip with TAROT_HELPER=0)"
+if [ "${TAROT_HELPER:-1}" != "0" ]; then
+    python3 models.py download helper || echo "(helper download failed; run: python3 models.py download helper)"
+else echo "skipped"; fi
 
 step "ffmpeg (for reading videos)"
 if command -v ffmpeg >/dev/null; then echo "already installed"

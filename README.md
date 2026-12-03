@@ -91,6 +91,28 @@ Free models: `medium` = Qwen2.5 3B (**default**) · `qwen3-8b` = Qwen3 8B (~5 GB
 `small` = Qwen2.5 1.5B · `llama` = Llama 3.2 3B. Choosing a model activates it for the next launch;
 the main menu also has **7) Switch local model**.
 
+### The research helper (3B abliterated)
+
+```bash
+python3 models.py download helper   # Qwen2.5-3B-Instruct-abliterated, 1.9 GB (setup fetches it too)
+```
+
+A second, small model that runs beside her main one and does her background reading, so her main
+model's memory goes to talking with you:
+
+- **In `veyra chat`**, every web search, page, YouTube transcript, screen read or long command output
+  she asks for is read by the helper first and handed to her as a short brief (facts, numbers, links).
+  Before, a few lookups filled her whole context. The full text still shows in the action window.
+- **Long chats**: when the conversation outgrows her window, the helper keeps a running summary of the
+  turns that fell off and gives it back to her each turn, so she keeps the thread instead of forgetting.
+- **Readings**: study, reflection after a reading, feedback lessons and note merging go to the helper.
+- **Overflow guard**: if a prompt would still be too big for her window, its longest part is condensed
+  (by the helper, or trimmed in the middle without it), so she never fails with "exceeds context window".
+
+It loads in the background after her main model, uses half the CPU cores and holds 4096 tokens
+(`TAROT_HELPER_CTX`). With `TAROT_CTX=auto`, her main model leaves memory for it when it sizes itself.
+Turn it off with `TAROT_HELPER=0` (Wiring page) on a machine with little memory.
+
 ### Covering the wait
 
 On a 2-core Codespace the 3B model takes a few minutes per reading, so Veyra hides the wait:
@@ -237,7 +259,7 @@ Keys: ← → card · ↑ ↓ scroll · r reverse · w c s p jump to a suit · 0
 ## Settings (environment variables)
 
 `TAROT_BACKEND` (auto, llama, ollama, openai, hf, none) · `TAROT_GGUF` (path to any .gguf) ·
-`TAROT_THREADS` · `TAROT_CTX` (default `auto`: the biggest context that fits in free memory; a number fixes it) · `TAROT_WAIT_LIMIT` (default 20 s) · `TAROT_OLLAMA_MODEL` · `TAROT_ADAPTIVE=0`
+`TAROT_THREADS` · `TAROT_HELPER=0` (no research helper) · `TAROT_HELPER_CTX` (default 4096) · `TAROT_CTX` (default `auto`: the biggest context that fits in free memory; a number fixes it) · `TAROT_WAIT_LIMIT` (default 20 s) · `TAROT_OLLAMA_MODEL` · `TAROT_ADAPTIVE=0`
 (scripted questions only) · `TAROT_FAST=1` (skip animation delays) · `TAROT_LIVE_RESEARCH=0` ·
 `TAROT_VIDEO_RES` (540 or 1080, default 540) · `TAROT_BLOCKS=0` (terminal font has no ▀▄█ block glyphs:
 the art shows as gaps with tiny hex digits in it; better yet, switch the terminal to DejaVu Sans Mono).

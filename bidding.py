@@ -1056,7 +1056,8 @@ def speak(b, msgs, unicode_ok, rounds=8):
                          "YOUTUBE": "she read the captions"}[tool]
                 (good if ok else bad)(found if ok else result[:70])
                 guard = OUTSIDE
-        _act_result(tool, arg, result)
+        _act_result(tool, arg, result)              # the action window keeps the full result
+        result = _briefed(msgs, tool, arg, result)  # her context gets the helper's brief of it
         msgs += [{"role": "assistant", "content": text},
                  {"role": "user", "content": f"RESULT of {tool}: {arg}\n{result}\n\n{guard}(Now answer me from this. "
                                              "Look something else up only if you truly need to.)"}]
@@ -1316,7 +1317,7 @@ def _autowork(b, history, system, unicode_ok, hours, minutes, task, plan=None):
                 with OUT():
                     print(f"\n{LILAC}you:{RESET} {q}\n")
                 print(f"{DIM}  (she answers in the Veyra-output window){RESET}")
-            msgs = [{"role": "system", "content": system + extra_system}] + fit(history)
+            msgs = [{"role": "system", "content": system + extra_system + remembered()}] + fit(history)
             try:
                 reply, pr = speak(b, msgs, unicode_ok)
             except Exception as e:
@@ -1333,6 +1334,7 @@ def _autowork(b, history, system, unicode_ok, hours, minutes, task, plan=None):
                     except Exception:
                         pass
                 history.append({"role": "assistant", "content": reply})
+                recap_later(history)
             remaining = deadline - time.time()
             if remaining <= 0:
                 print(f"\n{DIM}  (autowork: {hours:g}h is up){RESET}")
@@ -1398,6 +1400,65 @@ def _autowork(b, history, system, unicode_ok, hours, minutes, task, plan=None):
 # chat history she keeps in view each turn: ~14000 chars (~4000 tokens) at the default 8192-token context,
 # growing with TAROT_CTX so a bigger context actually means a longer memory of the conversation
 FIT_BUDGET = max(14000, int(int(os.environ.get("TAROT_CTX", "8192") or 8192) * 1.7))
+
+
+HELPER = brain.HELPER_BRAIN                         # the 3B abliterated research helper (models.py download helper)
+BRIEF_OVER = int(os.environ.get("VEYRA_BRIEF_OVER", "1800"))  # results longer than this get briefed
+_BRIEFABLE = ("SEARCH", "READ", "YOUTUBE", "SCREEN", "RUN")
+
+
+def _asked(msgs):
+    """The person's newest real question in `msgs` (not a RESULT she was handed)."""
+    for m in reversed(msgs):
+        c = m.get("content", "")
+        if m.get("role") == "user" and not c.startswith("RESULT of") and not c.startswith("(You're close"):
+            return c[:600]
+    return ""
+
+
+def _briefed(msgs, tool, arg, result):
+    """A long search / page / captions / screen / command result, read by her research helper and boiled down
+    to what bears on the question, so a few lookups no longer fill her whole memory. The full text still
+    shows in the action window. Unchanged when the helper is off, missing or the result is short."""
+    text = str(result or "")
+    if tool not in _BRIEFABLE or len(text) <= BRIEF_OVER or not HELPER.ready():
+        return result
+    doing(f"her research helper reads it ({len(text) // 1000 or 1}k characters) and boils it down")
+    brief = HELPER.digest(_asked(msgs), f"{tool} {str(arg)[:120]}", text)
+    if not brief or len(brief) >= len(text):
+        return result
+    good(f"briefed: {len(text)} -> {len(brief)} characters")
+    return f"(Brief by your research helper of {len(text)} characters it read; ask to READ again for the full text.)\n{brief}"
+
+
+_RECAP = {"of": None, "upto": 0, "text": "", "busy": False}   # summary of chat turns that no longer fit
+
+
+def remembered():
+    """What her helper has kept of the turns that fell out of her window, for the system prompt."""
+    t = _RECAP["text"]
+    return f"\nEARLIER IN THIS CHAT (summary kept by your research helper; trust it):\n{t}\n" if t else ""
+
+
+def recap_later(history, budget=FIT_BUDGET):
+    """After a turn: if fit() will drop older turns, have the helper fold them into the running summary in
+    the background, so she keeps the gist of a long chat instead of losing its edges."""
+    if _RECAP["of"] is not history:                  # /clear starts a new history list
+        _RECAP.update(of=history, upto=0, text="")
+    dropped = len(history) - len(fit(history, budget))
+    if dropped <= _RECAP["upto"] or _RECAP["busy"] or not HELPER.available():
+        return
+    _RECAP["busy"] = True
+    new, upto = list(history[_RECAP["upto"]:dropped]), dropped
+
+    def work():
+        try:
+            text = HELPER.recap(new, _RECAP["text"])
+            if text and _RECAP["of"] is history:
+                _RECAP.update(text=text[:2400], upto=upto)
+        finally:
+            _RECAP["busy"] = False
+    threading.Thread(target=work, daemon=True).start()
 
 
 def fit(history, budget=FIT_BUDGET):
@@ -1553,7 +1614,8 @@ def _main():
     ready = threading.Event()
 
     def _wake():
-        b.connect()
+        b.connect()                                    # her main model first: it sizes its memory around the helper
+        HELPER.warm()
         _vit.update(kind=b.kind, model=b.label)
         ready.set()
 
@@ -1641,7 +1703,7 @@ def _main():
                    "still open or pending, and whatever you'd need so you don't repeat yourself or contradict "
                    "something already agreed. Write it plainly as a note your future self will read cold -- "
                    "complete and specific, not a performance, no need to stay in character for this one.")
-            msgs = [{"role": "system", "content": system}] + fit(history, budget=budget) + \
+            msgs = [{"role": "system", "content": system + remembered()}] + fit(history, budget=budget) + \
                    [{"role": "user", "content": ask}]
             try:
                 print(f"\n{GOLD}{'-' * max(20, min(60, cols()))}{RESET}")
@@ -1661,7 +1723,7 @@ def _main():
             with OUT():
                 print(f"\n{LILAC}you:{RESET} {q}\n")
             print(f"{DIM}  (she answers in the Veyra-output window){RESET}")
-        msgs = [{"role": "system", "content": system}] + fit(history)
+        msgs = [{"role": "system", "content": system + remembered()}] + fit(history)
         try:
             reply, pr = speak(b, msgs, uni)
         except Exception as e:                            # a failed turn is explained, not fatal
@@ -1680,14 +1742,20 @@ def _main():
                 pass
         prompt = pr.next or "What is thy bidding?"
         history.append({"role": "assistant", "content": reply})
+        recap_later(history)
         # once she's carrying more than fit() will hand her next turn, she's starting to lose the edges of
         # this chat -- say so once, in her own voice, rather than let it go on quietly dropping older turns
         if not low_room_warned and sum(len(m["content"]) for m in history) > FIT_BUDGET:
             low_room_warned = True
             with OUT():
-                print(f"\n{LILAC}My head's getting full, dear one -- I'm starting to lose the edges of what "
-                      f"we've said. Say {GOLD}/summarize{LILAC} and I'll write it all down so you can start a "
-                      f"new chat without us losing the thread.{RESET}\n")
+                if HELPER.available():
+                    print(f"\n{LILAC}My head's getting full, dear one -- my little helper is writing down the "
+                          f"older part of our talk so I keep the thread. {GOLD}/summarize{LILAC} still gives you "
+                          f"the whole of it to carry into a new chat.{RESET}\n")
+                else:
+                    print(f"\n{LILAC}My head's getting full, dear one -- I'm starting to lose the edges of what "
+                          f"we've said. Say {GOLD}/summarize{LILAC} and I'll write it all down so you can start a "
+                          f"new chat without us losing the thread.{RESET}\n")
         if once:
             break
 

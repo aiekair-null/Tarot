@@ -2,6 +2,7 @@
 """Manage Veyra's brain.
   python models.py                  show what's installed and what's free to download
     python models.py download [key]   download a free built-in model (medium = default | qwen3-8b | small | llama)
+    python models.py download helper     add the 3B abliterated research helper (1.9 GB, runs beside her)
   python models.py use <key|file>   switch the built-in model
   python models.py pick             list downloaded models and choose one (veyra.sh asks this each start)
     python models.py download qwen3-8b   install Qwen3-8B (about 5 GB)
@@ -28,6 +29,8 @@ def status():
     for key, (repo, f, size, note) in brain.CATALOG.items():
         have = (brain.MODELS_DIR / f).exists()
         mark = "*" if active and active.name == f else (" " if have else " ")
+        if key == brain.HELPER:                       # + = installed and helping
+            mark = "+" if have and os.environ.get("TAROT_HELPER", "1") != "0" else " "
         print(f"  {mark} {key:<7} {size:>7}  {'installed' if have else 'download '}  {note}")
     others = [p.name for p in brain.MODELS_DIR.glob("*.gguf")] if brain.MODELS_DIR.exists() else []
     extra = [o for o in others if o not in {v[1] for v in brain.CATALOG.values()}]
@@ -46,7 +49,8 @@ def status():
 
 def pick():
     """List the models already downloaded, mark the current one, and ask which to use (Enter keeps it)."""
-    files = sorted(brain.MODELS_DIR.glob("*.gguf")) if brain.MODELS_DIR.exists() else []
+    helper = brain.CATALOG[brain.HELPER][1]           # the research helper is never her main brain
+    files = sorted(f for f in brain.MODELS_DIR.glob("*.gguf") if f.name != helper) if brain.MODELS_DIR.exists() else []
     if not files or not sys.stdin.isatty():
         return
     names = {v[1]: (k, v[3]) for k, v in brain.CATALOG.items()}
@@ -89,6 +93,8 @@ if __name__ == "__main__":
     elif a[0] == "pick":
         pick()
     elif a[0] == "use" and len(a) > 1:
+        if a[1] == brain.HELPER:
+            sys.exit("The research helper runs beside her main model and is used automatically once downloaded.")
         f = brain.CATALOG[a[1]][1] if a[1] in brain.CATALOG else a[1]
         if not (brain.MODELS_DIR / f).exists():
             sys.exit(f"{f} isn't in {brain.MODELS_DIR}/ yet. Try: python models.py download {a[1]}")

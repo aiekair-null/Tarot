@@ -32,6 +32,8 @@ KNOBS = [
     ("TAROT_GGUF", "GGUF file", False, "", True, "path to a local model file"),
     ("TAROT_CTX", "Context size", False, "8192", True, "tokens the model can hold"),
     ("TAROT_THREADS", "CPU threads", False, "", True, "blank = all cores"),
+    ("TAROT_HELPER", "Research helper", False, "1", True, "3B abliterated helper: 1 = on, 0 = off"),
+    ("TAROT_HELPER_CTX", "Helper context", False, "4096", True, "tokens the helper can hold"),
     ("TAROT_WAIT_LIMIT", "Wait limit (s)", False, "20", True, "before the waiting room"),
     ("TAROT_FALL_CHANCE", "Fall chance", False, "0.36", True, "live reading: card falls"),
     ("TAROT_PAIR_CHANCE", "Pair chance", False, "0.14", True, "live reading: two fall"),

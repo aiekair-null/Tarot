@@ -64,6 +64,10 @@ setup() {
   say "Downloading the model ($MODEL)"
   (cd "$HOME_DIR" && "$PY" models.py download "$MODEL" && "$PY" models.py use "$MODEL") \
     || say "(model download failed; run: veyra model)"
+  if [ "${TAROT_HELPER:-1}" != "0" ]; then
+    say "Downloading her research helper (3B abliterated, 1.9 GB)"
+    (cd "$HOME_DIR" && "$PY" models.py download helper) || say "(helper download failed; it is optional)"
+  fi
   say "Ready. Type: veyra"
 }
 

@@ -31,7 +31,11 @@ CATALOG = {
               "faster, simpler readings; for slow machines"),
     "llama": ("bartowski/Llama-3.2-3B-Instruct-GGUF", "Llama-3.2-3B-Instruct-Q4_K_M.gguf", "2.0 GB",
               "a different voice, similar size to medium"),
+    "helper": ("mradermacher/Qwen2.5-3B-Instruct-abliterated-GGUF", "Qwen2.5-3B-Instruct-abliterated.Q4_K_M.gguf",
+               "1.9 GB", "RESEARCH HELPER (3B abliterated): reads her search results and pages, keeps a summary "
+               "of long chats, does study and reflection; runs beside her main model, never as it"),
 }
+HELPER = "helper"
 OLLAMA_PREFER = ("qwen3", "qwen2.5", "llama3", "gemma", "mistral", "phi")
 
 
@@ -239,7 +243,7 @@ def find_gguf():
         return Path(p)
     try:                                               # the model you picked with `models.py use` wins
         a = MODELS_DIR / ACTIVE.read_text().strip()
-        if a.is_file():
+        if a.is_file() and a.name != CATALOG[HELPER][1]:
             return a
     except Exception:
         pass
@@ -250,12 +254,13 @@ def find_gguf():
     pref = MODELS_DIR / CATALOG[DEFAULT][1]
     if pref.exists():
         return pref
-    found = sorted(MODELS_DIR.glob("*.gguf"), key=lambda f: f.stat().st_mtime, reverse=True) if MODELS_DIR.exists() else []
+    found = sorted((f for f in MODELS_DIR.glob("*.gguf") if f.name != CATALOG[HELPER][1]), key=lambda f: f.stat().st_mtime, reverse=True) if MODELS_DIR.exists() else []
     return found[0] if found else None
 
 
 def download(key=DEFAULT, log=print):
-    """Fetch a free GGUF from Hugging Face (a plain file download, not paid inference)."""
+    """Fetch a free GGUF from Hugging Face (a plain file download, not paid inference).
+    The research helper is never made the active (main) model."""
     repo, fname, size, _ = CATALOG[key]
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
     dest = MODELS_DIR / fname
@@ -278,7 +283,8 @@ def download(key=DEFAULT, log=print):
                         sys.stdout.flush()
             print()
             tmp.replace(dest)
-    ACTIVE.write_text(fname)
+    if key != HELPER:
+        ACTIVE.write_text(fname)
     return dest
 
 
@@ -478,7 +484,8 @@ class Brain:
 
     def _load(self, path, gpu_layers):
         from llama_cpp import Llama
-        ctx = (auto_ctx(path, os.environ.get("TAROT_KV") or "f16", int(os.environ.get("TAROT_RESERVE_MB", "500")))
+        reserve = int(os.environ.get("TAROT_RESERVE_MB", "500")) + HELPER_BRAIN.footprint_mb()  # room for the helper
+        ctx = (auto_ctx(path, os.environ.get("TAROT_KV") or "f16", reserve)
                if CTX_AUTO else None) or int(os.environ.get("TAROT_CTX", "8192"))
         self.ctx = ctx
         base = dict(model_path=str(path), n_ctx=ctx,
@@ -497,7 +504,7 @@ class Brain:
             return Llama(**base, **extra)
         except TypeError:                                 # an older engine without those options: a full-size
             if CTX_AUTO:                                  # cache, so the context is re-sized to still fit
-                base["n_ctx"] = auto_ctx(path, "f16", int(os.environ.get("TAROT_RESERVE_MB", "500"))) or 8192
+                base["n_ctx"] = auto_ctx(path, "f16", reserve) or 8192
                 self.ctx = base["n_ctx"]
             return Llama(**base)
 
@@ -576,6 +583,7 @@ class Brain:
             return piece
         try:
             if self.kind == "llama":
+                msgs, max_tokens = fit_context(self.llm, msgs, max_tokens)   # never overflow her window
                 extra = dict(tune)
                 if not _control:
                     bias = control.logit_bias(self.llm.tokenize)
@@ -665,3 +673,181 @@ if CTX_AUTO:                                            # size the context to th
     except Exception:
         _c = None
     os.environ["TAROT_CTX"] = str(_c or 8192)
+
+
+# ---- keeping her memory from overflowing -------------------------------------------
+def _count(llm, msgs):
+    text = "".join(m.get("content", "") for m in msgs)
+    try:
+        return len(llm.tokenize(text.encode("utf-8", "ignore"), add_bos=False)) + 12 * len(msgs) + 16
+    except Exception:
+        return len(text) // 3 + 12 * len(msgs) + 16
+
+
+def fit_context(llm, msgs, max_tokens, helper=None):
+    """Make the prompt plus the answer fit the model's context window, so a long session never dies with
+    "Requested tokens exceed context window". First the answer budget gives a little; if the prompt itself
+    is too big, the answer keeps up to a quarter of the window and the biggest message is condensed by the
+    research helper (when loaded), else trimmed in the middle. The newest message counts double, so it is
+    shortened last."""
+    try:
+        ctx = llm.n_ctx()
+    except Exception:
+        return msgs, max_tokens
+    need = _count(llm, msgs)
+    if need + max_tokens <= ctx:
+        return msgs, max_tokens
+    want = max_tokens
+    max_tokens = max(64, min(max_tokens, ctx - need))
+    if need + max_tokens <= ctx:
+        return msgs, max_tokens
+    max_tokens = min(want, max(64, ctx // 4))
+    msgs = [dict(m) for m in msgs]
+    helper = helper or HELPER_BRAIN
+    for _ in range(6):
+        over = need + max_tokens - ctx
+        if over <= 0:
+            break
+        last = len(msgs) - 1
+        size = lambda i: len(msgs[i].get("content", "")) * (0.5 if i == last else 1)
+        i = max((j for j in range(len(msgs)) if len(msgs[j].get("content", "")) > 300), key=size, default=None)
+        if i is None:
+            break
+        text = msgs[i].get("content", "")
+        share = _count(llm, [msgs[i]]) or 1
+        keep = max(200, int(len(text) * (1 - (over + 64) / share)))
+        short = helper.condense(text, keep) if helper.ready() else None
+        if not short or len(short) >= len(text):
+            half = keep // 2
+            short = text[:half] + "\n[...]\n" + text[-half:]
+        msgs[i]["content"] = short
+        need = _count(llm, msgs)
+    return msgs, max_tokens
+
+
+class Helper:
+    """The research helper: Qwen2.5 3B abliterated, loaded beside her main model. It reads what her searches
+    and pages bring back and hands her a short brief, keeps a running summary of a long chat, and does her
+    study and reflection, so the main model keeps its context for talking to you. Loads on first use (in the
+    background via warm()); TAROT_HELPER=0 turns it off; TAROT_HELPER_CTX sets its window (default 4096).
+    Not her voice, so the control room never pauses or tunes it."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self._load_lock = threading.Lock()
+        self.llm, self.err, self._tried = None, "", False
+        self.path = MODELS_DIR / CATALOG[HELPER][1]
+
+    def enabled(self):
+        return os.environ.get("TAROT_HELPER", "1") != "0"
+
+    def installed(self):
+        return self.path.exists()
+
+    def available(self):
+        """On, and loaded or installed (so it can load)."""
+        return self.enabled() and (self.llm is not None or self.installed())
+
+    def ctx(self):
+        return int(os.environ.get("TAROT_HELPER_CTX", "4096"))
+
+    def footprint_mb(self):
+        """Memory the helper will take once loaded (0 if it is off or not installed), so the main model's
+        automatic context sizing leaves room for it."""
+        if self.llm is not None or not (self.enabled() and self.installed()):
+            return 0
+        shape = gguf_shape(self.path) or {}
+        per_token = shape.get("layers", 36) * shape.get("kv_heads", 2) * \
+            (shape.get("k_dim", 128) + shape.get("v_dim", 128)) * KV_BYTES["q8_0"]
+        return int(self.path.stat().st_size / 2**20 + self.ctx() * per_token / 2**20 + 300)
+
+    def ready(self):
+        """True if the helper is loaded or loads now (never downloads)."""
+        if self.llm is not None:
+            return True
+        if self._tried or not (self.enabled() and self.installed()):
+            return False
+        with self._load_lock:
+            if self.llm is None and not self._tried:
+                self._tried = True
+                try:
+                    from llama_cpp import Llama
+                    base = dict(model_path=str(self.path), n_ctx=self.ctx(), verbose=False,
+                                n_threads=int(os.environ.get("TAROT_HELPER_THREADS",
+                                                             max(1, (os.cpu_count() or 2) // 2))))
+                    try:
+                        self.llm = Llama(**base, type_k=KV_TYPES["q8_0"], type_v=KV_TYPES["q8_0"], flash_attn=True)
+                    except TypeError:
+                        self.llm = Llama(**base)
+                except Exception as e:
+                    self.err = str(e)[:200]
+        return self.llm is not None
+
+    def warm(self):
+        """Load it in the background so the first brief does not wait for the load."""
+        if self.llm is None and not self._tried and self.enabled() and self.installed():
+            threading.Thread(target=self.ready, daemon=True).start()
+
+    def busy(self):
+        if self.lock.acquire(blocking=False):
+            self.lock.release()
+            return False
+        return True
+
+    def chat(self, msgs, max_tokens=300, temperature=0.4, wait=True):
+        if not self.ready() or not self.lock.acquire(blocking=wait):
+            return None
+        try:
+            msgs, max_tokens = fit_context(self.llm, msgs, max_tokens, helper=_NoHelper)
+            r = self.llm.create_chat_completion(messages=msgs, max_tokens=max_tokens, temperature=temperature,
+                                                repeat_penalty=1.1)
+            return (r["choices"][0]["message"]["content"] or "").strip() or None
+        except Exception as e:
+            self.err = str(e)[:200]
+            return None
+        finally:
+            self.lock.release()
+
+    def condense(self, text, chars):
+        """Shrink text to about `chars` characters, keeping names, cards, numbers and instructions."""
+        words = max(30, chars // 6)
+        out = self.chat([{"role": "system", "content": "You condense text for another model. Keep every name, "
+                          "card, number, date, link, decision and instruction. Drop repetition and filler. "
+                          "Reply with the condensed text only."},
+                         {"role": "user", "content": f"Condense to at most {words} words:\n\n{text}"}],
+                        max_tokens=int(words * 1.6) + 20, temperature=0.2)
+        return out[:chars + 200] if out else None
+
+    def digest(self, question, what, text, words=220):
+        """A research result (search hits, a page, captions, command output) boiled down to what answers
+        the question, with the facts, numbers and links kept. None if the helper is not available."""
+        out = self.chat([{"role": "system", "content": "You are a research assistant reading material for "
+                          "someone else, who will answer the person from your brief. Report only what the "
+                          "material actually says that bears on the question: facts, numbers, names, dates, "
+                          "quotes, links and errors, plus one line on anything important that is missing. "
+                          "No opinions, no advice, no greeting. Plain sentences or short dashes."},
+                         {"role": "user", "content": f"Question: {question}\nMaterial ({what}):\n{text}\n\n"
+                          f"Write the brief, at most {words} words."}],
+                        max_tokens=int(words * 1.7) + 30, temperature=0.2)
+        return out
+
+    def recap(self, earlier, older_summary="", words=160):
+        """A running summary of the part of a chat that no longer fits her window."""
+        convo = "\n".join(f"{m['role']}: {m['content']}" for m in earlier)
+        out = self.chat([{"role": "system", "content": "You keep a running summary of a conversation for the "
+                          "assistant in it, whose memory only holds the newest messages. Keep who the person "
+                          "is, what they are working on, decisions made, promises, open questions, and exact "
+                          "names, numbers, paths and links. Write in third person, plainly."},
+                         {"role": "user", "content": (f"Summary so far:\n{older_summary}\n\n" if older_summary else "")
+                          + f"Messages to fold in:\n{convo}\n\nWrite the updated summary, at most {words} words."}],
+                        max_tokens=int(words * 1.7) + 30, temperature=0.2)
+        return out
+
+
+class _NoHelper:                    # the helper never asks itself for help
+    @staticmethod
+    def ready():
+        return False
+
+
+HELPER_BRAIN = Helper()

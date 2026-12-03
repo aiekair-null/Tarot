@@ -11,6 +11,7 @@ from fx import MOODS, FX
 import spirit
 from spirit import new_rng
 from brain import Brain
+import brain as brain_mod
 import questions as Q
 import psyche
 
@@ -157,6 +158,19 @@ class Reader:
             if os.environ.get("TAROT_DEBUG"):
                 print(f"[reader: {self.err}]")
             return None
+
+    def _assist(self, prompt, max_tokens=300, temperature=0.5):
+        """Background thinking (study, reflection, lessons) goes to the 3B research helper when it is
+        installed, so her main model keeps its memory and time for the reading itself. Falls back to
+        the main model when the helper is missing or off."""
+        if brain_mod.HELPER_BRAIN.ready():
+            r = brain_mod.HELPER_BRAIN.chat(self._msgs(prompt), max_tokens, temperature)
+            if r:
+                return r
+        return self._ask(prompt, max_tokens, temperature)
+
+    def _thinker(self):
+        return self.online or brain_mod.HELPER_BRAIN.ready()
 
     @staticmethod
     def _json(text):
@@ -447,13 +461,13 @@ class Reader:
 
     def _reflect(self, question, answers, names, reading):
         """Recursive step: rewrite insights from previous insights + this reading."""
-        data = self._json(self._ask(
+        data = self._json(self._assist(
             f"Reading just given for \"{question}\" with {names}:\n{reading[:1200]}\n\n"
             "Reflect. Rewrite your accumulated insights (max 100 words), list up to 3 focus threads, "
             "and record lore you earned: card_lore maps a card name to one concrete real-life scenario, "
             "combos maps 'Card A + Card B' to what the pairing meant. No names or identifying details. "
             'Reply ONLY with JSON: {"insights": "..", "skill_notes": {"skill": ".."}, "focus": [".."], '
-            '"card_lore": {"Card": ".."}, "combos": {"A + B": ".."}}', max_tokens=300, temperature=0.5)) if self.online else None
+            '"card_lore": {"Card": ".."}, "combos": {"A + B": ".."}}', max_tokens=300, temperature=0.5)) if self._thinker() else None
         with self.lock:
             m = self.mem
             if data:
@@ -492,7 +506,7 @@ class Reader:
         with self.lock:
             self.mem.setdefault("feedback", []).append({"cards": names, "said": answer[:300]})
             self.mem["feedback"] = self.mem["feedback"][-30:]
-        data = self._json(self._ask(
+        data = self._json(self._assist(
             f"Cards: {names}\nYour reading began: {text[:500]}\nThe querent says: \"{answer}\"\n"
             "What landed and what missed? Record corrected lore (generalized, no names). Reply ONLY with JSON: "
             '{"lesson": "one line", "card_lore": {"Card": ".."}, "combos": {"A + B": ".."}}',
@@ -505,18 +519,19 @@ class Reader:
         self._save()
 
     def study(self, n=2):
-        """Self-directed study: pick the least-known cards, research and distill new scenarios."""
-        if not self.online:
+        """Self-directed study: pick the least-known cards, research and distill new scenarios.
+        The research helper does this when installed, even if her main model is offline."""
+        if not self._thinker():
             return 0
         learned = self.mem.get("learned", {})
         cards = sorted(LORE, key=lambda c: (len(learned.get(c, [])), random.random()))[:n]
         done = 0
         for c in cards:
-            if not self.online:
+            if not self._thinker():
                 break
             hits = search(f"{c} tarot meaning real life scenarios") if os.environ.get("TAROT_LIVE_RESEARCH") != "0" else []
             have = " / ".join(learned.get(c, [])) or "(nothing yet)"
-            note = self._ask(
+            note = self._assist(
                 f"Study session: {c}. You already know: {LORE[c]['inner']}; advice: {LORE[c]['advice']}; {have}.\n"
                 + ("Search snippets:\n" + "\n".join(hits) + "\n" if hits else "")
                 + "Write ONE new, concrete real-life scenario for this card (upright or reversed, say which) "
@@ -526,7 +541,7 @@ class Reader:
                 self._learn(c, note)
                 done += 1
             if len(self.mem.get("learned", {}).get(c, [])) >= 6:
-                merged = self._ask(f"Merge these notes on {c} into 3 sharp sentences, keeping every distinct scenario:\n"
+                merged = self._assist(f"Merge these notes on {c} into 3 sharp sentences, keeping every distinct scenario:\n"
                                    + "\n".join(self.mem["learned"][c]), max_tokens=180, temperature=0.3)
                 if merged:
                     with self.lock:

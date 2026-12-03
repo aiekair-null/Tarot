@@ -2063,6 +2063,8 @@ def _model_mode():
         _, filename, size, _ = brain.CATALOG[key]
         path = brain.MODELS_DIR / filename
         state = "active" if active and active.name == filename else ("installed" if path.exists() else f"download {size}")
+        if key == brain.HELPER:
+            state = ("installed" if path.exists() else f"download {size}") + " (research helper, runs beside her)"
         print(f"  {index}) {key:<10} {state}")
     choice = fx.prompt()
     if choice.lower() in ("", "q", "quit"):
@@ -2079,11 +2081,14 @@ def _model_mode():
     try:
         if not path.exists():
             path = brain.download(key, log=lambda message: fx.say(message, "hope", "fade"))
-        else:
+        elif key != brain.HELPER:
             brain.ACTIVE.write_text(filename)
     except Exception as exc:
         print(f"Model download failed: {exc}", file=sys.stderr)
         return False
+    if key == brain.HELPER:
+        print("Research helper ready. It reads her research and keeps long chats summarized, beside her main model.")
+        return True
     print(f"Selected {key}. Restart tarot.py to load {path.name}.")
     return True
 
