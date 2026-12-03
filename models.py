@@ -55,9 +55,10 @@ def pick():
         cur = cur.name if cur else None
     except Exception:
         cur = None
-    if brain.DEVICE == "ps4":
-        print("\n  PS4 detected: context {} tokens, cache {} (set TAROT_CTX / TAROT_KV to change)".format(
-            os.environ.get("TAROT_CTX"), os.environ.get("TAROT_KV")))
+    print("\n  {}context: {} tokens{} -- the most that fits in the memory free now (set TAROT_CTX to fix a size){}".format(
+        "PS4 detected: " if brain.DEVICE == "ps4" else "", os.environ.get("TAROT_CTX"),
+        ", cache " + os.environ["TAROT_KV"] if os.environ.get("TAROT_KV") else "",
+        "" if brain.CTX_AUTO else " [fixed by you]"))
     if brain.AUTO_NOTE:
         print("  Careful: " + brain.AUTO_NOTE)
     print("\n  Models she has:")

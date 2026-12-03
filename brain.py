@@ -480,6 +480,7 @@ class Brain:
         from llama_cpp import Llama
         ctx = (auto_ctx(path, os.environ.get("TAROT_KV") or "f16", int(os.environ.get("TAROT_RESERVE_MB", "500")))
                if CTX_AUTO else None) or int(os.environ.get("TAROT_CTX", "8192"))
+        self.ctx = ctx
         base = dict(model_path=str(path), n_ctx=ctx,
                     n_threads=int(os.environ.get("TAROT_THREADS", os.cpu_count() or 2)),
                     n_gpu_layers=gpu_layers, verbose=False)
@@ -649,8 +650,8 @@ DEVICE = "ps4" if is_ps4() else ""
 if DEVICE == "ps4":
     for _k, _v in PS4_DEFAULTS.items():
         os.environ.setdefault(_k, _v)                   # anything you set yourself still wins
-    os.environ.setdefault("TAROT_CTX", "auto")
     os.environ.setdefault("TAROT_RESERVE_MB", "800")    # Vulkan + OS safety margin on the PS4 (600-800 MB)
+os.environ.setdefault("TAROT_CTX", "auto")              # every machine: the biggest context that fits (TAROT_CTX=N to fix it)
 CTX_AUTO = os.environ.get("TAROT_CTX", "").lower() == "auto"   # re-sized per model as it loads (see _load)
 if CTX_AUTO:                                            # size the context to the memory actually free now
     try:
