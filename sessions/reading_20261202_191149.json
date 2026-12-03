@@ -1,0 +1,115 @@
+{
+ "date": "2026-12-02 19:11",
+ "question": "A fortune cast for Scorpio from Bones & Stones",
+ "profile": "sign: Scorpio (water)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "fortune",
+ "spread": [],
+ "domain": "inner",
+ "reading": "The amber lies at the heart of your cast, upright: warmth held. It is something kept and preserved. As a symbol, Jung would see in the amber time caught and held, a memory preserved in gold. In his 1952 essay he called synchronicity an acausal connecting principle, a way events can belong together without one causing the other. In the Great Work it sits near solve et coagula: dissolve, then bind again: take apart what no longer holds, and put it back better. Of the Olympic spirits that rule the planets, Och governs the Sun; the angel of Sunday is Michael.\nThe obsidian fell turned over in the place of what is above you: hopes, ideals, the mind: a cut, a dark mirror that shows what you avoid. Modern astrology gives the obsidian to Pluto; the older tables, which know only seven planets, hand Scorpio to Mars. The obsidian is an old image of the shadow mirror, what you see when you look into your own darkness. Turned over, that image is in shadow.\nThe tooth fell upright in the place of the heart of the matter: strength, what you will not let go of. In depth psychology the tooth is survival and the body's oldest fears, what bites and what is lost. The first quarter is its natural time (a crisis of action, where the plan meets friction), so decide, commit, push through the first resistance.\nThe moonstone fell upright in the place of what is coming toward you: new beginnings, the tide of feeling. As a symbol, Jung would see in the moonstone the anima and the night mind, intuition and the changing tide. The old catalogues of spirits name Berith, a duke whose office is telling past, present and future, and changing metals. I mention it as lore, not as an invitation.\nThe quartz fell turned over in the place of what is coming toward you: a cold edge, a clear amplifier of intention. As a symbol, Jung would see in the quartz the clear Self, the stone the alchemists likened to spirit made solid. Turned over, that image is in shadow. Jung used the I Ching the same way, treating a cast as a snapshot of the moment, not a machine that predicts it.\nThe nail fell turned over in the place of what is leaving or behind you: a stuck point, something that must be fastened or pulled. It lies apart from the rest: the part of your life standing back. The nail is an old image of what fixes and binds, a commitment that cannot be undone. Turned over, that image is in shadow. A silver candle fits it: the Moon, dreams, memory and hidden things.\nThe amber touches the obsidian, and the amber touches the tooth; the amber touches the moonstone. Pieces that touch speak as one. A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say.\nLeaving you: the nail, a stuck point. Coming toward you: the moonstone, new beginnings. Read it backward and the moonstone is already pulling on everything on the table. If the future can shape the present, then the outcome card is not a destination you will reach but a force already at work on you today.\nLast Quarter in Virgo (34% lit), Sun in Sagittarius. Mercury Scorpio, Venus Libra, Mars Virgo, Jupiter Leo, Saturn Aries, Uranus Gemini, Neptune Aries, Pluto Aquarius. Retrograde: Saturn, Uranus, Neptune. Strongest aspects: Uranus trine Pluto; Mars square Uranus; Uranus sextile Neptune; Venus sextile Jupiter. The signs that gain are Sagittarius, Aries, Leo; take care, Pisces, Virgo. As a Scorpio, you meet this sky through water, and today it is testing to you.\nThis week: Place clear quartz or fluorite by your notebook and write for ten minutes without lifting the pen.",
+ "plan": null,
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "fortune": {
+  "group": 3,
+  "group_name": "Bones & Stones",
+  "W": 96,
+  "H": 30,
+  "pieces": [
+   {
+    "name": "amber",
+    "x": 41,
+    "y": 9,
+    "turned": false
+   },
+   {
+    "name": "obsidian",
+    "x": 49,
+    "y": 1,
+    "turned": true
+   },
+   {
+    "name": "tooth",
+    "x": 29,
+    "y": 13,
+    "turned": false
+   },
+   {
+    "name": "moonstone",
+    "x": 53,
+    "y": 13,
+    "turned": false
+   },
+   {
+    "name": "quartz",
+    "x": 76,
+    "y": 11,
+    "turned": true
+   },
+   {
+    "name": "nail",
+    "x": 8,
+    "y": 9,
+    "turned": true
+   }
+  ],
+  "heart": "amber",
+  "loner": "nail",
+  "notes": {
+   "amber": [
+    "As a symbol, Jung would see in the amber time caught and held, a memory preserved in gold.",
+    "In his 1952 essay he called synchronicity an acausal connecting principle, a way events can belong together without one causing the other.",
+    "In the Great Work it sits near solve et coagula: dissolve, then bind again: take apart what no longer holds, and put it back better.",
+    "Of the Olympic spirits that rule the planets, Och governs the Sun; the angel of Sunday is Michael."
+   ],
+   "obsidian": [
+    "Modern astrology gives the obsidian to Pluto; the older tables, which know only seven planets, hand Scorpio to Mars.",
+    "The obsidian is an old image of the shadow mirror, what you see when you look into your own darkness. Turned over, that image is in shadow.",
+    "Because it fell turned, the last quarter suits it: a crisis of release; forgive, cut cords, let go of what no longer fits.",
+    "The old catalogues of spirits name Gamigin, a marquis whose office is teaching the liberal arts and speaking for the drowned dead. I mention it as lore, not as an invitation."
+   ],
+   "tooth": [
+    "In depth psychology the tooth is survival and the body's oldest fears, what bites and what is lost.",
+    "The first quarter is its natural time (a crisis of action, where the plan meets friction), so decide, commit, push through the first resistance.",
+    "If you wish to work with it, the tradition says to begin on Tuesday, when Mars rules the hour."
+   ],
+   "moonstone": [
+    "As a symbol, Jung would see in the moonstone the anima and the night mind, intuition and the changing tide.",
+    "The old catalogues of spirits name Berith, a duke whose office is telling past, present and future, and changing metals. I mention it as lore, not as an invitation.",
+    "There is a pentacle of the Moon in the old Key: a seal to turn back a spell cast at you."
+   ],
+   "quartz": [
+    "As a symbol, Jung would see in the quartz the clear Self, the stone the alchemists likened to spirit made solid. Turned over, that image is in shadow.",
+    "Jung used the I Ching the same way, treating a cast as a snapshot of the moment, not a machine that predicts it.",
+    "Because it fell turned, the waning gibbous suits it: sharing what the peak taught; teach, give back, journal what was revealed.",
+    "Among the seals of Solomon's tradition, the Sun has a seal of glory, rank and being seen at your best."
+   ],
+   "nail": [
+    "The nail is an old image of what fixes and binds, a commitment that cannot be undone. Turned over, that image is in shadow.",
+    "A silver candle fits it: the Moon, dreams, memory and hidden things.",
+    "Put rose nearby; the old herbals give it to love, in every sense, and the heart's courage."
+   ]
+  },
+  "sky": "the Moon is a last quarter in Virgo, and the Sun is in Sagittarius. Favoured today: Sagittarius, Aries, Leo."
+ },
+ "hook": [
+  [
+   "\u264f",
+   "\u264b",
+   "\u2653"
+  ],
+  [
+   "\u2650",
+   "\u2648",
+   "\u2651"
+  ],
+  "SCORPIO December FORTUNE!!!",
+  "No cards today: a fortune read from what fell"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

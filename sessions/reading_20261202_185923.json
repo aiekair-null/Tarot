@@ -1,0 +1,119 @@
+{
+ "date": "2026-12-02 18:59",
+ "question": "A fortune cast for Cancer from Bones & Stones",
+ "profile": "sign: Cancer (water)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "fortune",
+ "spread": [],
+ "domain": "inner",
+ "reading": "The pebble lies at the heart of your cast, upright: grounding. It is a small steadiness with a hole in it. As a symbol, Jung would see in the pebble the small stone of the Self, ordinary and whole. Jung used the I Ching the same way, treating a cast as a snapshot of the moment, not a machine that predicts it. One name from the Solomonic lists suits this: Astaroth, a duke said to be for telling all things past and present and teaching the sciences. Treat it as old folklore, a mirror, not a command. The Key of Solomon gives Saturn its own pentacles; one of them is a seal of darkness and cover, to be unseen when it matters. Of the Olympic spirits that rule the planets, Aratron governs Saturn; the angel of Saturday is Cassiel.\nThe obsidian fell upright in the place of what is leaving or behind you: truth, a dark mirror that shows what you avoid. Modern astrology gives the obsidian to Pluto; the older tables, which know only seven planets, hand Scorpio to Mars. As a symbol, Jung would see in the obsidian the shadow mirror, what you see when you look into your own darkness.\nThe quartz fell upright in the place of what is above you: hopes, ideals, the mind: clarity, a clear amplifier of intention. As a symbol, Jung would see in the quartz the clear Self, the stone the alchemists likened to spirit made solid. One name from the Solomonic lists suits this: Vine, a king said to be for discovering hidden things, witches and the future. Treat it as old folklore, a mirror, not a command.\nThe salt fell turned over in the place of what is coming toward you: a wound stung, a boundary and a clean slate. It lies apart from the rest: the part of your life standing back. The salt is an old image of the alchemists' salt, wisdom distilled from bitterness, the earth that preserves. Turned over, that image is in shadow. Carry jade this week, a stone of quiet luck and a balanced heart.\nThe coal fell upright in the place of your foundation and roots: pressure becoming value, heat held under weight. As a symbol, Jung would see in the coal the nigredo, blackness under pressure that becomes value. One name from the Solomonic lists suits this: Amon, a marquis said to be for reconciling friends and telling what is to come. Treat it as old folklore, a mirror, not a command.\nThe tooth fell upright in the place of what is leaving or behind you: strength, what you will not let go of. The tooth is an old image of survival and the body's oldest fears, what bites and what is lost. Put cypress nearby; the old herbals give it to mourning, ending and gentle passage.\nThe pebble lies over the quartz, and the salt touches the coal. Pieces that touch speak as one. A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say.\nLeaving you: the obsidian, truth. Coming toward you: the salt, a wound stung. Read it backward and the salt is already pulling on everything on the table. Memory works a little this way: a later event changes what an earlier one meant, so the story you will tell in a year is already pulling at the one you live now.\nLast Quarter in Virgo (34% lit), Sun in Sagittarius. Mercury Scorpio, Venus Libra, Mars Virgo, Jupiter Leo, Saturn Aries, Uranus Gemini, Neptune Aries, Pluto Aquarius. Retrograde: Saturn, Uranus, Neptune. Strongest aspects: Uranus trine Pluto; Mars square Uranus; Uranus sextile Neptune; Venus sextile Jupiter. The signs that gain are Sagittarius, Aries, Leo; take care, Pisces, Virgo. As a Cancer, you meet this sky through water, and today it is testing to you.\nThis week: On a waning moon, write what you are releasing on a bay leaf, tear it, and let it go in running water or a fire.",
+ "plan": null,
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "fortune": {
+  "group": 3,
+  "group_name": "Bones & Stones",
+  "W": 96,
+  "H": 30,
+  "pieces": [
+   {
+    "name": "obsidian",
+    "x": 13,
+    "y": 17,
+    "turned": false
+   },
+   {
+    "name": "quartz",
+    "x": 28,
+    "y": 7,
+    "turned": false
+   },
+   {
+    "name": "salt",
+    "x": 70,
+    "y": 9,
+    "turned": true
+   },
+   {
+    "name": "coal",
+    "x": 53,
+    "y": 17,
+    "turned": false
+   },
+   {
+    "name": "pebble",
+    "x": 32,
+    "y": 8,
+    "turned": false
+   },
+   {
+    "name": "tooth",
+    "x": 7,
+    "y": 8,
+    "turned": false
+   }
+  ],
+  "heart": "pebble",
+  "loner": "salt",
+  "notes": {
+   "obsidian": [
+    "Modern astrology gives the obsidian to Pluto; the older tables, which know only seven planets, hand Scorpio to Mars.",
+    "As a symbol, Jung would see in the obsidian the shadow mirror, what you see when you look into your own darkness.",
+    "In his 1952 essay he called synchronicity an acausal connecting principle, a way events can belong together without one causing the other.",
+    "Carry turquoise this week, a stone of protection on journeys and honest friendship.",
+    "Its element is fire, held in the south by Michael, hour of noon; the tools for it are a candle or a blade."
+   ],
+   "quartz": [
+    "As a symbol, Jung would see in the quartz the clear Self, the stone the alchemists likened to spirit made solid.",
+    "One name from the Solomonic lists suits this: Vine, a king said to be for discovering hidden things, witches and the future. Treat it as old folklore, a mirror, not a command.",
+    "The Sun stands behind this one. The Sun is the centre that gives everything else a place to stand; its stones are citrine, tiger's eye, amber, and its number is 6.",
+    "If you burn something for this, make it gold; that colour is for the Sun, success, recognition and joy."
+   ],
+   "salt": [
+    "The salt is an old image of the alchemists' salt, wisdom distilled from bitterness, the earth that preserves. Turned over, that image is in shadow.",
+    "Carry jade this week, a stone of quiet luck and a balanced heart.",
+    "Choose Monday, in an hour of the Moon, to give its work the right wind."
+   ],
+   "coal": [
+    "As a symbol, Jung would see in the coal the nigredo, blackness under pressure that becomes value.",
+    "One name from the Solomonic lists suits this: Amon, a marquis said to be for reconciling friends and telling what is to come. Treat it as old folklore, a mirror, not a command.",
+    "A silver candle fits it: the Moon, dreams, memory and hidden things.",
+    "Hold hematite while you think on it; it is kept for grounding, especially after a shock."
+   ],
+   "pebble": [
+    "As a symbol, Jung would see in the pebble the small stone of the Self, ordinary and whole.",
+    "Jung used the I Ching the same way, treating a cast as a snapshot of the moment, not a machine that predicts it.",
+    "One name from the Solomonic lists suits this: Astaroth, a duke said to be for telling all things past and present and teaching the sciences. Treat it as old folklore, a mirror, not a command.",
+    "The Key of Solomon gives Saturn its own pentacles; one of them is a seal of darkness and cover, to be unseen when it matters.",
+    "Of the Olympic spirits that rule the planets, Aratron governs Saturn; the angel of Saturday is Cassiel."
+   ],
+   "tooth": [
+    "The tooth is an old image of survival and the body's oldest fears, what bites and what is lost.",
+    "Put cypress nearby; the old herbals give it to mourning, ending and gentle passage.",
+    "A stone that speaks to it is bloodstone: courage and the circulation of strength.",
+    "Work with it near a waxing crescent, the first pull of growth. The tradition says to take one small action toward the wish, light a candle for it."
+   ]
+  },
+  "sky": "the Moon is a last quarter in Virgo, and the Sun is in Sagittarius. Favoured today: Sagittarius, Aries, Leo."
+ },
+ "hook": [
+  [
+   "\u264b",
+   "\u264f",
+   "\u2653"
+  ],
+  [
+   "\u2651",
+   "\u2650",
+   "\u2648"
+  ],
+  "CANCER December FORTUNE!!!",
+  "Where the pieces landed, and what they touched"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

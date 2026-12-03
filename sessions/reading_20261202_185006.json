@@ -1,0 +1,118 @@
+{
+ "date": "2026-12-02 18:50",
+ "question": "A fortune cast for Aries from Road & Fortune",
+ "profile": "sign: Aries (fire)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "fortune",
+ "spread": [],
+ "domain": "inner",
+ "reading": "The hourglass lies at the heart of your cast, upright: timing. It is what the clock is asking. As a symbol, Jung would see in the hourglass time as the alchemist's vessel, the slow transformation of sand. Synchronicities tend to arrive at turning points and charged moments, when the unconscious is loud, which is exactly when people go looking for a reading. A stone that speaks to it is clear quartz: amplification, clarity and the wish made plain. If you burn something for this, make it yellow; that colour is for thought, study, joy and confidence.\nThe clover fell upright in the place of your foundation and roots: fortune, a lucky find in plain sight. In depth psychology the clover is the rare fourth, Jung's favourite symbol of wholeness completing the three. On this view a tarot spread is a synchronistic event: the cards do not cause the future, they mirror a moment in which inner and outer are lined up.\nThe ticket fell upright in the place of what is leaving or behind you: a journey, an admission, and somewhere to be. In depth psychology the ticket is the call to the journey, permission to cross into the next chapter. In his 1952 essay he called synchronicity an acausal connecting principle, a way events can belong together without one causing the other.\nThe horseshoe fell upright in the place of what is above you: hopes, ideals, the mind: luck, protection, held open to catch fortune. As a symbol, Jung would see in the horseshoe a vessel turned to hold luck, protection hung at the threshold. Jung thought of time as partly a matter of meaning, so the question is not only what comes next, but what this moment belongs with.\nThe dice fell turned over in the place of what is leaving or behind you: a gamble, chance and a roll you must make. It lies apart from the rest: the part of your life standing back. In depth psychology the dice is chance as the voice of synchronicity, the throw that tells you who you are. Turned over, that image is in shadow. Put bay nearby; the old herbals give it to wishes written on a leaf and burned, victory, and prophecy.\nThe lantern fell upright in the place of what is above you: hopes, ideals, the mind: guidance, a way lit one step at a time. As a symbol, Jung would see in the lantern the Hermit's light, the inner guide carried on the night-sea journey. Carry lapis lazuli this week, a stone of truth and speaking it.\nThe ticket touches the horseshoe, and the ticket touches the hourglass; the lantern lies over the hourglass. Pieces that touch speak as one. A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say.\nLeaving you: the ticket, a journey. Reading backward from the outcome, ask what each earlier card would have to be doing for the last card to be where this is going.\nLast Quarter in Virgo (34% lit), Sun in Sagittarius. Mercury Scorpio, Venus Libra, Mars Virgo, Jupiter Leo, Saturn Aries, Uranus Gemini, Neptune Aries, Pluto Aquarius. Retrograde: Saturn, Uranus, Neptune. Strongest aspects: Uranus trine Pluto; Mars square Uranus; Uranus sextile Neptune; Venus sextile Jupiter. The signs that gain are Sagittarius, Aries, Leo; take care, Pisces, Virgo. As an Aries, you meet this sky through fire, and today it is kind to you.\nThis week: Trace a circle with a candle or a bell around where you will sleep, stating clearly who and what is welcome inside.",
+ "plan": null,
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "fortune": {
+  "group": 4,
+  "group_name": "Road & Fortune",
+  "W": 96,
+  "H": 30,
+  "pieces": [
+   {
+    "name": "clover",
+    "x": 43,
+    "y": 18,
+    "turned": false
+   },
+   {
+    "name": "ticket",
+    "x": 22,
+    "y": 10,
+    "turned": false
+   },
+   {
+    "name": "horseshoe",
+    "x": 14,
+    "y": 3,
+    "turned": false
+   },
+   {
+    "name": "hourglass",
+    "x": 40,
+    "y": 5,
+    "turned": false
+   },
+   {
+    "name": "dice",
+    "x": 2,
+    "y": 19,
+    "turned": true
+   },
+   {
+    "name": "lantern",
+    "x": 48,
+    "y": 6,
+    "turned": false
+   }
+  ],
+  "heart": "hourglass",
+  "loner": "dice",
+  "notes": {
+   "clover": [
+    "In depth psychology the clover is the rare fourth, Jung's favourite symbol of wholeness completing the three.",
+    "On this view a tarot spread is a synchronistic event: the cards do not cause the future, they mirror a moment in which inner and outer are lined up.",
+    "Venus stands behind this one. Venus is the great attractor: love, beauty, taste, and what we agree to value; its stones are rose quartz, emerald, malachite, and its number is 7.",
+    "There is a pentacle of Venus in the old Key: a seal for friendship that lasts."
+   ],
+   "ticket": [
+    "In depth psychology the ticket is the call to the journey, permission to cross into the next chapter.",
+    "In his 1952 essay he called synchronicity an acausal connecting principle, a way events can belong together without one causing the other.",
+    "Mercury stands behind this one. Mercury is the messenger: words, contracts, errands, wit and cunning; its stones are agate, aventurine, fluorite, and its number is 8.",
+    "The alchemists would call this rubedo, the reddening: the work made whole and lived in the body."
+   ],
+   "horseshoe": [
+    "As a symbol, Jung would see in the horseshoe a vessel turned to hold luck, protection hung at the threshold.",
+    "Jung thought of time as partly a matter of meaning, so the question is not only what comes next, but what this moment belongs with.",
+    "A sigil, in the modern sense, is a wish reduced to a single drawn shape and then released, so the mind stops gripping it.",
+    "Because it fell upright, the waxing gibbous suits it: refinement before the peak; adjust, practise, tidy the details of the working.",
+    "Jupiter stands behind this one. Jupiter is the giver of growth, luck, law and the generous long view; its stones are lapis lazuli, amethyst, sodalite, and its number is 4."
+   ],
+   "hourglass": [
+    "As a symbol, Jung would see in the hourglass time as the alchemist's vessel, the slow transformation of sand.",
+    "Synchronicities tend to arrive at turning points and charged moments, when the unconscious is loud, which is exactly when people go looking for a reading.",
+    "A stone that speaks to it is clear quartz: amplification, clarity and the wish made plain.",
+    "If you burn something for this, make it yellow; that colour is for thought, study, joy and confidence."
+   ],
+   "dice": [
+    "In depth psychology the dice is chance as the voice of synchronicity, the throw that tells you who you are. Turned over, that image is in shadow.",
+    "Put bay nearby; the old herbals give it to wishes written on a leaf and burned, victory, and prophecy.",
+    "There is a pentacle of Jupiter in the old Key: a seal for honour, standing and being taken seriously."
+   ],
+   "lantern": [
+    "As a symbol, Jung would see in the lantern the Hermit's light, the inner guide carried on the night-sea journey.",
+    "Carry lapis lazuli this week, a stone of truth and speaking it.",
+    "The alchemists would call this nigredo, the blackening: rot, grief and breakdown, which looks like ruin but is the first honest step.",
+    "Put cedar nearby; the old herbals give it to steadiness, prosperity and protection."
+   ]
+  },
+  "sky": "the Moon is a last quarter in Virgo, and the Sun is in Sagittarius. Favoured today: Sagittarius, Aries, Leo."
+ },
+ "hook": [
+  [
+   "\u2648",
+   "\u264c",
+   "\u2650"
+  ],
+  [
+   "\u2649",
+   "\u264f",
+   "\u2653"
+  ],
+  "ARIES December FORTUNE!!!",
+  "Six small pieces fell on the table - here's what they said"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

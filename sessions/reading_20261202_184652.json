@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-02 18:46",
+ "question": "A fortune cast for Pisces from Bones & Stones",
+ "profile": "sign: Pisces (water)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "fortune",
+ "spread": [],
+ "domain": "inner",
+ "reading": "The salt lies at the heart of your cast, upright: cleansing. It is a boundary and a clean slate. The salt is an old image of the alchemists' salt, wisdom distilled from bitterness, the earth that preserves. The old catalogues of spirits name Murmur, a duke whose office is teaching philosophy and calling the dead to speak. I mention it as lore, not as an invitation. The old tables give this piece to the Moon, the tide: dreams, memory, the body's rhythm, and what rises at night. Its day is Monday, its metal silver, its colour silver or white.\nThe obsidian fell upright in the place of what is coming toward you: truth, a dark mirror that shows what you avoid. The obsidian is an old image of the shadow mirror, what you see when you look into your own darkness. The Key of Solomon gives Mars its own pentacles; one of them is a seal for strength to stand firm when everyone else leaves.\nThe knucklebone fell upright in the place of your foundation and roots: what endures, the frame under everything. As a symbol, Jung would see in the knucklebone the ancestors and the bones of fate, the oldest game of chance. A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say.\nThe quartz fell upright in the place of what is leaving or behind you: clarity, a clear amplifier of intention. It lies apart from the rest: the part of your life standing back. In depth psychology the quartz is the clear Self, the stone the alchemists likened to spirit made solid. Among the seals of Solomon's tradition, the Sun has a seal of health and vitality returning.\nThe coal fell upright in the place of what is coming toward you: pressure becoming value, heat held under weight. As a symbol, Jung would see in the coal the nigredo, blackness under pressure that becomes value. Jung's word for it was synchronicity: a meaningful coincidence between an inner state and an outer event, linked by meaning and not by any cause we can trace.\nThe amber fell upright in the place of your foundation and roots: warmth held, something kept and preserved. As a symbol, Jung would see in the amber time caught and held, a memory preserved in gold. The Sun stands behind this one. The Sun is the centre that gives everything else a place to stand; its stones are citrine, tiger's eye, amber, and its number is 6.\nThe obsidian touches the knucklebone, and the coal lies over the obsidian; the knucklebone touches the coal. Pieces that touch speak as one. Jung used the I Ching the same way, treating a cast as a snapshot of the moment, not a machine that predicts it.\nLeaving you: the quartz, clarity. Coming toward you: the obsidian, truth. Read it backward and the obsidian is already pulling on everything on the table. Reading backward from the outcome, ask what each earlier card would have to be doing for the last card to be where this is going.\nLast Quarter in Virgo (34% lit), Sun in Sagittarius. Mercury Scorpio, Venus Libra, Mars Virgo, Jupiter Leo, Saturn Aries, Uranus Gemini, Neptune Aries, Pluto Aquarius. Retrograde: Saturn, Uranus, Neptune. Strongest aspects: Uranus trine Pluto; Mars square Uranus; Uranus sextile Neptune; Venus sextile Jupiter. The signs that gain are Sagittarius, Aries, Leo; take care, Pisces, Virgo. As a Pisces, you meet this sky through water, and today it is testing to you.\nThis week: Rinse your hands in cold water, name the question, and sit in silence for as long as it takes a candle's first inch to burn.",
+ "plan": null,
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "fortune": {
+  "group": 3,
+  "group_name": "Bones & Stones",
+  "W": 96,
+  "H": 30,
+  "pieces": [
+   {
+    "name": "obsidian",
+    "x": 57,
+    "y": 13,
+    "turned": false
+   },
+   {
+    "name": "knucklebone",
+    "x": 66,
+    "y": 19,
+    "turned": false
+   },
+   {
+    "name": "salt",
+    "x": 46,
+    "y": 4,
+    "turned": false
+   },
+   {
+    "name": "quartz",
+    "x": 11,
+    "y": 12,
+    "turned": false
+   },
+   {
+    "name": "coal",
+    "x": 64,
+    "y": 11,
+    "turned": false
+   },
+   {
+    "name": "amber",
+    "x": 23,
+    "y": 20,
+    "turned": false
+   }
+  ],
+  "heart": "salt",
+  "loner": "quartz",
+  "notes": {
+   "obsidian": [
+    "The obsidian is an old image of the shadow mirror, what you see when you look into your own darkness.",
+    "The Key of Solomon gives Mars its own pentacles; one of them is a seal for strength to stand firm when everyone else leaves.",
+    "An herb that agrees with it is juniper, kept for purifying smoke and protection of a threshold.",
+    "Its element is fire, held in the south by Michael, hour of noon; the tools for it are a candle or a blade."
+   ],
+   "knucklebone": [
+    "As a symbol, Jung would see in the knucklebone the ancestors and the bones of fate, the oldest game of chance.",
+    "A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say.",
+    "The first quarter is its natural time (a crisis of action, where the plan meets friction), so decide, commit, push through the first resistance.",
+    "In the Great Work it sits near citrinitas: the yellowing: dawn in the mind, when understanding begins to shine.",
+    "The Sator square (SATOR AREPO TENET OPERA ROTAS) reads the same in every direction; folk magic used it for protection and to stop fire."
+   ],
+   "salt": [
+    "The salt is an old image of the alchemists' salt, wisdom distilled from bitterness, the earth that preserves.",
+    "The old catalogues of spirits name Murmur, a duke whose office is teaching philosophy and calling the dead to speak. I mention it as lore, not as an invitation.",
+    "The old tables give this piece to the Moon, the tide: dreams, memory, the body's rhythm, and what rises at night. Its day is Monday, its metal silver, its colour silver or white."
+   ],
+   "quartz": [
+    "In depth psychology the quartz is the clear Self, the stone the alchemists likened to spirit made solid.",
+    "Among the seals of Solomon's tradition, the Sun has a seal of health and vitality returning.",
+    "Mint is the plant for it: money, travel and a fresh mind.",
+    "Because it fell upright, the first quarter suits it: a crisis of action, where the plan meets friction; decide, commit, push through the first resistance."
+   ],
+   "coal": [
+    "As a symbol, Jung would see in the coal the nigredo, blackness under pressure that becomes value.",
+    "Jung's word for it was synchronicity: a meaningful coincidence between an inner state and an outer event, linked by meaning and not by any cause we can trace.",
+    "If you burn something for this, make it yellow; that colour is for thought, study, joy and confidence.",
+    "Saturday belongs to Cassiel, and the Olympic spirit of Saturn is Aratron."
+   ],
+   "amber": [
+    "As a symbol, Jung would see in the amber time caught and held, a memory preserved in gold.",
+    "The Sun stands behind this one. The Sun is the centre that gives everything else a place to stand; its stones are citrine, tiger's eye, amber, and its number is 6.",
+    "Hold fluorite while you think on it; it is kept for focus when the mind is scattered."
+   ]
+  },
+  "sky": "the Moon is a last quarter in Virgo, and the Sun is in Sagittarius. Favoured today: Sagittarius, Aries, Leo."
+ },
+ "hook": [
+  [
+   "\u2653",
+   "\u264b",
+   "\u264f"
+  ],
+  [
+   "\u2649",
+   "\u264d",
+   "\u264a"
+  ],
+  "PISCES December FORTUNE!!!",
+  "No cards today: a fortune read from what fell"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

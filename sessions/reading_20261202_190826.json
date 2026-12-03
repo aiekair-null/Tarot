@@ -1,0 +1,115 @@
+{
+ "date": "2026-12-02 19:08",
+ "question": "A fortune cast for Libra from Hearth & Home",
+ "profile": "sign: Libra (air)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "fortune",
+ "spread": [],
+ "domain": "inner",
+ "reading": "The bell lies at the heart of your cast, turned over: a warning. It is a message about to ring out. In depth psychology the bell is a call from the Self, the moment the psyche asks to be heard. Turned over, that image is in shadow. In the lists of seventy-two, Purson the king stands for finding hidden things and treasure, and answering truly; it works well as a symbol for what this piece stirs. The best time to act on this piece is Wednesday, when Mercury rules the hour; planetary hours are the oldest clock in magic.\nThe candle fell upright in the place of your foundation and roots: patience, a small steady light. The candle is an old image of consciousness itself, a small light carried into the dark. Acausal does not mean random: it means the link is by pattern and meaning, like the way the same melody can sound in two rooms.\nThe ring fell turned over in the place of what is coming toward you: a closed circle, a promise or a loop you are in. In depth psychology the ring is the mandala and the vow, wholeness made into something you wear. Turned over, that image is in shadow. Jung's famous example is the scarab: a patient told him a dream of a golden beetle just as a real beetle tapped at the window, and the story broke open her stuck mind.\nThe button fell turned over in the place of your foundation and roots: a loose end, one small thing that holds the rest together. The button is an old image of what fastens the persona together, and what holds when it is tested. Turned over, that image is in shadow. One name from the Solomonic lists suits this: Bifrons, an earl said to be for teaching astrology, geometry and the power of herbs and stones. Treat it as old folklore, a mirror, not a command.\nThe thimble fell turned over in the place of your foundation and roots: over-protecting, small repairs and protected fingers. It lies apart from the rest: the part of your life standing back. In depth psychology the thimble is the persona's small armour, protection for the hand that does the work. Turned over, that image is in shadow. The old catalogues of spirits name Forneus, a marquis whose office is teaching rhetoric, languages and a good name. I mention it as lore, not as an invitation.\nThe key fell turned over in the place of what is leaving or behind you: a locked door, an opening, or something waiting for the right hand. In depth psychology the key is the threshold to the unconscious, and the right attitude that opens it. Turned over, that image is in shadow. A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say.\nThe button lies over the candle, and the bell touches the key; the thimble touches the key. Pieces that touch speak as one. Acausal does not mean random: it means the link is by pattern and meaning, like the way the same melody can sound in two rooms.\nLeaving you: the key, a locked door. Coming toward you: the ring, a closed circle. Read it backward and the ring is already pulling on everything on the table. Retrocausality is the idea that effects can run backward in time; some readings of physics, such as time-symmetric and transactional interpretations, allow it.\nLast Quarter in Virgo (34% lit), Sun in Sagittarius. Mercury Scorpio, Venus Libra, Mars Virgo, Jupiter Leo, Saturn Aries, Uranus Gemini, Neptune Aries, Pluto Aquarius. Retrograde: Saturn, Uranus, Neptune. Strongest aspects: Uranus trine Pluto; Mars square Uranus; Uranus sextile Neptune; Venus sextile Jupiter. The signs that gain are Sagittarius, Aries, Leo; take care, Pisces, Virgo. As a Libra, you meet this sky through air, and today it is kind to you.\nThis week: Hold a lapis or sodalite stone and speak the hard sentence out loud once, alone, before saying it to anyone.",
+ "plan": null,
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "fortune": {
+  "group": 1,
+  "group_name": "Hearth & Home",
+  "W": 96,
+  "H": 30,
+  "pieces": [
+   {
+    "name": "candle",
+    "x": 59,
+    "y": 17,
+    "turned": false
+   },
+   {
+    "name": "ring",
+    "x": 67,
+    "y": 6,
+    "turned": true
+   },
+   {
+    "name": "bell",
+    "x": 37,
+    "y": 6,
+    "turned": true
+   },
+   {
+    "name": "button",
+    "x": 50,
+    "y": 15,
+    "turned": true
+   },
+   {
+    "name": "thimble",
+    "x": 10,
+    "y": 20,
+    "turned": true
+   },
+   {
+    "name": "key",
+    "x": 21,
+    "y": 13,
+    "turned": true
+   }
+  ],
+  "heart": "bell",
+  "loner": "thimble",
+  "notes": {
+   "candle": [
+    "The candle is an old image of consciousness itself, a small light carried into the dark.",
+    "Acausal does not mean random: it means the link is by pattern and meaning, like the way the same melody can sound in two rooms.",
+    "Work with it near a first quarter, a crisis of action, where the plan meets friction. The tradition says to decide, commit, push through the first resistance.",
+    "The Hermetic teaching speaks here: every cause has its effect, and nothing is mere chance; chance is only a law we have not yet named."
+   ],
+   "ring": [
+    "In depth psychology the ring is the mandala and the vow, wholeness made into something you wear. Turned over, that image is in shadow.",
+    "Jung's famous example is the scarab: a patient told him a dream of a golden beetle just as a real beetle tapped at the window, and the story broke open her stuck mind.",
+    "Mint is the plant for it: money, travel and a fresh mind.",
+    "The Arbatel names Hagith for Venus, and the old angel tables give Friday to Anael."
+   ],
+   "bell": [
+    "In depth psychology the bell is a call from the Self, the moment the psyche asks to be heard. Turned over, that image is in shadow.",
+    "In the lists of seventy-two, Purson the king stands for finding hidden things and treasure, and answering truly; it works well as a symbol for what this piece stirs.",
+    "The best time to act on this piece is Wednesday, when Mercury rules the hour; planetary hours are the oldest clock in magic."
+   ],
+   "button": [
+    "The button is an old image of what fastens the persona together, and what holds when it is tested. Turned over, that image is in shadow.",
+    "One name from the Solomonic lists suits this: Bifrons, an earl said to be for teaching astrology, geometry and the power of herbs and stones. Treat it as old folklore, a mirror, not a command.",
+    "An herb that agrees with it is juniper, kept for purifying smoke and protection of a threshold."
+   ],
+   "thimble": [
+    "In depth psychology the thimble is the persona's small armour, protection for the hand that does the work. Turned over, that image is in shadow.",
+    "The old catalogues of spirits name Forneus, a marquis whose office is teaching rhetoric, languages and a good name. I mention it as lore, not as an invitation.",
+    "The old tables give this piece to Mercury, the messenger: words, contracts, errands, wit and cunning. Its day is Wednesday, its metal quicksilver, its colour orange or mixed colours."
+   ],
+   "key": [
+    "In depth psychology the key is the threshold to the unconscious, and the right attitude that opens it. Turned over, that image is in shadow.",
+    "A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say.",
+    "One name from the Solomonic lists suits this: Stolas, a prince said to be for teaching astronomy and the properties of herbs and stones. Treat it as old folklore, a mirror, not a command.",
+    "If you burn something for this, make it orange; that colour is for momentum, creativity and attracting opportunity."
+   ]
+  },
+  "sky": "the Moon is a last quarter in Virgo, and the Sun is in Sagittarius. Favoured today: Sagittarius, Aries, Leo."
+ },
+ "hook": [
+  [
+   "\u264e",
+   "\u264a",
+   "\u2652"
+  ],
+  [
+   "\u2653",
+   "\u2650",
+   "\u264b"
+  ],
+  "LIBRA December FORTUNE!!!",
+  "Veyra reads the cast, piece by piece"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

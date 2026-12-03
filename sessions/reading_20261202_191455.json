@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-02 19:14",
+ "question": "A fortune cast for Sagittarius from Road & Fortune",
+ "profile": "sign: Sagittarius (fire)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "fortune",
+ "spread": [],
+ "domain": "inner",
+ "reading": "The mirror lies at the heart of your cast, turned over: vanity. It is a look at yourself. As a symbol, Jung would see in the mirror the persona and the shadow at once, the self seen from outside. Turned over, that image is in shadow. Jung thought of time as partly a matter of meaning, so the question is not only what comes next, but what this moment belongs with. Thursday belongs to Sachiel, and the Olympic spirit of Jupiter is Bethor. Carry aventurine this week, a stone of luck and willingness to try.\nThe dice fell turned over in the place of what is coming toward you: a gamble, chance and a roll you must make. As a symbol, Jung would see in the dice chance as the voice of synchronicity, the throw that tells you who you are. Turned over, that image is in shadow. If you burn something for this, make it silver; that colour is for the Moon, dreams, memory and hidden things.\nThe horseshoe fell upright in the place of what is leaving or behind you: luck, protection, held open to catch fortune. The horseshoe is an old image of a vessel turned to hold luck, protection hung at the threshold. Jung's word for it was synchronicity: a meaningful coincidence between an inner state and an outer event, linked by meaning and not by any cause we can trace.\nThe clover fell turned over in the place of what is leaving or behind you: a rare chance missed, a lucky find in plain sight. It lies apart from the rest: the part of your life standing back. As a symbol, Jung would see in the clover the rare fourth, Jung's favourite symbol of wholeness completing the three. Turned over, that image is in shadow. The old catalogues of spirits name Decarabia, a marquis whose office is knowing the virtue of herbs and stones, and showing birds. I mention it as lore, not as an invitation.\nThe lantern fell turned over in the place of what is coming toward you: a narrow light, a way lit one step at a time. As a symbol, Jung would see in the lantern the Hermit's light, the inner guide carried on the night-sea journey. Turned over, that image is in shadow. Jung and the physicist Wolfgang Pauli explored synchronicity together; both suspected that mind and matter are two faces of one deeper order.\nThe hourglass fell upright in the place of your foundation and roots: timing, what the clock is asking. As a symbol, Jung would see in the hourglass time as the alchemist's vessel, the slow transformation of sand. The Arbatel names Aratron for Saturn, and the old angel tables give Saturday to Cassiel.\nThe dice touches the mirror, and the horseshoe touches the clover; the lantern touches the mirror. Pieces that touch speak as one. Jung thought of time as partly a matter of meaning, so the question is not only what comes next, but what this moment belongs with.\nLeaving you: the horseshoe, luck. Coming toward you: the dice, a gamble. Read it backward and the dice is already pulling on everything on the table. In delayed-choice experiments, what an observer chooses to measure later appears to decide how a particle behaved earlier; physicists argue about what that means, but it is a good symbol for hindsight changing what a moment was.\nLast Quarter in Virgo (34% lit), Sun in Sagittarius. Mercury Scorpio, Venus Libra, Mars Virgo, Jupiter Leo, Saturn Aries, Uranus Gemini, Neptune Aries, Pluto Aquarius. Retrograde: Saturn, Uranus, Neptune. Strongest aspects: Uranus trine Pluto; Mars square Uranus; Uranus sextile Neptune; Venus sextile Jupiter. The signs that gain are Sagittarius, Aries, Leo; take care, Pisces, Virgo. As a Sagittarius, you meet this sky through fire, and today it is kind to you.\nThis week: Make a tea of chamomile and lavender and spend its cooling time doing nothing at all.",
+ "plan": null,
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "fortune": {
+  "group": 4,
+  "group_name": "Road & Fortune",
+  "W": 96,
+  "H": 30,
+  "pieces": [
+   {
+    "name": "dice",
+    "x": 73,
+    "y": 18,
+    "turned": true
+   },
+   {
+    "name": "horseshoe",
+    "x": 2,
+    "y": 12,
+    "turned": false
+   },
+   {
+    "name": "clover",
+    "x": 1,
+    "y": 19,
+    "turned": true
+   },
+   {
+    "name": "lantern",
+    "x": 73,
+    "y": 9,
+    "turned": true
+   },
+   {
+    "name": "mirror",
+    "x": 54,
+    "y": 13,
+    "turned": true
+   },
+   {
+    "name": "hourglass",
+    "x": 33,
+    "y": 18,
+    "turned": false
+   }
+  ],
+  "heart": "mirror",
+  "loner": "clover",
+  "notes": {
+   "dice": [
+    "As a symbol, Jung would see in the dice chance as the voice of synchronicity, the throw that tells you who you are. Turned over, that image is in shadow.",
+    "If you burn something for this, make it silver; that colour is for the Moon, dreams, memory and hidden things.",
+    "A Hermetic thought to keep with it: everything has a masculine and a feminine side: the one that gives and the one that receives, and both are needed for anything to be made."
+   ],
+   "horseshoe": [
+    "The horseshoe is an old image of a vessel turned to hold luck, protection hung at the threshold.",
+    "Jung's word for it was synchronicity: a meaningful coincidence between an inner state and an outer event, linked by meaning and not by any cause we can trace.",
+    "A stone that speaks to it is selenite: clearing other stones and a room.",
+    "The Key of Solomon gives Jupiter its own pentacles; one of them is a seal for protection on a dangerous road.",
+    "In the Great Work it sits near nigredo: the blackening: rot, grief and breakdown, which looks like ruin but is the first honest step."
+   ],
+   "clover": [
+    "As a symbol, Jung would see in the clover the rare fourth, Jung's favourite symbol of wholeness completing the three. Turned over, that image is in shadow.",
+    "The old catalogues of spirits name Decarabia, a marquis whose office is knowing the virtue of herbs and stones, and showing birds. I mention it as lore, not as an invitation.",
+    "Juniper is the plant for it: purifying smoke and protection of a threshold.",
+    "Because it fell turned, the waning crescent suits it: rest before the dark; banish, cleanse the space, sleep on it."
+   ],
+   "lantern": [
+    "As a symbol, Jung would see in the lantern the Hermit's light, the inner guide carried on the night-sea journey. Turned over, that image is in shadow.",
+    "Jung and the physicist Wolfgang Pauli explored synchronicity together; both suspected that mind and matter are two faces of one deeper order.",
+    "A stone that speaks to it is amethyst: calm, intuition and sobriety of mind.",
+    "Sunday belongs to Michael, and the Olympic spirit of the Sun is Och."
+   ],
+   "mirror": [
+    "As a symbol, Jung would see in the mirror the persona and the shadow at once, the self seen from outside. Turned over, that image is in shadow.",
+    "Jung thought of time as partly a matter of meaning, so the question is not only what comes next, but what this moment belongs with.",
+    "Thursday belongs to Sachiel, and the Olympic spirit of Jupiter is Bethor.",
+    "Carry aventurine this week, a stone of luck and willingness to try."
+   ],
+   "hourglass": [
+    "As a symbol, Jung would see in the hourglass time as the alchemist's vessel, the slow transformation of sand.",
+    "The Arbatel names Aratron for Saturn, and the old angel tables give Saturday to Cassiel.",
+    "Among the seals of Solomon's tradition, Saturn has a seal said to make a magician fearless before dark spirits."
+   ]
+  },
+  "sky": "the Moon is a last quarter in Virgo, and the Sun is in Sagittarius. Favoured today: Sagittarius, Aries, Leo."
+ },
+ "hook": [
+  [
+   "\u2650",
+   "\u2648",
+   "\u264c"
+  ],
+  [
+   "\u264f",
+   "\u2653",
+   "\u264a"
+  ],
+  "SAGITTARIUS December FORTUNE!!!",
+  "Where the pieces landed, and what they touched"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

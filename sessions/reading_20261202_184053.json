@@ -1,0 +1,118 @@
+{
+ "date": "2026-12-02 18:40",
+ "question": "A fortune cast for Capricorn from Wild & Sky",
+ "profile": "sign: Capricorn (earth)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "fortune",
+ "spread": [],
+ "domain": "inner",
+ "reading": "The thorn lies at the heart of your cast, upright: protection. It is the price of something sweet. In depth psychology the thorn is the shadow that guards what is precious, pain as a boundary. Put ivy nearby; the old herbals give it to fidelity and holding on. A stone that speaks to it is amber: warmth, protection and old memory. The Arbatel names Phaleg for Mars, and the old angel tables give Tuesday to Samael.\nThe flame fell upright in the place of what is coming toward you: passion, heat, courage and a quick change. As a symbol, Jung would see in the flame libido in Jung's sense, the life energy that drives all becoming. In his 1952 essay he called synchronicity an acausal connecting principle, a way events can belong together without one causing the other.\nThe leaf fell turned over in the place of your foundation and roots: decay, a season turning. It lies apart from the rest: the part of your life standing back. As a symbol, Jung would see in the leaf the cycle of life and death, one season of the self. Turned over, that image is in shadow. Synchronicities tend to arrive at turning points and charged moments, when the unconscious is loud, which is exactly when people go looking for a reading.\nThe acorn fell upright in the place of what is leaving or behind you: potential, a great thing in a small shell. In depth psychology the acorn is the Self in seed form, the whole oak already folded inside. Jung's famous example is the scarab: a patient told him a dream of a golden beetle just as a real beetle tapped at the window, and the story broke open her stuck mind.\nThe moth fell upright in the place of your foundation and roots: drawn to light, a fascination you cannot resist. In depth psychology the moth is the psyche drawn to its own light, longing that risks burning. Basil is the plant for it: luck, courage and keeping a house prosperous.\nThe feather fell upright in the place of what is coming toward you: lightness, a message from above, and ease. The feather is an old image of the spirit and the inner messenger, lightness that still carries meaning. There is a pentacle of Mercury in the old Key: a seal for safe travel and swift errands.\nThe moth lies over the flame, and the flame touches the feather; the leaf touches the acorn. Pieces that touch speak as one. Jung and the physicist Wolfgang Pauli explored synchronicity together; both suspected that mind and matter are two faces of one deeper order.\nLeaving you: the acorn, potential. Coming toward you: the flame, passion. Read it backward and the flame is already pulling on everything on the table. Retrocausality is the idea that effects can run backward in time; some readings of physics, such as time-symmetric and transactional interpretations, allow it.\nLast Quarter in Virgo (34% lit), Sun in Sagittarius. Mercury Scorpio, Venus Libra, Mars Virgo, Jupiter Leo, Saturn Aries, Uranus Gemini, Neptune Aries, Pluto Aquarius. Retrograde: Saturn, Uranus, Neptune. Strongest aspects: Uranus trine Pluto; Mars square Uranus; Uranus sextile Neptune; Venus sextile Jupiter. The signs that gain are Sagittarius, Aries, Leo; take care, Pisces, Virgo. As a Capricorn, you meet this sky through earth, and today it is even-handed to you.\nThis week: Hold a bloodstone or carnelian, stand tall, and speak aloud the sentence you are afraid to say.",
+ "plan": null,
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "fortune": {
+  "group": 2,
+  "group_name": "Wild & Sky",
+  "W": 96,
+  "H": 30,
+  "pieces": [
+   {
+    "name": "flame",
+    "x": 65,
+    "y": 16,
+    "turned": false
+   },
+   {
+    "name": "leaf",
+    "x": 12,
+    "y": 20,
+    "turned": true
+   },
+   {
+    "name": "acorn",
+    "x": 18,
+    "y": 12,
+    "turned": false
+   },
+   {
+    "name": "moth",
+    "x": 55,
+    "y": 16,
+    "turned": false
+   },
+   {
+    "name": "thorn",
+    "x": 40,
+    "y": 10,
+    "turned": false
+   },
+   {
+    "name": "feather",
+    "x": 76,
+    "y": 8,
+    "turned": false
+   }
+  ],
+  "heart": "thorn",
+  "loner": "leaf",
+  "notes": {
+   "flame": [
+    "As a symbol, Jung would see in the flame libido in Jung's sense, the life energy that drives all becoming.",
+    "In his 1952 essay he called synchronicity an acausal connecting principle, a way events can belong together without one causing the other.",
+    "Hold tiger's eye while you think on it; it is kept for courage and clear sight about money.",
+    "Put frankincense nearby; the old herbals give it to lifting the mood of a room and drawing the sacred.",
+    "Candle workers would choose red here, for courage, passion, will and the drive to act."
+   ],
+   "leaf": [
+    "As a symbol, Jung would see in the leaf the cycle of life and death, one season of the self. Turned over, that image is in shadow.",
+    "Synchronicities tend to arrive at turning points and charged moments, when the unconscious is loud, which is exactly when people go looking for a reading.",
+    "Carry selenite this week, a stone of clearing other stones and a room.",
+    "An herb that agrees with it is vervain, kept for protection, blessing and a clear conscience."
+   ],
+   "acorn": [
+    "In depth psychology the acorn is the Self in seed form, the whole oak already folded inside.",
+    "Jung's famous example is the scarab: a patient told him a dream of a golden beetle just as a real beetle tapped at the window, and the story broke open her stuck mind.",
+    "In the lists of seventy-two, Orobas the prince stands for answering about past and future, and giving honour and favour; it works well as a symbol for what this piece stirs.",
+    "The Sator square (SATOR AREPO TENET OPERA ROTAS) reads the same in every direction; folk magic used it for protection and to stop fire."
+   ],
+   "moth": [
+    "In depth psychology the moth is the psyche drawn to its own light, longing that risks burning.",
+    "Basil is the plant for it: luck, courage and keeping a house prosperous.",
+    "The Moon stands behind this one. The Moon is the tide: dreams, memory, the body's rhythm, and what rises at night; its stones are moonstone, selenite, pearl, and its number is 9.",
+    "A stone that speaks to it is sodalite: calm reasoning."
+   ],
+   "thorn": [
+    "In depth psychology the thorn is the shadow that guards what is precious, pain as a boundary.",
+    "Put ivy nearby; the old herbals give it to fidelity and holding on.",
+    "A stone that speaks to it is amber: warmth, protection and old memory.",
+    "The Arbatel names Phaleg for Mars, and the old angel tables give Tuesday to Samael."
+   ],
+   "feather": [
+    "The feather is an old image of the spirit and the inner messenger, lightness that still carries meaning.",
+    "There is a pentacle of Mercury in the old Key: a seal for safe travel and swift errands.",
+    "If you wish to work with it, the tradition says to begin on Wednesday, when Mercury rules the hour."
+   ]
+  },
+  "sky": "the Moon is a last quarter in Virgo, and the Sun is in Sagittarius. Favoured today: Sagittarius, Aries, Leo."
+ },
+ "hook": [
+  [
+   "\u2651",
+   "\u2649",
+   "\u264d"
+  ],
+  [
+   "\u2648",
+   "\u2652",
+   "\u264a"
+  ],
+  "CAPRICORN December FORTUNE!!!",
+  "Where the pieces landed, and what they touched"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

@@ -1,0 +1,115 @@
+{
+ "date": "2026-12-02 18:56",
+ "question": "A fortune cast for Gemini from Hearth & Home",
+ "profile": "sign: Gemini (air)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "fortune",
+ "spread": [],
+ "domain": "inner",
+ "reading": "The thimble lies at the heart of your cast, turned over: over-protecting. It is small repairs and protected fingers. The thimble is an old image of the persona's small armour, protection for the hand that does the work. Turned over, that image is in shadow. The old tables give this piece to Mercury, the messenger: words, contracts, errands, wit and cunning. Its day is Wednesday, its metal quicksilver, its colour orange or mixed colours. Among the seals of Solomon's tradition, Mercury has a seal for eloquence and persuasive speech.\nThe key fell turned over in the place of your foundation and roots: a locked door, an opening, or something waiting for the right hand. In depth psychology the key is the threshold to the unconscious, and the right attitude that opens it. Turned over, that image is in shadow. Synchronicities tend to arrive at turning points and charged moments, when the unconscious is loud, which is exactly when people go looking for a reading.\nThe needle fell upright in the place of what is above you: hopes, ideals, the mind: mending, a fine point that can heal or prick. It lies apart from the rest: the part of your life standing back. In depth psychology the needle is the transcendent function, the sharp point that sews two pieces into one. Work with it near a waxing gibbous, refinement before the peak. The tradition says to adjust, practise, tidy the details of the working.\nThe candle fell upright in the place of your foundation and roots: patience, a small steady light. In depth psychology the candle is consciousness itself, a small light carried into the dark. A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say.\nThe bell fell upright in the place of what is leaving or behind you: news, a message about to ring out. In depth psychology the bell is a call from the Self, the moment the psyche asks to be heard. The full moon is its natural time (everything lit and exposed), so charge tools, give thanks, read signs, finish workings of love and abundance.\nThe ring fell upright in the place of what is above you: hopes, ideals, the mind: commitment, a promise or a loop you are in. The ring is an old image of the mandala and the vow, wholeness made into something you wear. Its element is fire, held in the south by Michael, hour of noon; the tools for it are a candle or a blade.\nThe key touches the candle, and the key touches the bell; the ring lies over the thimble. Pieces that touch speak as one. A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say.\nLeaving you: the bell, news. Daryl Bem's 2011 'Feeling the Future' study reported small effects of future events on present behaviour; replications mostly failed, so treat it as a provocation, not a result.\nLast Quarter in Virgo (34% lit), Sun in Sagittarius. Mercury Scorpio, Venus Libra, Mars Virgo, Jupiter Leo, Saturn Aries, Uranus Gemini, Neptune Aries, Pluto Aquarius. Retrograde: Saturn, Uranus, Neptune. Strongest aspects: Uranus trine Pluto; Mars square Uranus; Uranus sextile Neptune; Venus sextile Jupiter. The signs that gain are Sagittarius, Aries, Leo; take care, Pisces, Virgo. As a Gemini, you meet this sky through air, and today it is kind to you.\nThis week: Tie a knot in a black cord for each worry, then untie them one at a time, naming the worry as it loosens.",
+ "plan": null,
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "fortune": {
+  "group": 1,
+  "group_name": "Hearth & Home",
+  "W": 96,
+  "H": 30,
+  "pieces": [
+   {
+    "name": "key",
+    "x": 31,
+    "y": 19,
+    "turned": true
+   },
+   {
+    "name": "needle",
+    "x": 16,
+    "y": 1,
+    "turned": false
+   },
+   {
+    "name": "thimble",
+    "x": 46,
+    "y": 5,
+    "turned": true
+   },
+   {
+    "name": "candle",
+    "x": 45,
+    "y": 19,
+    "turned": false
+   },
+   {
+    "name": "bell",
+    "x": 12,
+    "y": 12,
+    "turned": false
+   },
+   {
+    "name": "ring",
+    "x": 53,
+    "y": 4,
+    "turned": false
+   }
+  ],
+  "heart": "thimble",
+  "loner": "needle",
+  "notes": {
+   "key": [
+    "In depth psychology the key is the threshold to the unconscious, and the right attitude that opens it. Turned over, that image is in shadow.",
+    "Synchronicities tend to arrive at turning points and charged moments, when the unconscious is loud, which is exactly when people go looking for a reading.",
+    "If you wish to work with it, the tradition says to begin on Wednesday, when Mercury rules the hour.",
+    "In the planetary scheme this piece carries Mercury: Wednesday, quicksilver, orange or mixed colours, and the smell of lavender."
+   ],
+   "needle": [
+    "In depth psychology the needle is the transcendent function, the sharp point that sews two pieces into one.",
+    "Work with it near a waxing gibbous, refinement before the peak. The tradition says to adjust, practise, tidy the details of the working.",
+    "Carry fluorite this week, a stone of focus when the mind is scattered."
+   ],
+   "thimble": [
+    "The thimble is an old image of the persona's small armour, protection for the hand that does the work. Turned over, that image is in shadow.",
+    "The old tables give this piece to Mercury, the messenger: words, contracts, errands, wit and cunning. Its day is Wednesday, its metal quicksilver, its colour orange or mixed colours.",
+    "Among the seals of Solomon's tradition, Mercury has a seal for eloquence and persuasive speech."
+   ],
+   "candle": [
+    "In depth psychology the candle is consciousness itself, a small light carried into the dark.",
+    "A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say.",
+    "The best time to act on this piece is Sunday, during the hour ruled by the Sun; planetary hours are the oldest clock in magic.",
+    "Hold citrine while you think on it; it is kept for joy, confidence and a bright start.",
+    "Fire belongs to the south: face that way, think of Michael, and keep a candle or a blade close."
+   ],
+   "bell": [
+    "In depth psychology the bell is a call from the Self, the moment the psyche asks to be heard.",
+    "The full moon is its natural time (everything lit and exposed), so charge tools, give thanks, read signs, finish workings of love and abundance.",
+    "A green candle fits it: money, growth, health and luck."
+   ],
+   "ring": [
+    "The ring is an old image of the mandala and the vow, wholeness made into something you wear.",
+    "Its element is fire, held in the south by Michael, hour of noon; the tools for it are a candle or a blade.",
+    "A magic square is a grid of numbers that sums the same every way; the seven planets each have one, from Saturn's three-by-three to the Moon's nine-by-nine."
+   ]
+  },
+  "sky": "the Moon is a last quarter in Virgo, and the Sun is in Sagittarius. Favoured today: Sagittarius, Aries, Leo."
+ },
+ "hook": [
+  [
+   "\u264a",
+   "\u264e",
+   "\u2652"
+  ],
+  [
+   "\u2648",
+   "\u2651",
+   "\u264d"
+  ],
+  "GEMINI December FORTUNE!!!",
+  "Where the pieces landed, and what they touched"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

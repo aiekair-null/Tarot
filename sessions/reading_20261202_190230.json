@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-02 19:02",
+ "question": "A fortune cast for Leo from Road & Fortune",
+ "profile": "sign: Leo (fire)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "fortune",
+ "spread": [],
+ "domain": "inner",
+ "reading": "The coin lies at the heart of your cast, upright: money and worth. It is value, and a choice between two faces. The coin is an old image of value and its two faces, the opposites on one piece of metal. In his 1952 essay he called synchronicity an acausal connecting principle, a way events can belong together without one causing the other. The best time to act on this piece is Thursday, during the hour ruled by Jupiter; planetary hours are the oldest clock in magic. Frankincense is the plant for it: lifting the mood of a room and drawing the sacred. Among the seals of Solomon's tradition, Jupiter has a seal for riches and the end of lack.\nThe lantern fell turned over in the place of what is above you: hopes, ideals, the mind: a narrow light, a way lit one step at a time. In depth psychology the lantern is the Hermit's light, the inner guide carried on the night-sea journey. Turned over, that image is in shadow. There is a pentacle of the Sun in the old Key: a seal for light in the mind and clear vision.\nThe ticket fell upright in the place of what is leaving or behind you: a journey, an admission, and somewhere to be. It lies apart from the rest: the part of your life standing back. In depth psychology the ticket is the call to the journey, permission to cross into the next chapter. Air belongs to the east: face that way, think of Raphael, and keep a feather, incense smoke, a bell close.\nThe horseshoe fell turned over in the place of what is coming toward you: luck draining out, protection, held open to catch fortune. The horseshoe is an old image of a vessel turned to hold luck, protection hung at the threshold. Turned over, that image is in shadow. On this view a tarot spread is a synchronistic event: the cards do not cause the future, they mirror a moment in which inner and outer are lined up.\nThe hourglass fell upright in the place of what is coming toward you: timing, what the clock is asking. In depth psychology the hourglass is time as the alchemist's vessel, the slow transformation of sand. A stone that speaks to it is carnelian: motivation, nerve and creativity.\nThe compass fell turned over in the place of what is coming toward you: a lost way, the way, if you trust the needle. As a symbol, Jung would see in the compass the orienting function of the Self, the needle that always finds north. Turned over, that image is in shadow. One name from the Solomonic lists suits this: Ose, a president said to be for teaching the liberal arts and shifting how a person sees themselves. Treat it as old folklore, a mirror, not a command.\nThe coin touches the compass, and the hourglass touches the compass. Pieces that touch speak as one. Acausal does not mean random: it means the link is by pattern and meaning, like the way the same melody can sound in two rooms.\nLeaving you: the ticket, a journey. Coming toward you: the horseshoe, luck draining out. Read it backward and the horseshoe is already pulling on everything on the table. In delayed-choice experiments, what an observer chooses to measure later appears to decide how a particle behaved earlier; physicists argue about what that means, but it is a good symbol for hindsight changing what a moment was.\nLast Quarter in Virgo (34% lit), Sun in Sagittarius. Mercury Scorpio, Venus Libra, Mars Virgo, Jupiter Leo, Saturn Aries, Uranus Gemini, Neptune Aries, Pluto Aquarius. Retrograde: Saturn, Uranus, Neptune. Strongest aspects: Uranus trine Pluto; Mars square Uranus; Uranus sextile Neptune; Venus sextile Jupiter. The signs that gain are Sagittarius, Aries, Leo; take care, Pisces, Virgo. As a Leo, you meet this sky through fire, and today it is kind to you.\nThis week: On a Thursday or Saturday, write out the true story of what happened, no adjectives, then decide what is fair.",
+ "plan": null,
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "fortune": {
+  "group": 4,
+  "group_name": "Road & Fortune",
+  "W": 96,
+  "H": 30,
+  "pieces": [
+   {
+    "name": "lantern",
+    "x": 19,
+    "y": 3,
+    "turned": true
+   },
+   {
+    "name": "coin",
+    "x": 44,
+    "y": 8,
+    "turned": false
+   },
+   {
+    "name": "ticket",
+    "x": 5,
+    "y": 13,
+    "turned": false
+   },
+   {
+    "name": "horseshoe",
+    "x": 74,
+    "y": 19,
+    "turned": true
+   },
+   {
+    "name": "hourglass",
+    "x": 67,
+    "y": 3,
+    "turned": false
+   },
+   {
+    "name": "compass",
+    "x": 61,
+    "y": 10,
+    "turned": true
+   }
+  ],
+  "heart": "coin",
+  "loner": "ticket",
+  "notes": {
+   "lantern": [
+    "In depth psychology the lantern is the Hermit's light, the inner guide carried on the night-sea journey. Turned over, that image is in shadow.",
+    "There is a pentacle of the Sun in the old Key: a seal for light in the mind and clear vision.",
+    "The waning gibbous is its natural time (sharing what the peak taught), so teach, give back, journal what was revealed.",
+    "The alchemists would call this nigredo, the blackening: rot, grief and breakdown, which looks like ruin but is the first honest step."
+   ],
+   "coin": [
+    "The coin is an old image of value and its two faces, the opposites on one piece of metal.",
+    "In his 1952 essay he called synchronicity an acausal connecting principle, a way events can belong together without one causing the other.",
+    "The best time to act on this piece is Thursday, during the hour ruled by Jupiter; planetary hours are the oldest clock in magic.",
+    "Frankincense is the plant for it: lifting the mood of a room and drawing the sacred.",
+    "Among the seals of Solomon's tradition, Jupiter has a seal for riches and the end of lack."
+   ],
+   "ticket": [
+    "In depth psychology the ticket is the call to the journey, permission to cross into the next chapter.",
+    "Air belongs to the east: face that way, think of Raphael, and keep a feather, incense smoke, a bell close.",
+    "The Arbatel names Ophiel for Mercury, and the old angel tables give Wednesday to Raphael.",
+    "There is a pentacle of Mercury in the old Key: a seal for learning, memory and quick study."
+   ],
+   "horseshoe": [
+    "The horseshoe is an old image of a vessel turned to hold luck, protection hung at the threshold. Turned over, that image is in shadow.",
+    "On this view a tarot spread is a synchronistic event: the cards do not cause the future, they mirror a moment in which inner and outer are lined up.",
+    "Choose Thursday, during the hour ruled by Jupiter, to give its work the right wind.",
+    "The Key of Solomon gives Jupiter its own pentacles; one of them is a seal for riches and the end of lack."
+   ],
+   "hourglass": [
+    "In depth psychology the hourglass is time as the alchemist's vessel, the slow transformation of sand.",
+    "A stone that speaks to it is carnelian: motivation, nerve and creativity.",
+    "Put thyme nearby; the old herbals give it to courage, grace and clean air."
+   ],
+   "compass": [
+    "As a symbol, Jung would see in the compass the orienting function of the Self, the needle that always finds north. Turned over, that image is in shadow.",
+    "One name from the Solomonic lists suits this: Ose, a president said to be for teaching the liberal arts and shifting how a person sees themselves. Treat it as old folklore, a mirror, not a command.",
+    "Carry clear quartz this week, a stone of amplification, clarity and the wish made plain."
+   ]
+  },
+  "sky": "the Moon is a last quarter in Virgo, and the Sun is in Sagittarius. Favoured today: Sagittarius, Aries, Leo."
+ },
+ "hook": [
+  [
+   "\u264c",
+   "\u2648",
+   "\u2650"
+  ],
+  [
+   "\u2651",
+   "\u2652",
+   "\u264b"
+  ],
+  "LEO December FORTUNE!!!",
+  "Six small pieces fell on the table - here's what they said"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

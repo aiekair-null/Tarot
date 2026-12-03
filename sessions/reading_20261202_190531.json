@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-02 19:05",
+ "question": "A fortune cast for Virgo from Wild & Sky",
+ "profile": "sign: Virgo (earth)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "fortune",
+ "spread": [],
+ "domain": "inner",
+ "reading": "The flame lies at the heart of your cast, upright: passion. It is heat, courage and a quick change. In depth psychology the flame is libido in Jung's sense, the life energy that drives all becoming. Jung's word for it was synchronicity: a meaningful coincidence between an inner state and an outer event, linked by meaning and not by any cause we can trace. There is a pentacle of Mars in the old Key: a seal said to scatter chaos and break a siege. In the lists of seventy-two, Alloces the duke stands for teaching astronomy and the arts, and giving good familiars; it works well as a symbol for what this piece stirs. A red candle fits it: courage, passion, will and the drive to act.\nThe moth fell upright in the place of what is coming toward you: drawn to light, a fascination you cannot resist. In depth psychology the moth is the psyche drawn to its own light, longing that risks burning. Choose Monday, in an hour of the Moon, to give its work the right wind.\nThe mushroom fell upright in the place of what is coming toward you: hidden growth, what grows in the dark, and a warning to look twice. Modern astrology gives the mushroom to Neptune; the older tables, which know only seven planets, hand Pisces to Jupiter. In depth psychology the mushroom is what grows from the dark and the rotting, the unconscious feeding new life.\nThe acorn fell upright in the place of what is leaving or behind you: potential, a great thing in a small shell. In depth psychology the acorn is the Self in seed form, the whole oak already folded inside. Ivy is the plant for it: fidelity and holding on.\nThe feather fell turned over in the place of what is above you: hopes, ideals, the mind: a wandering mind, a message from above, and ease. In depth psychology the feather is the spirit and the inner messenger, lightness that still carries meaning. Turned over, that image is in shadow. A yellow candle fits it: thought, study, joy and confidence.\nThe pinecone fell upright in the place of what is above you: hopes, ideals, the mind: patience in layers, an old pattern that keeps its seeds. It lies apart from the rest: the part of your life standing back. In depth psychology the pinecone is the inner eye and the seed of insight, closed until the fire opens it. A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say.\nThe mushroom lies over the moth. Pieces that touch speak as one. Jung thought of time as partly a matter of meaning, so the question is not only what comes next, but what this moment belongs with.\nLeaving you: the acorn, potential. Coming toward you: the moth, drawn to light. Read it backward and the moth is already pulling on everything on the table. In delayed-choice experiments, what an observer chooses to measure later appears to decide how a particle behaved earlier; physicists argue about what that means, but it is a good symbol for hindsight changing what a moment was.\nLast Quarter in Virgo (34% lit), Sun in Sagittarius. Mercury Scorpio, Venus Libra, Mars Virgo, Jupiter Leo, Saturn Aries, Uranus Gemini, Neptune Aries, Pluto Aquarius. Retrograde: Saturn, Uranus, Neptune. Strongest aspects: Uranus trine Pluto; Mars square Uranus; Uranus sextile Neptune; Venus sextile Jupiter. The signs that gain are Sagittarius, Aries, Leo; take care, Pisces, Virgo. As a Virgo, you meet this sky through earth, and today it is even-handed to you.\nThis week: On a Sunday, burn a yellow or gold candle and write what you actually know against what you fear; read both aloud.",
+ "plan": null,
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "fortune": {
+  "group": 2,
+  "group_name": "Wild & Sky",
+  "W": 96,
+  "H": 30,
+  "pieces": [
+   {
+    "name": "moth",
+    "x": 71,
+    "y": 9,
+    "turned": false
+   },
+   {
+    "name": "mushroom",
+    "x": 72,
+    "y": 13,
+    "turned": false
+   },
+   {
+    "name": "acorn",
+    "x": 15,
+    "y": 14,
+    "turned": false
+   },
+   {
+    "name": "feather",
+    "x": 42,
+    "y": 2,
+    "turned": true
+   },
+   {
+    "name": "flame",
+    "x": 37,
+    "y": 15,
+    "turned": false
+   },
+   {
+    "name": "pinecone",
+    "x": 10,
+    "y": 1,
+    "turned": false
+   }
+  ],
+  "heart": "flame",
+  "loner": "pinecone",
+  "notes": {
+   "moth": [
+    "In depth psychology the moth is the psyche drawn to its own light, longing that risks burning.",
+    "Choose Monday, in an hour of the Moon, to give its work the right wind.",
+    "Because it fell upright, the waxing gibbous suits it: refinement before the peak; adjust, practise, tidy the details of the working.",
+    "Monday belongs to Gabriel, and the Olympic spirit of the Moon is Phul."
+   ],
+   "mushroom": [
+    "Modern astrology gives the mushroom to Neptune; the older tables, which know only seven planets, hand Pisces to Jupiter.",
+    "In depth psychology the mushroom is what grows from the dark and the rotting, the unconscious feeding new life.",
+    "Earth belongs to the north: face that way, think of Uriel, and keep salt, a stone, a coin close.",
+    "Of the Olympic spirits that rule the planets, Bethor governs Jupiter; the angel of Thursday is Sachiel."
+   ],
+   "acorn": [
+    "In depth psychology the acorn is the Self in seed form, the whole oak already folded inside.",
+    "Ivy is the plant for it: fidelity and holding on.",
+    "In the Great Work it sits near citrinitas: the yellowing: dawn in the mind, when understanding begins to shine."
+   ],
+   "feather": [
+    "In depth psychology the feather is the spirit and the inner messenger, lightness that still carries meaning. Turned over, that image is in shadow.",
+    "A yellow candle fits it: thought, study, joy and confidence.",
+    "Wednesday belongs to Raphael, and the Olympic spirit of Mercury is Ophiel."
+   ],
+   "flame": [
+    "In depth psychology the flame is libido in Jung's sense, the life energy that drives all becoming.",
+    "Jung's word for it was synchronicity: a meaningful coincidence between an inner state and an outer event, linked by meaning and not by any cause we can trace.",
+    "There is a pentacle of Mars in the old Key: a seal said to scatter chaos and break a siege.",
+    "In the lists of seventy-two, Alloces the duke stands for teaching astronomy and the arts, and giving good familiars; it works well as a symbol for what this piece stirs.",
+    "A red candle fits it: courage, passion, will and the drive to act."
+   ],
+   "pinecone": [
+    "In depth psychology the pinecone is the inner eye and the seed of insight, closed until the fire opens it.",
+    "A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say.",
+    "The Arbatel names Aratron for Saturn, and the old angel tables give Saturday to Cassiel.",
+    "In the lists of seventy-two, Crocell the duke stands for teaching geometry and the arts and warming waters; it works well as a symbol for what this piece stirs."
+   ]
+  },
+  "sky": "the Moon is a last quarter in Virgo, and the Sun is in Sagittarius. Favoured today: Sagittarius, Aries, Leo."
+ },
+ "hook": [
+  [
+   "\u264d",
+   "\u2649",
+   "\u2651"
+  ],
+  [
+   "\u264a",
+   "\u2648",
+   "\u2650"
+  ],
+  "VIRGO December FORTUNE!!!",
+  "Veyra reads the cast, piece by piece"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

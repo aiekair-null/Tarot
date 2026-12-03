@@ -1,0 +1,116 @@
+{
+ "date": "2026-12-02 18:43",
+ "question": "A fortune cast for Aquarius from Hearth & Home",
+ "profile": "sign: Aquarius (air)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "fortune",
+ "spread": [],
+ "domain": "inner",
+ "reading": "The thimble lies at the heart of your cast, upright: careful craft. It is small repairs and protected fingers. As a symbol, Jung would see in the thimble the persona's small armour, protection for the hand that does the work. A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say. The Key of Solomon gives Mercury its own pentacles; one of them is a seal for eloquence and persuasive speech. Earth belongs to the north: face that way, think of Uriel, and keep salt, a stone, a coin close. An herb that agrees with it is ivy, kept for fidelity and holding on.\nThe bell fell upright in the place of what is above you: hopes, ideals, the mind: news, a message about to ring out. As a symbol, Jung would see in the bell a call from the Self, the moment the psyche asks to be heard. Air belongs to the east: face that way, think of Raphael, and keep a feather, incense smoke, a bell close.\nThe key fell upright in the place of what is coming toward you: access, an opening, or something waiting for the right hand. The key is an old image of the threshold to the unconscious, and the right attitude that opens it. On this view a tarot spread is a synchronistic event: the cards do not cause the future, they mirror a moment in which inner and outer are lined up.\nThe ring fell upright in the place of what is leaving or behind you: commitment, a promise or a loop you are in. It lies apart from the rest: the part of your life standing back. The ring is an old image of the mandala and the vow, wholeness made into something you wear. Carry black tourmaline this week, a stone of a shield against drain and bad weather.\nThe candle fell turned over in the place of what is above you: hopes, ideals, the mind: burnout, a small steady light. As a symbol, Jung would see in the candle consciousness itself, a small light carried into the dark. Turned over, that image is in shadow. Because it fell turned, the full moon suits it: everything lit and exposed; charge tools, give thanks, read signs, finish workings of love and abundance.\nThe teacup fell upright in the place of what is coming toward you: comfort, rest, company and what you are pouring. As a symbol, Jung would see in the teacup the vessel, the feminine container that holds what is poured. If you wish to work with it, the tradition says to begin on Monday, in an hour of the Moon.\nThe bell touches the candle, and the thimble lies over the bell; the key touches the teacup. Pieces that touch speak as one. Jung and the physicist Wolfgang Pauli explored synchronicity together; both suspected that mind and matter are two faces of one deeper order.\nLeaving you: the ring, commitment. Coming toward you: the key, access. Read it backward and the key is already pulling on everything on the table. A retrocausal way to read a spread starts at the end: let the final card be an attractor that pulls on every card before it, like a magnet beneath the table.\nLast Quarter in Virgo (34% lit), Sun in Sagittarius. Mercury Scorpio, Venus Libra, Mars Virgo, Jupiter Leo, Saturn Aries, Uranus Gemini, Neptune Aries, Pluto Aquarius. Retrograde: Saturn, Uranus, Neptune. Strongest aspects: Uranus trine Pluto; Mars square Uranus; Uranus sextile Neptune; Venus sextile Jupiter. The signs that gain are Sagittarius, Aries, Leo; take care, Pisces, Virgo. As an Aquarius, you meet this sky through air, and today it is kind to you.\nThis week: Hold a lapis or sodalite stone and speak the hard sentence out loud once, alone, before saying it to anyone.",
+ "plan": null,
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "fortune": {
+  "group": 1,
+  "group_name": "Hearth & Home",
+  "W": 96,
+  "H": 30,
+  "pieces": [
+   {
+    "name": "bell",
+    "x": 49,
+    "y": 2,
+    "turned": false
+   },
+   {
+    "name": "key",
+    "x": 61,
+    "y": 14,
+    "turned": false
+   },
+   {
+    "name": "ring",
+    "x": 7,
+    "y": 4,
+    "turned": false
+   },
+   {
+    "name": "candle",
+    "x": 29,
+    "y": 1,
+    "turned": true
+   },
+   {
+    "name": "thimble",
+    "x": 45,
+    "y": 3,
+    "turned": false
+   },
+   {
+    "name": "teacup",
+    "x": 73,
+    "y": 7,
+    "turned": false
+   }
+  ],
+  "heart": "thimble",
+  "loner": "ring",
+  "notes": {
+   "bell": [
+    "As a symbol, Jung would see in the bell a call from the Self, the moment the psyche asks to be heard.",
+    "Air belongs to the east: face that way, think of Raphael, and keep a feather, incense smoke, a bell close.",
+    "There is a pentacle of Mercury in the old Key: a seal for eloquence and persuasive speech."
+   ],
+   "key": [
+    "The key is an old image of the threshold to the unconscious, and the right attitude that opens it.",
+    "On this view a tarot spread is a synchronistic event: the cards do not cause the future, they mirror a moment in which inner and outer are lined up.",
+    "Its element is air, held in the east by Raphael, hour of dawn; the tools for it are a feather, incense smoke, a bell.",
+    "Hold tiger's eye while you think on it; it is kept for courage and clear sight about money."
+   ],
+   "ring": [
+    "The ring is an old image of the mandala and the vow, wholeness made into something you wear.",
+    "Carry black tourmaline this week, a stone of a shield against drain and bad weather.",
+    "A Hermetic thought to keep with it: everything has its poles: hot and cold are one thing in different degrees, so a grief can be turned by degrees toward its opposite."
+   ],
+   "candle": [
+    "As a symbol, Jung would see in the candle consciousness itself, a small light carried into the dark. Turned over, that image is in shadow.",
+    "Because it fell turned, the full moon suits it: everything lit and exposed; charge tools, give thanks, read signs, finish workings of love and abundance.",
+    "The Hermetic teaching speaks here: every cause has its effect, and nothing is mere chance; chance is only a law we have not yet named."
+   ],
+   "thimble": [
+    "As a symbol, Jung would see in the thimble the persona's small armour, protection for the hand that does the work.",
+    "A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say.",
+    "The Key of Solomon gives Mercury its own pentacles; one of them is a seal for eloquence and persuasive speech.",
+    "Earth belongs to the north: face that way, think of Uriel, and keep salt, a stone, a coin close.",
+    "An herb that agrees with it is ivy, kept for fidelity and holding on."
+   ],
+   "teacup": [
+    "As a symbol, Jung would see in the teacup the vessel, the feminine container that holds what is poured.",
+    "If you wish to work with it, the tradition says to begin on Monday, in an hour of the Moon.",
+    "Of the Olympic spirits that rule the planets, Phul governs the Moon; the angel of Monday is Gabriel.",
+    "The Sator square (SATOR AREPO TENET OPERA ROTAS) reads the same in every direction; folk magic used it for protection and to stop fire."
+   ]
+  },
+  "sky": "the Moon is a last quarter in Virgo, and the Sun is in Sagittarius. Favoured today: Sagittarius, Aries, Leo."
+ },
+ "hook": [
+  [
+   "\u2652",
+   "\u264a",
+   "\u264e"
+  ],
+  [
+   "\u2648",
+   "\u264b",
+   "\u264f"
+  ],
+  "AQUARIUS December FORTUNE!!!",
+  "Six small pieces fell on the table - here's what they said"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

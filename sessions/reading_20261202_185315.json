@@ -1,0 +1,118 @@
+{
+ "date": "2026-12-02 18:53",
+ "question": "A fortune cast for Taurus from Wild & Sky",
+ "profile": "sign: Taurus (earth)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "fortune",
+ "spread": [],
+ "domain": "inner",
+ "reading": "The acorn lies at the heart of your cast, turned over: a seed too early. It is a great thing in a small shell. The acorn is an old image of the Self in seed form, the whole oak already folded inside. Turned over, that image is in shadow. Jung's famous example is the scarab: a patient told him a dream of a golden beetle just as a real beetle tapped at the window, and the story broke open her stuck mind. Work with it near a waning gibbous, sharing what the peak taught. The tradition says to teach, give back, journal what was revealed. The Arbatel names Bethor for Jupiter, and the old angel tables give Thursday to Sachiel.\nThe feather fell upright in the place of what is above you: hopes, ideals, the mind: lightness, a message from above, and ease. The feather is an old image of the spirit and the inner messenger, lightness that still carries meaning. The Key of Solomon gives Mercury its own pentacles; one of them is a seal for safe travel and swift errands.\nThe pinecone fell upright in the place of what is leaving or behind you: patience in layers, an old pattern that keeps its seeds. The pinecone is an old image of the inner eye and the seed of insight, closed until the fire opens it. Jung thought of time as partly a matter of meaning, so the question is not only what comes next, but what this moment belongs with.\nThe mushroom fell upright in the place of what is leaving or behind you: hidden growth, what grows in the dark, and a warning to look twice. The mushroom is an old image of what grows from the dark and the rotting, the unconscious feeding new life. Earth belongs to the north: face that way, think of Uriel, and keep salt, a stone, a coin close.\nThe flame fell upright in the place of what is coming toward you: passion, heat, courage and a quick change. It lies apart from the rest: the part of your life standing back. In depth psychology the flame is libido in Jung's sense, the life energy that drives all becoming. Jung and the physicist Wolfgang Pauli explored synchronicity together; both suspected that mind and matter are two faces of one deeper order.\nThe moth fell upright in the place of your foundation and roots: drawn to light, a fascination you cannot resist. As a symbol, Jung would see in the moth the psyche drawn to its own light, longing that risks burning. Choose Monday, during the hour ruled by the Moon, to give its work the right wind.\nThe acorn lies over the feather, and the mushroom lies over the pinecone; the flame touches the moth. Pieces that touch speak as one. A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say.\nLeaving you: the pinecone, patience in layers. Coming toward you: the flame, passion. Read it backward and the flame is already pulling on everything on the table. Daryl Bem's 2011 'Feeling the Future' study reported small effects of future events on present behaviour; replications mostly failed, so treat it as a provocation, not a result.\nLast Quarter in Virgo (34% lit), Sun in Sagittarius. Mercury Scorpio, Venus Libra, Mars Virgo, Jupiter Leo, Saturn Aries, Uranus Gemini, Neptune Aries, Pluto Aquarius. Retrograde: Saturn, Uranus, Neptune. Strongest aspects: Uranus trine Pluto; Mars square Uranus; Uranus sextile Neptune; Venus sextile Jupiter. The signs that gain are Sagittarius, Aries, Leo; take care, Pisces, Virgo. As a Taurus, you meet this sky through earth, and today it is even-handed to you.\nThis week: On a waning moon, write what you are releasing on a bay leaf, tear it, and let it go in running water or a fire.",
+ "plan": null,
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "fortune": {
+  "group": 2,
+  "group_name": "Wild & Sky",
+  "W": 96,
+  "H": 30,
+  "pieces": [
+   {
+    "name": "feather",
+    "x": 42,
+    "y": 6,
+    "turned": false
+   },
+   {
+    "name": "pinecone",
+    "x": 4,
+    "y": 6,
+    "turned": false
+   },
+   {
+    "name": "mushroom",
+    "x": 8,
+    "y": 7,
+    "turned": false
+   },
+   {
+    "name": "acorn",
+    "x": 40,
+    "y": 9,
+    "turned": true
+   },
+   {
+    "name": "flame",
+    "x": 74,
+    "y": 13,
+    "turned": false
+   },
+   {
+    "name": "moth",
+    "x": 66,
+    "y": 19,
+    "turned": false
+   }
+  ],
+  "heart": "acorn",
+  "loner": "flame",
+  "notes": {
+   "feather": [
+    "The feather is an old image of the spirit and the inner messenger, lightness that still carries meaning.",
+    "The Key of Solomon gives Mercury its own pentacles; one of them is a seal for safe travel and swift errands.",
+    "The old catalogues of spirits name Valac, a president whose office is showing where treasure lies and where serpents sleep. I mention it as lore, not as an invitation.",
+    "Mercury stands behind this one. Mercury is the messenger: words, contracts, errands, wit and cunning; its stones are agate, aventurine, fluorite, and its number is 8."
+   ],
+   "pinecone": [
+    "The pinecone is an old image of the inner eye and the seed of insight, closed until the fire opens it.",
+    "Jung thought of time as partly a matter of meaning, so the question is not only what comes next, but what this moment belongs with.",
+    "Hold carnelian while you think on it; it is kept for motivation, nerve and creativity.",
+    "Its element is earth, held in the north by Uriel, hour of midnight; the tools for it are salt, a stone, a coin."
+   ],
+   "mushroom": [
+    "The mushroom is an old image of what grows from the dark and the rotting, the unconscious feeding new life.",
+    "Earth belongs to the north: face that way, think of Uriel, and keep salt, a stone, a coin close.",
+    "Of the Olympic spirits that rule the planets, Bethor governs Jupiter; the angel of Thursday is Sachiel.",
+    "The alchemists would call this solve et coagula, dissolve, then bind again: take apart what no longer holds, and put it back better."
+   ],
+   "acorn": [
+    "The acorn is an old image of the Self in seed form, the whole oak already folded inside. Turned over, that image is in shadow.",
+    "Jung's famous example is the scarab: a patient told him a dream of a golden beetle just as a real beetle tapped at the window, and the story broke open her stuck mind.",
+    "Work with it near a waning gibbous, sharing what the peak taught. The tradition says to teach, give back, journal what was revealed.",
+    "The Arbatel names Bethor for Jupiter, and the old angel tables give Thursday to Sachiel."
+   ],
+   "flame": [
+    "In depth psychology the flame is libido in Jung's sense, the life energy that drives all becoming.",
+    "Jung and the physicist Wolfgang Pauli explored synchronicity together; both suspected that mind and matter are two faces of one deeper order.",
+    "Fire belongs to the south: face that way, think of Michael, and keep a candle or a blade close.",
+    "Solomon's ring is said to have given him command over spirits and the ability to understand the speech of animals."
+   ],
+   "moth": [
+    "As a symbol, Jung would see in the moth the psyche drawn to its own light, longing that risks burning.",
+    "Choose Monday, during the hour ruled by the Moon, to give its work the right wind.",
+    "Elder is the plant for it: protection, boundaries and the protection of what is old.",
+    "The old catalogues of spirits name Amy, a president whose office is teaching astrology and the arts, and showing treasure. I mention it as lore, not as an invitation."
+   ]
+  },
+  "sky": "the Moon is a last quarter in Virgo, and the Sun is in Sagittarius. Favoured today: Sagittarius, Aries, Leo."
+ },
+ "hook": [
+  [
+   "\u2649",
+   "\u264d",
+   "\u2651"
+  ],
+  [
+   "\u264e",
+   "\u2650",
+   "\u264a"
+  ],
+  "TAURUS December FORTUNE!!!",
+  "Veyra reads the cast, piece by piece"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}
