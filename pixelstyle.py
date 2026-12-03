@@ -505,6 +505,8 @@ class Look:
             self.fortune_scene(f, t, lt, env, dict(sc, name="piecehook"))
         elif name == "hook":                                # the cold open: the key card falls, the line is already there
             self.card_scene(f, t, lt, env, sc["hook_cards"], sc.get("label", ""), [], "drop")
+        elif sc.get("show"):                                # a Reel scene: the cards it names, one or two
+            self.card_scene(f, t, lt, env, [tuple(c) for c in sc["show"]], sc.get("label", ""), [], sc.get("mode", "up"))
         elif name in ("intro", "hello") or (sc is self.scenes[0] and not name.startswith(("card", "drop"))):
             self.title(f, t, lt, env)
             cap_y = 352

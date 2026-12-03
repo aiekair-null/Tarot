@@ -67,6 +67,7 @@ class Menu:
     def __init__(self, scr, psy_on=False):
         import tarot
         self.scr = tarot._sized(scr)
+        self.scr.esc_back = False                                 # the menu handles Esc itself
         self.ui = tarot.UI(self.scr)
         self.psy_on = psy_on
         self.seed = random.randrange(1 << 20)
@@ -174,6 +175,10 @@ class Menu:
             pass
         scr.keypad(True)
         sel = _last["tile"]
+        if _last.pop("reopen", False):                            # back from a mode (Esc): its tile's list again
+            act = self.open(sel, fold=False)
+            if act:
+                return act
         while True:
             self.grid(sel)
             scr.refresh()
@@ -194,11 +199,11 @@ class Menu:
             elif key == curses.KEY_RESIZE:
                 continue
 
-    def open(self, i):
+    def open(self, i, fold=True):
         """The tile dissolves, the modes show up underneath it; returns the chosen action or None (back)."""
         scr = self.scr
         items = self.items(i)
-        for f in range(1, 6):                                     # the square folds away
+        for f in range(1, 6) if fold else ():                    # the square folds away
             self.grid(i, skip=i, shrink=f / 5)
             scr.refresh()
             time.sleep(0.035)

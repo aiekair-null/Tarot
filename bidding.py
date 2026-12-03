@@ -18,9 +18,27 @@ import time
 import traceback
 from pathlib import Path
 
+BACK = "/back"                                           # what a bare Esc types at her prompts: go back one level
+
+
+CHAT_HISTORY = []                                        # what you have typed to her this session (Up / Down)
+
+
+def _input(p="", history=None):
+    """A line from you, in Veyra's line editor (fx.read_line): arrows edit and walk history, and a bare Esc backs
+    out of the question -- it acts like Ctrl+D, which every question here already treats as 'cancel, go back'."""
+    import fx
+    try:
+        a = fx.read_line(p, history)
+    except fx.Back:
+        raise EOFError
+    a = a.replace("\x17", "")
+    if history is not None and a.strip() and (not history or history[-1] != a):
+        history.append(a)
+    return a
 try:
     import readline                                      # arrow keys, history and editing at the prompt
-except ImportError:
+except Exception:
     pass
 
 import contextlib
@@ -495,7 +513,7 @@ def pick_model():
     path = brain.MODELS_DIR / fname
     if not path.exists():
         try:
-            yes = input(f"{DIM}Her chat brain (abliterated Qwen3 8B, {size}) isn't downloaded yet. Get it now? [Y/n]{RESET} ")
+            yes = _input(f"{DIM}Her chat brain (abliterated Qwen3 8B, {size}) isn't downloaded yet. Get it now? [Y/n]{RESET} ")
         except (EOFError, KeyboardInterrupt):
             yes = "n"
         if not yes.strip().lower().startswith("n"):
@@ -1035,7 +1053,7 @@ def _pick_platforms():
     print(f"{DIM}    {alln}) all of these{RESET}")
     while True:
         try:
-            a = input(hands.rl_safe(f"{LILAC}  pick one or more (e.g. 1,3) or {alln} for all: {RESET}")).strip()
+            a = _input(hands.rl_safe(f"{LILAC}  pick one or more (e.g. 1,3) or {alln} for all: {RESET}")).strip()
         except (EOFError, KeyboardInterrupt):
             print()
             return None
@@ -1052,7 +1070,7 @@ def _pick_platforms():
 def _pick_keywords():
     """Ask for the keyword list, semicolon-separated. A list of keywords, or None if cancelled/empty."""
     try:
-        a = input(hands.rl_safe(f"{LILAC}  keywords to search for (separate with ;): {RESET}")).strip()
+        a = _input(hands.rl_safe(f"{LILAC}  keywords to search for (separate with ;): {RESET}")).strip()
     except (EOFError, KeyboardInterrupt):
         print()
         return None
@@ -1092,7 +1110,7 @@ def _pick_times(hours, minutes):
     def ask(label, default, unit):
         while True:
             try:
-                a = input(hands.rl_safe(f"{LILAC}  {label} [{default:g}{unit}]: {RESET}")).strip().lower()
+                a = _input(hands.rl_safe(f"{LILAC}  {label} [{default:g}{unit}]: {RESET}")).strip().lower()
             except (EOFError, KeyboardInterrupt):
                 print()
                 return None
@@ -1122,7 +1140,7 @@ def _autowork_setup():
     print(f"{DIM}    1) General -- give her a task to work on unattended{RESET}")
     print(f"{DIM}    2) Research -- she works a keyword list across specific public sites{RESET}")
     try:
-        mode = input(hands.rl_safe(f"{LILAC}  pick a mode [1/2]: {RESET}")).strip()
+        mode = _input(hands.rl_safe(f"{LILAC}  pick a mode [1/2]: {RESET}")).strip()
     except (EOFError, KeyboardInterrupt):
         print()
         return None, None
@@ -1151,7 +1169,7 @@ def _autowork_setup():
                 f"sources, exact claims, exact confidence, not vague gists.{notes_line}")
         return task, {"platforms": platforms, "keywords": keywords, "notes_path": str(notes_path) if notes_path else None}
     try:
-        task = input(hands.rl_safe(f"{LILAC}  what should she work on? {RESET}")).strip()
+        task = _input(hands.rl_safe(f"{LILAC}  what should she work on? {RESET}")).strip()
     except (EOFError, KeyboardInterrupt):
         print()
         return None, None
@@ -1506,12 +1524,12 @@ def _main():
         else:
             _status("waiting for your question")
             try:
-                q = input(hands.rl_safe(f"{LILAC}{prompt}{RESET} ")).strip()
+                q = _input(hands.rl_safe(f"{LILAC}{prompt}{RESET} "), CHAT_HISTORY).strip()
             except (EOFError, KeyboardInterrupt):
                 leave(b)
         if not q:
             continue
-        if q.lower() in ("exit", "quit", "q", "bye", "/exit", "/quit", ":q") or q.startswith("\x1b"):
+        if q.lower() in ("exit", "quit", "q", "bye", "/exit", "/quit", ":q", BACK) or q.startswith("\x1b"):
             leave(b)
         if q.startswith("!") and q[1:].strip() and hands.ON:      # your own command, run in her terminal
             cmd = q[1:].strip()

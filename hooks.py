@@ -198,7 +198,7 @@ def opening(sess, rng=None):
                       You=you[:1].upper() + you[1:], meaning=meaning, Meaning=meaning[:1].upper() + meaning[1:], advice=f["advice"], area=area,
                       lean=lean, when=when)
     line = line.replace("If you're reading this,", "If this found you,")
-    return {"cards": [[card, rev]], "label": label, "line": line,
+    return {"cards": [[card, rev]], "label": label, "line": line, "you": you, "about": about,
             "bridge": rng.choice(BRIDGES.get(kind, BRIDGES["falling"])), "reel_bridge": rng.choice(REEL_BRIDGES)}
 
 
@@ -229,5 +229,5 @@ def _fortune_opening(sess, rng):
         state="turned over" if p["turned"] else "upright", meaning=meaning, about=about, you=you,
         You=you[:1].upper() + you[1:], month=_month(sess))
     line = line.replace("If you're reading this,", "If this found you,")
-    return {"piece": idx, "cards": [], "label": "THE HEART OF THE CAST", "line": line,
+    return {"piece": idx, "cards": [], "label": "THE HEART OF THE CAST", "line": line, "you": you, "about": about,
             "bridge": rng.choice(FORTUNE_BRIDGES), "reel_bridge": rng.choice(REEL_BRIDGES)}

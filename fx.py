@@ -110,54 +110,153 @@ def show(text, mood="hope", indent=2):
 CTRL_W = "\x17"
 
 
-def _input_keep_ctrl_w():
-    """input(), except Ctrl+W reaches us instead of erasing a word."""
+class Back(BaseException):
+    """Esc: go back one level. Raised by every prompt and choice screen; each mode catches it and steps back
+    (a BaseException, so the many `except Exception` blocks let it through, like Ctrl+C)."""
+
+
+_ANSI = __import__("re").compile(r"\x1b\[[0-9;?]*[A-Za-z]|[\x01\x02]")
+
+
+def read_line(prompt="", history=None):
+    """One line from the keyboard, in Veyra's own small line editor (so a single Esc can mean 'back'):
+      Enter ends it; Backspace / Delete / Ctrl+U edit it; Left / Right / Home / End move along it;
+      Up / Down walk `history` (a list, newest last, if given); Ctrl+W opens the control room (returned as \x17);
+      Esc on its own raises Back. Ctrl+C still interrupts. Falls back to input() when there is no terminal."""
     try:
-        import termios
+        import termios, select, shutil
         fd = sys.stdin.fileno()
+        if not os.isatty(fd):
+            raise OSError
         old = termios.tcgetattr(fd)
     except Exception:
-        return input()
+        return input(prompt.replace("\x01", "").replace("\x02", ""))
+    shown = prompt.replace("\x01", "").replace("\x02", "")
+    plen = len(_ANSI.sub("", shown))
+    buf, cur, pend = [], 0, b""
+    hist = list(history or [])
+    hpos, draft = len(hist), ""
+    width = lambda: max(20, shutil.get_terminal_size((80, 24)).columns)
+    state = {"cur": 0}                                   # where the terminal's cursor is, counted in characters
+
+    def redraw():
+        W = width()
+        up = (plen + state["cur"]) // W
+        s = "\r" + (f"\x1b[{up}A" if up else "") + shown + "".join(buf) + "\x1b[J"
+        end = plen + len(buf)
+        back_rows = end // W - (plen + cur) // W
+        s += (f"\x1b[{back_rows}A" if back_rows > 0 else "") + "\r"
+        col = (plen + cur) % W
+        s += f"\x1b[{col}C" if col else ""
+        _out(s)
+        state["cur"] = cur
+
     new = termios.tcgetattr(fd)
-    cc = new[6]
-    as_byte = (lambda v: v) if isinstance(cc[termios.VWERASE], bytes) else (lambda v: v[0])
-    cc[termios.VWERASE] = as_byte(b"\x00")             # Ctrl+W no longer erases a word...
-    cc[termios.VEOL] = as_byte(b"\x17")                # ...it ends the line at once, so the room opens
+    new[3] &= ~(termios.ICANON | termios.ECHO)            # one key at a time, echoed by us (Ctrl+C still works)
+    new[6][termios.VMIN], new[6][termios.VTIME] = 1, 0
     try:
         termios.tcsetattr(fd, termios.TCSANOW, new)
+        _out(shown)
         sys.stdout.flush()
-        data = b""
-        while True:                                       # the terminal hands over a line at Enter or Ctrl+W
-            chunk = os.read(fd, 4096)
-            if not chunk:
-                if not data:
+        while True:
+            ch = os.read(fd, 1)
+            if not ch:
+                if not buf:
                     raise EOFError
                 break
-            data += chunk
-            if data.endswith((b"\n", b"\x17")):
+            if ch == b"\x1b":
+                seq = b""
+                while select.select([fd], [], [], 0.05)[0]:      # an arrow or function key sends more at once
+                    seq += os.read(fd, 1)
+                    if seq[:1] not in (b"[", b"O") or (len(seq) > 1 and 64 <= seq[-1] <= 126):
+                        break
+                if not seq:
+                    _out("\n")
+                    raise Back()
+                key = seq[-1:]
+                if key == b"D" and cur > 0:
+                    cur -= 1
+                elif key == b"C" and cur < len(buf):
+                    cur += 1
+                elif key in (b"H",) or seq in (b"[1~", b"[7~"):
+                    cur = 0
+                elif key in (b"F",) or seq in (b"[4~", b"[8~"):
+                    cur = len(buf)
+                elif seq == b"[3~" and cur < len(buf):           # Delete
+                    del buf[cur]
+                elif key in (b"A", b"B") and hist:
+                    if hpos == len(hist):
+                        draft = "".join(buf)
+                    hpos = max(0, hpos - 1) if key == b"A" else min(len(hist), hpos + 1)
+                    buf = list(hist[hpos] if hpos < len(hist) else draft)
+                    cur = len(buf)
+                else:
+                    continue
+                redraw()
+                continue
+            if ch in (b"\r", b"\n"):
+                cur = len(buf)
+                redraw()
+                _out("\n")
                 break
-        if data.endswith(b"\x17"):
-            _out("\n")
-        return data.decode("utf-8", "ignore").rstrip("\n")
+            if ch == b"\x17":                                    # Ctrl+W: the control room
+                _out("\n")
+                return "".join(buf) + "\x17"
+            if ch in (b"\x7f", b"\x08"):
+                if cur > 0:
+                    del buf[cur - 1]
+                    cur -= 1
+                    if cur == len(buf):
+                        _out("\b \b") if (plen + cur + 1) % width() else redraw()
+                        state["cur"] = cur
+                    else:
+                        redraw()
+                continue
+            if ch == b"\x15":                                    # Ctrl+U: clear the line
+                buf, cur = [], 0
+                redraw()
+                continue
+            if ch == b"\x01":                                    # Ctrl+A / Ctrl+E: start / end
+                cur = 0
+                redraw()
+                continue
+            if ch == b"\x05":
+                cur = len(buf)
+                redraw()
+                continue
+            if ch == b"\x04":
+                if not buf:
+                    raise EOFError
+                continue
+            if ch < b" " and ch != b"\t":
+                continue
+            pend += ch
+            try:
+                c = pend.decode("utf-8")
+            except UnicodeDecodeError:
+                if len(pend) < 4:
+                    continue                                     # the rest of a multi-byte letter is coming
+                c = pend.decode("utf-8", "ignore")
+            pend = b""
+            buf.insert(cur, c)
+            cur += 1
+            if cur == len(buf):                                  # typing at the end: just echo it
+                _out(c)
+                state["cur"] = cur
+            else:
+                redraw()
+        return "".join(buf)
     finally:
         termios.tcsetattr(fd, termios.TCSANOW, old)
 
 
-def open_control():
-    """Ctrl+W: the control room. The model pauses until you leave it."""
-    import control
-    if control.IN_ROOM:
-        return
-    print()
-    control.open_from_terminal()
-    for m in control.HISTORY[-3:]:
-        _out(f"\x1b[38;5;60m  ⚙ {m}{RESET}\n")
+def _input_keep_ctrl_w():
+    return read_line("")
 
 
 def prompt(mood="storm"):
     while True:
-        _out(f"\x1b[38;5;{pal(mood)[-1]}m  › {RESET}")
-        ans = _input_keep_ctrl_w()
+        ans = read_line(f"\x1b[38;5;{pal(mood)[-1]}m  › {RESET}")
         if CTRL_W in ans:
             open_control()
             continue
