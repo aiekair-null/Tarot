@@ -2,6 +2,7 @@
 # Start Veyra on her own up-to-date Python (kept in .venv here), whatever the system python3 is.
 #   bash veyra.sh            start her (first run sets up .venv by itself)
 #   bash veyra.sh --install  also add a `veyra` command, so from then on you just type: veyra
+#   veyra chat               her chat with her windows (see the list near the end)
 # Nothing here uses pacman or sudo: uv puts a separate Python inside your home folder and leaves the
 # system Python (which other tools depend on) untouched.
 set -e
@@ -68,5 +69,23 @@ else
 fi
 
 python3 doctor.py --quick || true                # anything she can't start without? offers to install it
+export PYTHONUTF8=1
+
+# The same commands the packaged launcher had (packaging/arch/veyra):
+#   veyra chat [text]   her chat: portrait, "What is thy bidding?" and her windows (bidding.py)
+#   veyra oracle [1|3]  the intuition oracle        veyra promo [...]  a promo video
+#   veyra web           her chat as a neon page     veyra out          her output window
+#   veyra setup         rebuild her engine          veyra update       pull the newest code
+#   veyra <anything else>  passed to tarot.py (no argument: the menu)
+case "${1:-}" in
+    chat|bid)  shift; exec python3 bidding.py "$@" ;;
+    oracle)    shift; exec python3 oracle.py "$@" ;;
+    promo)     shift; exec python3 veyra_promo.py "$@" ;;
+    web|tv)    shift; exec python3 webchat.py "$@" ;;
+    out)       shift; exec python3 runner.py "$@" ;;
+    setup)     shift; exec bash setup_local.sh "$@" ;;
+    update)    exec git -C "$HERE" pull --rebase --autostash ;;
+esac
+
 python3 models.py pick || true                  # which downloaded model to think with (Enter keeps it)
 exec python3 tarot.py "$@"
