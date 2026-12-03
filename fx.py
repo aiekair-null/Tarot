@@ -24,7 +24,7 @@ MOODS = {   # dark -> bright
 FX = ("type", "shimmer", "glitch", "fade", "pulse")
 SPEED = {"calm": 1.2, "mystic": 1.0, "dread": 1.5, "hope": 1.0, "storm": 0.6,
          "grief": 1.6, "ecstatic": 0.6, "channel": 1.0}
-GLYPHS = "░▒▓◇◆✦✧⌬⍟∴∵"
+GLYPHS = "*+·:✦✧⋆˚*+·:*"          # stars and twinkles: the sparkle in her text effects (no heavy blocks)
 
 
 def pause(s):

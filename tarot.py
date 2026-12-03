@@ -895,7 +895,7 @@ class UI:
             y += 1
 
     def scene_whispers(self, width):
-        """What she is writing, as she writes it: her words readable, the newest few still turning from symbols into letters."""
+        """What she is writing, heard through the veil: mostly twinkling stars, a few true letters."""
         import re as _re
         self.veyra(self.h // 2 - 7, 2, 2.0)
         x = 32
@@ -910,22 +910,10 @@ class UI:
                          self.attr(fx.idx_at(fx.pal("channel"), i * 0.05 + t * 0.3)))
             self.text(self.h - 3, x, "the threads of your question are gathering", 60)
             return
-        bucket = int(self.now() * 6)
-        left = sum(len(ln) for ln in lines)                  # letters still to come after each one, counted from the end
+        bucket = int(self.now() * 3)
         for j, ln in enumerate(lines):
-            out = []
-            for i, c in enumerate(ln):
-                left -= 1
-                h = hash((j, i, bucket)) % 100
-                if c == " ":
-                    out.append(c)
-                elif left < 28 and h < (28 - left) * 3.4:    # the edge she is writing now resolves out of symbols
-                    out.append(random.choice(fx.GLYPHS))
-                elif h == 0:                                 # now and then a letter flickers
-                    out.append(random.choice(fx.GLYPHS))
-                else:
-                    out.append(c)
-            shown = "".join(out)
+            shown = "".join(c if c == " " or (hash((j, i, bucket // 2)) % 100) < 22 else random.choice(fx.GLYPHS)
+                            for i, c in enumerate(ln))
             self.glow(6 + j, x, shown, (self.now() - self.t0) * 0.5 + j * 0.2, "channel")
 
     @_shimmering
