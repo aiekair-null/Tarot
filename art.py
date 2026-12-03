@@ -458,7 +458,7 @@ def mini_cells(card, reversed_=False, w=11, h=5):
     rows = frame(w, h, border)
     top = tag if rank is None else rank.upper()
     mid = SHORT.get(card, (suit or "").upper())
-    for y, s, c in ((1, top, border), (2, mid, 231), (3, "▼ rev" if reversed_ else "", 211)):
+    for y, s, c in ((1, top, 220), (2, mid, 231), (3, "▼ rev" if reversed_ else "", 211)):    # gold rank: readable on navy
         s = s[: w - 2]
         _text_row(rows[y], (w - len(s)) // 2, s, c, CARD_BG)
     return rows
@@ -482,6 +482,14 @@ def back_cells(w=22, h=15, phase=0):
 
 
 # ================================================================ ANSI output
+def _vivid(i):
+    try:
+        from vivid import vivid
+        return vivid(i)
+    except Exception:
+        return i
+
+
 def ansi(rows):
     """Cell rows -> printable ANSI lines."""
     out = []
@@ -490,7 +498,7 @@ def ansi(rows):
         for ch, fg, bg in row:
             ch, fg, bg = solid(ch, fg, bg)
             if (fg, bg) != last:
-                s.append(f"\x1b[38;5;{fg}m\x1b[48;5;{bg}m")
+                s.append(f"\x1b[38;5;{_vivid(fg)}m\x1b[48;5;{_vivid(bg)}m")
                 last = (fg, bg)
             s.append(ch)
         out.append("".join(s) + "\x1b[0m")

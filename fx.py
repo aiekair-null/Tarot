@@ -24,12 +24,21 @@ MOODS = {   # dark -> bright
 FX = ("type", "shimmer", "glitch", "fade", "pulse")
 SPEED = {"calm": 1.2, "mystic": 1.0, "dread": 1.5, "hope": 1.0, "storm": 0.6,
          "grief": 1.6, "ecstatic": 0.6, "channel": 1.0}
-GLYPHS = "░▒▓◇◆✦✧⌬⍟∴∵"
+GLYPHS = "*+·:✦✧⋆˚*+·:*"          # stars and twinkles: the sparkle in her text effects (no heavy blocks)
 
 
 def pause(s):
     if not (FAST or SKIP):
         time.sleep(s)
+
+
+def _V(i):
+    """A colour as the terminal should show it: more vivid (vivid.py)."""
+    try:
+        from vivid import vivid
+        return vivid(int(i))
+    except Exception:
+        return i
 
 
 def pal(mood):
@@ -47,7 +56,7 @@ def idx_at(p, x):
 
 
 def paint(s, p, phase=0.0, spread=0.04):
-    return "".join(f"\x1b[38;5;{idx_at(p, phase + i * spread)}m{c}" for i, c in enumerate(s)) + RESET
+    return "".join(f"\x1b[38;5;{_V(idx_at(p, phase + i * spread))}m{c}" for i, c in enumerate(s)) + RESET
 
 
 def _out(s):
@@ -59,7 +68,7 @@ def _line(text, mood, fx):
     p, sp = pal(mood), SPEED.get(mood, 1.0)
     if fx == "type":
         for i, ch in enumerate(text):
-            _out(f"\x1b[38;5;{idx_at(p, i * 0.03)}m{ch}")
+            _out(f"\x1b[38;5;{_V(idx_at(p, i * 0.03))}m{ch}")
             pause(0.01 * sp)
         _out(RESET + "\n")
     elif fx == "glitch":
@@ -71,12 +80,12 @@ def _line(text, mood, fx):
         _out("\r" + paint(text, p, 0.3) + "\n")
     elif fx == "fade":
         for c in p:
-            _out(f"\r\x1b[38;5;{c}m{text}{RESET}")
+            _out(f"\r\x1b[38;5;{_V(c)}m{text}{RESET}")
             pause(0.07 * sp)
         _out("\n")
     elif fx == "pulse":
         for k in range(16):
-            _out(f"\r\x1b[38;5;{idx_at(p, 0.5 + 0.5 * math.sin(k * 0.7))}m{text}{RESET}")
+            _out(f"\r\x1b[38;5;{_V(idx_at(p, 0.5 + 0.5 * math.sin(k * 0.7)))}m{text}{RESET}")
             pause(0.05 * sp)
         _out("\r" + paint(text, p, 0.3) + "\n")
     else:  # shimmer
@@ -256,7 +265,7 @@ def _input_keep_ctrl_w():
 
 def prompt(mood="storm"):
     while True:
-        ans = read_line(f"\x1b[38;5;{pal(mood)[-1]}m  › {RESET}")
+        ans = read_line(f"\x1b[38;5;{_V(pal(mood)[-1])}m  › {RESET}")
         if CTRL_W in ans:
             open_control()
             continue

@@ -720,8 +720,10 @@ class Keys:
 
 # Reds only: dark maroon up to a bright pink-white, the same rising shape as fx.py's SHEEN.
 THINK_SHEEN = [52, 88, 124, 160, 196, 203, 210, 217]
-# Plain ASCII garble -- fx.py's Unicode sparkle glyphs draw as empty boxes on fonts that lack them.
-THINK_GLYPHS = "*+%#=~.:<>/\\|^!?;"
+# Stars and twinkles, the same sparkle as her reading effects (fx.GLYPHS); plain * + . : on a terminal
+# that can't draw them.
+THINK_GLYPHS = "*+.:*+.:"
+THINK_TWINKLES = "*+·:✦✧⋆˚*+·:*"
 THINK_WORD = "thinking"
 
 
@@ -733,13 +735,14 @@ class Wave:
 
     def __init__(self, unicode_ok):
         self.t0, self.w, self.cells = time.time(), 0, []
+        self.glyphs = THINK_TWINKLES if unicode_ok else THINK_GLYPHS
 
     def tick(self):
         W = max(20, cols() - 2)
         if len(self.cells) != W:
-            self.cells = [random.choice(THINK_GLYPHS) for _ in range(W)]
-        for _ in range(max(1, W // 4)):                       # a quarter of the garble changes every frame
-            self.cells[random.randrange(W)] = random.choice(THINK_GLYPHS)
+            self.cells = [random.choice(self.glyphs) for _ in range(W)]
+        for _ in range(max(1, W // 4)):                       # a quarter of the twinkles change every frame
+            self.cells[random.randrange(W)] = random.choice(self.glyphs)
         self.w = W
         t = time.time() - self.t0
         n = len(THINK_WORD)
