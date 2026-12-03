@@ -7,6 +7,7 @@ who thinks with a free model running on your own machine. Needs a 256-color term
   python tarot.py grimoire   browse every card and every position meaning"""
 import shutil
 import curses, locale, math, os, random, sys, textwrap, time
+from vivid import vivid
 import subprocess
 from pathlib import Path
 import psyche
@@ -109,6 +110,7 @@ class UI:
 
     # ---- color ---------------------------------------------------------------------
     def _c(self, idx):
+        idx = vivid(idx)                                 # stronger colours on the real terminal (vivid.py)
         if self.big:
             return idx
         r, g, b = xterm_rgb(idx)
