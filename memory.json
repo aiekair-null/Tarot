@@ -1,25 +1,25 @@
 {
-  "insights": "The reading highlights a tension between vision and action, with the need to balance leadership energy against emotional weight. The deck encourages stepping forward despite uncertainty while releasing unprocessed grief.",
+  "insights": "The reading reveals a struggle between emotional nostalgia and the need for forward motion. You're caught in cycles of past comfort versus present action, with an undercurrent of trust issues around outcomes.",
   "skill_notes": {
-    "skill": "Pattern recognition & psychological focus"
+    "skill": "Pattern recognition & Retrocausality"
   },
   "focus": [
-    "Visionary Leadership Amid Emotional Conflict",
-    "Releasing Unfinished Grief for Clarity",
-    "Balancing Ambition With Present Emotions"
+    "Emotional Anchoring Amidst Change",
+    "Releasing Past Comforts For Growth",
+    "Trust In Cycles Of Transformation"
   ],
   "card_counts": {
     "The Fool": 5,
     "Queen of Wands": 5,
     "Ace of Wands": 10,
-    "Justice": 6,
+    "Justice": 7,
     "Ten of Cups": 10,
     "Five of Swords": 9,
     "Four of Wands": 6,
     "Strength": 7,
     "King of Swords": 11,
     "Five of Cups": 7,
-    "Page of Cups": 8,
+    "Page of Cups": 9,
     "The Hierophant": 7,
     "Knight of Cups": 9,
     "Four of Pentacles": 11,
@@ -33,11 +33,11 @@
     "Death": 5,
     "Ten of Wands": 8,
     "Ten of Swords": 4,
-    "Six of Cups": 6,
-    "Ace of Pentacles": 6,
+    "Six of Cups": 7,
+    "Ace of Pentacles": 7,
     "Four of Cups": 11,
     "The Lovers": 3,
-    "Wheel of Fortune": 5,
+    "Wheel of Fortune": 6,
     "Nine of Swords": 8,
     "Two of Pentacles": 8,
     "Seven of Wands": 5,
@@ -47,7 +47,7 @@
     "Seven of Swords": 10,
     "Three of Swords": 4,
     "Eight of Swords": 10,
-    "Three of Cups": 5,
+    "Three of Cups": 6,
     "Five of Pentacles": 2,
     "The Sun": 6,
     "The Chariot": 10,
@@ -55,7 +55,7 @@
     "Four of Swords": 6,
     "Queen of Pentacles": 6,
     "Temperance": 5,
-    "Seven of Pentacles": 8,
+    "Seven of Pentacles": 9,
     "Nine of Wands": 6,
     "King of Pentacles": 7,
     "The Hanged Man": 9,
@@ -63,11 +63,11 @@
     "The Tower": 8,
     "Three of Pentacles": 4,
     "Two of Wands": 6,
-    "Nine of Pentacles": 7,
+    "Nine of Pentacles": 8,
     "The Star": 7,
     "Ten of Pentacles": 4,
     "The Empress": 5,
-    "Page of Pentacles": 4,
+    "Page of Pentacles": 5,
     "Six of Pentacles": 3,
     "Queen of Swords": 5,
     "Queen of Cups": 9,
@@ -77,7 +77,7 @@
     "The Devil": 5,
     "Six of Wands": 8,
     "Ace of Cups": 5,
-    "King of Wands": 10,
+    "King of Wands": 11,
     "The Moon": 5,
     "The Magician": 5,
     "Eight of Wands": 3,
@@ -89,19 +89,6 @@
     "Seven of Cups": 1
   },
   "readings": [
-    {
-      "date": "2026-11-23",
-      "question": "A Live Reading",
-      "cards": [
-        "Three of Swords",
-        "Nine of Swords",
-        "Three of Wands (reversed)",
-        "Nine of Cups (reversed)",
-        "The Devil (reversed)",
-        "Seven of Pentacles"
-      ],
-      "summary": "The Three of Swords falls. My grimoire says: Past disappointments linger, creating a cloud over the current path forward. The first card out of the deck names your concern: heartbreak, emotional pain,"
-    },
     {
       "date": "2026-11-23",
       "question": "for romance",
@@ -821,13 +808,26 @@
         "Six of Cups (reversed)"
       ],
       "summary": "[mood=mystic fx=fade] A ten-card Celtic Cross for Sagittarius. 1 Major Arcana marks the turning point; the rest is yours to steer. Wands gather here (3): Fire (action, passion). At heart this is about"
+    },
+    {
+      "date": "2026-12-02",
+      "question": "answers for the next week",
+      "cards": [
+        "Page of Pentacles (reversed)",
+        "Six of Cups",
+        "Wheel of Fortune",
+        "Nine of Pentacles",
+        "King of Wands",
+        "Justice",
+        "Three of Cups (reversed)",
+        "Seven of Pentacles",
+        "Ace of Pentacles",
+        "Page of Cups"
+      ],
+      "summary": "   The cards form a storm of unresolved tension, where your restless energy collides with the weight you carry. The Pentacles dominate like an unyielding tide\u2014pushing against air\u2019s natural flow and de"
     }
   ],
   "channelings": [
-    "Moss grows on the north side of every unspoken thing. Again the Ace of Wands: twice it has come. Listen to it this time. Hold it until a card makes sense of it.",
-    "Salt on the windowsill, a name nobody says. Move now or hold steady; your true work calls you here, but let go of what no longer serves, embracing renewal amidst hidden wounds.",
-    "The crows on the wire, each facing west, whisper: \"Jessica's team confusion mirrors your path. Find courage in clarity; trust your strengths now.",
-    "The moon does not argue with the tide; it only leans. A querent once taught me this: Embrace the pause and let go of past burdens to find renewal amidst your ongoing journey. The Nine of Cups has foun",
     "The warm threshold whispers, guide with Pentacles' wisdom\u2014lead gently, nurture growth together. What hidden heart feels left out? Find renewal in your steps.",
     "Beneath the calm of the Ten of Cups, a Leo's old story unravels as negative self-talk bends them. Release what holds them back now to find peace and renewal amidst their journey.",
     "The path forks where hesitations linger, as the Four of Wands whispers renewal. Release old stories in Cups to find peace and freedom's light.",
@@ -843,14 +843,18 @@
     "The last stair always creaks the truth. Temperance has found you three times now. It is not finished with you. Keep it close.",
     "Ash holds the outline of what burned. From the Two of Cups, a single instruction: meet the other person halfway. When Nine of Swords and Ten of Cups meet, An old pattern of emotional distress is being",
     "The moon does not argue with the tide; it only leans. The Ace of Swords has found you five times now. It is not finished with you. Keep it close.",
-    "A thread pulled gently unravels the right knot\u2014your charisma hums with quiet resolve, and a new strength stirs like moonlight on still water. The past holds its breath as you step into what is waiting"
+    "A thread pulled gently unravels the right knot\u2014your charisma hums with quiet resolve, and a new strength stirs like moonlight on still water. The past holds its breath as you step into what is waiting",
+    "A candle burns hardest just before it must choose. Again the Two of Cups: six times it has come. Listen to it this time. Beside the Two of Pentacles, I once noted: Adaptability and juggling multiple r",
+    "Someone is setting a second place at the table. The Tower has found you 8 times now. It is not finished with you. Keep it close.",
+    "Fog is the earth practicing forgetting. Again the Six of Cups: six times it has come. Listen to it this time. I have seen Knight of Cups and Page of Cups together before. Embracing emotional journeys ",
+    "Roots speak in a language of slow pressure. Again The World: six times it has come. Listen to it this time. From the Page of Pentacles, a single instruction: take the first practical step and study. R"
   ],
   "gen": {
-    "rate": 2.79,
-    "delay": 209.99,
+    "rate": 2.48,
+    "delay": 271.16,
     "falling_tokens": 751.2,
     "three_tokens": 687.52,
-    "celtic_tokens": 950.86
+    "celtic_tokens": 880.52
   },
   "learned": {
     "The Fool": [
@@ -897,7 +901,8 @@
       "A young man is involved in a heated argument with his friends, each holding a wand symbolizing their differing opinions. The conflict feels like it's tearing them apart."
     ],
     "Wheel of Fortune": [
-      "An elderly woman sits passively as her life seems to repeat the same cycle of financial struggles and missed opportunities."
+      "An elderly woman sits passively as her life seems to repeat the same cycle of financial struggles and missed opportunities.",
+      "A farmer watching the seasons shift, knowing harvest depends on surrendering to nature's rhythm."
     ],
     "Nine of Swords": [
       "A solitary figure lies awake at night, plagued by nightmares and anxious dreams.",
@@ -1122,7 +1127,8 @@
     "Eight of Pentacles + Nine of Swords": "Dedication meets anxiety\u2014when effort is met with inner turmoil or self-doubt.",
     "Five of Swords + Seven of Pentacles": "Conflict lingering over unfinished work; time has passed but resolution feels distant.",
     "King of Wands + Queen of Wands": "Dual leadership in action\u2014vision and execution working together to ignite progress",
-    "Queen of Cups + The Tower": "An unexpected event challenges one's ability to provide compassion, requiring self-reflection and realignment"
+    "Queen of Cups + The Tower": "An unexpected event challenges one's ability to provide compassion, requiring self-reflection and realignment",
+    "Page of Pentacles + Six of Cups": "Stuck in a loop where safety feels like loss and memory becomes an anchor that holds you back."
   },
   "feedback": [
     {
@@ -1290,6 +1296,21 @@
         "The Moon"
       ],
       "said": "yes"
+    },
+    {
+      "cards": [
+        "Page of Pentacles (reversed)",
+        "Six of Cups",
+        "Wheel of Fortune",
+        "Nine of Pentacles",
+        "King of Wands",
+        "Justice",
+        "Three of Cups (reversed)",
+        "Seven of Pentacles",
+        "Ace of Pentacles",
+        "Page of Cups"
+      ],
+      "said": "yes"
     }
   ],
   "lessons": [
@@ -1297,6 +1318,7 @@
     "Address the emotional weight in your professional relationships and consider letting go of past burdens to find renewal.",
     "Hold on to what feels essential and safe, allowing moments of renewal amidst the ongoing journey.",
     "Address the emotional wounds that keep you from fully embracing your desires and yearnings.",
+    "Embrace the pause and let go of past burdens to find renewal amidst your ongoing journey.",
     "Embrace the pause and let go of past burdens to find renewal amidst your ongoing journey.",
     "Embrace the pause and let go of past burdens to find renewal amidst your ongoing journey.",
     "Embrace the pause and let go of past burdens to find renewal amidst your ongoing journey.",
@@ -1310,11 +1332,14 @@
   },
   "intake_asked": [
     "Are your friendships asking for more play or less?",
+    "How are you feeling about the thing you keep putting off? Restless, or something else?",
     "Is your motivation asking for more structure or less?",
     "What's one small thing you could do for your family this weekend?",
     "What's one small thing you could do for your focus tomorrow?",
     "What's one small thing you could do for your luck tomorrow?",
-    "What's one small thing you could do for your spending this week?"
+    "What's one small thing you could do for your sleep tomorrow?",
+    "What's one small thing you could do for your spending this week?",
+    "What's one thing you'd change about your spending this month?"
   ],
   "last_cast": {
     "group": 4,
