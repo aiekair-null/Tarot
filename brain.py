@@ -656,6 +656,7 @@ class Brain:
 
 
 HELPER_NOTE = ""
+HELPER_AUTO_OFF = [False]                               # plan_ctx (not you) turned the helper off for room
 
 
 def plan_ctx(path):
@@ -675,6 +676,7 @@ def plan_ctx(path):
         if beside < floor:
             alone = auto_ctx(path, kv, reserve, low=0) or 0
             os.environ["TAROT_HELPER"] = "0"
+            HELPER_AUTO_OFF[0] = True
             HELPER_NOTE = ("research helper left off this time: beside it, {} would only have {} tokens of memory "
                            "(it needs {}); alone it gets {}. Free some RAM before starting, or use a smaller main "
                            "model, and they both run.".format(Path(path).name, beside, floor, alone))
