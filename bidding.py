@@ -1364,11 +1364,13 @@ def _autowork(b, history, system, unicode_ok, hours, minutes, task, plan=None):
     interval = max(60.0, minutes * 60)
     print(f"\n{DIM}  (autowork: running for up to {hours:g}h, she keeps working with no idle gap -- a real "
           f"status check-in every {minutes:g}m, Ctrl+C to stop early. Safe commands and writes run without "
-          f"asking; anything riskier still waits for you.){RESET}\n")
+          f"asking, and she goes online (search, read pages, captions) on her own; anything riskier still "
+          f"waits for you.){RESET}\n")
     global TYPING, _RESEARCH_ON
     print(f"{DIM}  (type to her any time and press Enter -- she takes it next round; type stop to end the "
           f"run){RESET}\n")
     hands.AUTO_SAFE = True
+    netsense.AUTO = os.environ.get("VEYRA_AUTO_ONLINE", "1") != "0"   # she searches and reads on her own
     TYPING = True
     while not _typed_lines.empty():
         _typed_lines.get_nowait()
@@ -1464,6 +1466,7 @@ def _autowork(b, history, system, unicode_ok, hours, minutes, task, plan=None):
         print(f"\n{DIM}  (autowork stopped early){RESET}")
     finally:
         hands.AUTO_SAFE = False
+        netsense.AUTO = False
         TYPING = False
         _RESEARCH_ON = False
         if stop_rw is not None:
