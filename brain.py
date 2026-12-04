@@ -479,7 +479,8 @@ class Brain:
             raise RuntimeError("couldn't load any model -- " + "; ".join(errors))
         self.load_errors = errors
         self.progress, self.load_stage = 100, "Veyra is awake"
-        self.label = f"built-in {path.name}" + (" on Vulkan" if self.on_gpu else "")
+        self.label = f"built-in {path.name}" + (" on Vulkan" if self.on_gpu else "") + \
+            (f" ({self.ctx // 1024}k context)" if getattr(self, "ctx", 0) else "")
         return True
 
     def _load(self, path, gpu_layers):

@@ -967,6 +967,15 @@ def _act_result(tool, arg, result):
         hands.action_log(f"\x1b[38;5;245m  ...({len(lines) - 12} more lines){RESET}")
 
 
+def _used_tokens(b, msgs):
+    """How much of her context `msgs` really takes, counted by her own tokenizer (brain.fit_context keeps every
+    prompt inside the window anyway; this only decides when to stop looking things up and answer)."""
+    try:
+        return brain._count(b.llm, msgs)
+    except Exception:
+        return int(sum(len(m["content"]) for m in msgs) / 4)
+
+
 def speak(b, msgs, unicode_ok, rounds=8):
     """Her answer, letting her search / read / watch / look / run / open up to `rounds` times before she
     replies. Each round's RESULT can be a couple thousand characters (a search hit, a page of text), and
@@ -983,7 +992,7 @@ def speak(b, msgs, unicode_ok, rounds=8):
     except Exception:
         ctx_tokens = None
     for n in range(rounds):
-        if ctx_tokens and sum(len(m["content"]) for m in msgs) / 3.3 > ctx_tokens * 0.7:
+        if ctx_tokens and _used_tokens(b, msgs) + MAX_TOKENS > ctx_tokens * 0.92:
             msgs.append({"role": "user", "content": "(You're close to running out of room to think -- answer "
                                                      "now from what you already have, no more tool calls.)"})
             doing("she's running low on room to think; wrapping up this round instead of looking up more")
