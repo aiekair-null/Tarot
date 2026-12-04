@@ -72,6 +72,14 @@ fi
 python3 doctor.py --quick || true                # anything she can't start without? offers to install it
 export PYTHONUTF8=1
 
+# Her research helper (Qwen2.5 3B Instruct, abliterated, 1.9 GB): fetched once, the first time it's missing.
+# It reads her research and keeps a summary of long chats so her own memory lasts. TAROT_HELPER=0 skips it.
+HELPER_FILE="models/Qwen2.5-3B-Instruct-abliterated.Q4_K_M.gguf"
+if [ "${TAROT_HELPER:-1}" != "0" ] && [ ! -f "$HELPER_FILE" ]; then
+    echo "Fetching her research helper (Qwen2.5 3B Instruct, 1.9 GB, one time only)..."
+    python3 models.py download helper || echo "(couldn't fetch the helper now; she'll try again next start)"
+fi
+
 # The same commands the packaged launcher had (packaging/arch/veyra):
 #   veyra chat [text]   her chat: portrait, "What is thy bidding?" and her windows (bidding.py)
 #   veyra oracle [1|3]  the intuition oracle        veyra promo [...]  a promo video

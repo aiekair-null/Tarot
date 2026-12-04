@@ -484,9 +484,8 @@ class Brain:
 
     def _load(self, path, gpu_layers):
         from llama_cpp import Llama
-        reserve = int(os.environ.get("TAROT_RESERVE_MB", "500")) + HELPER_BRAIN.footprint_mb()  # room for the helper
-        ctx = (auto_ctx(path, os.environ.get("TAROT_KV") or "f16", reserve)
-               if CTX_AUTO else None) or int(os.environ.get("TAROT_CTX", "8192"))
+        ctx, reserve = plan_ctx(path)                         # room for the helper too, if it fits beside her
+        ctx = ctx or int(os.environ.get("TAROT_CTX", "8192"))
         self.ctx = ctx
         base = dict(model_path=str(path), n_ctx=ctx,
                     n_threads=int(os.environ.get("TAROT_THREADS", os.cpu_count() or 2)),
@@ -655,6 +654,35 @@ class Brain:
             return False, self.err
 
 
+HELPER_NOTE = ""
+
+
+def plan_ctx(path):
+    """(context, reserve_mb) for her main model. With TAROT_CTX=auto: the biggest context that fits, after
+    setting aside memory for the research helper -- unless the helper would leave her main model less than
+    TAROT_HELPER_MIN_CTX tokens (default 8192), in which case the helper stays off for this run (HELPER_NOTE
+    says why) and she gets that memory instead. Without auto: (None, reserve) and TAROT_CTX decides."""
+    global HELPER_NOTE
+    reserve = int(os.environ.get("TAROT_RESERVE_MB", "500"))
+    if not CTX_AUTO:
+        return None, reserve
+    kv = os.environ.get("TAROT_KV") or "f16"
+    helper_mb = HELPER_BRAIN.footprint_mb()
+    if helper_mb:
+        floor = int(os.environ.get("TAROT_HELPER_MIN_CTX", "8192"))
+        beside = auto_ctx(path, kv, reserve + helper_mb, low=0) or 0
+        if beside < floor:
+            alone = auto_ctx(path, kv, reserve, low=0) or 0
+            os.environ["TAROT_HELPER"] = "0"
+            HELPER_NOTE = ("research helper left off this time: beside it, {} would only have {} tokens of memory "
+                           "(it needs {}); alone it gets {}. Free some RAM before starting, or use a smaller main "
+                           "model, and they both run.".format(Path(path).name, beside, floor, alone))
+            helper_mb = 0
+        else:
+            HELPER_NOTE = ""
+    return auto_ctx(path, kv, reserve + helper_mb), reserve + helper_mb
+
+
 # --- device defaults, decided once at import (after find_gguf exists)
 PS4_DEFAULTS = {"TAROT_KV": "q8_0,q4_0"}              # keys are the sensitive half; values tolerate q4 better
 DEVICE = "ps4" if is_ps4() else ""
@@ -665,14 +693,7 @@ if DEVICE == "ps4":
 os.environ.setdefault("TAROT_KV", "q8_0")               # every machine: context cache at 8 bits, half the memory (PS4: q8_0,q4_0)
 os.environ.setdefault("TAROT_CTX", "auto")              # every machine: the biggest context that fits (TAROT_CTX=N to fix it)
 CTX_AUTO = os.environ.get("TAROT_CTX", "").lower() == "auto"   # re-sized per model as it loads (see _load)
-if CTX_AUTO:                                            # size the context to the memory actually free now
-    try:
-        _g = find_gguf()
-        _c = auto_ctx(_g, os.environ.get("TAROT_KV") or "f16",
-                      int(os.environ.get("TAROT_RESERVE_MB", "500"))) if _g else None
-    except Exception:
-        _c = None
-    os.environ["TAROT_CTX"] = str(_c or 8192)
+
 
 
 # ---- keeping her memory from overflowing -------------------------------------------
@@ -851,3 +872,13 @@ class _NoHelper:                    # the helper never asks itself for help
 
 
 HELPER_BRAIN = Helper()
+
+
+# sized last, once the research helper exists, so its memory is set aside first
+if CTX_AUTO:                                            # size the context to the memory actually free now
+    try:
+        _g = find_gguf()
+        _c = plan_ctx(_g)[0] if _g else None
+    except Exception:
+        _c = None
+    os.environ["TAROT_CTX"] = str(_c or 8192)

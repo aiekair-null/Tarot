@@ -65,6 +65,10 @@ def pick():
         "" if brain.CTX_AUTO else " [fixed by you]"))
     if brain.AUTO_NOTE:
         print("  Careful: " + brain.AUTO_NOTE)
+    if brain.HELPER_NOTE:
+        print("  Note: " + brain.HELPER_NOTE)
+    elif brain.HELPER_BRAIN.available():
+        print("  research helper: on (Qwen2.5 3B) -- it reads her research and keeps the gist of long chats")
     print("\n  Models she has:")
     for i, f in enumerate(files, 1):
         key, desc = names.get(f.name, ("", ""))
