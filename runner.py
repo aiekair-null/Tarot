@@ -334,6 +334,19 @@ def _cpu_bar(pct, peak):
     return "".join(out)
 
 
+def _scroll(text, width, t, cps=4.0, hold=1.5):
+    """Text that fits shows as is; longer text scrolls through its slot like a marquee -- it rests at the start,
+    slides along at `cps` characters a second until the end shows, rests there, then starts over."""
+    text = " ".join(str(text).split())
+    if len(text) <= width:
+        return text.ljust(width)
+    run = len(text) - width                             # how far it has to slide
+    cycle = hold + run / cps + hold
+    p = t % cycle
+    at = 0 if p < hold else min(run, int((p - hold) * cps))
+    return text[at:at + width]
+
+
 def _grow_bar(pct, width):
     """The research progress bar, drawn like the CPU bars: {[|||][|||][|||][|||]} -- four boxes that appear one
     by one as it fills, the ticks red, then yellow, then green as it grows, each box's [ ] in the colour of
@@ -686,8 +699,10 @@ def research_main(title, state_path):
             cols = max(50, shutil.get_terminal_size((70, 20)).columns)
             bw = max(10, min(24, cols - 32))
 
+            tw = max(16, min(48, cols - 41))           # each topic's slot; longer topics scroll through it
             out = [f"\x1b[H\x1b[J{V_GOLD}V E Y R A{V_RESET} {V_DIM}research · control room{V_RESET}",
-                   f"  {V_DIM}sites{V_RESET}   {V_WHITE}{', '.join(platforms) or 'n/a'}{V_RESET}", ""]
+                   f"  {V_DIM}sites{V_RESET}   {V_WHITE}{_scroll(', '.join(platforms) or 'n/a', max(16, cols - 12), now)}"
+                   f"{V_RESET}", ""]
 
             for i, kw in enumerate(keywords):
                 if i < current:
@@ -699,7 +714,7 @@ def research_main(title, state_path):
                     pct, label = 0.0, "queued"
                 lead = V_WHITE if i == current else V_DIM
                 marker = ">" if i == current else " "
-                out.append(f"  {lead}{marker} {kw[:28]:<28}{V_RESET} {_grow_bar(pct, bw)} "
+                out.append(f"  {lead}{marker} {_scroll(kw, tw, now + i * 0.7)}{V_RESET} {_grow_bar(pct, bw)} "
                            f"{V_WHITE}{pct:5.1f}%{V_RESET} {V_DIM}{label}{V_RESET}")
 
             overall_pct = max(0.0, min(100.0, elapsed / total * 100))
