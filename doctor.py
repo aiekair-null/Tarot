@@ -485,5 +485,21 @@ def main():
     return 1 if left else 0
 
 
+def ask_research():
+    """The startup question: research mode? Exit 0 for yes (veyra.sh then sets VEYRA_RESEARCH=1), 1 for no.
+    Enter (or no keyboard) means no."""
+    if not sys.stdin.isatty():
+        return 1
+    try:
+        a = input("\n  Research mode?  Veyra chat runs on the lighter Qwen 3B Instruct for long research and\n"
+                  "  autowork runs: much more context, faster replies. [y/N] ")
+    except (EOFError, KeyboardInterrupt):
+        print()
+        return 1
+    return 0 if a.strip().lower().startswith("y") else 1
+
+
 if __name__ == "__main__":
+    if "--research-ask" in ARGS:
+        sys.exit(ask_research())
     sys.exit(main())

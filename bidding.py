@@ -45,6 +45,13 @@ import contextlib
 import subprocess
 
 import art
+# Research mode (asked by veyra.sh at startup): her chat runs on the Qwen 3B Instruct (the research helper's own
+# file), set here before brain sizes her memory. She *is* the 3B then, so no second copy of it loads beside her.
+if os.environ.get("VEYRA_RESEARCH") == "1" and not os.environ.get("TAROT_GGUF"):
+    _r3b = Path(os.environ.get("TAROT_MODELS_DIR", "models")) / "Qwen2.5-3B-Instruct-abliterated.Q4_K_M.gguf"
+    if _r3b.exists():
+        os.environ["TAROT_GGUF"] = str(_r3b)
+        os.environ["TAROT_HELPER"] = "0"
 import brain
 import codex
 import eyes
@@ -550,7 +557,11 @@ def lore_flavor(rng):
 
 
 def pick_model():
-    """Use the abliterated Qwen3 8B for chat; offer to download it if it isn't here yet."""
+    """Use the abliterated Qwen3 8B for chat (or, in research mode, the Qwen 3B Instruct set at the top of this
+    file); offer to download the 8B if it isn't here yet."""
+    if os.environ.get("VEYRA_RESEARCH") == "1" and not os.environ.get("TAROT_GGUF"):
+        print(f"{DIM}Research mode wants the Qwen 3B Instruct, but it isn't downloaded yet "
+              f"(python3 models.py download helper); using her 8B this time.{RESET}")
     if os.environ.get("TAROT_GGUF"):
         return Path(os.environ["TAROT_GGUF"]).name
     repo, fname, size, _ = brain.CATALOG[CHAT_MODEL]

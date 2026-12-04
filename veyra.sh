@@ -80,6 +80,12 @@ if [ "${TAROT_HELPER:-1}" != "0" ] && [ ! -f "$HELPER_FILE" ]; then
     python3 models.py download helper || echo "(couldn't fetch the helper now; she'll try again next start)"
 fi
 
+# Research mode: asked at each start of her menu or chat (VEYRA_RESEARCH=1 / 0 answers it ahead of time).
+# Yes = Veyra chat runs on that Qwen 3B Instruct instead of the 8B, with far more room to remember.
+if [ -z "${VEYRA_RESEARCH:-}" ] && [[ "${1:-}" =~ ^(|chat|bid)$ ]]; then
+    if python3 doctor.py --research-ask; then export VEYRA_RESEARCH=1; else export VEYRA_RESEARCH=0; fi
+fi
+
 # The same commands the packaged launcher had (packaging/arch/veyra):
 #   veyra chat [text]   her chat: portrait, "What is thy bidding?" and her windows (bidding.py)
 #   veyra oracle [1|3]  the intuition oracle        veyra promo [...]  a promo video
