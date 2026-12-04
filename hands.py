@@ -230,7 +230,8 @@ def close_all_windows():
 
 def _terms_for(title):
     """Each known terminal emulator's launch args for opening with this exact window title."""
-    return [("alacritty", ["-T", title, "-e"]), ("kitty", ["--title", title]),
+    return [("terminology", ["-T", title, "-f", os.environ.get("VEYRA_TERM_FONT", "DejaVu Sans Mono/10"), "-e"]),
+            ("alacritty", ["-T", title, "-e"]), ("kitty", ["--title", title]),
             ("urxvt", ["-title", title, "-e"]), ("xfce4-terminal", ["-T", title, "-x"]),
             ("gnome-terminal", ["--title", title, "--"]), ("konsole", ["-e"]),
             ("terminator", ["-T", title, "-x"]), ("st", ["-t", title, "-e"]),
@@ -244,12 +245,14 @@ TERMS = _terms_for("Veyra-output")             # kept for anything that still re
 def _spawn_terminal(title, argv):
     """Try each known terminal emulator in turn, launching argv inside one titled `title`. True once
     something launches (not proof it stays open or that argv ran without error)."""
-    prefer = os.environ.get("TERMINAL", "").split("/")[-1]
+    prefer = (os.environ.get("VEYRA_TERM") or ("terminology" if shutil.which("terminology") else "")
+              or os.environ.get("TERMINAL", "")).split("/")[-1]   # Terminology first when it's installed
     order = sorted(_terms_for(title), key=lambda t: t[0] != prefer)
     for name, args in order:
         path = shutil.which(name)
         if path:
-            subprocess.Popen([path, *args, *argv], cwd=str(Path.home()),
+            run = [shlex.join(argv)] if name == "terminology" else argv   # Terminology runs -e as one command line
+            subprocess.Popen([path, *args, *run], cwd=str(Path.home()),
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
             return True
     return False

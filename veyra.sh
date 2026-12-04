@@ -40,14 +40,27 @@ if [ -n "$DISPLAY" ] && command -v xrdb >/dev/null; then  # every new xterm this
     printf '%s\n' 'XTerm*faceName: DejaVu Sans Mono' 'XTerm*faceSize: 10' 'XTerm*utf8: 1' 'XTerm*locale: true' \
         'UXTerm*faceName: DejaVu Sans Mono' 'UXTerm*faceSize: 10' | xrdb -merge 2>/dev/null
 fi
-# Open her in uxterm with that font, maximized -- the command that worked before:  uxterm -fa "DejaVu Sans Mono" -fs 10
-# (skipped if we're already in it, there's no desktop, or uxterm isn't installed; VEYRA_NO_UXTERM=1 turns it off)
-if [ -z "$VEYRA_IN_UXTERM" ] && [ -z "$VEYRA_NO_UXTERM" ] && [ -n "$DISPLAY" ] && command -v uxterm >/dev/null; then
-    case "${1:-}" in chat|bid|out|web|tv) MAX="" ;; *) MAX="-maximized" ;; esac   # her chat lays out its own windows
-    VEYRA_IN_UXTERM=1 setsid -f uxterm $MAX -fa "DejaVu Sans Mono" -fs 10 -T "Veyra" -e bash "$HERE/veyra.sh" "$@" \
-        >/dev/null 2>&1 && exit 0
+# Open her in her own terminal, maximized: Terminology if it's installed, else uxterm with her font -- the command
+# that worked before:  uxterm -fa "DejaVu Sans Mono" -fs 10.  VEYRA_TERM=uxterm (or terminology) picks one;
+# skipped if we're already in it, there's no desktop, or neither is installed; VEYRA_NO_UXTERM=1 turns it off.
+TERM_APP="${VEYRA_TERM:-}"
+if [ -z "$TERM_APP" ]; then
+    if command -v terminology >/dev/null; then TERM_APP=terminology; else TERM_APP=uxterm; fi
 fi
-# Her window opens maximized (-maximized above); if the window manager ignored that, ask it again by window id
+if [ -z "$VEYRA_IN_UXTERM" ] && [ -z "$VEYRA_NO_UXTERM" ] && [ -n "$DISPLAY" ] && command -v "$TERM_APP" >/dev/null; then
+    case "${1:-}" in chat|bid|out|web|tv) MAX="" ;; *) MAX="-maximized" ;; esac   # her chat lays out its own windows
+    if [ "$TERM_APP" = terminology ]; then
+        [ -n "$MAX" ] && MAX="-M"
+        CMD="bash $(printf %q "$HERE/veyra.sh")"
+        for a in "$@"; do CMD="$CMD $(printf %q "$a")"; done
+        VEYRA_IN_UXTERM=1 setsid -f terminology $MAX -f "${VEYRA_TERM_FONT:-DejaVu Sans Mono/10}" -T "Veyra" \
+            -e "$CMD" >/dev/null 2>&1 && exit 0
+    else
+        VEYRA_IN_UXTERM=1 setsid -f uxterm $MAX -fa "DejaVu Sans Mono" -fs 10 -T "Veyra" -e bash "$HERE/veyra.sh" "$@" \
+            >/dev/null 2>&1 && exit 0
+    fi
+fi
+# Her window opens maximized (-maximized / -M above); if the window manager ignored that, ask it again by window id
 if [ -n "$VEYRA_IN_UXTERM" ] && [ -n "$WINDOWID" ] && ! [[ "${1:-}" =~ ^(chat|bid|out|web|tv)$ ]]; then
     if command -v wmctrl >/dev/null; then
         wmctrl -i -r "$WINDOWID" -b add,maximized_vert,maximized_horz 2>/dev/null
