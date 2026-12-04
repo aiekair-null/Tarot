@@ -46,8 +46,8 @@ import subprocess
 
 import art
 # Research mode (asked by veyra.sh at startup): her chat runs on her abliterated Qwen3 8B with her research
-# helper (the abliterated 3B) beside it -- when both fit in memory (brain.plan_ctx decides); the two split long
-# results and corroborate each other (see _corroborated). They share the cores, half each. /brain switches.
+# helper (the abliterated 3B) beside it -- when both fit in memory (brain.plan_ctx decides); the helper hunts
+# reworded versions of each search and hands her notes (see _helper_hunt). They share the cores, half each. /brain switches.
 RESEARCH = os.environ.get("VEYRA_RESEARCH") == "1"
 if RESEARCH:
     os.environ.setdefault("TAROT_THREADS", str(max(1, (os.cpu_count() or 2) // 2)))
@@ -1064,7 +1064,7 @@ def speak(b, msgs, unicode_ok, rounds=8):
         if not pr.tool or stopped:
             break
         tool, arg = pr.tool
-        guard = ""
+        guard, hunt = "", ""
         if tool == "OPEN":
             doing(f"she asks leave to open: {arg[:60]}")
             tgt = hands.approve_open(arg)
@@ -1135,6 +1135,8 @@ def speak(b, msgs, unicode_ok, rounds=8):
                         "YOUTUBE": "she reads the captions of"}[tool]
                 doing(f"{what}: {arg[:70]}")
                 result = netsense.run((tool, arg))
+                if tool == "SEARCH" and (RESEARCH or _RESEARCH_ON or netsense.blank(result)):
+                    hunt = _helper_hunt(msgs, arg, b)
                 looked.append(f"{tool} {arg}")
                 ok = _net_ok(result)
                 found = {"SEARCH": "she found something", "READ": "she read it",
@@ -1142,7 +1144,9 @@ def speak(b, msgs, unicode_ok, rounds=8):
                 (good if ok else bad)(found if ok else result[:70])
                 guard = OUTSIDE
         _act_result(tool, arg, result)              # the action window keeps the full result
-        result = _briefed(msgs, tool, arg, result, b)  # her context gets the brief (research mode: both read it)
+        result = _briefed(msgs, tool, arg, result, b)  # her context gets the brief
+        if hunt:
+            result = f"{result}\n\n{hunt}"
         msgs += [{"role": "assistant", "content": text},
                  {"role": "user", "content": f"RESULT of {tool}: {arg}\n{result}\n\n{guard}(Now answer me from this. "
                                              "Look something else up only if you truly need to.)"}]
@@ -1392,6 +1396,7 @@ def _autowork(b, history, system, unicode_ok, hours, minutes, task, plan=None):
         if err:
             print(f"{DIM}  (no research control room: {err}){RESET}")
         _RESEARCH_ON = True
+        _HUNT["sites"] = list(plan.get("platforms", []))     # her helper hunts on the sites this run picked
         extra_system += research.HOW
         stop_rw = threading.Event()
         threading.Thread(target=_research_writer, args=(plan, start, total_seconds, stop_rw), daemon=True).start()
@@ -1469,6 +1474,7 @@ def _autowork(b, history, system, unicode_ok, hours, minutes, task, plan=None):
         netsense.AUTO = False
         TYPING = False
         _RESEARCH_ON = False
+        _HUNT["sites"] = []
         if stop_rw is not None:
             stop_rw.set()
             try:                                        # tell the research window to close, not just stop updating
@@ -1504,60 +1510,86 @@ def _asked(msgs):
     return ""
 
 
-READER_SYS = ("You are a research assistant reading material for someone else, who will answer the person from "
-              "your brief. Report only what the material actually says that bears on the question: facts, numbers, "
-              "names, dates, quotes, links and errors. No opinions, no advice, no greeting. Short dashes.")
+HUNT_SITES = {"Reddit": "site:reddit.com", "YouTube": "site:youtube.com", "Facebook": "site:facebook.com"}
+_HUNT = {"sites": []}                            # the sites a research run picked: her helper hunts on them too
+NOTES_SYS = ("You turn search results into research notes for someone to copy into their notes file. Write entries "
+             "ONLY from what the material actually says, each in exactly this shape:\n"
+             "- question: <the sub-question it answers>\n- source: <site, title, url>\n"
+             "- finding: <the specific claim, 1-3 sentences>\n"
+             "- confidence: <one source / corroborated by N sources>\n"
+             "Keep names, numbers, dates and links exact. Skip results that say nothing useful. No opinions.")
 
 
-def _halves(tool, text):
-    """The material split in two for the two readers: search hits dealt alternately (so each reads different
-    sources), anything else cut at the paragraph nearest the middle."""
-    if tool == "SEARCH":
-        hits = [h for h in re.split(r"\n\s*\n", text) if h.strip()]
-        if len(hits) >= 2:
-            return "\n\n".join(hits[0::2]), "\n\n".join(hits[1::2])
-    mid = len(text) // 2
-    cut = text.rfind("\n\n", 0, mid + 400)
-    cut = cut if cut > len(text) // 4 else text.rfind("\n", 0, mid + 200)
-    cut = cut if cut > len(text) // 4 else mid
-    return text[:cut], text[cut:]
+def _rule_mutations(q):
+    """Rewordings that need no model: the core words, and the ways people tend to phrase it."""
+    base = " ".join(re.sub(r"\bsite:\S+|[\"()]", " ", q).split())
+    words = base.split()
+    out = [" ".join(sorted(words, key=len, reverse=True)[:3])] if len(words) > 3 else []
+    return out + [f"{base} meaning", f"{base} reddit", f"{base} history origin", f"what is {base}"]
 
 
-def _corroborated(msgs, tool, arg, text, b):
-    """Research mode: she and her helper split a long result, read their halves at the same time, and the helper
-    lines the two reports up -- what both found, what only one did, what disagrees. None if it can't be done."""
-    if not HELPER.ready():
-        return None
-    q = _asked(msgs)
-    part1, part2 = _halves(tool, text)
-    what = f"{tool} {str(arg)[:120]}"
-    got = {}
-    t = threading.Thread(target=lambda: got.__setitem__("helper", HELPER.digest(q, what + " (part 1)", part1)),
-                         daemon=True)
-    t.start()
-    doing(f"she and her helper split it ({len(text) // 1000 or 1}k characters): each reads half, side by side")
+def _mutations(q, b=None, n=4):
+    """`n` other ways to search for what `q` is after -- synonyms, other spellings and names, broader, narrower,
+    forum phrasing -- written by her helper (or by her, when the helper isn't loaded), topped up by rule."""
+    ask = [{"role": "system", "content": "You rewrite web searches. Give different searches that would find what "
+            "this one is after: synonyms, other spellings and names, the broader topic, a narrower angle, how "
+            "people actually phrase it on forums. One per line. No numbers, quotes or explanations."},
+           {"role": "user", "content": f"Search: {q}\nGive {n} different searches."}]
     try:
-        mine = b.chat([{"role": "system", "content": READER_SYS},
-                       {"role": "user", "content": f"Question: {q}\nMaterial ({what}, part 2):\n{part2}\n\n"
-                        f"Write the brief, at most 200 words."}], max_tokens=380, temperature=0.2)
+        out = (HELPER.chat(ask, max_tokens=120, temperature=0.7) if HELPER.ready()
+               else b.chat(ask, max_tokens=160, temperature=0.7) if b is not None else "")
     except Exception:
-        mine = None
-    t.join(timeout=900)
-    theirs = got.get("helper")
-    if not theirs and not mine:
-        return None
-    if not theirs or not mine:
-        return theirs or mine
-    good("both halves read; her helper checks the two reports against each other")
-    merged = HELPER.chat([{"role": "system", "content": "Two readers each read a different part of the same material "
-                           "and wrote a brief. Line them up for the person's assistant. Write three short sections: "
-                           "BOTH FOUND (facts, numbers or claims in both briefs -- these are corroborated), "
-                           "ONE READER ONLY (say part 1 or part 2), CONFLICTS (where they disagree, or 'none'). "
-                           "Keep every name, number, date and link. No opinions."},
-                          {"role": "user", "content": f"Question: {q}\n\nPart 1 brief:\n{theirs}\n\n"
-                           f"Part 2 brief:\n{mine}\n\nWrite the three sections, at most 260 words."}],
-                         max_tokens=480, temperature=0.2)
-    return merged or f"Part 1:\n{theirs}\n\nPart 2:\n{mine}"
+        out = ""
+    out = re.sub(r"<think>.*?</think>", "", out or "", flags=re.S)
+    picked, seen = [], {q.lower().strip()}
+    for line in out.splitlines() + _rule_mutations(q):
+        line = re.sub(r"^[\s\-*\d.)]+", "", line).strip().strip("\"'")
+        if 3 <= len(line) <= 120 and line.lower() not in seen:
+            seen.add(line.lower())
+            picked.append(line)
+    return picked[:n]
+
+
+def _helper_hunt(msgs, query, b=None):
+    """Research: her helper doesn't split what she found -- it rewords her search a few ways (on the sites the
+    run picked too), runs those searches everywhere, and turns what they find into notes entries she copies
+    into her notes file. Runs on every search in a research run, and on any search that came back blank."""
+    muts = _mutations(query, b)
+    qs = muts + [f"{muts[0]} {HUNT_SITES[s]}" for s in _HUNT["sites"] if s in HUNT_SITES and muts]
+    qs = qs[:6]
+    if not qs:
+        return ""
+    doing(f"her helper hunts variations: {' | '.join(qs)[:160]}")
+    found = {}
+    threads = [threading.Thread(target=lambda x=x: found.__setitem__(x, netsense.search(x, n=5)), daemon=True)
+               for x in qs]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join(timeout=60)
+    real = [(x, found[x]) for x in qs if x in found and not netsense.blank(found[x])]
+    if not real:
+        bad("her helper's variations came back empty too")
+        return (f"YOUR HELPER ALSO SEARCHED: {'; '.join(qs)} -- nothing anywhere. Write that in your notes "
+                f"and come at it from a different angle.")
+    material = "\n\n".join(f"SEARCH: {x}\n{r}" for x, r in real)
+    _act_result("SEARCH", "helper's variations: " + "; ".join(x for x, _ in real), material)
+    notes = None
+    if HELPER.ready():
+        doing("her helper writes up what the variations found, as notes for her")
+        try:
+            notes = HELPER.chat([{"role": "system", "content": NOTES_SYS},
+                                 {"role": "user", "content": f"Question: {_asked(msgs)}\nOriginal search: {query}\n\n"
+                                  f"What the variation searches found:\n{material[:7000]}\n\nWrite up to 6 entries."}],
+                                max_tokens=700, temperature=0.2)
+        except Exception:
+            notes = None
+    notes = notes or material[:2600]                 # no helper: the hits themselves, for her to shape
+    _ledger_add(f"helper variations of {query[:60]}", notes)
+    good(f"her helper found something on {len(real)} of {len(qs)} variations")
+    return (f"YOUR HELPER SEARCHED VARIATIONS OF \"{query}\": {'; '.join(x for x, _ in real)}.\n"
+            f"COPY THESE INTO YOUR NOTES FILE (WRITE the whole file with these appended; check a source when it "
+            f"matters):\n{notes}")
 
 
 LEDGER = {"items": [], "text": "", "busy": False, "done": 0}
@@ -1606,23 +1638,18 @@ def _ledger_add(source, brief):
 
 def _briefed(msgs, tool, arg, result, b=None):
     """A long search / page / captions / screen / command result, read by her research helper and boiled down
-    to what bears on the question, so a few lookups no longer fill her whole memory. In research mode she and
-    the helper split it and corroborate each other, and it joins the research ledger. The full text still
+    to what bears on the question, so a few lookups no longer fill her whole memory. In research it joins the
+    research ledger (her helper also hunts variations of each search: _helper_hunt). The full text still
     shows in the action window. Unchanged when the helper is off, missing or the result is short."""
     text = str(result or "")
     if tool not in _BRIEFABLE or len(text) <= BRIEF_OVER or not HELPER.ready():
         return result
-    if RESEARCH and b is not None:
-        brief = _corroborated(msgs, tool, arg, text, b)
-        if brief and len(brief) < len(text):
-            _ledger_add(f"{tool} {str(arg)[:80]}", brief)
-            good(f"briefed together: {len(text)} -> {len(brief)} characters")
-            return (f"(Read by you and your research helper together, {len(text)} characters; BOTH FOUND is "
-                    f"corroborated. Ask to READ again for the full text.)\n{brief}")
     doing(f"her research helper reads it ({len(text) // 1000 or 1}k characters) and boils it down")
     brief = HELPER.digest(_asked(msgs), f"{tool} {str(arg)[:120]}", text)
     if not brief or len(brief) >= len(text):
         return result
+    if RESEARCH or _RESEARCH_ON:
+        _ledger_add(f"{tool} {str(arg)[:80]}", brief)
     good(f"briefed: {len(text)} -> {len(brief)} characters")
     return f"(Brief by your research helper of {len(text)} characters it read; ask to READ again for the full text.)\n{brief}"
 

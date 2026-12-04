@@ -2,6 +2,7 @@
 top of her normal instructions -- not shown the rest of the time, since it's specific to working a keyword
 list alone, possibly for hours, on topics that might be abstract or unusual rather than simple lookups."""
 
+import re
 from pathlib import Path
 _GUIDE = Path(__file__).resolve().parent / "learning_methods.md"
 
@@ -52,15 +53,10 @@ HOW = ("\nYOU ARE RUNNING A RESEARCH SESSION ON YOUR OWN. This can run for hours
 
 
 def search(query, n=4):
-    """Web search for the card reader (agent.py, fortune.py). Uses the `ddgs` package (pip install ddgs)."""
-    try:
-        from ddgs import DDGS
-    except ImportError:
-        try:
-            from duckduckgo_search import DDGS
-        except ImportError:
-            return []
-    try:
-        return [f"{r.get('title', '')}: {r.get('body', '')}"[:400] for r in DDGS().text(query, max_results=n)]
-    except Exception:
+    """Web search for the card reader (fortune.py): 'title: snippet' lines, looking everywhere netsense does."""
+    import netsense
+    out = netsense.search(query, n=n)
+    if netsense.blank(out):
         return []
+    hits = re.findall(r"^- (.*)\n  \S+\n  (.*?)(?:  \[[^\]]+\])?$", out, re.M)
+    return [f"{t}: {b}"[:400] for t, b in hits[:n]]

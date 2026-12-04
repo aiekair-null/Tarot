@@ -181,6 +181,7 @@ SYSPKG = {
     "git": {"*": "git", "winget": "Git.Git"},
     "curl": {"*": "curl", "winget": "cURL.cURL"},
     "xterm": {"*": "xterm", "brew": None, "winget": None, "choco": None, "scoop": None, "pkg": None},
+    "terminology": {"*": "terminology", "brew": None, "winget": None, "choco": None, "scoop": None, "pkg": None},
     "ffmpeg": {"*": "ffmpeg", "winget": "Gyan.FFmpeg", "emerge": "media-video/ffmpeg"},
     "tesseract": {"*": "tesseract", "apt-get": "tesseract-ocr", "pacman": "tesseract tesseract-data-eng",
                   "winget": "UB-Mannheim.TesseractOCR", "emerge": "app-text/tesseract"},
@@ -207,7 +208,7 @@ def has_compiler():
     return any(shutil.which(c) for c in ("g++", "c++", "clang++", "cl"))
 
 
-TERMINALS = ("x-terminal-emulator", "gnome-terminal", "konsole", "xfce4-terminal", "mate-terminal", "kitty",
+TERMINALS = ("terminology", "x-terminal-emulator", "gnome-terminal", "konsole", "xfce4-terminal", "mate-terminal", "kitty",
              "alacritty", "wezterm", "foot", "tilix", "terminator", "lxterminal", "qterminal", "urxvt",
              "rxvt-unicode", "st", "uxterm", "xterm")
 
@@ -373,6 +374,9 @@ def main():
         line(bool(term), "terminal app", "her output/action/vitals windows", term or "")
         if not term:
             sys_missing.append("xterm")
+        if not shutil.which("terminology"):              # the terminal she opens in, when it's there
+            line(None, "terminology", "the terminal she opens in", "optional (uxterm otherwise)")
+            sys_optional.append("terminology")
     if not QUICK:
         for tool, why in (("ffmpeg", "making reading videos"), ("tesseract", "OCR fallback"),
                           ("xdg-open", "opening links and files") if LINUX and not TERMUX else (None, None)):
@@ -491,8 +495,8 @@ def ask_research():
     if not sys.stdin.isatty():
         return 1
     try:
-        a = input("\n  Research mode?  Veyra chat runs on her abliterated Qwen3 8B with her 3B helper beside it: they\n"
-                  "  split long results, check each other's findings, and keep a research ledger. [y/N] ")
+        a = input("\n  Research mode?  Veyra chat runs on her abliterated Qwen3 8B with her 3B helper beside it: the\n"
+                  "  helper rewords each search, hunts those too, and hands her notes; they keep a research ledger. [y/N] ")
     except (EOFError, KeyboardInterrupt):
         print()
         return 1
