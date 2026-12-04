@@ -45,13 +45,19 @@ import contextlib
 import subprocess
 
 import art
-# Research mode (asked by veyra.sh at startup): her chat runs on the Qwen 3B Instruct (the research helper's own
-# file), set here before brain sizes her memory. She *is* the 3B then, so no second copy of it loads beside her.
-if os.environ.get("VEYRA_RESEARCH") == "1" and not os.environ.get("TAROT_GGUF"):
-    _r3b = Path(os.environ.get("TAROT_MODELS_DIR", "models")) / "Qwen2.5-3B-Instruct-abliterated.Q4_K_M.gguf"
-    if _r3b.exists():
-        os.environ["TAROT_GGUF"] = str(_r3b)
-        os.environ["TAROT_HELPER"] = "0"
+# Research mode (asked by veyra.sh at startup): her chat runs on Qwen2.5 3B Instruct and her research helper
+# (the abliterated 3B) loads beside it; the two split long results and corroborate each other (see _corroborated).
+# Set here, before brain sizes her memory. They share the cores, half each.
+RESEARCH = os.environ.get("VEYRA_RESEARCH") == "1"
+if RESEARCH and not os.environ.get("TAROT_GGUF"):
+    _md = Path(os.environ.get("TAROT_MODELS_DIR", "models"))
+    for _f in ("qwen2.5-3b-instruct-q4_k_m.gguf", "Qwen2.5-3B-Instruct-abliterated.Q4_K_M.gguf"):
+        if (_md / _f).exists():                # the plain Instruct; else the helper's own file (shared in memory)
+            os.environ["TAROT_GGUF"] = str(_md / _f)
+            break
+if RESEARCH:
+    os.environ.setdefault("TAROT_THREADS", str(max(1, (os.cpu_count() or 2) // 2)))
+    os.environ.setdefault("TAROT_HELPER_CTX", "8192")  # room to hold several briefs when it builds the ledger
 import brain
 import codex
 import eyes
@@ -559,9 +565,9 @@ def lore_flavor(rng):
 def pick_model():
     """Use the abliterated Qwen3 8B for chat (or, in research mode, the Qwen 3B Instruct set at the top of this
     file); offer to download the 8B if it isn't here yet."""
-    if os.environ.get("VEYRA_RESEARCH") == "1" and not os.environ.get("TAROT_GGUF"):
+    if RESEARCH and not os.environ.get("TAROT_GGUF"):
         print(f"{DIM}Research mode wants the Qwen 3B Instruct, but it isn't downloaded yet "
-              f"(python3 models.py download helper); using her 8B this time.{RESET}")
+              f"(veyra.sh fetches it when you answer y); using her 8B this time.{RESET}")
     if os.environ.get("TAROT_GGUF"):
         return Path(os.environ["TAROT_GGUF"]).name
     repo, fname, size, _ = brain.CATALOG[CHAT_MODEL]
@@ -1068,7 +1074,7 @@ def speak(b, msgs, unicode_ok, rounds=8):
                 (good if ok else bad)(found if ok else result[:70])
                 guard = OUTSIDE
         _act_result(tool, arg, result)              # the action window keeps the full result
-        result = _briefed(msgs, tool, arg, result)  # her context gets the helper's brief of it
+        result = _briefed(msgs, tool, arg, result, b)  # her context gets the brief (research mode: both read it)
         msgs += [{"role": "assistant", "content": text},
                  {"role": "user", "content": f"RESULT of {tool}: {arg}\n{result}\n\n{guard}(Now answer me from this. "
                                              "Look something else up only if you truly need to.)"}]
@@ -1427,13 +1433,121 @@ def _asked(msgs):
     return ""
 
 
-def _briefed(msgs, tool, arg, result):
+READER_SYS = ("You are a research assistant reading material for someone else, who will answer the person from "
+              "your brief. Report only what the material actually says that bears on the question: facts, numbers, "
+              "names, dates, quotes, links and errors. No opinions, no advice, no greeting. Short dashes.")
+
+
+def _halves(tool, text):
+    """The material split in two for the two readers: search hits dealt alternately (so each reads different
+    sources), anything else cut at the paragraph nearest the middle."""
+    if tool == "SEARCH":
+        hits = [h for h in re.split(r"\n\s*\n", text) if h.strip()]
+        if len(hits) >= 2:
+            return "\n\n".join(hits[0::2]), "\n\n".join(hits[1::2])
+    mid = len(text) // 2
+    cut = text.rfind("\n\n", 0, mid + 400)
+    cut = cut if cut > len(text) // 4 else text.rfind("\n", 0, mid + 200)
+    cut = cut if cut > len(text) // 4 else mid
+    return text[:cut], text[cut:]
+
+
+def _corroborated(msgs, tool, arg, text, b):
+    """Research mode: she and her helper split a long result, read their halves at the same time, and the helper
+    lines the two reports up -- what both found, what only one did, what disagrees. None if it can't be done."""
+    if not HELPER.ready():
+        return None
+    q = _asked(msgs)
+    part1, part2 = _halves(tool, text)
+    what = f"{tool} {str(arg)[:120]}"
+    got = {}
+    t = threading.Thread(target=lambda: got.__setitem__("helper", HELPER.digest(q, what + " (part 1)", part1)),
+                         daemon=True)
+    t.start()
+    doing(f"she and her helper split it ({len(text) // 1000 or 1}k characters): each reads half, side by side")
+    try:
+        mine = b.chat([{"role": "system", "content": READER_SYS},
+                       {"role": "user", "content": f"Question: {q}\nMaterial ({what}, part 2):\n{part2}\n\n"
+                        f"Write the brief, at most 200 words."}], max_tokens=380, temperature=0.2)
+    except Exception:
+        mine = None
+    t.join(timeout=900)
+    theirs = got.get("helper")
+    if not theirs and not mine:
+        return None
+    if not theirs or not mine:
+        return theirs or mine
+    good("both halves read; her helper checks the two reports against each other")
+    merged = HELPER.chat([{"role": "system", "content": "Two readers each read a different part of the same material "
+                           "and wrote a brief. Line them up for the person's assistant. Write three short sections: "
+                           "BOTH FOUND (facts, numbers or claims in both briefs -- these are corroborated), "
+                           "ONE READER ONLY (say part 1 or part 2), CONFLICTS (where they disagree, or 'none'). "
+                           "Keep every name, number, date and link. No opinions."},
+                          {"role": "user", "content": f"Question: {q}\n\nPart 1 brief:\n{theirs}\n\n"
+                           f"Part 2 brief:\n{mine}\n\nWrite the three sections, at most 260 words."}],
+                         max_tokens=480, temperature=0.2)
+    return merged or f"Part 1:\n{theirs}\n\nPart 2:\n{mine}"
+
+
+LEDGER = {"items": [], "text": "", "busy": False, "done": 0}
+LEDGER_FILE = Path(__file__).with_name("research_ledger.md")
+LEDGER_EVERY = int(os.environ.get("VEYRA_LEDGER_EVERY", "3"))     # cross-check after this many new results
+
+
+def ledger():
+    """The research ledger (what several sources agree on), for her system prompt."""
+    t = LEDGER["text"]
+    return f"\nRESEARCH LEDGER (cross-checked by you and your helper across sources; prefer CORROBORATED):\n{t}\n" if t else ""
+
+
+def _ledger_add(source, brief):
+    """Every few results, the helper cross-checks everything gathered so far, across sources: what two or more
+    agree on, what rests on one source, what conflicts. Kept for her prompt and in research_ledger.md."""
+    LEDGER["items"].append((source, brief))
+    if LEDGER["busy"] or len(LEDGER["items"]) - LEDGER["done"] < LEDGER_EVERY or not HELPER.available():
+        return
+    LEDGER["busy"] = True
+    items, upto = list(LEDGER["items"][-10:]), len(LEDGER["items"])
+
+    def work():
+        try:
+            body = "\n\n".join(f"SOURCE {i + 1} ({s}):\n{t[:1100]}" for i, (s, t) in enumerate(items))
+            out = HELPER.chat([{"role": "system", "content": "You keep a research ledger. Compare the sources' "
+                                "findings with each other and with the ledger so far. Write three sections: "
+                                "CORROBORATED (claims two or more different sources support -- name which), "
+                                "SINGLE SOURCE (claims only one source makes), CONFLICTS (where sources disagree). "
+                                "Keep names, numbers, dates and links exact. No opinions."},
+                               {"role": "user", "content": (f"Ledger so far:\n{LEDGER['text']}\n\n" if LEDGER["text"] else "")
+                                + f"New sources:\n{body}\n\nWrite the updated ledger, at most 320 words."}],
+                              max_tokens=600, temperature=0.2)
+            if out:
+                LEDGER.update(text=out[:3000], done=upto)
+                try:
+                    LEDGER_FILE.write_text(f"# Research ledger\n\n_{time.strftime('%Y-%m-%d %H:%M')}, "
+                                           f"{upto} results cross-checked_\n\n{out}\n")
+                except OSError:
+                    pass
+                good(f"research ledger updated ({upto} results cross-checked) -> {LEDGER_FILE.name}")
+        finally:
+            LEDGER["busy"] = False
+    threading.Thread(target=work, daemon=True).start()
+
+
+def _briefed(msgs, tool, arg, result, b=None):
     """A long search / page / captions / screen / command result, read by her research helper and boiled down
-    to what bears on the question, so a few lookups no longer fill her whole memory. The full text still
+    to what bears on the question, so a few lookups no longer fill her whole memory. In research mode she and
+    the helper split it and corroborate each other, and it joins the research ledger. The full text still
     shows in the action window. Unchanged when the helper is off, missing or the result is short."""
     text = str(result or "")
     if tool not in _BRIEFABLE or len(text) <= BRIEF_OVER or not HELPER.ready():
         return result
+    if RESEARCH and b is not None:
+        brief = _corroborated(msgs, tool, arg, text, b)
+        if brief and len(brief) < len(text):
+            _ledger_add(f"{tool} {str(arg)[:80]}", brief)
+            good(f"briefed together: {len(text)} -> {len(brief)} characters")
+            return (f"(Read by you and your research helper together, {len(text)} characters; BOTH FOUND is "
+                    f"corroborated. Ask to READ again for the full text.)\n{brief}")
     doing(f"her research helper reads it ({len(text) // 1000 or 1}k characters) and boils it down")
     brief = HELPER.digest(_asked(msgs), f"{tool} {str(arg)[:120]}", text)
     if not brief or len(brief) >= len(text):
@@ -1446,9 +1560,10 @@ _RECAP = {"of": None, "upto": 0, "text": "", "busy": False}   # summary of chat 
 
 
 def remembered():
-    """What her helper has kept of the turns that fell out of her window, for the system prompt."""
+    """What her helper has kept of the turns that fell out of her window (and, in research mode, the research
+    ledger), for the system prompt."""
     t = _RECAP["text"]
-    return f"\nEARLIER IN THIS CHAT (summary kept by your research helper; trust it):\n{t}\n" if t else ""
+    return (f"\nEARLIER IN THIS CHAT (summary kept by your research helper; trust it):\n{t}\n" if t else "") + ledger()
 
 
 def recap_later(history, budget=FIT_BUDGET):
