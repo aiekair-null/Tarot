@@ -4,11 +4,15 @@ video through its captions. She asks for these with one line in her reply:
     SEARCH: <words>      READ: <url>      YOUTUBE: <url or video id>
 
 Nothing here posts, logs in, downloads to disk or runs anything; it only reads and hands her plain text."""
+import base64
 import html
 import io
 import json
+import os
 import re
 import sys
+import threading
+import time
 import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
@@ -104,19 +108,167 @@ def _get(url, timeout=20):
         return r.read(3_000_000), (r.headers.get("Content-Type") or "").lower()
 
 
-def search(q, n=5):
-    try:
+SEARCH_LIMIT = int(os.environ.get("VEYRA_SEARCH_LIMIT", "4200"))   # a merged search gets a little more room
+REDDIT_UA = {"User-Agent": "linux:veyra.research:1.0 (personal research assistant)"}
+
+
+def _text(s):
+    """HTML fragment -> plain text on one line."""
+    s = re.sub(r"<(script|style)\b.*?</\1>", " ", s, flags=re.S | re.I)
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s)).split())
+
+
+def _real_url(href):
+    """Undo the redirect wrappers engines put around result links (DuckDuckGo's uddg=, Bing's ck/a?u=a1...)."""
+    href = html.unescape(href or "").strip()
+    if href.startswith("//"):
+        href = "https:" + href
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(href).query)
+    if "uddg" in q:
+        return q["uddg"][0]
+    if "bing.com/ck/a" in href and q.get("u", [""])[0].startswith("a1"):
+        b64 = q["u"][0][2:]
         try:
-            from ddgs import DDGS
-        except ImportError:
-            from duckduckgo_search import DDGS
-        hits = DDGS().text(q, max_results=n)
-        return "\n".join(f"- {h.get('title', '')}\n  {h.get('href', '')}\n  {h.get('body', '')}" for h in hits)[:LIMIT] \
-            or "(no results)"
+            return base64.urlsafe_b64decode(b64 + "=" * (-len(b64) % 4)).decode("utf-8", "replace")
+        except Exception:
+            return href
+    return href
+
+
+def _anchored(page, cls, via, n):
+    """Results from a page where each hit is an <a class="..cls.."> link: its title, real url, and the text up to
+    the next hit as the snippet."""
+    marks = [m for m in re.finditer(r"<a\b([^>]*)>(.*?)</a>", page, re.S | re.I)
+             if re.search(r"""class=["'][^"']*\b%s\b""" % re.escape(cls), m.group(1))]
+    out = []
+    for i, m in enumerate(marks):
+        href = re.search(r"""href=["']([^"']+)["']""", m.group(1))
+        if not href:
+            continue
+        end = marks[i + 1].start() if i + 1 < len(marks) else m.end() + 1500
+        out.append({"title": _text(m.group(2)), "url": _real_url(href.group(1)),
+                    "body": _text(page[m.end():end])[:260], "via": via})
+        if len(out) >= n:
+            break
+    return out
+
+
+def _ddgs(q, n):
+    try:
+        from ddgs import DDGS
     except ImportError:
-        return "(web search needs the ddgs package: run  veyra setup)"
-    except Exception as e:
-        return f"(search failed: {e})"
+        from duckduckgo_search import DDGS
+    try:
+        hits = DDGS().text(q, max_results=n, backend="auto")     # newer ddgs: rotates engines itself
+    except TypeError:
+        hits = DDGS().text(q, max_results=n)
+    return [{"title": h.get("title", ""), "url": h.get("href", ""), "body": h.get("body", ""), "via": "ddgs"}
+            for h in (hits or [])]
+
+
+def _ddg_html(q, n):
+    page = _get("https://html.duckduckgo.com/html/?q=" + urllib.parse.quote_plus(q), 15)[0].decode("utf-8", "replace")
+    return _anchored(page, "result__a", "duckduckgo", n)
+
+
+def _ddg_lite(q, n):
+    page = _get("https://lite.duckduckgo.com/lite/?q=" + urllib.parse.quote_plus(q), 15)[0].decode("utf-8", "replace")
+    return _anchored(page, "result-link", "duckduckgo lite", n)
+
+
+def _mojeek(q, n):
+    page = _get("https://www.mojeek.com/search?q=" + urllib.parse.quote_plus(q), 15)[0].decode("utf-8", "replace")
+    return _anchored(page, "title", "mojeek", n)
+
+
+def _bing(q, n):
+    page = _get("https://www.bing.com/search?setlang=en&q=" + urllib.parse.quote_plus(q), 15)[0].decode("utf-8", "replace")
+    out = []
+    for block in re.split(r'<li class="b_algo"', page)[1:]:
+        a = re.search(r"<h2[^>]*>.*?<a\b[^>]*href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>", block, re.S | re.I)
+        if a:
+            out.append({"title": _text(a.group(2)), "url": _real_url(a.group(1)),
+                        "body": _text(block[a.end():])[:260], "via": "bing"})
+        if len(out) >= n:
+            break
+    return out
+
+
+def _wikipedia(q, n):
+    q = re.sub(r"\bsite:\S+", "", q).strip()
+    url = ("https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=%d&srsearch=%s"
+           % (min(n, 3), urllib.parse.quote_plus(q)))
+    data = json.loads(_get(url, 15)[0])
+    return [{"title": h["title"], "url": "https://en.wikipedia.org/wiki/" + urllib.parse.quote(h["title"].replace(" ", "_")),
+             "body": _text(h.get("snippet", ""))[:260], "via": "wikipedia"}
+            for h in data.get("query", {}).get("search", [])]
+
+
+def _reddit(q, n):
+    q = re.sub(r"\bsite:\S+", "", q).strip()
+    req = urllib.request.Request("https://www.reddit.com/search.json?sort=relevance&limit=%d&q=%s"
+                                 % (min(n, 5), urllib.parse.quote_plus(q)), headers=REDDIT_UA)
+    with urllib.request.urlopen(req, timeout=15) as r:
+        data = json.loads(r.read(2_000_000))
+    out = []
+    for c in data.get("data", {}).get("children", []):
+        d = c.get("data", {})
+        out.append({"title": f"r/{d.get('subreddit', '')}: {d.get('title', '')}",
+                    "url": "https://www.reddit.com" + d.get("permalink", ""),
+                    "body": " ".join((d.get("selftext") or "").split())[:260], "via": "reddit"})
+    return out
+
+
+# every spot she looks, in the order their hits are dealt out when merged
+ENGINES = (("ddgs", _ddgs), ("bing", _bing), ("duckduckgo", _ddg_html), ("mojeek", _mojeek),
+           ("duckduckgo lite", _ddg_lite), ("reddit", _reddit), ("wikipedia", _wikipedia))
+
+
+def _key(url):
+    u = urllib.parse.urlparse(url.lower())
+    return (re.sub(r"^(www\.|old\.)", "", u.netloc), u.path.rstrip("/"))
+
+
+def search(q, n=8):
+    """Web search that looks everywhere at once: several engines and sites in parallel (ddgs, Bing, DuckDuckGo,
+    Mojeek, DuckDuckGo lite, Reddit, Wikipedia), their hits dealt out in turn so no single engine crowds the
+    rest, the same page found twice kept once. A blank or blocked engine doesn't stop the others; the first
+    line says where she looked and what each gave."""
+    got, errs = {}, {}
+
+    def one(name, fn):
+        try:
+            got[name] = [h for h in fn(q, n) if h.get("url", "").startswith("http")]
+        except ImportError:
+            errs[name] = "not installed"
+        except Exception as e:
+            errs[name] = str(e)[:60] or type(e).__name__
+
+    threads = [threading.Thread(target=one, args=e, daemon=True) for e in ENGINES]
+    for t in threads:
+        t.start()
+    stop = time.time() + 25
+    for t in threads:
+        t.join(timeout=max(0.1, stop - time.time()))
+    hits, seen = [], set()
+    lists = [got.get(name, []) for name, _ in ENGINES]
+    for i in range(max((len(x) for x in lists), default=0)):
+        for x in lists:
+            if i < len(x) and _key(x[i]["url"]) not in seen:
+                seen.add(_key(x[i]["url"]))
+                hits.append(x[i])
+    where = ", ".join(f"{name} {len(got[name])}" if name in got else f"{name} -" for name, _ in ENGINES)
+    if not hits:
+        why = "; ".join(f"{k}: {v}" for k, v in errs.items())
+        return f"(no results anywhere for that -- looked in {where}{'; ' + why if why else ''})"
+    body = "\n".join(f"- {h['title']}\n  {h['url']}\n  {h['body']}  [{h['via']}]" for h in hits[:max(n, 10)])
+    return f"(looked in {where})\n{body}"[:SEARCH_LIMIT]
+
+
+def blank(result):
+    """True when a search (or other lookup) came back with nothing she can use."""
+    r = str(result or "").strip()
+    return not r or (r.startswith("(") and "\n" not in r)
 
 
 def read(url):
