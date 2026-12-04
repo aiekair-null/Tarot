@@ -992,7 +992,10 @@ def speak(b, msgs, unicode_ok, rounds=8):
     except Exception:
         ctx_tokens = None
     for n in range(rounds):
-        if ctx_tokens and _used_tokens(b, msgs) + MAX_TOKENS > ctx_tokens * 0.92:
+        used = _used_tokens(b, msgs) if ctx_tokens else 0
+        if ctx_tokens:                                # the vitals window graphs how full her context is
+            _vit["ctx_used"], _vit["ctx_size"] = used, ctx_tokens
+        if ctx_tokens and used + MAX_TOKENS > ctx_tokens * 0.92:
             msgs.append({"role": "user", "content": "(You're close to running out of room to think -- answer "
                                                      "now from what you already have, no more tool calls.)"})
             doing("she's running low on room to think; wrapping up this round instead of looking up more")

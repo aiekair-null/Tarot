@@ -251,6 +251,28 @@ def _core_pct(prev, cur):
     return max(0.0, min(100.0, (1 - d_idle / d_total) * 100))
 
 
+def _ram():
+    """(used GB, available GB, total GB) from /proc/meminfo -- 'available' is what new programs (or a bigger
+    context) can still get, the same figure free -h shows. None if it can't be read."""
+    try:
+        info = {}
+        for line in open("/proc/meminfo"):
+            k, v = line.split(":", 1)
+            info[k] = int(v.split()[0]) / 2**20
+        total, avail = info["MemTotal"], info.get("MemAvailable", info.get("MemFree", 0))
+        return total - avail, avail, total
+    except Exception:
+        return None
+
+
+def _ctx_bar(pct, width):
+    """Her context, filling: green while there's plenty of room, yellow past 60%, red past 85%."""
+    pct = max(0.0, min(100.0, pct or 0.0))
+    fill = int(round(width * pct / 100))
+    color = V_GREEN if pct < 60 else V_YELLOW if pct < 85 else V_RED
+    return color + "\u2588" * fill + V_DIM + "\u2591" * (width - fill) + V_RESET
+
+
 def _sparkline(values, scale_max=None):
     """A one-line string of block characters, one per value (oldest first), for a tiny history graph.
     Self-scales to the loudest value seen unless `scale_max` pins the ceiling (e.g. 100 for a percentage)."""
@@ -434,7 +456,7 @@ def vitals_main(title, state_path):
     sys.stdout.write(f"\x1b]0;{title}\x07")
     last_stat = {}
     last_tokens, last_tok_t = 0, time.time()
-    cpu_hist, tok_hist = deque(maxlen=200), deque(maxlen=200)
+    cpu_hist, tok_hist, ctx_hist = deque(maxlen=200), deque(maxlen=200), deque(maxlen=200)
     peaks = {}                                    # core -> deque of recent (time, pct), for the peak boxes
     # time spent with the whole CPU pinned at 100%, kept in a side file so a reopened window doesn't lose it
     pin_file = state_path.with_name("pinned.json")
@@ -490,6 +512,10 @@ def vitals_main(title, state_path):
                 except OSError:
                     pass
             tok_hist.append(rate)
+            ctx_used, ctx_size = st.get("ctx_used") or 0, st.get("ctx_size") or 0
+            ctx_pct = 100.0 * ctx_used / ctx_size if ctx_size else 0.0
+            ctx_hist.append(ctx_pct)
+            ram = _ram()
 
             cols = max(44, shutil.get_terminal_size((60, 20)).columns)
 
@@ -518,6 +544,9 @@ def vitals_main(title, state_path):
                 f"{V_DIM}at 100%{V_RESET} {V_RED if pinned else V_WHITE}{_fmt_time(pinned)}{V_RESET}",
                 f"{V_DIM}tokens{V_RESET} {V_WHITE}{tokens:,}{V_RESET} total",
                 f"{V_WHITE}{rate:.1f}{V_RESET} tok/s",
+                (f"{V_DIM}ram{V_RESET}    {V_WHITE}{ram[0]:.1f}G{V_RESET} {V_DIM}used{V_RESET}  "
+                 f"{(V_RED if ram[1] < 0.8 else V_YELLOW if ram[1] < 1.5 else V_GREEN)}{ram[1]:.1f}G{V_RESET} "
+                 f"{V_DIM}free of {ram[2]:.1f}G{V_RESET}") if ram else f"{V_DIM}ram    n/a{V_RESET}",
                 f"{V_DIM}temp{V_RESET}   {V_WHITE}{(f'{temp:.0f}C' if temp is not None else 'n/a')}{V_RESET}",
             ]
             panel_col = (max((_vlen(ln) for ln in core_lines), default=20) + 4) if core_lines else 20
@@ -534,6 +563,13 @@ def vitals_main(title, state_path):
             tok_line = _sparkline(list(tok_hist)[-gw:])
             out.append(f"  {V_RED}cpu{V_RESET} {V_RED}{cpu_line}{V_RESET}")
             out.append(f"  {V_CYAN}tok{V_RESET} {V_CYAN}{tok_line}{V_RESET}")
+            if ctx_size:                              # her context: how full this turn's prompt is, and its history
+                ctx_line = _sparkline(list(ctx_hist)[-gw:], scale_max=100)
+                ctx_col = V_GREEN if ctx_pct < 60 else V_YELLOW if ctx_pct < 85 else V_RED
+                out.append(f"  {V_DIM}ctx{V_RESET} {ctx_col}{ctx_line}{V_RESET}")
+                out.append(f"  {V_DIM}context{V_RESET} {_ctx_bar(ctx_pct, max(10, min(40, cols - 34)))} "
+                           f"{V_WHITE}{ctx_used / 1024:.1f}k{V_RESET}{V_DIM}/{ctx_size / 1024:.0f}k{V_RESET} "
+                           f"{ctx_col}{ctx_pct:.0f}%{V_RESET}")
 
             model = st.get("model") or "n/a"
             hz = 1 / interval
