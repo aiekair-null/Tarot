@@ -1428,7 +1428,7 @@ def _autowork(b, history, system, unicode_ok, hours, minutes, task, plan=None):
 
 # chat history she keeps in view each turn: ~14000 chars (~4000 tokens) at the default 8192-token context,
 # growing with TAROT_CTX so a bigger context actually means a longer memory of the conversation
-FIT_BUDGET = max(14000, int(int(os.environ.get("TAROT_CTX", "8192") or 8192) * 1.7))
+FIT_BUDGET = max(14000, int(brain.CTX_NOW * 1.7))
 
 
 HELPER = brain.HELPER_BRAIN                         # the 3B abliterated research helper (models.py download helper)
@@ -1762,8 +1762,16 @@ def _main():
     history, prompt, uni = [], "What is thy bidding?", utf8()
     low_room_warned = False                          # so the "my head's getting full" nudge fires once, not every turn
     once = " ".join(sys.argv[1:]).strip()
-    charlie_shown = False
+    charlie_shown = ctx_told = False
     while True:
+        if not ctx_told and ready.is_set() and getattr(b, "ctx", None):
+            ctx_told = True                              # say once where her context size came from
+            src = ("the most that fits in your free RAM" if brain.CTX_AUTO else
+                   f"held there by TAROT_CTX={os.environ.get('TAROT_CTX')} (from your shell, e.g. ~/.bashrc, or the "
+                   f"control room's Wiring page) -- remove it and she sizes it to the most that fits")
+            print(f"   {DIM}her context: {b.ctx:,} tokens -- {src}{RESET}")
+            if brain.HELPER_NOTE:
+                print(f"   {DIM}{brain.HELPER_NOTE}{RESET}")
         if not charlie_shown and ready.is_set() and getattr(b, "fallback", ""):
             charlie_shown = True
             brain.charlie(b.fallback)

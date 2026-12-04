@@ -60,9 +60,10 @@ def pick():
     except Exception:
         cur = None
     print("\n  {}context: {} tokens{} -- the most that fits in the memory free now (set TAROT_CTX to fix a size){}".format(
-        "PS4 detected: " if brain.DEVICE == "ps4" else "", os.environ.get("TAROT_CTX"),
+        "PS4 detected: " if brain.DEVICE == "ps4" else "", brain.CTX_NOW,
         ", cache " + os.environ["TAROT_KV"] if os.environ.get("TAROT_KV") else "",
-        "" if brain.CTX_AUTO else " [fixed by you]"))
+        "" if brain.CTX_AUTO else " [fixed by you: TAROT_CTX={} -- control room > Wiring > Context size, set it to auto]".format(
+            os.environ.get("TAROT_CTX"))))
     if brain.AUTO_NOTE:
         print("  Careful: " + brain.AUTO_NOTE)
     if brain.HELPER_NOTE:

@@ -486,7 +486,7 @@ class Brain:
     def _load(self, path, gpu_layers):
         from llama_cpp import Llama
         ctx, reserve = plan_ctx(path)                         # room for the helper too, if it fits beside her
-        ctx = ctx or int(os.environ.get("TAROT_CTX", "8192"))
+        ctx = ctx or (CTX_NOW if CTX_AUTO else int(os.environ.get("TAROT_CTX", "8192")))
         self.ctx = ctx
         base = dict(model_path=str(path), n_ctx=ctx,
                     n_threads=int(os.environ.get("TAROT_THREADS", os.cpu_count() or 2)),
@@ -882,4 +882,12 @@ if CTX_AUTO:                                            # size the context to th
         _c = plan_ctx(_g)[0] if _g else None
     except Exception:
         _c = None
-    os.environ["TAROT_CTX"] = str(_c or 8192)
+    CTX_NOW = _c or 8192
+else:
+    try:
+        CTX_NOW = int(os.environ.get("TAROT_CTX", "8192"))
+    except ValueError:
+        CTX_NOW = 8192
+# TAROT_CTX itself stays "auto": anything she starts (Veyra chat from the menu, her windows) sizes its own
+# context for its own model, instead of inheriting this process's number.
+os.environ["TAROT_CTX_NOW"] = str(CTX_NOW)

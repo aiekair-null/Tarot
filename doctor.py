@@ -348,7 +348,7 @@ def main():
         import brain
         if brain.DEVICE == "ps4":
             say("  " + G + "PS4" + X + "   detected: she'll use a {}-token context with a {} cache".format(
-                os.environ.get("TAROT_CTX"), os.environ.get("TAROT_KV")))
+                brain.CTX_NOW, os.environ.get("TAROT_KV")))
     except Exception:
         pass
     if ram and ram < 7:

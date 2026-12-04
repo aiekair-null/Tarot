@@ -30,7 +30,7 @@ KNOBS = [
     ("TAROT_BACKEND", "Brain backend", False, "auto", True, "auto / llama / ollama / openai"),
     ("TAROT_MODEL", "Model name", False, "", True, "for ollama / openai backends"),
     ("TAROT_GGUF", "GGUF file", False, "", True, "path to a local model file"),
-    ("TAROT_CTX", "Context size", False, "8192", True, "tokens the model can hold"),
+    ("TAROT_CTX", "Context size", False, "auto", True, "auto = the most that fits in free RAM; a number fixes it"),
     ("TAROT_THREADS", "CPU threads", False, "", True, "blank = all cores"),
     ("TAROT_HELPER", "Research helper", False, "1", True, "3B abliterated helper: 1 = on, 0 = off"),
     ("TAROT_HELPER_CTX", "Helper context", False, "4096", True, "tokens the helper can hold"),
@@ -53,9 +53,17 @@ def _read_config():
 
 
 def load_config():
-    """Apply veyra_config.json to the environment (call before anything reads os.environ)."""
-    for k, v in _read_config().items():
-        if v not in (None, ""):
+    """Apply veyra_config.json to the environment (call before anything reads os.environ). Once, a context size
+    saved there before the automatic size existed is reset to auto (it had been holding her at that number)."""
+    cfg = _read_config()
+    if not cfg.get("_ctx_auto_since") and str(cfg.get("TAROT_CTX", "")).strip().isdigit():
+        cfg["TAROT_CTX"], cfg["_ctx_auto_since"] = "auto", time.strftime("%Y-%m-%d")
+        try:
+            CONFIG.write_text(json.dumps(cfg, indent=1))
+        except Exception:
+            pass
+    for k, v in cfg.items():
+        if v not in (None, "") and not k.startswith("_"):
             os.environ[k] = str(v)
 
 
