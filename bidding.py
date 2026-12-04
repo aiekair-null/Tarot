@@ -6,6 +6,7 @@
 
 No cards, no menus, no sync: only her picture and her brain (it wakes in the background while you type)."""
 import json
+from collections import deque
 import locale
 import os
 import queue
@@ -388,6 +389,7 @@ def closing_rule():
 
 
 _RESEARCH_ON = False                             # a research run is live, so its window should be up too
+SEARCHES = deque(maxlen=8)                       # her latest searches, for the research window's animation
 _LEAVING = False
 
 
@@ -1134,6 +1136,8 @@ def speak(b, msgs, unicode_ok, rounds=8):
                 what = {"SEARCH": "she searches the web for", "READ": "she reads the page",
                         "YOUTUBE": "she reads the captions of"}[tool]
                 doing(f"{what}: {arg[:70]}")
+                if tool == "SEARCH":
+                    SEARCHES.append(arg)
                 result = netsense.run((tool, arg))
                 if tool == "SEARCH" and (RESEARCH or _RESEARCH_ON or netsense.blank(result)):
                     hunt = _helper_hunt(msgs, arg, b)
@@ -1337,6 +1341,7 @@ def _research_writer(plan, start, total_seconds, stop_event):
             "elapsed": elapsed,
             "total_seconds": total_seconds,
             "running": elapsed < total_seconds,
+            "searches": list(SEARCHES),
         }
         try:
             hands.RESEARCH_STATE.parent.mkdir(parents=True, exist_ok=True)
