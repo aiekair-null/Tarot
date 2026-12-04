@@ -376,35 +376,117 @@ def _fill_bar(pct, width):
     return color + "#" * fill + V_DIM + "-" * (width - fill) + V_RESET
 
 
-_SWIRL_GLYPHS = "*+%#=~.:<>/\\|^!?;o"
 
 
-def _swirl(t, grow, width, rows=8):
-    """A field of garbled text swirling round a drifting center, `rows` lines tall; `grow` (0..1) is how far
-    the run has got, and the swirl widens with it."""
-    import math
-    cx = width / 2 + math.sin(t * 0.35) * width * 0.12
-    cy = (rows - 1) / 2 + math.sin(t * 0.5) * 0.8
-    radius = 3 + grow * (width / 2 - 3)
-    shades = (52, 88, 124, 160, 196, 203, 210)
-    lines = []
-    for y in range(rows):
-        row = []
-        for x in range(width):
-            dx, dy = (x - cx) / 2.2, (y - cy)                  # cells are tall: squash x so it looks round
-            r = math.hypot(dx, dy)
-            if r > radius / 2.2:
-                row.append(" ")
-                continue
-            a = math.atan2(dy, dx)
-            v = math.sin(a * 3 + r * 0.9 - t * 2.2)            # three arms, turning
-            if v > 0.25:
-                ch = _SWIRL_GLYPHS[int((x * 7 + y * 13 + t * 10) % len(_SWIRL_GLYPHS))]
-                row.append(f"\x1b[38;5;{shades[min(6, int((v - 0.25) / 0.75 * 7))]}m{ch}")
-            else:
-                row.append(" ")
-        lines.append("  " + "".join(row) + V_RESET)
-    return lines
+_PALETTES = {                                          # seven shades each, dim to bright
+    "ember": (52, 88, 124, 160, 196, 203, 210), "violet": (54, 91, 128, 135, 141, 177, 183),
+    "gold": (94, 130, 136, 172, 178, 220, 229), "tide": (23, 30, 37, 44, 51, 87, 123),
+    "moss": (22, 28, 34, 70, 76, 112, 155), "rose": (89, 125, 161, 168, 205, 211, 218),
+    "frost": (60, 67, 74, 110, 117, 153, 195), "blood": (52, 88, 124, 125, 161, 197, 199)}
+_GENE_LIMITS = {"arms": (1, 7), "twist": (-1.8, 1.8), "spin": (-3.2, 3.2), "squash": (1.6, 3.0),
+                "swirl": (0, 1), "rings": (0, 1), "waves": (0, 1), "kx": (0.05, 0.6), "ky": (0.3, 1.6),
+                "ring_k": (0.4, 2.2), "cut": (0.05, 0.5), "drift_x": (0.02, 0.22), "drift_y": (0.2, 1.4),
+                "fx": (0.11, 0.73), "fy": (0.17, 0.91), "pulse": (0, 0.35), "grain": (2, 14)}
+_GENE_WORDS = {"arms": "arms", "twist": "twist", "spin": "spin", "squash": "shape", "swirl": "swirl",
+               "rings": "rings", "waves": "waves", "kx": "wave", "ky": "wave", "ring_k": "rings", "cut": "density",
+               "drift_x": "drift", "drift_y": "drift", "fx": "drift", "fy": "drift", "pulse": "pulse", "grain": "grain"}
+
+
+class Mutant:
+    """The research window's animation, never the same twice. It has genes (how many arms, which way and how
+    fast it turns, rings, waves, drift, density, colours, the letters it's made of), seeded fresh from the
+    machine's randomness each run. Each new keyword or search grows a new target from its own words, so what
+    she's looking for shapes what you see, and the letters come from it. Progress pushes it further (more arms,
+    more twist, warmer colours toward the end). On top of that it mutates on its own -- a random gene every few
+    seconds and at each new percent -- easing from one shape to the next, and the drift runs on frequencies that
+    never line up, so no frame repeats."""
+
+    def __init__(self):
+        import random
+        self.rng = random.Random(int.from_bytes(os.urandom(16), "big"))
+        self.genes = {g: self.rng.uniform(*lim) for g, lim in _GENE_LIMITS.items()}
+        self.target = dict(self.genes)
+        self.pal_from = self.pal_to = self.rng.choice(list(_PALETTES))
+        self.pal_mix, self.glyphs = 1.0, "*+%#=~.:<>/\\|^!?;o"
+        self.words, self.pct, self.gen, self.said = None, -1, 0, ""
+        self.next_mut = time.time() + self.rng.uniform(3, 8)
+
+    def _mutate(self, why, rng=None, n=1):
+        rng = rng or self.rng
+        names = []
+        for _ in range(n):
+            g = rng.choice(list(_GENE_LIMITS))
+            lo, hi = _GENE_LIMITS[g]
+            self.target[g] = min(hi, max(lo, self.target[g] + rng.gauss(0, (hi - lo) * 0.35)))
+            names.append(_GENE_WORDS[g])
+        if rng.random() < 0.3 * n:
+            self.pal_from, self.pal_mix = self._palette_now(), 0.0
+            self.pal_to = rng.choice([p for p in _PALETTES if p != self.pal_to])
+            names.append(self.pal_to)
+        self.gen += 1
+        self.said = f"mutation {self.gen}: {', '.join(dict.fromkeys(names))} -- {why}"
+
+    def _palette_now(self):
+        return self.pal_to if self.pal_mix >= 0.5 else self.pal_from
+
+    def feed(self, words, pct, now):
+        """New words (a keyword or a search) grow a new target from them; progress and time nudge it on."""
+        import hashlib
+        import random
+        words = [w for w in words if w]
+        if words and words != self.words:
+            seed = hashlib.sha256(("|".join(words) + str(self.rng.random())).encode()).digest()
+            self._mutate(f'from "{words[-1][:40]}"', random.Random(seed), n=4)
+            letters = "".join(dict.fromkeys(c for c in "".join(words).lower() if c.isalnum()))
+            self.glyphs = (letters[:14] + "*+.:~/\\|")[:24] or self.glyphs
+            self.words = words
+        p = int(pct)
+        if p != self.pct:
+            if self.pct >= 0:
+                self._mutate(f"{p}% in")
+            self.pct = p
+            g = pct / 100                                # progress: more arms and twist, warmer late in the run
+            self.target["arms"] = max(self.target["arms"], 1 + g * 6 * self.rng.uniform(0.6, 1.0))
+            self.target["twist"] += (g * 1.4 - self.target["twist"]) * 0.05
+            if g > 0.75 and self.pal_to not in ("gold", "ember", "blood") and self.rng.random() < 0.2:
+                self.pal_from, self.pal_mix, self.pal_to = self._palette_now(), 0.0, self.rng.choice(("gold", "ember"))
+        if now >= self.next_mut:
+            self._mutate("on its own")
+            self.next_mut = now + self.rng.uniform(4, 11)
+        for g, v in self.target.items():                 # ease toward the target, a little each frame
+            self.genes[g] += (v - self.genes[g]) * 0.06
+        self.pal_mix = min(1.0, self.pal_mix + 0.02)
+
+    def frame(self, t, grow, width, rows=8):
+        import math
+        G = self.genes
+        cx = width / 2 + (math.sin(t * G["fx"]) + 0.6 * math.sin(t * G["fx"] * 2.618 + 1.3)) * width * G["drift_x"] / 1.6
+        cy = (rows - 1) / 2 + (math.sin(t * G["fy"]) + 0.5 * math.sin(t * G["fy"] * 1.732 + 0.7)) * G["drift_y"] / 1.5
+        start = max(5, width * 0.14)                     # big enough to see from the first second
+        radius = (start + grow * (width / 2 - start)) * (1 + G["pulse"] * math.sin(t * 1.7 + G["fx"] * 9))
+        mix = G["swirl"] + G["rings"] + G["waves"] or 1
+        arms = max(1, round(G["arms"]))
+        lines = []
+        for y in range(rows):
+            row = []
+            for x in range(width):
+                dx, dy = (x - cx) / G["squash"], (y - cy)      # cells are tall: squash x so it looks round
+                r = math.hypot(dx, dy)
+                if r > radius / G["squash"]:
+                    row.append(" ")
+                    continue
+                a = math.atan2(dy, dx)
+                v = (G["swirl"] * math.sin(a * arms + r * G["twist"] - t * G["spin"])
+                     + G["rings"] * math.sin(r * G["ring_k"] - t * G["spin"] * 0.7)
+                     + G["waves"] * math.sin(x * G["kx"] + y * G["ky"] + t * 1.3)) / mix
+                if v > G["cut"]:
+                    pal = _PALETTES[self.pal_to if ((x * 31 + y * 17) % 100) / 100 < self.pal_mix else self.pal_from]
+                    ch = self.glyphs[int((x * 7 + y * 13 + t * G["grain"]) % len(self.glyphs))]
+                    row.append(f"\x1b[38;5;{pal[min(6, int((v - G['cut']) / (1 - G['cut'] + 1e-9) * 7))]}m{ch}")
+                else:
+                    row.append(" ")
+            lines.append("  " + "".join(row) + V_RESET)
+        return lines
 
 
 def _fmt_time(secs):
@@ -671,6 +753,7 @@ def research_main(title, state_path):
     pidfile.write_text(str(os.getpid()))
     sys.stdout.write(f"\x1b]0;{title}\x07")
     tip_i, last_tip = 0, 0.0
+    mutant = Mutant()                                   # this run's animation: its own genes, never repeated
     try:
         while True:
             try:
@@ -722,7 +805,10 @@ def research_main(title, state_path):
             out.append(f"  {V_RED}overall{V_RESET} {_grow_bar(overall_pct, bw)} {V_WHITE}{overall_pct:5.1f}%{V_RESET}  "
                        f"{V_DIM}{_fmt_time(elapsed)} / {_fmt_time(total)}{V_RESET}")
             out.append("")
-            out.extend(_swirl(now, overall_pct / 100, max(20, cols - 4)))
+            words = [keywords[current] if 0 <= current < len(keywords) else ""] + list(st.get("searches", []))[-1:]
+            mutant.feed(words, overall_pct, now)
+            out.extend(mutant.frame(now, overall_pct / 100, max(20, cols - 4)))
+            out.append(f"  {V_DIM}{_scroll(mutant.said, max(20, cols - 4), now)}{V_RESET}")
             out.append("")
             out.append(f"  {V_DIM}tip: {_RESEARCH_TIPS[tip_i]}{V_RESET}")
 
