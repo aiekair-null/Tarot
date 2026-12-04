@@ -334,6 +334,40 @@ def _cpu_bar(pct, peak):
     return "".join(out)
 
 
+def _scroll(text, width, t, cps=4.0, hold=1.5):
+    """Text that fits shows as is; longer text scrolls through its slot like a marquee -- it rests at the start,
+    slides along at `cps` characters a second until the end shows, rests there, then starts over."""
+    text = " ".join(str(text).split())
+    if len(text) <= width:
+        return text.ljust(width)
+    run = len(text) - width                             # how far it has to slide
+    cycle = hold + run / cps + hold
+    p = t % cycle
+    at = 0 if p < hold else min(run, int((p - hold) * cps))
+    return text[at:at + width]
+
+
+def _grow_bar(pct, width):
+    """The research progress bar, drawn like the CPU bars: {[|||][|||][|||][|||]} -- four boxes that appear one
+    by one as it fills, the ticks red, then yellow, then green as it grows, each box's [ ] in the colour of
+    where it sits (red, yellow, yellow, green). `width` sets how many ticks go in each box."""
+    pct = 0.0 if pct is None else max(0.0, min(100.0, pct))
+    per = max(2, (width - 2) // 4 - 2)                 # ticks in each box
+    ticks = int(pct / (25 / per))
+    color = V_RED if pct < 34 else V_YELLOW if pct < 67 else V_GREEN
+    shown = min(4, int(pct + 24.999) // 25)            # boxes appear as the bar reaches them
+    out = [V_DIM + "{"]
+    for b in range(4):
+        if b >= shown:
+            out.append(" " * (per + 2))
+            continue
+        edge = (V_RED, V_YELLOW, V_YELLOW, V_GREEN)[b]
+        inside = color + "".join("|" if b * per + t < ticks else " " for t in range(per))
+        out.append(f"{edge}[{inside}{edge}]")
+    out.append(V_DIM + "}" + V_RESET)
+    return "".join(out)
+
+
 def _fill_bar(pct, width):
     """Like _bar(), but the fill changes color as it grows: red, then yellow, then green once nearly full."""
     pct = 0 if pct is None else max(0.0, min(100.0, pct))
@@ -542,6 +576,7 @@ def vitals_main(title, state_path):
             side_lines = [
                 f"{V_DIM}uptime{V_RESET} {V_WHITE}{_fmt_time(now - st.get('start', now))}{V_RESET}",
                 f"{V_DIM}at 100%{V_RESET} {V_RED if pinned else V_WHITE}{_fmt_time(pinned)}{V_RESET}",
+                f"{V_DIM}tokens{V_RESET} {V_WHITE}{tokens:,}{V_RESET} total",
                 (f"{V_DIM}ram{V_RESET}    {V_WHITE}{ram[0]:.1f}G{V_RESET} {V_DIM}used{V_RESET}  "
                  f"{(V_RED if ram[1] < 0.8 else V_YELLOW if ram[1] < 1.5 else V_GREEN)}{ram[1]:.1f}G{V_RESET} "
                  f"{V_DIM}free of {ram[2]:.1f}G{V_RESET}") if ram else f"{V_DIM}ram    n/a{V_RESET}",
@@ -664,8 +699,10 @@ def research_main(title, state_path):
             cols = max(50, shutil.get_terminal_size((70, 20)).columns)
             bw = max(10, min(24, cols - 32))
 
+            tw = max(16, min(48, cols - 41))           # each topic's slot; longer topics scroll through it
             out = [f"\x1b[H\x1b[J{V_GOLD}V E Y R A{V_RESET} {V_DIM}research · control room{V_RESET}",
-                   f"  {V_DIM}sites{V_RESET}   {V_WHITE}{', '.join(platforms) or 'n/a'}{V_RESET}", ""]
+                   f"  {V_DIM}sites{V_RESET}   {V_WHITE}{_scroll(', '.join(platforms) or 'n/a', max(16, cols - 12), now)}"
+                   f"{V_RESET}", ""]
 
             for i, kw in enumerate(keywords):
                 if i < current:
@@ -677,12 +714,12 @@ def research_main(title, state_path):
                     pct, label = 0.0, "queued"
                 lead = V_WHITE if i == current else V_DIM
                 marker = ">" if i == current else " "
-                out.append(f"  {lead}{marker} {kw[:28]:<28}{V_RESET} {_fill_bar(pct, bw)} "
+                out.append(f"  {lead}{marker} {_scroll(kw, tw, now + i * 0.7)}{V_RESET} {_grow_bar(pct, bw)} "
                            f"{V_WHITE}{pct:5.1f}%{V_RESET} {V_DIM}{label}{V_RESET}")
 
             overall_pct = max(0.0, min(100.0, elapsed / total * 100))
             out.append("")
-            out.append(f"  {V_RED}overall{V_RESET} {_fill_bar(overall_pct, bw)} {V_WHITE}{overall_pct:5.1f}%{V_RESET}  "
+            out.append(f"  {V_RED}overall{V_RESET} {_grow_bar(overall_pct, bw)} {V_WHITE}{overall_pct:5.1f}%{V_RESET}  "
                        f"{V_DIM}{_fmt_time(elapsed)} / {_fmt_time(total)}{V_RESET}")
             out.append("")
             out.extend(_swirl(now, overall_pct / 100, max(20, cols - 4)))

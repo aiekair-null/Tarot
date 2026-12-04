@@ -34,8 +34,15 @@ def _rl_safe(s):
     return re.sub(r"(\x1b\[[0-9;]*m)", "\001\\1\002", s) if "readline" in sys.modules else s
 
 
+AUTO = False                                           # True during /autowork: she goes online without asking
+
+
 def approve(tool, arg):
-    """Ask before going online. Returns the argument (maybe edited) or None if refused."""
+    """Ask before going online. Returns the argument (maybe edited) or None if refused. During /autowork
+    (AUTO) she goes without asking -- read-only searches, pages and captions -- and says where she went."""
+    if AUTO:
+        print(f"\n{BLUE}  ┌ she goes online to {LABEL[tool]} (autowork: no need to ask):{RESET}\n{WHITE}  └ {arg}{RESET}")
+        return arg
     print(f"\n{BLUE}  ┌ she wants to go online to {LABEL[tool]}:{RESET}\n{WHITE}  │ {arg}{RESET}")
     while True:
         try:

@@ -491,8 +491,8 @@ def ask_research():
     if not sys.stdin.isatty():
         return 1
     try:
-        a = input("\n  Research mode?  Veyra chat runs on Qwen 3B Instruct with her 3B helper beside it: they split\n"
-                  "  long results, check each other's findings, and keep a research ledger. [y/N] ")
+        a = input("\n  Research mode?  Veyra chat runs on her abliterated Qwen3 8B with her 3B helper beside it: they\n"
+                  "  split long results, check each other's findings, and keep a research ledger. [y/N] ")
     except (EOFError, KeyboardInterrupt):
         print()
         return 1

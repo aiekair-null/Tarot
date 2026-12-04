@@ -85,13 +85,6 @@ fi
 if [ -z "${VEYRA_RESEARCH:-}" ] && [[ "${1:-}" =~ ^(|chat|bid)$ ]]; then
     if python3 doctor.py --research-ask; then export VEYRA_RESEARCH=1; else export VEYRA_RESEARCH=0; fi
 fi
-# Research mode's chat brain, plain Qwen2.5 3B Instruct (2.1 GB), fetched once -- without changing your readings' model
-if [ "${VEYRA_RESEARCH:-0}" = "1" ] && [ ! -f "models/qwen2.5-3b-instruct-q4_k_m.gguf" ]; then
-    echo "Fetching Qwen 3B Instruct for research mode (2.1 GB, one time only)..."
-    python3 -c "import brain; a = brain.ACTIVE.read_text() if brain.ACTIVE.exists() else None
-brain.download('medium')
-a and brain.ACTIVE.write_text(a)" || echo "(couldn't fetch it now; research mode uses the helper's own 3B this time)"
-fi
 
 # The same commands the packaged launcher had (packaging/arch/veyra):
 #   veyra chat [text]   her chat: portrait, "What is thy bidding?" and her windows (bidding.py)

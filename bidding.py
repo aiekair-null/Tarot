@@ -45,16 +45,10 @@ import contextlib
 import subprocess
 
 import art
-# Research mode (asked by veyra.sh at startup): her chat runs on Qwen2.5 3B Instruct and her research helper
-# (the abliterated 3B) loads beside it; the two split long results and corroborate each other (see _corroborated).
-# Set here, before brain sizes her memory. They share the cores, half each.
+# Research mode (asked by veyra.sh at startup): her chat runs on her abliterated Qwen3 8B with her research
+# helper (the abliterated 3B) beside it -- when both fit in memory (brain.plan_ctx decides); the two split long
+# results and corroborate each other (see _corroborated). They share the cores, half each. /brain switches.
 RESEARCH = os.environ.get("VEYRA_RESEARCH") == "1"
-if RESEARCH and not os.environ.get("TAROT_GGUF"):
-    _md = Path(os.environ.get("TAROT_MODELS_DIR", "models"))
-    for _f in ("qwen2.5-3b-instruct-q4_k_m.gguf", "Qwen2.5-3B-Instruct-abliterated.Q4_K_M.gguf"):
-        if (_md / _f).exists():                # the plain Instruct; else the helper's own file (shared in memory)
-            os.environ["TAROT_GGUF"] = str(_md / _f)
-            break
 if RESEARCH:
     os.environ.setdefault("TAROT_THREADS", str(max(1, (os.cpu_count() or 2) // 2)))
     os.environ.setdefault("TAROT_HELPER_CTX", "8192")  # room to hold several briefs when it builds the ledger
@@ -562,12 +556,74 @@ def lore_flavor(rng):
     return out
 
 
+def _brains():
+    """Every model file she could think with: (name, path, note), the one she's using marked by the caller."""
+    notes = {v[1]: v[3] for v in brain.CATALOG.values()}
+    files = sorted(brain.MODELS_DIR.glob("*.gguf")) if brain.MODELS_DIR.exists() else []
+    return [(f.name, f, notes.get(f.name, "")) for f in files]
+
+
+def switch_brain(b, choice=None):
+    """/brain: change the model she thinks with, mid-chat. Lists her downloaded models (or takes a number or part of
+    a name), frees the old one, loads the new one -- its context sized to the memory free now -- and carries on
+    with the same conversation. Esc or Enter keeps the one she has."""
+    global FIT_BUDGET
+    brains = _brains()
+    if not brains:
+        print(f"{DIM}  no model files in {brain.MODELS_DIR}/ yet (python3 models.py download qwen3-8b-abl){RESET}")
+        return
+    cur = os.environ.get("TAROT_GGUF", "")
+    pick = None
+    if choice:
+        c = choice.strip().lower()
+        pick = (brains[int(c) - 1] if c.isdigit() and 0 < int(c) <= len(brains) else
+                next((x for x in brains if c in x[0].lower()), None))
+    if pick is None:
+        print(f"{DIM}  her brains (the one she's using is marked *):{RESET}")
+        for i, (name, path, note) in enumerate(brains, 1):
+            mark = "*" if str(path) == cur or path.name == Path(cur).name else " "
+            size = path.stat().st_size / 2**30
+            print(f"   {mark} {GOLD}{i}{RESET}) {name}  {DIM}{size:.1f} GB  {note[:70]}{RESET}")
+        try:
+            a = _input(hands.rl_safe(f"{LILAC}  which one? [Enter keeps hers] {RESET}")).strip()
+        except EOFError:
+            return
+        if not a:
+            return
+        return switch_brain(b, a)
+    name, path, _ = pick
+    if path.name == Path(cur).name and b.llm is not None:
+        print(f"{DIM}  she's already thinking with {name}{RESET}")
+        return
+    doing(f"she changes minds: {name}")
+    print(f"{DIM}  letting go of {Path(cur).name or 'her old brain'} and waking {name}... (this takes a little while){RESET}")
+    old = os.environ.get("TAROT_GGUF")
+    os.environ["TAROT_GGUF"] = str(path)
+    b.llm = None                                   # free the old one first, so the new one gets the memory
+    HELPER.llm, HELPER._tried = None, False        # the helper too: it comes back after, if there's room for it
+    if brain.HELPER_AUTO_OFF[0]:                   # it was only off for lack of room: let the new size decide
+        os.environ["TAROT_HELPER"], brain.HELPER_AUTO_OFF[0], brain.HELPER_NOTE = "1", False, ""
+    import gc
+    gc.collect()
+    b.connect()
+    if b.llm is None:                              # didn't load: go back to the one she had
+        bad(f"{name} wouldn't load ({b.err[:120] if b.err else 'unknown'}); going back")
+        if old:
+            os.environ["TAROT_GGUF"] = old
+        b.connect()
+    HELPER.warm()                                  # back beside her, if plan_ctx left room for it
+    ctx = getattr(b, "ctx", 0) or brain.CTX_NOW
+    FIT_BUDGET = max(14000, int(ctx * 1.7))        # her chat memory follows the new window
+    _vit.update(kind=b.kind, model=b.label)
+    good(f"now thinking with {b.label}")
+    print(f"   {DIM}her context: {ctx:,} tokens{RESET}")
+    if brain.HELPER_NOTE:
+        print(f"   {DIM}{brain.HELPER_NOTE}{RESET}")
+
+
 def pick_model():
-    """Use the abliterated Qwen3 8B for chat (or, in research mode, the Qwen 3B Instruct set at the top of this
-    file); offer to download the 8B if it isn't here yet."""
-    if RESEARCH and not os.environ.get("TAROT_GGUF"):
-        print(f"{DIM}Research mode wants the Qwen 3B Instruct, but it isn't downloaded yet "
-              f"(veyra.sh fetches it when you answer y); using her 8B this time.{RESET}")
+    """Use the abliterated Qwen3 8B for chat (research mode too); offer to download it if it isn't here yet.
+    /brain switches mid-chat."""
     if os.environ.get("TAROT_GGUF"):
         return Path(os.environ["TAROT_GGUF"]).name
     repo, fname, size, _ = brain.CATALOG[CHAT_MODEL]
@@ -1308,11 +1364,13 @@ def _autowork(b, history, system, unicode_ok, hours, minutes, task, plan=None):
     interval = max(60.0, minutes * 60)
     print(f"\n{DIM}  (autowork: running for up to {hours:g}h, she keeps working with no idle gap -- a real "
           f"status check-in every {minutes:g}m, Ctrl+C to stop early. Safe commands and writes run without "
-          f"asking; anything riskier still waits for you.){RESET}\n")
+          f"asking, and she goes online (search, read pages, captions) on her own; anything riskier still "
+          f"waits for you.){RESET}\n")
     global TYPING, _RESEARCH_ON
     print(f"{DIM}  (type to her any time and press Enter -- she takes it next round; type stop to end the "
           f"run){RESET}\n")
     hands.AUTO_SAFE = True
+    netsense.AUTO = os.environ.get("VEYRA_AUTO_ONLINE", "1") != "0"   # she searches and reads on her own
     TYPING = True
     while not _typed_lines.empty():
         _typed_lines.get_nowait()
@@ -1408,6 +1466,7 @@ def _autowork(b, history, system, unicode_ok, hours, minutes, task, plan=None):
         print(f"\n{DIM}  (autowork stopped early){RESET}")
     finally:
         hands.AUTO_SAFE = False
+        netsense.AUTO = False
         TYPING = False
         _RESEARCH_ON = False
         if stop_rw is not None:
@@ -1578,9 +1637,10 @@ def remembered():
     return (f"\nEARLIER IN THIS CHAT (summary kept by your research helper; trust it):\n{t}\n" if t else "") + ledger()
 
 
-def recap_later(history, budget=FIT_BUDGET):
+def recap_later(history, budget=None):
     """After a turn: if fit() will drop older turns, have the helper fold them into the running summary in
     the background, so she keeps the gist of a long chat instead of losing its edges."""
+    budget = budget or FIT_BUDGET
     if _RECAP["of"] is not history:                  # /clear starts a new history list
         _RECAP.update(of=history, upto=0, text="")
     dropped = len(history) - len(fit(history, budget))
@@ -1599,8 +1659,9 @@ def recap_later(history, budget=FIT_BUDGET):
     threading.Thread(target=work, daemon=True).start()
 
 
-def fit(history, budget=FIT_BUDGET):
+def fit(history, budget=None):
     """The newest messages that fit her memory window (about 4000 tokens), always starting with the person."""
+    budget = budget or FIT_BUDGET
     keep, used = [], 0
     for m in reversed(history):
         used += len(m["content"])
@@ -1747,7 +1808,8 @@ def _main():
     print(f"   {DIM}Esc hushes her mid-answer  ·  !command runs it in her window  ·  "
           f"/autowork [Nh] [Mm] has her work unattended, checking in on her own (menu includes a "
           f"research mode: pick platforms, give keywords)  ·  /summarize sums up the chat so you can start "
-          f"fresh without losing it  ·  /dock fixes her windows together (again to free them)  ·  "
+          f"fresh without losing it  ·  /brain switches the model she thinks with  ·  "
+          f"/dock fixes her windows together (again to free them)  ·  "
           f"Esc or quit to leave{RESET}\n")
     ready = threading.Event()
 
@@ -1826,6 +1888,10 @@ def _main():
                 if hours is None:
                     continue
             _autowork(b, history, system, uni, hours, minutes, task, plan)
+            continue
+        if q.lower() == "/brain" or q.lower().startswith("/brain "):
+            ready.wait()
+            switch_brain(b, q[6:].strip() or None)
             continue
         if q.lower() in ("/dock", "/lock", "/fixed", "/free", "/unlock", "/undock"):
             on = q.lower() in ("/dock", "/lock", "/fixed") if q.lower() != "/dock" or not _shape.get("dock") else False
