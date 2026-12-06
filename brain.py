@@ -258,9 +258,15 @@ def find_gguf():
     return found[0] if found else None
 
 
-def download(key=DEFAULT, log=print):
+def download(key=DEFAULT, log=print, asked=True):
     """Fetch a free GGUF from Hugging Face (a plain file download, not paid inference).
+
+    asked=False means nobody requested this one -- a default, a fallback, a convenience. Those never
+    run in a Codespace: it is rented disk, and gigabytes should arrive only when you say so.
     The research helper is never made the active (main) model."""
+    if not asked and os.environ.get("CODESPACE_NAME"):
+        log("Not downloading a model here: a Codespace fetches one only when you ask for it by name.")
+        return None
     repo, fname, size, _ = CATALOG[key]
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
     dest = MODELS_DIR / fname

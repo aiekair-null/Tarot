@@ -8,7 +8,8 @@ Set VEYRA_KEEP_FILES=1 to turn the sweep off for a session."""
 import os, shutil
 from pathlib import Path
 
-KEEP_MODEL = os.environ.get("VEYRA_KEEP_MODEL", "Qwen3-8B")   # the only .gguf a Codespace keeps
+KEEP_MODEL = os.environ.get("VEYRA_KEEP_MODEL", "qwen2.5-3b")  # the only .gguf a Codespace keeps
+                                                              # (matches her 3B and the 3B helper)
 
 
 def in_codespace():
