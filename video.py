@@ -1604,7 +1604,10 @@ def render(sess, out_path, voice_kind, say=print, progress=None):
         import pixelstyle
         if pixelstyle.wanted(trip) or sess.get("key") == "fortune":   # the promo's 8-bit look (TAROT_VIDEO_STYLE=classic for the old one)
             say("Drawing the frames (8-bit)...")
-            return pixelstyle.encode(scenes, events, total, wav, out_path, sess, FPS, progress)
+            made = pixelstyle.encode(scenes, events, total, wav, out_path, sess, FPS, progress)
+            if made:
+                thumb(sess, made, say)
+            return made
         p = Painter(sess)
         titles = edit.Titles(p, 1029, BOX)
         pop = edit.WordPop(p)
@@ -1656,6 +1659,19 @@ def named_path(caption, reel=False):
     while out.exists():
         out, n = VIDEOS / f"{name} ({n}).mp4", n + 1
     return out
+
+
+def thumb(sess, video_path, say=None):
+    """A made cover beside the video. Every platform will freeze some arbitrary frame if you let it,
+    and that frame never says what kind of reading this is."""
+    try:
+        import pixelstyle
+        out = Path(video_path).with_suffix(".thumb.png")
+        if pixelstyle.make_thumbnail(sess, out) and say:
+            say(f"Thumbnail: {out}")
+        return out
+    except Exception:
+        return None
 
 
 def make(sess, ask=None, say=None, progress=None):

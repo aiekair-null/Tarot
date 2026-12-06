@@ -659,6 +659,82 @@ class Look:
         return Image.fromarray(a, "RGBA")
 
 
+KIND_BADGE = {"pile": "PICK A PILE", "three": "3 CARD READING", "predict": "3 CARD READING",
+              "celtic": "10 CARD READING", "falling": "6 CARD READING", "fortune": "FORTUNE CAST"}
+
+
+def kind_badge(sess):
+    """What this reading is, in two or three words, for the thumbnail. A pick-a-pile and a three-card
+    read look alike in a feed until somebody says which it is, and the viewer deciding whether to tap
+    is choosing between those two things."""
+    if sess.get("promo") == "pile":
+        return "PICK A PILE"
+    if sess.get("promo") == "year":
+        return "YOUR YEAR AHEAD"
+    return KIND_BADGE.get(sess.get("key"), "A READING")
+
+
+def make_thumbnail(sess, out_path):
+    """The thumbnail IS the hook. The claim is the biggest thing on it, because the claim is what makes
+    somebody stop; the cards are set decoration and the badge is there so nobody has to guess whether
+    this is a pick-a-pile or a three-card read. Drawn from scratch rather than frozen out of the video,
+    and written at the video's own size so it can be uploaded as the cover."""
+    try:
+        rng = random.Random(abs(hash(sess.get("question", ""))) % 99999)
+        f = Image.new("RGB", (W, H), hexrgb("#1a0730"))
+        d = ImageDraw.Draw(f)
+        for y in range(H):                                        # a deep night, lighter at the top
+            k = y / H
+            d.line([(0, y), (W, y)], fill=(int(36 - 18 * k), int(12 - 6 * k), int(66 - 30 * k)))
+        for _ in range(150):
+            x, y = rng.randrange(W), rng.randrange(H)
+            v = rng.choice((110, 150, 200, 255))
+            d.point((x, y), fill=(v, v, min(255, v + 20)))
+
+        # THE HOOK, as large as it will go. Three lines at scale 3, four at scale 2.
+        hook = (sess.get("headline") or sess.get("question") or "A READING").upper().rstrip(".")
+        lines = textwrap.wrap(hook, 16)
+        scale = 3 if len(lines) <= 3 else 2
+        if scale == 2:
+            lines = textwrap.wrap(hook, 24)[:4]
+        step = 30 if scale == 3 else 22
+        top = 74
+        for i, line in enumerate(lines):
+            put_text(f, W // 2, top + i * step, line, WHITE, scale=scale, center=True)
+        hook_bottom = top + len(lines) * step
+
+        badge = kind_badge(sess)                                  # the tag: which kind of reading this is
+        bw = min(W - 16, 24 + len(badge) * 12)
+        by = 30
+        d.rectangle((W // 2 - bw // 2, by, W // 2 + bw // 2, by + 30), fill=(252, 250, 255))
+        d.rectangle((W // 2 - bw // 2, by, W // 2 + bw // 2, by + 30), outline=GOLD)
+        put_text(f, W // 2, by + 9, badge, hexrgb("#2a0a46"), scale=2, center=True)
+
+        spread = [tuple(c) for c in (sess.get("spread") or [])][:4]
+        stones = sess.get("stones") or []
+        pile = sess.get("promo") == "pile"
+        n = max(1, len(spread))
+        cy = max(315, hook_bottom + 60)
+        gap = min(74, (W - 24) // n)
+        back = card_back()
+        for j in range(n):
+            cx = W // 2 + (j - (n - 1) / 2) * gap
+            sp = back if pile else card_image(*spread[j])         # a pile keeps its secret on the cover
+            big = sp.resize((sp.width * 3, sp.height * 3), Image.NEAREST)
+            paste_card(f, big, cx, cy, 1.0)
+            if pile and j < len(stones):
+                st = item_image(stones[j])
+                st = st.resize((st.width * 2, st.height * 2), Image.NEAREST)
+                f.paste(st, (int(cx - st.width / 2), int(cy - big.height / 2 - st.height - 4)), st)
+            if pile:
+                put_text(f, int(cx), int(cy + big.height / 2 + 7), str(j + 1), WHITE, scale=2, center=True)
+        put_text(f, W // 2, H - 34, "VEYRA READS FOR YOU", GOLD, center=True)
+        f.resize((W * SCALE, H * SCALE), Image.NEAREST).save(out_path)
+        return out_path
+    except Exception:
+        return None
+
+
 MARK = (1, 2, 3)                                             # the headline's letters, found again for the shimmer
 SHIMMER = np.array([(110, 0, 18), (190, 0, 35), (235, 30, 60), (255, 150, 0), (235, 30, 60), (190, 0, 35), (110, 0, 18)], np.float32)
 
