@@ -1,0 +1,191 @@
+{
+ "date": "2026-11-24 04:16",
+ "question": "A Live Reading",
+ "profile": "sign: Aquarius (air)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "falling",
+ "spread": [
+  [
+   "Queen of Cups",
+   false
+  ],
+  [
+   "The Magician",
+   true
+  ],
+  [
+   "Ten of Pentacles",
+   false
+  ],
+  [
+   "Seven of Pentacles",
+   false
+  ],
+  [
+   "Two of Wands",
+   false
+  ],
+  [
+   "Six of Wands",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "The cards are gathered with gratitude. What they showed is a lantern, not a cage; walk where it lights.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf",
+ "falls": {
+  "pairs": [],
+  "questions": [
+   "What do you need to understand about a bond that is on your mind?",
+   "What old belief about money or worth is still in charge?",
+   "What does your higher self want you to remember?",
+   "What do you do better than you believe?",
+   "What is the next right step?",
+   "What does recovery look like from here?"
+  ],
+  "log": [
+   {
+    "question": "What do you need to understand about a bond that is on your mind?",
+    "opener": "Let the next card answer:",
+    "feeling": "searching",
+    "passes": 3,
+    "slot": 0,
+    "idx": [
+     0
+    ],
+    "cards": [
+     [
+      "Queen of Cups",
+      false
+     ]
+    ],
+    "text": "The Queen of Cups falls. (the cards hum) My grimoire says: An individual grappling with deep intuition and compassionate boundaries. emotional stability \u2026 warmth \u2026 intuition \u2026 The first card out of the deck names your concern: compassion. (she forgets which hand holds the deck) In your life it looks like deep intuition, compassion with boundaries. Zodiac lens: Aquarius' air element meets the Water (emotion, relationships) current of Cups; upright, this current can move openly \u2026 warmth. To \"What do you need to understand about a bond that is on your mind?\" it answers: Lead with compassion and keep your boundaries. It asks you: Who needs your compassion \u2014 and have you left any for yourself."
+   },
+   {
+    "question": "What old belief about money or worth is still in charge?",
+    "opener": "Let the next card answer:",
+    "feeling": "full-hearted",
+    "passes": 3,
+    "slot": 1,
+    "idx": [
+     1
+    ],
+    "cards": [
+     [
+      "The Magician",
+      true
+     ]
+    ],
+    "text": "The Magician falls upside down... upside down... upside down. scattered talent \u2014 What stands in the way: smooth talker with a hidden angle \u2014 a plan that is all show. this current turns inward or slows, Zodiac lens: Aquarius' air element grounds this Major Arcana lesson in manipulation, reversed. face that, scattered talent, then use what is already in your hands and say clearly what you want, a plan that is all show, To \"What old belief about money or worth is still in charge?\" it answers: Smooth talker with a hidden angle. but stalled or turned inward \u2014 Picture realizing you already hold everything needed \u2014 will turned into action. It asks you: What resources are you overlooking in your own hands?"
+   },
+   {
+    "question": "What does your higher self want you to remember?",
+    "opener": "Let the next card answer:",
+    "feeling": "emotional",
+    "passes": 4,
+    "slot": 2,
+    "idx": [
+     2
+    ],
+    "cards": [
+     [
+      "Ten of Pentacles",
+      false
+     ]
+    ],
+    "text": "The Ten of Pentacles falls. What you cannot see yet: roots, belonging \u2026 emotional stability. Zodiac lens: Aquarius' air element challenges the Earth (wealth, work) current of Pentacles; upright, this current can move openly \u2026 warmth. To \"What does your higher self want you to remember?\" it answers: Think long-term and build what lasts \u2026 then use what is already in your hands and say clearly what you want. and is it yours to build \u2026 It asks you: What legacy are you building... you building... you building."
+   },
+   {
+    "question": "What do you do better than you believe?",
+    "opener": "She whispers to the cards:",
+    "feeling": "hopeful",
+    "passes": 1,
+    "slot": 3,
+    "idx": [
+     3
+    ],
+    "cards": [
+     [
+      "Seven of Pentacles",
+      false
+     ]
+    ],
+    "text": "The Seven of Pentacles falls. My grimoire says: When you finally landed the promotion at work, after months of relentless effort and sacrifice in both time and resources, only to find that your hard-earned gains have been tempered with unexpected financial setbacks, this Seven of Pentacles reveals a complex mix of relief from years of stress and. What helps you: long-term view \u2026 sustainable growth \u2026 patience. Lean on assessing the harvest. work) current of Pentacles \u2014 upright \u2014 Zodiac lens: Aquarius' air element challenges the Earth (wealth \u2014 this current can move openly... move openly... move openly. To \"What do you do better than you believe?\" it answers: Be patient and assess your investment. It asks you: Is the effort rewarding you, or is it time to change fields \u2026 sustainable growth."
+   },
+   {
+    "question": "What is the next right step?",
+    "opener": "She whispers to the cards:",
+    "feeling": "unsure about security",
+    "passes": 8,
+    "slot": 4,
+    "idx": [
+     4
+    ],
+    "cards": [
+     [
+      "Two of Wands",
+      false
+     ]
+    ],
+    "text": "The Two of Wands falls. My grimoire says: Upright: Standing at the edge of her career \u2014 she feels a pull to start a new business venture but hesitates due to fear and uncertainty. What to do next: make the plan and choose your direction. passion) current of Wands \u2014 upright \u2014 this current can move openly \u2014 Zodiac lens: Aquarius' air element harmonizes with the Fire (action. (she forgets which hand holds the deck) To \"What is the next right step?\" it answers: Make the plan and choose your direction. Picture it: standing at the edge of the comfort zone. It asks you: What does leaving your comfort zone cost and gain... and gain... and gain."
+   },
+   {
+    "question": "What does recovery look like from here?",
+    "opener": "Let the next card answer:",
+    "feeling": "unsure about security",
+    "passes": 3,
+    "slot": 5,
+    "idx": [
+     5
+    ],
+    "cards": [
+     [
+      "Six of Wands",
+      false
+     ]
+    ],
+    "text": "The Six of Wands falls. My grimoire says: Reversed Six of Wands: Facing a recent professional setback, you feel the weight of your achievements slipping away as peers and superiors start to overlook your contributions. Where it settles: public success and victory. upright, Zodiac lens: Aquarius' air element harmonizes with the Fire (action, passion) current of Wands, this current can move openly. To \"What does recovery look like from here?\" it answers: Step forward and accept the recognition. In plain life, that is confidence earned, the victory lap. It asks you: What victory have you not allowed yourself to feel?"
+   }
+  ],
+  "slots": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ]
+ },
+ "channeled": [],
+ "psy": true,
+ "interesting": [
+  "The Magician falls upside down...",
+  "It asks you: What resources are you overlooking in your own hands?",
+  "The Ten of Pentacles falls.",
+  "The Seven of Pentacles falls.",
+  "passion) current of Wands \u2014 upright \u2014 this current can move openly \u2014 Zodiac lens: Aquarius' air element harmonizes with the Fire (action.",
+  "(she forgets which hand holds the deck) To \"What is the next right step?\" it answers: Make the plan and choose your direction.",
+  "upright, Zodiac lens: Aquarius' air element harmonizes with the Fire (action, passion) current of Wands, this current can move openly.",
+  "It asks you: What victory have you not allowed yourself to feel?"
+ ]
+}
