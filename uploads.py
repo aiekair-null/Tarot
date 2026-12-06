@@ -21,7 +21,7 @@ UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
 THUMB_URL = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set"
 SCOPE = "https://www.googleapis.com/auth/youtube.upload"      # on the device flow's allowed list
 CATEGORY = os.environ.get("YT_CATEGORY_ID", "24")             # 24 = Entertainment
-PRIVACY = os.environ.get("YT_PRIVACY", "public")              # public | unlisted | private
+PRIVACIES = ("public", "unlisted", "private")
 NAMES = {"youtube": "YouTube", "facebook": "Facebook"}
 
 
@@ -63,6 +63,20 @@ def set_targets(names):
     d["targets"] = [n for n in names if n in NAMES]
     _save(d)
     return d["targets"]
+
+
+def privacy():
+    """public, unlisted or private. YT_PRIVACY wins if it is set, so a scheduled run can override the
+    menu; otherwise it is whatever was chosen in "Where uploads go"."""
+    want = (os.environ.get("YT_PRIVACY") or _load().get("privacy") or "public").lower()
+    return want if want in PRIVACIES else "public"
+
+
+def set_privacy(name):
+    d = _load()
+    d["privacy"] = name if name in PRIVACIES else "public"
+    _save(d)
+    return d["privacy"]
 
 
 def label(names=None):
@@ -239,16 +253,23 @@ def _json_request(url, token, body=None, method="POST", extra=None, raw=None, ct
             raise RuntimeError(str(e))
 
 
-def upload_youtube(path, title, description, tags=(), thumb=None, privacy=None):
+def upload_youtube(path, title, description, tags=(), thumb=None, visibility=None, notes=None):
     """Resumable upload: open a session, send the bytes, set the cover. Returns the watch URL."""
     path = Path(path)
     token = _access_token()
     body = {"snippet": {"title": title[:100], "description": description[:4900],
                         "tags": list(tags), "categoryId": CATEGORY},
-            "status": {"privacyStatus": privacy or PRIVACY, "selfDeclaredMadeForKids": False}}
-    head, _ = _json_request(UPLOAD_URL + "?uploadType=resumable&part=snippet,status", token, body,
-                            extra={"X-Upload-Content-Type": "video/mp4",
-                                   "X-Upload-Content-Length": str(path.stat().st_size)})
+            "status": {"privacyStatus": visibility or privacy(), "selfDeclaredMadeForKids": False},
+            "paidProductPlacementDetails": {"hasPaidProductPlacement": False}}
+    parts = "snippet,status,paidProductPlacementDetails"      # since Nov 2026 this no longer defaults
+    extra = {"X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(path.stat().st_size)}
+    try:
+        head, _ = _json_request(f"{UPLOAD_URL}?uploadType=resumable&part={parts}", token, body, extra=extra)
+    except RuntimeError as e:
+        if "paidProductPlacement" not in str(e):             # a declaration is not worth a failed upload
+            raise
+        body.pop("paidProductPlacementDetails", None)
+        head, _ = _json_request(f"{UPLOAD_URL}?uploadType=resumable&part=snippet,status", token, body, extra=extra)
     session = head.get("Location") or head.get("location")
     if not session:
         raise RuntimeError("YouTube did not open an upload session.")
@@ -256,20 +277,38 @@ def upload_youtube(path, title, description, tags=(), thumb=None, privacy=None):
     vid = done.get("id")
     if not vid:
         raise RuntimeError("The upload finished but YouTube returned no video id.")
-    if thumb and Path(thumb).exists():
-        try:                                            # a custom cover needs a verified channel
-            _json_request(f"{THUMB_URL}?videoId={vid}", token, raw=Path(thumb).read_bytes(), ctype="image/png")
-        except Exception:
-            pass
+    if thumb and Path(thumb).exists() and not set_thumbnail(vid, thumb, token) and notes is not None:
+        notes.append("YouTube would not take the cover yet -- a Short only accepts one after it has "
+                     "finished processing. Set it in Studio, or upload it again in a few minutes.")
     return f"https://youtu.be/{vid}"
+
+
+def set_thumbnail(vid, thumb, token=None, tries=3):
+    """A Short only takes a custom cover once YouTube has finished processing it, so the first try
+    usually fails on a Reel. Returns True if it stuck -- the caller says so rather than pretending."""
+    data = Path(thumb).read_bytes()
+    token = token or _access_token()
+    for n in range(tries):
+        try:
+            _json_request(f"{THUMB_URL}?videoId={vid}", token, raw=data, ctype="image/png")
+            return True
+        except Exception:
+            if n < tries - 1:
+                time.sleep(20 * (n + 1))                 # processing, not a refusal: give it a moment
+    return False
 
 
 YOUTUBE_SETUP = """To let Veyra post straight to YouTube:
   1. console.cloud.google.com -> new project -> APIs & Services -> Library -> enable "YouTube Data API v3".
-  2. OAuth consent screen: External, add yourself as a Test user (that is enough for your own channel).
+  2. OAuth consent screen (Branding / Audience): External, and press PUBLISH APP so the publishing
+     status reads "In production". Do this BEFORE signing in. While it says "Testing", Google expires
+     every refresh token after 7 days and the upload starts failing a week later for no visible
+     reason. Publishing does NOT mean passing Google's review: you stay "unverified", you click past
+     one warning screen when you sign in, and your own channel works fine.
   3. Credentials -> Create credentials -> OAuth client ID -> application type "TVs and Limited Input
      devices". Copy the client ID and client secret.
   4. Paste them into "Where uploads go" in the PROMOS menu, or export YT_CLIENT_ID and
      YT_CLIENT_SECRET. Then sign in there: Veyra shows a code for google.com/device.
-A new project's quota allows a handful of uploads a day, which is more than a daily Reel needs.
+The default is 100 uploads a day, far more than a daily Reel needs. Uploads can be public: the old
+rule that forced API uploads to private ended in November 2026.
 The token is kept in ~/.config/veyra/uploads.json, never in this repo."""

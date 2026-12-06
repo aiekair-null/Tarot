@@ -239,13 +239,20 @@ actually land on Reels.
 
 1. **Save to your device**: a download link (port 8790, forwarded automatically in Codespaces).
 2. **YouTube**: it signs in the way a TV does -- Veyra shows a short code, you enter it at
-   google.com/device on your phone. One-time setup: in the Google Cloud console enable *YouTube Data
-   API v3* and make an OAuth client of type *TVs and Limited Input devices*, then paste the client id
-   and secret into "Where uploads go" (or export `YT_CLIENT_ID` and `YT_CLIENT_SECRET`). The first
-   line of `<video>.txt` becomes the title, the rest the description, its hashtags the tags, and the
-   cover is set as the thumbnail if the channel is verified. `YT_PRIVACY=unlisted` to test quietly.
-   The refresh token is kept in `~/.config/veyra/uploads.json`, mode 600 -- outside the repo, because
-   `sessions/` is committed and a token in a public repo belongs to whoever reads it first.
+   google.com/device on your phone. One-time setup in the Google Cloud console: enable *YouTube Data
+   API v3*, make an OAuth client of type *TVs and Limited Input devices*, and **press Publish App on
+   the consent screen so the publishing status reads "In production" before you sign in**. While it
+   says *Testing*, Google expires every refresh token after 7 days and uploads start failing a week
+   later for no visible reason; publishing is a toggle you flip yourself, not Google's review -- the
+   app stays "unverified" and you click past one warning screen. Then paste the client id and secret
+   into "Where uploads go" (or export `YT_CLIENT_ID` and `YT_CLIENT_SECRET`).
+
+   Public, unlisted or private is option 7 in the same menu; `YT_PRIVACY` overrides it for a
+   scheduled run. The first line of `<video>.txt` becomes the title, the rest the description, its
+   hashtags the tags, and the cover is set as the thumbnail -- a Short only accepts one after
+   processing, so it retries and tells you if it still did not take. The default is 100 uploads a
+   day. The refresh token is kept in `~/.config/veyra/uploads.json`, mode 600 -- outside the repo,
+   because `sessions/` is committed and a token in a public repo belongs to whoever reads it first.
 3. **Facebook**: posts to a **Page** you manage. Facebook does not let apps post to personal
    profiles, so for your profile, download the video and share it from the Facebook app. For a Page,
    set `FB_PAGE_ID` and `FB_PAGE_TOKEN` (in Codespaces: GitHub → Settings → Codespaces → Secrets).

@@ -2110,13 +2110,21 @@ def upload_settings():
         yt = "signed in" if uploads.youtube_ready() else ("app set up, not signed in"
                                                           if uploads.youtube_client() else "not set up")
         fb = "Page connected" if _fb_ready() else "no Page yet"
+        pinned = "  (YT_PRIVACY is set, so it overrides this)" if os.environ.get("YT_PRIVACY") else ""
         fx.say(f"Uploads go to: {uploads.label()}.   YouTube: {yt}.   Facebook: {fb}.", "hope", "fade")
+        fx.say(f"YouTube posts them as: {uploads.privacy()}.{pinned}", "hope", "fade")
         fx.say("1) YouTube   2) Facebook   3) Both   4) Ask each time   5) Sign in to YouTube   "
-               "6) Facebook help   7) Done", "calm", "type")
+               "6) Facebook help   7) Public/unlisted/private   8) Done", "calm", "type")
         c = fx.prompt()
         if c in choices:
             uploads.set_targets(choices[c])
             fx.say(f"Uploads will go to {uploads.label()}.", "hope", "fade")
+        elif c == "7":
+            nxt = uploads.PRIVACIES[(uploads.PRIVACIES.index(uploads.privacy()) + 1) % len(uploads.PRIVACIES)]
+            uploads.set_privacy(nxt)
+            fx.say(f"YouTube uploads will be {uploads.privacy()}."
+                   + (" YT_PRIVACY still overrides it." if os.environ.get("YT_PRIVACY") else ""),
+                   "hope", "fade")
         elif c == "5":
             youtube_signin()
         elif c == "6":
@@ -2176,15 +2184,22 @@ def upload_youtube(path, title, desc, tags, thumb):
         return
     fx.say(f"Title (Enter to keep): {title}", "calm", "fade")
     title = fx.prompt() or title
-    if not _ask(f"Upload '{title}' to YouTube as {uploads.PRIVACY}?"):
+    if not _ask(f"Upload '{title}' to YouTube as {uploads.privacy()}?"):
         fx.say("Not uploaded.", "calm", "fade")
         return
-    url = fx.run_with_animation(lambda: _try(uploads.upload_youtube, path, title, desc, tags, thumb),
-                                12, ("~ sending it to YouTube ~",))
+    notes = []
+    url = fx.run_with_animation(lambda: _try(uploads.upload_youtube, path, title, desc, tags, thumb,
+                                             None, notes), 12, ("~ sending it to YouTube ~",))
     if isinstance(url, Exception) or not url:
         fx.say(f"The upload did not go through: {str(url)[:200]}", "dread", "type")
+        if "invalid_grant" in str(url) or "expired" in str(url).lower():
+            fx.show("If this worked a week ago and stopped: the Google app's publishing status is "
+                    "probably still Testing, which expires the token after 7 days. Publish it, then "
+                    "sign in again from this menu.", "calm")
     else:
         fx.say(f"Posted to YouTube: {url}", "hope", "shimmer")
+        for n in notes:
+            fx.show(n, "calm")
 
 
 def offer_download(path):
