@@ -14,6 +14,7 @@ from pathlib import Path
 PORT = int(os.environ.get("TAROT_SHARE_PORT", "8790"))
 GRAPH = os.environ.get("FB_GRAPH_URL", "https://graph.facebook.com").rstrip("/")
 GRAPH_VIDEO = os.environ.get("FB_GRAPH_VIDEO_URL", "https://graph-video.facebook.com").rstrip("/")
+RUPLOAD = os.environ.get("FB_RUPLOAD_URL", "https://rupload.facebook.com").rstrip("/")   # Reels bytes
 API = os.environ.get("FB_API_VERSION", "").strip("/")          # e.g. v21.0; blank = your app's default
 
 
@@ -118,6 +119,63 @@ def upload_to_page(path, caption, cfg):
     except urllib.error.HTTPError as e:
         raise RuntimeError(_fb_error(e))
     return f"https://www.facebook.com/{cfg['page']}/videos/{vid}" if vid else "https://www.facebook.com/"
+
+
+def upload_reel(path, caption, cfg):
+    """Publish a vertical video as a Facebook Reel. Three phases on /video_reels: open a session,
+    send the bytes to Meta's upload host, then publish. The plain /videos edge still works, but a
+    9:16 video posted there lands as a feed video and never reaches the Reels surface, which is
+    where the views are."""
+    path = Path(path)
+    start = _fb_post(_url(GRAPH, cfg["page"], "video_reels"),
+                     {"upload_phase": "start", "access_token": cfg["token"]})
+    vid = start.get("video_id")
+    if not vid:
+        raise RuntimeError("Facebook did not open a Reels upload session.")
+    put = start.get("upload_url") or f"{RUPLOAD}/video-upload/{API or 'v21.0'}/{vid}"
+    _send_bytes(put, path.read_bytes(), {"Authorization": f"OAuth {cfg['token']}",
+                                         "offset": "0", "file_size": str(path.stat().st_size)})
+    done = _fb_post(_url(GRAPH, cfg["page"], "video_reels"),
+                    {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
+                     "description": caption, "access_token": cfg["token"]})
+    if not (done.get("success") or done.get("post_id") or done.get("id")):
+        raise RuntimeError(f"Facebook would not publish the Reel: {str(done)[:160]}")
+    return f"https://www.facebook.com/reel/{vid}"
+
+
+def _send_bytes(url, data, headers):
+    """http.client, not urllib, for this one call: urllib capitalizes header names, and Meta's upload
+    host is documented as wanting offset and file_size in lower case. They are supposed to be
+    case-insensitive; this is not the place to find out that they are not."""
+    import http.client
+    u = urllib.parse.urlsplit(url)
+    cls = http.client.HTTPSConnection if u.scheme == "https" else http.client.HTTPConnection
+    conn = cls(u.netloc, timeout=900)
+    try:
+        conn.putrequest("POST", u.path + (("?" + u.query) if u.query else ""), skip_accept_encoding=True)
+        for k, v in {**headers, "Content-Length": str(len(data))}.items():
+            conn.putheader(k, v)
+        conn.endheaders()
+        conn.send(data)
+        r = conn.getresponse()
+        body = r.read().decode(errors="ignore")
+        if r.status >= 400:
+            try:
+                raise RuntimeError(json.loads(body).get("error", {}).get("message", body[:200]))
+            except (ValueError, AttributeError):
+                raise RuntimeError(f"{r.status} {r.reason}: {body[:200]}")
+        return body
+    finally:
+        conn.close()
+
+
+def _fb_post(url, fields):
+    data = urllib.parse.urlencode(fields).encode()
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, data=data), timeout=120) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(_fb_error(e))
 
 
 FACEBOOK_SETUP = """To let Veyra post straight to a Facebook Page:

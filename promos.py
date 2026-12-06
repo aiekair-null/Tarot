@@ -363,9 +363,17 @@ def _pile_headline(hook):
 
 
 def description(sess, chapter_seconds=None):
-    """The text to paste under the video. Timestamps are how a pick-a-pile is navigated -- every channel
-    that does this puts them in the description, and a viewer who cannot jump to their pile leaves."""
-    lines = [sess.get("question", "Pick a pile"), "", RESONATE, ""]
+    """The words to post with the video. The first line is the title wherever it is uploaded, so it is
+    the hook and nothing else -- the same claim that is on the thumbnail, because a viewer who clicks
+    the hook and lands on a different promise leaves.
+
+    Timestamps are how a pick-a-pile is navigated: every channel that does this well puts them in the
+    description, YouTube turns them into chapters, and a viewer who cannot jump to their own pile goes
+    somewhere that lets them."""
+    pile = sess.get("promo") == "pile"
+    lines = [sess.get("hook_line") or sess.get("question") or "A reading from Veyra", ""]
+    if sess.get("promo"):                               # a general reading needs the disclaimer; a personal one does not
+        lines += [RESONATE, ""]
     stones = sess.get("stones") or []
     if chapter_seconds:
         lines.append("Timestamps")
@@ -373,7 +381,9 @@ def description(sess, chapter_seconds=None):
             stone = f" ({stones[i - 1]})" if i <= len(stones) else ""
             lines.append(f"Pile {i}{stone}: {int(secs) // 60}:{int(secs) % 60:02d}")
         lines.append("")
-    lines.append("Comment your pile number below.")
+    lines.append("Comment your pile number below." if pile else
+                 "Comment what you are sitting with and I will read for you.")
     lines.append("")
-    lines.append("#pickapile #tarot #tarotreading #timeless #pixelart")
+    lines.append("#pickapile #tarot #tarotreading #timeless #pixelart" if pile else
+                 "#tarot #tarotreading #tarotcommunity #pixelart #8bit")
     return "\n".join(lines)

@@ -225,12 +225,31 @@ ffmpeg, and her voice (flite, the slightly digital voice from the first videos).
 first; if a voice engine fails it switches to one that works and tells you, so a video is never silently mute.
 For the softer Piper voice instead: `export TAROT_VOICE_ENGINE=piper`.
 
-Then choose:
-1. **Save to your device**: it gives you a Codespaces download link (port 8790, forwarded automatically).
-2. **Share to Facebook**: posts to a Facebook **Page** you manage. Facebook does not let apps post to
-   personal profiles, so for your profile, download the video and share it from the Facebook app.
-   For a Page, add Codespaces secrets `FB_PAGE_ID` and `FB_PAGE_TOKEN` (GitHub → Settings → Codespaces → Secrets);
-   it asks you to confirm before anything is posted.
+Every finished video is written with two things beside it: `<video>.thumb.png`, a cover whose
+largest words are the hook (so a feed never freezes an arbitrary frame and a tag says whether it is a
+three-card read or a pick-a-pile), and `<video>.txt`, the caption to post with it -- the hook on the
+first line, the pile timestamps under it. Both are what the upload reads.
+
+### Where uploads go
+
+**PROMOS → Where uploads go** sets the destination once: YouTube, Facebook, both, or ask each time.
+After that **PROMOS → Upload a video** (or `python3 tarot.py upload`) sends the newest one. Nothing is
+posted without a yes, and vertical videos go to Facebook's Reels edge rather than the feed, so they
+actually land on Reels.
+
+1. **Save to your device**: a download link (port 8790, forwarded automatically in Codespaces).
+2. **YouTube**: it signs in the way a TV does -- Veyra shows a short code, you enter it at
+   google.com/device on your phone. One-time setup: in the Google Cloud console enable *YouTube Data
+   API v3* and make an OAuth client of type *TVs and Limited Input devices*, then paste the client id
+   and secret into "Where uploads go" (or export `YT_CLIENT_ID` and `YT_CLIENT_SECRET`). The first
+   line of `<video>.txt` becomes the title, the rest the description, its hashtags the tags, and the
+   cover is set as the thumbnail if the channel is verified. `YT_PRIVACY=unlisted` to test quietly.
+   The refresh token is kept in `~/.config/veyra/uploads.json`, mode 600 -- outside the repo, because
+   `sessions/` is committed and a token in a public repo belongs to whoever reads it first.
+3. **Facebook**: posts to a **Page** you manage. Facebook does not let apps post to personal
+   profiles, so for your profile, download the video and share it from the Facebook app. For a Page,
+   set `FB_PAGE_ID` and `FB_PAGE_TOKEN` (in Codespaces: GitHub → Settings → Codespaces → Secrets).
+   Reels need `pages_manage_engagement` on the token as well as the posting permissions.
 
 ## The grimoire
 
@@ -255,6 +274,8 @@ Keys: ← → card · ↑ ↓ scroll · r reverse · w c s p jump to a suit · 0
 | `spirit.py`, `research.py` | Channeling entropy; optional web research for study |
 | `control.py` | The control room (Ctrl+W): pause, dials, layer switches, word brightness, service agent |
 | `edit.py` | The video editor's pass: spirit transmissions, word-matched cutaways, animated titles |
+| `promos.py` | Pick-a-pile and year-ahead sessions, the hooks, and the trend notes that refresh themselves |
+| `uploads.py`, `share.py` | Where a finished video goes: YouTube (TV-style sign-in), Facebook Pages and Reels, downloads |
 
 ## Settings (environment variables)
 

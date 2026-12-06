@@ -1643,6 +1643,7 @@ def render(sess, out_path, voice_kind, say=print, progress=None):
             raise RuntimeError("ffmpeg could not encode the video: " + err[-300:])
     if progress:
         progress(1.0)
+    thumb(sess, out_path, say)                        # the classic look gets a cover and a caption too
     return out_path
 
 
@@ -1662,16 +1663,25 @@ def named_path(caption, reel=False):
 
 
 def thumb(sess, video_path, say=None):
-    """A made cover beside the video. Every platform will freeze some arbitrary frame if you let it,
-    and that frame never says what kind of reading this is."""
+    """A cover and the words to post with it, written next to the video. Every platform will freeze
+    some arbitrary frame if you let it, and that frame never says what kind of reading this is; and
+    the caption is wanted at upload time, hours later, when the session is long gone."""
+    out = Path(video_path).with_suffix(".thumb.png")
     try:
         import pixelstyle
-        out = Path(video_path).with_suffix(".thumb.png")
         if pixelstyle.make_thumbnail(sess, out) and say:
             say(f"Thumbnail: {out}")
-        return out
     except Exception:
-        return None
+        out = None
+    try:
+        import promos
+        side = Path(video_path).with_suffix(".txt")
+        side.write_text(promos.description(sess, sess.get("pile_starts")))
+        if say:
+            say(f"Caption: {side}")
+    except Exception:
+        pass
+    return out
 
 
 def make(sess, ask=None, say=None, progress=None):

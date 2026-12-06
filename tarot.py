@@ -2063,17 +2063,128 @@ def promo_video(reader, horoscope=None):
 
 
 def share_menu(path):
-    import share
+    """What to do with a finished video. The saved destinations come first, so the usual upload is
+    one keypress; the platforms are still listed one by one for the times it is not the usual one."""
+    import share, uploads
+    for w in uploads.warnings(path):
+        fx.show("! " + w, "calm")
     while True:
-        first = "Save it to your device" if share.in_codespace() else "Open the video folder"
-        fx.say(f"1) {first}   2) Share to Facebook   3) Done", "hope", "type")
+        want = uploads.targets()
+        rows = []
+        if want:
+            rows.append((f"Upload to {uploads.label(want)}", lambda: upload_to(path, want)))
+        rows.append(("Upload to YouTube", lambda: upload_to(path, ["youtube"])))
+        rows.append(("Upload to Facebook", lambda: upload_to(path, ["facebook"])))
+        rows.append(("Save it to your device" if share.in_codespace() else "Open the video folder",
+                     lambda: offer_download(path)))
+        rows.append(("Where uploads go", upload_settings))
+        rows.append(("Done", None))
+        fx.say("   ".join(f"{i}) {t}" for i, (t, _) in enumerate(rows, 1)), "hope", "type")
         c = fx.prompt()
-        if c == "1":
-            offer_download(path)
-        elif c == "2":
-            share_facebook(path)
+        if not c.isdigit() or not 1 <= int(c) <= len(rows):
+            return
+        job = rows[int(c) - 1][1]
+        if job is None:
+            return
+        job()
+
+
+def upload_to(path, names):
+    """Send one video to each destination in turn. Every platform wants its own words for it, so the
+    sidecar the promo wrote is read once and handed to both."""
+    import uploads
+    title, desc, tags, thumb = uploads.meta(path)
+    for n in names:
+        if n == "youtube":
+            upload_youtube(path, title, desc, tags, thumb)
+        else:                                          # a Reel has no title field, so the hook leads the caption
+            share_facebook(path, desc if desc.startswith(title) else f"{title}\n\n{desc}")
+
+
+def upload_settings():
+    """Where uploads go, and the two sign-ins. Kept in one place so the answer is remembered instead
+    of being asked again for every video."""
+    import uploads
+    choices = {"1": ["youtube"], "2": ["facebook"], "3": ["youtube", "facebook"], "4": []}
+    while True:
+        yt = "signed in" if uploads.youtube_ready() else ("app set up, not signed in"
+                                                          if uploads.youtube_client() else "not set up")
+        fb = "Page connected" if _fb_ready() else "no Page yet"
+        fx.say(f"Uploads go to: {uploads.label()}.   YouTube: {yt}.   Facebook: {fb}.", "hope", "fade")
+        fx.say("1) YouTube   2) Facebook   3) Both   4) Ask each time   5) Sign in to YouTube   "
+               "6) Facebook help   7) Done", "calm", "type")
+        c = fx.prompt()
+        if c in choices:
+            uploads.set_targets(choices[c])
+            fx.say(f"Uploads will go to {uploads.label()}.", "hope", "fade")
+        elif c == "5":
+            youtube_signin()
+        elif c == "6":
+            import share
+            fx.show(share.FACEBOOK_SETUP, "calm")
+            fx.show(share.PROFILE_STEPS, "calm")
         else:
             return
+
+
+def _fb_ready():
+    import share
+    return bool(share.facebook_config())
+
+
+def youtube_signin():
+    """Sign in the way a TV does: a short code you type on your phone. No browser needed on this
+    machine, which is the whole reason to use this flow for a terminal app."""
+    import uploads
+    if not uploads.youtube_client():
+        fx.say("YouTube needs its own app before it will take an upload. It is a one-time setup.",
+               "calm", "fade")
+        fx.show(uploads.YOUTUBE_SETUP, "calm")
+        if not _ask("Paste the client id and secret now?"):
+            return False
+        fx.say("Client ID:", "calm", "fade")
+        cid = fx.prompt()
+        fx.say("Client secret:", "calm", "fade")
+        sec = fx.prompt()
+        if not (cid and sec and uploads.set_youtube_client(cid, sec)):
+            fx.say("Nothing saved, so YouTube is still waiting.", "dread", "fade")
+            return False
+    dev = _try(uploads.start_device_auth)
+    if isinstance(dev, Exception):
+        fx.say(f"Google would not start the sign-in: {str(dev)[:160]}", "dread", "type")
+        return False
+    url = dev.get("verification_url") or dev.get("verification_uri") or "https://www.google.com/device"
+    fx.say(f"On your phone open {url} and enter this code:", "hope", "fade")
+    fx.banner(dev.get("user_code", "?"), "storm", 12)
+    fx.say("Press Enter once you have approved it.", "calm", "fade")
+    fx.prompt()
+    ok = fx.run_with_animation(lambda: _try(uploads.finish_device_auth, dev, None, 180), 8,
+                               ("~ waiting for Google ~", "~ still waiting ~"))
+    if isinstance(ok, Exception) or not ok:
+        fx.say(f"Not signed in: {str(ok)[:160] if ok else 'Google never confirmed it.'}", "dread", "type")
+        return False
+    fx.say("Signed in to YouTube. The token is in ~/.config/veyra/uploads.json, not in the repo.",
+           "hope", "shimmer")
+    return True
+
+
+def upload_youtube(path, title, desc, tags, thumb):
+    import uploads
+    if not uploads.youtube_ready() and not youtube_signin():
+        if _ask("Get a download link so you can upload it from your phone instead?"):
+            offer_download(path)
+        return
+    fx.say(f"Title (Enter to keep): {title}", "calm", "fade")
+    title = fx.prompt() or title
+    if not _ask(f"Upload '{title}' to YouTube as {uploads.PRIVACY}?"):
+        fx.say("Not uploaded.", "calm", "fade")
+        return
+    url = fx.run_with_animation(lambda: _try(uploads.upload_youtube, path, title, desc, tags, thumb),
+                                12, ("~ sending it to YouTube ~",))
+    if isinstance(url, Exception) or not url:
+        fx.say(f"The upload did not go through: {str(url)[:200]}", "dread", "type")
+    else:
+        fx.say(f"Posted to YouTube: {url}", "hope", "shimmer")
 
 
 def offer_download(path):
@@ -2104,7 +2215,7 @@ def offer_download(path):
         fx.say(f"I could not open a download port. The video is at {Path(path).resolve()}", "dread", "type")
 
 
-def share_facebook(path):
+def share_facebook(path, caption=None):
     import share
     cfg = share.facebook_config()
     if not cfg:
@@ -2121,12 +2232,17 @@ def share_facebook(path):
         fx.say(f"Facebook would not accept the Page token: {str(name)[:160]}", "dread", "type")
         fx.show(share.FACEBOOK_SETUP, "calm")
         return
-    fx.say(f"Write a caption for your post on {name} (Enter for a default):", "calm", "fade")
-    caption = fx.prompt() or "A reading from Veyra, an 8-bit tarot reader running on a local AI. ✦"
-    if not _ask(f"Post this video publicly to the Facebook Page '{name}' now?"):
+    default = caption or "A reading from Veyra, an 8-bit tarot reader running on a local AI. ✦"
+    fx.say(f"Caption for {name} (Enter to keep what the reading wrote):", "calm", "fade")
+    caption = fx.prompt() or default
+    import uploads
+    w, h, _secs = uploads.probe(path)
+    reel = h > w                                       # vertical: the Reels edge, or it never reaches Reels
+    if not _ask(f"Post this {'as a Reel' if reel else 'as a feed video'} on the Page '{name}' now?"):
         fx.say("Not posted.", "calm", "fade")
         return
-    url = fx.run_with_animation(lambda: _try(share.upload_to_page, path, caption, cfg), 12, ("~ sending it to Facebook ~",))
+    send = share.upload_reel if reel else share.upload_to_page
+    url = fx.run_with_animation(lambda: _try(send, path, caption, cfg), 12, ("~ sending it to Facebook ~",))
     if isinstance(url, Exception) or not url:
         fx.say(f"The upload did not go through: {str(url)[:160]}", "dread", "type")
     else:
@@ -2473,7 +2589,9 @@ def _do_action(reader, act):
         zodiac_videos(reader, None, 6)
     elif act == "trends":
         trend_report(reader)
-    elif act == "share":
+    elif act == "uploadset":
+        upload_settings()
+    elif act in ("upload", "share"):
         import video
         vids = sorted(video.VIDEOS.glob("*.mp4"), key=lambda p: p.stat().st_mtime) if video.VIDEOS.exists() else []
         if vids:
@@ -2579,7 +2697,7 @@ def main():
     if arg == "psy":                                   # python3 tarot.py psy -> psilocybin mode on/off
         print("Psilocybin mode ON. Psyche engaged: dissociate() is running." if psyche.toggle() else "Psilocybin mode off.")
         return
-    if arg == "share":                                 # python3 tarot.py share [video.mp4]
+    if arg in ("upload", "uploads", "share"):          # python3 tarot.py upload [video.mp4]
         import video
         vids = sorted(video.VIDEOS.glob("*.mp4")) if video.VIDEOS.exists() else []
         src = sys.argv[2] if len(sys.argv) > 2 else (vids[-1] if vids else None)
