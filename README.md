@@ -233,7 +233,9 @@ first line, the pile timestamps under it. Both are what the upload reads.
 ### Where uploads go
 
 **PROMOS → Where uploads go** sets the destination once: YouTube, Facebook, both, or ask each time.
-After that **PROMOS → Upload a video** (or `python3 tarot.py upload`) sends the newest one. Nothing is
+After that **PROMOS → Upload a video** (or `python3 tarot.py upload`, which takes the newest video,
+or `python3 tarot.py upload "some video.mp4"` for a named one) sends it. `python3 tarot.py signin`
+opens the same settings without loading the model. Nothing is
 posted without a yes, and vertical videos go to Facebook's Reels edge rather than the feed, so they
 actually land on Reels.
 

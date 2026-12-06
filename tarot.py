@@ -2712,12 +2712,14 @@ def main():
     if arg == "psy":                                   # python3 tarot.py psy -> psilocybin mode on/off
         print("Psilocybin mode ON. Psyche engaged: dissociate() is running." if psyche.toggle() else "Psilocybin mode off.")
         return
+    if arg in ("uploadset", "signin", "youtube"):      # python3 tarot.py signin -> where uploads go
+        return upload_settings()
     if arg in ("upload", "uploads", "share"):          # python3 tarot.py upload [video.mp4]
         import video
-        vids = sorted(video.VIDEOS.glob("*.mp4")) if video.VIDEOS.exists() else []
+        vids = sorted(video.VIDEOS.glob("*.mp4"), key=lambda q: q.stat().st_mtime) if video.VIDEOS.exists() else []
         src = sys.argv[2] if len(sys.argv) > 2 else (vids[-1] if vids else None)
         if not src:
-            return print("No videos yet. Make one with: python3 tarot.py video")
+            return print("No videos yet. Make one with: python3 tarot.py pile")
         return share_menu(src)
     fx.banner("✦   V   E   Y   R   A   ✦", "sheen")
     reader = Reader()
