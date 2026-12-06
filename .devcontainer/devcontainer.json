@@ -1,11 +1,20 @@
 {
   "name": "Veyra Tarot",
   "image": "mcr.microsoft.com/devcontainers/python:3.11",
-  "hostRequirements": { "cpus": 2, "memory": "8gb" },
-  "postCreateCommand": "bash setup_local.sh medium",
-  "forwardPorts": [8790],
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb",
+    "storage": "32gb"
+  },
+  "postCreateCommand": "bash setup_local.sh qwen3-8b && bash veyra.sh --install",
+  "forwardPorts": [
+    8790
+  ],
   "portsAttributes": {
-    "8790": { "label": "Veyra video download", "onAutoForward": "notify" }
+    "8790": {
+      "label": "Veyra video download",
+      "onAutoForward": "notify"
+    }
   },
   "secrets": {
     "FB_PAGE_ID": {
@@ -15,6 +24,18 @@
     "FB_PAGE_TOKEN": {
       "description": "Optional. A long-lived Page access token with pages_manage_posts and publish_video, so Veyra can post videos to your Page after you confirm.",
       "documentationUrl": "https://developers.facebook.com/docs/facebook-login/guides/access-tokens/get-long-lived"
+    },
+    "YT_CLIENT_ID": {
+      "description": "Optional. OAuth client ID of a Google Cloud 'TVs and Limited Input devices' client, so Veyra can upload to YouTube.",
+      "documentationUrl": "https://developers.google.com/youtube/v3/guides/auth/devices"
+    },
+    "YT_CLIENT_SECRET": {
+      "description": "Optional. The client secret for that same OAuth client.",
+      "documentationUrl": "https://developers.google.com/youtube/v3/guides/auth/devices"
+    },
+    "YT_REFRESH_TOKEN": {
+      "description": "Optional. A YouTube refresh token, if you would rather set it here than sign in from the PROMOS menu. A Codespace is wiped on rebuild, so this saves signing in again.",
+      "documentationUrl": "https://developers.google.com/youtube/v3/guides/auth/devices"
     }
   },
   "customizations": {
@@ -26,4 +47,4 @@
       }
     }
   }
-}
+}\n

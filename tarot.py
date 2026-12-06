@@ -2770,3 +2770,8 @@ if __name__ == "__main__":
         print("\x1b[0m\n  The candle is snuffed. Until next time.")
     finally:
         _sync_after_session()
+        try:                                   # in a Codespace only: the rented disk is swept on the way out
+            import tidy
+            tidy.sweep()
+        except Exception:
+            pass
