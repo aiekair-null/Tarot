@@ -344,6 +344,13 @@ class Look:
         # No heading of its own: the headline band already sits across the top, and the row of stones at
         # the foot says which pile is being read. A gold title here only collided with both.
         R.draw_veyra(f, t, env, 30, self.top + 16, scale=0.5, aura=False)
+        for k, prop in enumerate((sc.get("props") or (self.sess or {}).get("props") or [])[:2]):
+            try:                                                  # the staged table: a cup, a candle
+                pr = item_image(prop)                             # set before a single card turns
+            except Exception:
+                continue
+            px = 16 if k == 0 else W - 16 - pr.width       # on the table edge, under the gold line, well
+            f.paste(pr, (px, 316), pr)                     # clear of the stone row and the pile label
 
         if live is None:                                          # all of them down, while the viewer chooses
             gap = min(78, (W - 40) // max(1, n))
@@ -369,25 +376,26 @@ class Look:
         turn = min(1.0, max(0.0, (lt - REVEAL_AT) / 0.7))
         sp = card_image(card, rev) if (card is not None and turn >= 0.5) else self.back
         fl = 1.0 if turn == 0 else max(0.08, abs(2 * turn - 1))
-        paste_glow(f, R.aura, 135, 168, 0.8 + 0.18 * math.sin(t * 2))
+        paste_glow(f, R.aura, 135, 158, 0.8 + 0.18 * math.sin(t * 2))
         big = sp.resize((sp.width * 4, sp.height * 4), Image.NEAREST)
-        paste_card(f, big, 135, 168, fl)
+        paste_card(f, big, 135, 158, fl)
         if card and lt > REVEAL_AT + 0.5:
             put_text(f, 135, 242, str(card).upper()[:44], WHITE, center=True)
             if rev:
-                put_text(f, 135, 256, "REVERSED", RED, center=True)
-        row = min(60, (W - 60) // max(1, n))                      # the other piles, waiting, as stones only
+                put_text(f, 135, 254, "REVERSED", RED, center=True)
+        row = min(60, (W - 60) // max(1, n))      # the piles as stones: the live one big, the rest dimmed
         for j in range(n):
+            if j >= len(stones):
+                continue
             cx = 135 + (j - (n - 1) / 2) * row
-            if j < len(stones):
-                st = item_image(stones[j])
-                z = 2 if j == live else 1
-                st = st.resize((st.width * z, st.height * z), Image.NEAREST)
-                if j != live:
-                    st = Image.blend(Image.new("RGBA", st.size, (20, 8, 36, 255)), st, 0.45)
-                f.paste(st, (int(cx - st.width / 2), 276 - st.height // 2), st)
-            put_text(f, int(cx), 288, str(j + 1), WHITE if j == live else LILAC,
-                     scale=2 if j == live else 1, center=True)
+            st = item_image(stones[j])
+            z = 2 if j == live else 1
+            st = st.resize((st.width * z, st.height * z), Image.NEAREST)
+            if j != live:
+                st = Image.blend(Image.new("RGBA", st.size, (20, 8, 36, 255)), st, 0.45)
+            f.paste(st, (int(cx - st.width / 2), 282 - st.height // 2), st)
+        # one label rather than a number under every stone: the big bright stone already says which
+        put_text(f, 135, 306, f"PILE {live + 1}", GOLD, center=True)
         R.header(f, t, "PICK A PILE")
 
     def table_scene(self, f, t, lt, env):

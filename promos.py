@@ -281,26 +281,34 @@ def _ord(n):
 # items deck already draws, one per pile, shown face down while the viewer chooses.
 PILE_STONES = ["quartz", "obsidian", "amber", "moonstone"]
 
-# What the piles are about. Question-form, the way the channels title them.
-THEMES = [
-    "what the next 48 hours bring you",
-    "the message you have been avoiding",
-    "who is thinking about you right now",
-    "what is about to leave your life",
-    "your next three months",
-    "what you need to release",
-    "why they went quiet",
-    "the thing you already know but will not say",
-    "what changes before this month ends",
-    "yes or no: the answer you came for",
+# Hook first, then the format. The pages that hold non-followers open on a specific emotional claim --
+# a sentence about one person's actual situation -- not on "welcome to today's pick a card". The format
+# announcement can wait two seconds; the claim cannot. Each hook is paired with the theme it sets up so
+# the opening line and the reading are about the same thing.
+HOOKS = [
+    ("Someone is rehearsing what to say to you.", "what they are working up to telling you"),
+    ("They know exactly what they lost. That is the part they cannot sit with.", "why they went quiet"),
+    ("The thing you have been waiting on has already started moving.", "what the next 48 hours bring you"),
+    ("You are about to find out who was never on your side.", "who shows their hand this month"),
+    ("Stop waiting for the apology. It is coming from somewhere else entirely.", "where your closure comes from"),
+    ("Something you gave up on is circling back around.", "what returns to you"),
+    ("You already know. You are here to hear someone else say it.", "the thing you will not say out loud"),
+    ("One conversation this month changes the whole shape of it.", "what changes before this month ends"),
+    ("The door you keep checking is not the one that opens.", "where the opening actually is"),
+    ("They are not confused. They have decided and not told you.", "the answer you came for"),
 ]
+THEMES = [t for _, t in HOOKS]
+
+# The curated vibe, in 8-bit. Other readers stage a teacup, a pocket watch, lace -- a whole mood before
+# a single card turns. These are the sprites that do the same job on her table.
+PROPS = ["teacup", "candle", "hourglass"]
 
 # Every channel says a version of this, and it is worth saying: the reading is general, and one of
 # these piles is going to miss.
 RESONATE = ("This is a general reading. Take what lands for you and leave the rest where it is.")
 
 
-def pile_session(reader, theme=None, piles=3, depth=2):
+def pile_session(reader, theme=None, piles=3, depth=2, hook=None):
     """Pick a pile, built the way the readers who do this well build it: the piles go down face first,
     the viewer chooses before anything turns, and each pile is then read all the way through as one
     message to one person -- never as a story across three positions. depth is how many things she says
@@ -311,21 +319,26 @@ def pile_session(reader, theme=None, piles=3, depth=2):
     deck = cards.build_deck()
     SYS.shuffle(deck)
     spread = [(deck.pop(SYS.randrange(len(deck))), SYS.random() < 0.3) for _ in range(piles)]
+    if hook is None:
+        hook, picked = SYS.choice(HOOKS)                  # the hook and its theme are chosen together
+        theme = theme or picked
     theme = theme or SYS.choice(THEMES)
     stones = PILE_STONES[:piles]
     used = set()
 
-    paras = [_para("mystic", "fade", f"Pick a pile. {theme.capitalize()}."),
-             _para("dread", "pulse", "They are face down. Choose the one your eye went to first, "
-                                     "before you hear a word of what is in it."),
-             _para("calm", "fade", "Pile " + ", pile ".join(
-                 f"{i}, the {s}" for i, s in enumerate(stones, 1)) + ".")]
+    # The claim lands first and the format second. Two seconds of "welcome to today's reading" is two
+    # seconds a stranger spends deciding to scroll.
+    paras = [_para("dread", "pulse", hook),
+             _para("mystic", "fade", f"Pick a pile, and I will tell you {theme}."),
+             _para("calm", "fade", "They are face down. Take the one your eye went to first, before "
+                                   "you hear a word of what is in it. Pile " + ", pile ".join(
+                                       f"{i}, the {s}" for i, s in enumerate(stones, 1)) + ".")]
     for i, ((card, rev), stone) in enumerate(zip(spread, stones), 1):
         mood, fxn = tone(card, rev)
         body = occult.lines(card, rev, "inner", SYS, n=depth, used=used, working=False)
-        paras.append(_para("channel", "shimmer", f"PILE {i}, THE {stone.upper()}. This one is yours."))
+        paras.append(_para("channel", "shimmer", f"PILE {i}, THE {stone.upper()}. If this one is yours, listen."))
         paras.append(_para(mood, fxn, f"{card}{' (reversed)' if rev else ''}. " + " ".join(body)))
-        paras.append(_para("calm", "fade", f"Pile {i}, carry this one with you: {facts(card)['ask']}"))
+        paras.append(_para("calm", "fade", f"Pile {i}, take this with you: {facts(card)['ask']}"))
     paras += ["[CHANNEL]",
               _para("calm", "fade", RESONATE),
               _para("hope", "shimmer", "Tell me your pile number in the comments and I will read "
@@ -336,14 +349,17 @@ def pile_session(reader, theme=None, piles=3, depth=2):
             "plan": {"intro": "mystic", "wash": "storm", "cut": "dread", "reveal": "hope", "reading": "mystic"},
             "mind": getattr(reader, "label", ""), "falls": None, "channeled": [],
             "psy": psyche.active(), "interesting": [], "promo": "pile", "stones": stones,
-            "headline": _pile_headline(theme), "face_down": True, "timeless": True}
+            "props": PROPS[:2], "hook_line": hook,
+            "headline": _pile_headline(hook), "face_down": True, "timeless": True}
 
 
-def _pile_headline(theme):
-    """The on-screen hook, in the shape these titles actually take: short, a question or a promise,
-    shouted. 'Timeless' marks a reading not tied to a date, which is the word the niche uses."""
-    t = theme.upper()
-    return (t if len(t) <= 30 else t[:30].rsplit(" ", 1)[0]) + " | PICK A PILE"
+def _pile_headline(hook):
+    """The band across the top carries the claim, not the format. A viewer who reads only the band
+    should still have been told something about their own life."""
+    t = hook.split(". ")[0].upper().rstrip(".")      # the first sentence, whole -- never a hanging clause
+    if len(t) > 44:
+        t = t[:44].rsplit(" ", 1)[0]
+    return t
 
 
 def description(sess, chapter_seconds=None):
