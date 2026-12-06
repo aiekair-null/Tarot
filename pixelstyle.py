@@ -327,6 +327,69 @@ class Look:
             f.paste(m, (int(135 - len(before[-9:]) * 14 + j * 28), 308), m)
         R.header(f, t, "READING")
 
+    def pile_scene(self, f, t, lt, env, sc):
+        """Pick a pile. Every pile is face down with its stone above it and its number below, and they
+        stay that way while the viewer chooses. When a pile's turn comes it rises to the middle, grows
+        and turns over; the others shrink back and go dim, so there is never a question which one is
+        being read."""
+        R = self.R
+        f.paste(R.bg_img["sanctum"]); R.sky(f, t, "sanctum"); R.motes_(f, t, (200, 150, 255))
+        d = ImageDraw.Draw(f)
+        d.rectangle((0, 300, W, H), fill=hexrgb("#170726"))
+        d.line([(0, 300), (W, 300)], fill=GOLD)
+        cards = self.all_cards()
+        n = sc.get("piles") or len(cards) or 3
+        stones = sc.get("stones") or []
+        live = sc.get("pile")                                     # None while they are choosing
+        # No heading of its own: the headline band already sits across the top, and the row of stones at
+        # the foot says which pile is being read. A gold title here only collided with both.
+        R.draw_veyra(f, t, env, 30, self.top + 16, scale=0.5, aura=False)
+
+        if live is None:                                          # all of them down, while the viewer chooses
+            gap = min(78, (W - 40) // max(1, n))
+            for j in range(n):
+                cx, cy = 135 + (j - (n - 1) / 2) * gap, 186
+                bob = math.sin(t * 1.6 + j * 1.1) * 2.5
+                paste_glow(f, R.aura, cx, cy + bob, 0.4 + 0.18 * math.sin(t * 2 + j))
+                big = self.back.resize((self.back.width * 2, self.back.height * 2), Image.NEAREST)
+                paste_card(f, big, cx, cy + bob, 1.0)
+                if j < len(stones):
+                    st = item_image(stones[j])
+                    st = st.resize((st.width * 2, st.height * 2), Image.NEAREST)
+                    f.paste(st, (int(cx - st.width / 2), int(cy + bob - big.height / 2 - st.height - 3)), st)
+                put_text(f, int(cx), int(cy + bob + big.height / 2 + 5), str(j + 1), WHITE, scale=2, center=True)
+            put_text(f, 135, 268, "CHOOSE BEFORE THEY TURN", WHITE, center=True)
+            if stones:
+                put_text(f, 135, 282, " / ".join(s.upper() for s in stones[:n])[:44], GOLD, center=True)
+            R.header(f, t, "PICK A PILE")
+            return
+
+        # one pile's turn: it is the only card on screen, and the rest are just their stones in a row
+        card, rev = cards[live] if live < len(cards) else (None, False)
+        turn = min(1.0, max(0.0, (lt - REVEAL_AT) / 0.7))
+        sp = card_image(card, rev) if (card is not None and turn >= 0.5) else self.back
+        fl = 1.0 if turn == 0 else max(0.08, abs(2 * turn - 1))
+        paste_glow(f, R.aura, 135, 168, 0.8 + 0.18 * math.sin(t * 2))
+        big = sp.resize((sp.width * 4, sp.height * 4), Image.NEAREST)
+        paste_card(f, big, 135, 168, fl)
+        if card and lt > REVEAL_AT + 0.5:
+            put_text(f, 135, 242, str(card).upper()[:44], WHITE, center=True)
+            if rev:
+                put_text(f, 135, 256, "REVERSED", RED, center=True)
+        row = min(60, (W - 60) // max(1, n))                      # the other piles, waiting, as stones only
+        for j in range(n):
+            cx = 135 + (j - (n - 1) / 2) * row
+            if j < len(stones):
+                st = item_image(stones[j])
+                z = 2 if j == live else 1
+                st = st.resize((st.width * z, st.height * z), Image.NEAREST)
+                if j != live:
+                    st = Image.blend(Image.new("RGBA", st.size, (20, 8, 36, 255)), st, 0.45)
+                f.paste(st, (int(cx - st.width / 2), 276 - st.height // 2), st)
+            put_text(f, int(cx), 288, str(j + 1), WHITE if j == live else LILAC,
+                     scale=2 if j == live else 1, center=True)
+        R.header(f, t, "PICK A PILE")
+
     def table_scene(self, f, t, lt, env):
         R = self.R
         f.paste(R.bg_img["sanctum"]); R.sky(f, t, "sanctum"); R.motes_(f, t, (255, 210, 120))
@@ -512,6 +575,8 @@ class Look:
             cap_y = 352
         elif name == "end":
             self.outro(f, t, lt, env); R.header(f, t, "END"); cap_y = 372
+        elif name == "piles" or name.startswith("pile"):
+            self.pile_scene(f, t, lt, env, sc)
         elif name == "table":
             self.table_scene(f, t, lt, env)
         elif name in ("sky", "stars"):

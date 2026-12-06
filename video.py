@@ -253,7 +253,44 @@ def fortune_script(sess):
     return scenes
 
 
+def pile_script(sess):
+    """Pick a pile: the piles are shown face down with their stones while the viewer chooses, then each
+    one in turn grows, turns over and is read on its own. The paragraphs are mapped straight across --
+    the generator in promos.py writes them in order, three to a pile."""
+    paras = [re.sub(r"^\[mood=\w+ fx=\w+\]\s*", "", p).strip()
+             for p in (sess.get("reading") or "").split("\n\n") if p.strip() and p.strip() != "[CHANNEL]"]
+    stones = sess.get("stones") or []
+    n = len(sess.get("spread") or [])
+    starts = [i for i, p in enumerate(paras) if re.match(r"PILE \d", p)]
+    hook = open_scene(sess)
+    scenes = [hook] if hook else [{"name": "intro", "lines": [paras[0] if paras else "Pick a pile."]}]
+    head = paras[:starts[0]] if starts else paras[:3]
+    scenes.append({"name": "piles", "piles": n, "stones": stones,
+                   "lines": head[1:] if hook is None and head else head})
+    for j, s in enumerate(starts):
+        nxt = starts[j + 1] if j + 1 < len(starts) else len(paras)
+        body = paras[s:nxt]
+        if j == len(starts) - 1:                     # the closing lines live after the last pile
+            body, tail = body[:3], body[3:]
+        else:
+            tail = []
+        scenes.append({"name": f"pile{j}", "pile": j, "piles": n, "stones": stones, "lines": body})
+    close = tail if starts and tail else paras[-2:]
+    scenes.append({"name": "end", "lines": close or ["Comment your pile number below."]})
+    if sess.get("reel") and hook:
+        try:
+            import reels
+            out = reels.script(sess, hook)
+            if out:
+                return out
+        except Exception:
+            pass
+    return scenes
+
+
 def build_script(sess):
+    if sess.get("promo") == "pile":
+        return pile_script(sess)
     """Scenes with their lines: [{'name', 'lines': [caption, ...], 'card': index or None}]"""
     import edit
     if sess.get("key") == "fortune":
@@ -579,6 +616,10 @@ def plan(scenes, voice, say=print):
             dur, lead = max(6 * 0.5 + 2.5, speech + 1.2), 0.4
         elif sc["name"].startswith("piece"):
             dur, lead = 0.6 + speech + 0.9, 0.6     # the piece rises and grows, then settles back
+        elif sc["name"] == "piles":
+            dur, lead = max(4.2, speech + 1.5), 0.4   # long enough that choosing is a real beat, not a flash
+        elif sc["name"].startswith("pile"):
+            dur, lead = REVEAL_AT + speech + 1.0, 0.5
         elif sc["name"] == "end":
             dur, lead = speech + 2.8, 0.5
         elif sc["name"].startswith(("txin", "living")):
@@ -1539,6 +1580,8 @@ def render(sess, out_path, voice_kind, say=print, progress=None):
     if trip and sess.get("key") != "fortune":   # psilocybin mode: the fast-cut trip
         script = psyche.trip_script(script, sess)
     scenes, events, total = plan(script, voice, say)
+    if sess.get("promo") == "pile":                  # the description needs a timestamp per pile
+        sess["pile_starts"] = [sc["start"] for sc in scenes if re.fullmatch(r"pile\d+", sc["name"])]
     flips = [sc["start"] + (REVEAL_AT if sc["name"].startswith("drop") else 0.25 if sc["name"] in ("hook", "reel_b") else 0)
              for sc in scenes if sc["name"].startswith(("card", "drop")) or sc["name"] in ("hook", "reel_b")]
     cuts = edit.plan_cuts(scenes, events, sess, calm=not trip)

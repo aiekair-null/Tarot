@@ -11,7 +11,7 @@ Two formats, both generated with nobody at the keyboard:
 What the month and the week need is looked up rather than guessed: refresh() searches the web through
 netsense (the same search her research runs use) and keeps the notes in sessions/promo_trends.json --
 the month's sky and seasonal themes once every 30 days, whatever is trending in tarot and astrology once
-every 7. Entering PROMOS refreshes whatever has gone stale, so the format follows what people are
+every 3. Entering PROMOS refreshes whatever has gone stale, so the format follows what people are
 actually watching instead of what was true when this was written."""
 
 import json, random, time
@@ -20,7 +20,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 TRENDS = HERE / "sessions" / "promo_trends.json"
 
-MONTH_DAYS, WEEK_DAYS = 30, 7
+MONTH_DAYS, WEEK_DAYS = 30, 3     # the month every 30 days; what is trending every 3
 SYS = random.SystemRandom()
 
 SIGNS = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
@@ -172,8 +172,8 @@ def _hunt(queries, per=4):
 
 
 def refresh(note=None, force=False):
-    """Bring the month's and the week's notes up to date. The month is re-searched every 30 days, the
-    week every 7. Returns (did_month, did_week)."""
+    """Bring the month's and the trending notes up to date. The month is re-searched every 30 days,
+    what is trending every 3. Returns (did_month, did_trending)."""
     say = note or (lambda *_: None)
     data = _load()
     now = time.time()

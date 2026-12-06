@@ -1874,7 +1874,7 @@ def pile_video(reader, long=False):
             fx.say(para[m.end():] if m else para, m.group(1) if m else "mystic", m.group(2) if m else "fade")
     video.save_session(sess)
     made = _video_and_reel(sess, "PICK A PILE")
-    text = promos.description(sess)
+    text = promos.description(sess, sess.get("pile_starts") if long else None)
     fx.say("Paste this under the video:", "hope", "fade")
     for line in text.splitlines():
         fx.say(line or " ", "calm", "type")
