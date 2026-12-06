@@ -47,11 +47,75 @@ def status():
     print(f"\nVeyra will use: {b.label}" + (f"   ({b.err})" if not b.online and b.err else ""))
 
 
+def bridge_menu():
+    """Everything Ollama is serving, by parameter size, with the abliterated cut beside the instruct
+    one for each. Nothing is downloaded over the bridge, so the only question is which to talk to."""
+    served = brain.ollama_models()
+    if not served:
+        return None
+    sizes = {}
+    for n in served:
+        sizes.setdefault(brain.params(n), {}).setdefault(brain.flavour(n), []).append(n)
+    rows, order = [], sorted(sizes, reverse=True)
+    print("\n  Over the bridge ({}):".format(brain.OLLAMA))
+    print("     {:<9} {:<34} {}".format("size", "instruct", "abliterated"))
+    for p in order:
+        inst = sorted(sizes[p].get("instruct", []), key=len)
+        abl = sorted(sizes[p].get("abliterated", []), key=len)
+        label = f"{p:g}B" if p else "unsized"
+        for i in range(max(len(inst), len(abl), 1)):
+            a, c = (inst[i] if i < len(inst) else ""), (abl[i] if i < len(abl) else "")
+            na = len(rows) + 1 if a else None
+            nc = len(rows) + (2 if a else 1) if c else None
+            if a:
+                rows.append(a)
+            if c:
+                rows.append(c)
+            print("   {:<9} {:<34} {}".format(label if i == 0 else "", 
+                                              f"{na}) {a}" if a else "   --", f"{nc}) {c}" if c else "--"))
+    if not rows:
+        return None
+    cur = brain.bridge_choice()
+    big = max(rows, key=brain.params)
+    try:
+        a = input(f"  Which model? [Enter = {cur or big}]: ").strip()
+    except (EOFError, KeyboardInterrupt):
+        print()
+        return cur or big
+    chosen = rows[int(a) - 1] if a.isdigit() and 1 <= int(a) <= len(rows) else (cur or big)
+    brain.MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    brain.BRIDGE.write_text(chosen)
+    print("  Veyra will think over the bridge with", chosen)
+    return chosen
+
+
 def pick():
-    """List the models already downloaded, mark the current one, and ask which to use (Enter keeps it)."""
+    """Bridge or local first, then which one. Enter keeps whatever was chosen last time."""
     helper = brain.CATALOG[brain.HELPER][1]           # the research helper is never her main brain
     files = sorted(f for f in brain.MODELS_DIR.glob("*.gguf") if f.name != helper) if brain.MODELS_DIR.exists() else []
-    if not files or not sys.stdin.isatty():
+    if not sys.stdin.isatty():
+        return
+    served = brain.ollama_models()
+    if served:
+        was = brain.bridge_choice()
+        if not files:
+            print(f"\n  No model file here; Ollama is serving {len(served)}.")
+            return bridge_menu()
+        dflt = "1" if was else "2"
+        print(f"\n  1) The bridge -- {len(served)} model(s) on Ollama{', now: ' + was if was else ''}"
+              f"\n  2) A model file on this machine ({len(files)} here)")
+        try:
+            w = input(f"  Which? [Enter = {dflt}]: ").strip() or dflt
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return
+        if w == "1":
+            return bridge_menu()
+        try:
+            brain.BRIDGE.unlink()                     # back to a local file until you say otherwise
+        except Exception:
+            pass
+    if not files:
         return
     names = {v[1]: (k, v[3]) for k, v in brain.CATALOG.items()}
     try:
