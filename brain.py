@@ -37,6 +37,8 @@ CATALOG = {
 }
 HELPER = "helper"
 OLLAMA_PREFER = ("qwen3", "qwen2.5", "llama3", "gemma", "mistral", "phi")
+BIG_FIRST = ("70b", "32b", "14b", "8b", "7b")   # nothing is downloaded over the bridge, so take the
+                                                # largest one already served before falling back
 
 
 KV_TYPES = {"f16": 1, "q8_0": 8, "q4_0": 2}          # TAROT_KV: the context cache's precision (ggml type ids)
@@ -444,6 +446,9 @@ class Brain:
         if prefer in ("none", "scripted", "off"):
             return self
         order = [prefer] if prefer != "auto" else (["openai"] if os.environ.get("TAROT_LOCAL_URL") else []) + ["llama", "ollama"]
+        if prefer == "auto" and os.environ.get("CODESPACE_NAME"):
+            order = ["openai"] * (1 if os.environ.get("TAROT_LOCAL_URL") else 0) + ["ollama", "llama"]
+            # a Codespace keeps no model of its own, so the bridge is asked first and the disk second
         notes = []
         for k in order:
             try:
@@ -519,7 +524,11 @@ class Brain:
         if not names:
             raise RuntimeError(f"no Ollama server with models at {OLLAMA}")
         want = os.environ.get("TAROT_OLLAMA_MODEL")
-        pick = want if want in names else next((n for p in OLLAMA_PREFER for n in names if p in n), names[0])
+        if want in names:
+            pick = want
+        else:                                   # her family first, and within it the biggest served
+            fam = [n for p in OLLAMA_PREFER for n in names if p in n.lower()] or names
+            pick = next((n for size in BIG_FIRST for n in fam if size in n.lower()), fam[0])
         self.url, self.model, self.label = OLLAMA + "/v1", pick, f"Ollama {pick}"
         return True
 
