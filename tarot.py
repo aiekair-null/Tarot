@@ -1828,6 +1828,91 @@ def predictive_videos(reader, signs=None):
     return made
 
 
+def _trend_refresh(quiet=False):
+    """Bring the month's and the week's notes up to date before a promo is made, so the format follows
+    what people are watching now. Silent and harmless when there is no network."""
+    import promos
+    try:
+        did_m, did_w = promos.refresh(None if quiet else (lambda s: fx.say(s, "calm", "fade")))
+    except Exception:
+        return
+    if not quiet and (did_m or did_w):
+        fx.say("Notes updated: " + promos.status(), "calm", "fade")
+
+
+def trend_report(reader):
+    """What's trending: look the month and the week up again now, and show what came back."""
+    import promos
+    fx.say("Looking up what this month and this week need. This uses the network...", "mystic", "fade")
+    try:
+        promos.refresh(lambda s: fx.say(s, "calm", "fade"), force=True)
+    except Exception as e:
+        return fx.say(f"The look-up did not finish: {str(e)[:120]}", "dread", "type")
+    fx.say(promos.status(), "hope", "shimmer")
+    for title, notes in (("This month", promos.month_notes()), ("This week", promos.week_notes())):
+        fx.say(f"-- {title} --", "channel", "fade")
+        for line in (notes or ["nothing came back"])[:6]:
+            fx.say(line[:220], "calm", "type")
+
+
+def pile_video(reader, long=False):
+    """Pick a pile: the piles go down face first, the viewer chooses, then each pile is read in full.
+    long makes the four-pile version with timestamps for the description; otherwise a three-pile Reel."""
+    import promos, video, deps
+    if not deps.ensure_ffmpeg(_ask, _note):
+        return
+    _trend_refresh()
+    sess = promos.pile_session(reader, piles=4 if long else 3, depth=6 if long else 2)
+    fx.say(sess["question"], "mystic", "fade")
+    hook = list(video.make_hook(sess))
+    hook[2] = sess["headline"]
+    sess["hook"], sess["shimmer_title"], sess["title_from_start"] = hook, True, True
+    show_table("three", sess["spread"][:3])
+    for para in sess["reading"].split("\n\n"):
+        if para.strip() != "[CHANNEL]":
+            m = re.match(r"\[mood=(\w+) fx=(\w+)\]\s*", para)
+            fx.say(para[m.end():] if m else para, m.group(1) if m else "mystic", m.group(2) if m else "fade")
+    video.save_session(sess)
+    made = _video_and_reel(sess, "PICK A PILE")
+    text = promos.description(sess)
+    fx.say("Paste this under the video:", "hope", "fade")
+    for line in text.splitlines():
+        fx.say(line or " ", "calm", "type")
+    try:
+        (video.VIDEOS / "last_pile_description.txt").write_text(text)
+    except Exception:
+        pass
+    if made:
+        share_menu(made[0])
+    return made
+
+
+def year_ahead_videos(reader, signs=None):
+    """The year ahead: one video per sign, built from where the year's slow transits land in that sign's
+    houses. Timely in December and January, and the whole run is one batch."""
+    import promos, video, deps
+    if not deps.ensure_ffmpeg(_ask, _note):
+        return
+    _trend_refresh()
+    todo = [s for s in promos.SIGNS if not signs or s.lower() in signs]
+    fx.say(f"The year ahead, {promos.YEAR}: {len(todo)} videos, one for each sign. "
+           "Ctrl+C stops after the current one.", "mystic", "fade")
+    made = []
+    try:
+        for n, sign in enumerate(todo, 1):
+            fx.say(f"{n}/{len(todo)}  {promos.year_headline(sign)}", "mystic", "fade")
+            sess = promos.year_session(reader, sign)
+            hook = list(video.make_hook(sess))
+            hook[2] = sess["headline"]
+            sess["hook"], sess["shimmer_title"], sess["title_from_start"] = hook, True, True
+            video.save_session(sess)
+            made += _video_and_reel(sess, sign.upper())
+    except KeyboardInterrupt:
+        fx.say("Stopped.", "calm", "fade")
+    fx.say(f"Made {len(made)} videos for {len(todo)} signs. They're in {video.VIDEOS}.", "hope", "shimmer")
+    return made
+
+
 def zodiac_videos(reader, signs=None, cards=10):
     """Zodiac run: for every sign, one at a time, a reading made automatically -- cards=10 a Celtic Cross, 6 a Live
     Reading, 3 a Three-Card -- and a video (and a Reel) after each. The
@@ -2380,13 +2465,21 @@ def _do_action(reader, act):
                 share_menu(path)
     elif act == "promo":
         promo_video(reader)
+    elif act in ("pile", "pile_long"):
+        pile_video(reader, long=act == "pile_long")
+    elif act == "yearahead":
+        year_ahead_videos(reader)
+    elif act == "zodiac":
+        zodiac_videos(reader, None, 6)
+    elif act == "trends":
+        trend_report(reader)
     elif act == "share":
         import video
         vids = sorted(video.VIDEOS.glob("*.mp4"), key=lambda p: p.stat().st_mtime) if video.VIDEOS.exists() else []
         if vids:
             share_menu(vids[-1])
         else:
-            fx.say("No videos yet. Make one from the VIDEO menu.", "calm", "fade")
+            fx.say("No videos yet. Make one from the PROMOS menu.", "calm", "fade")
     elif act == "model":
         if _model_mode():
             return "stop"
@@ -2465,6 +2558,12 @@ def main():
         return predictive_videos(Reader(), {a.lower() for a in sys.argv[2:]} or None)
     if arg in ("zodiac", "zodiac6"):                   # python3 tarot.py zodiac [sign ...] -> a ten-card video per sign (zodiac6: six cards)
         return zodiac_videos(Reader(), {a.lower() for a in sys.argv[2:]} or None, 6 if arg == "zodiac6" else 10)
+    if arg in ("pile", "pilelong"):                    # python3 tarot.py pile  -> a pick-a-pile Reel (pilelong: four piles, in full)
+        return pile_video(Reader(), long=arg == "pilelong")
+    if arg == "yearahead":                             # python3 tarot.py yearahead [sign ...]  -> the year ahead, one video per sign
+        return year_ahead_videos(Reader(), {a.lower() for a in sys.argv[2:]} or None)
+    if arg == "trends":                                # python3 tarot.py trends  -> look up what this month and this week need
+        return trend_report(Reader())
     if arg == "intro":                                 # python3 tarot.py intro  -> Veyra introduces herself
         import promo
         path = promo.make(_ask, _note, _progress)

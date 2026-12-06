@@ -14,6 +14,19 @@ SPREADS = {
         "guide": "Read left to right as a story: how the past created the present and how the "
                  "present is shaping the future.",
     },
+    "pile": {
+        "name": "Pick a Pile (piles face down, one message each)",
+        "use": "A video reading for many viewers at once: the piles go down face first and each person "
+               "takes the one they were drawn to.",
+        "positions": [
+            ("Pile One", "the whole message for whoever chose the first pile"),
+            ("Pile Two", "the whole message for whoever chose the second pile"),
+            ("Pile Three", "the whole message for whoever chose the third pile"),
+            ("Pile Four", "the whole message for whoever chose the fourth pile"),
+        ],
+        "guide": "These are not positions in one spread and they do not make a story together. Read each "
+                 "pile all the way through as one message to one person, then stop and start again.",
+    },
     "celtic": {
         "name": "Celtic Cross (10 cards)",
         "use": "A complex, layered situation: inner conflict, relationships, big decisions, "
