@@ -37,6 +37,27 @@ CATALOG = {
 }
 HELPER = "helper"
 OLLAMA_PREFER = ("qwen3", "qwen2.5", "llama3", "gemma", "mistral", "phi")
+BRIDGE = MODELS_DIR / "bridge.txt"      # the Ollama model chosen at startup; empty means run a local file
+
+
+def params(name):
+    """Billions of parameters read out of an Ollama name: qwen3:8b -> 8.0, llama3.3:70b -> 70.0."""
+    import re
+    m = re.findall(r"(\d+(?:\.\d+)?)\s*b\b", name.lower())
+    return max((float(x) for x in m), default=0.0)
+
+
+def flavour(name):
+    """abliterated / uncensored / dolphin cuts, against everything else."""
+    n = name.lower()
+    return "abliterated" if any(w in n for w in ("abliterat", "uncensor", "dolphin", "nemo-instruct-abl")) else "instruct"
+
+
+def bridge_choice():
+    try:
+        return BRIDGE.read_text().strip()
+    except Exception:
+        return ""
 
 
 KV_TYPES = {"f16": 1, "q8_0": 8, "q4_0": 2}          # TAROT_KV: the context cache's precision (ggml type ids)
@@ -258,9 +279,15 @@ def find_gguf():
     return found[0] if found else None
 
 
-def download(key=DEFAULT, log=print):
+def download(key=DEFAULT, log=print, asked=True):
     """Fetch a free GGUF from Hugging Face (a plain file download, not paid inference).
+
+    asked=False means nobody requested this one -- a default, a fallback, a convenience. Those never
+    run in a Codespace: it is rented disk, and gigabytes should arrive only when you say so.
     The research helper is never made the active (main) model."""
+    if not asked and os.environ.get("CODESPACE_NAME"):
+        log("Not downloading a model here: a Codespace fetches one only when you ask for it by name.")
+        return None
     repo, fname, size, _ = CATALOG[key]
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
     dest = MODELS_DIR / fname
@@ -438,6 +465,9 @@ class Brain:
         if prefer in ("none", "scripted", "off"):
             return self
         order = [prefer] if prefer != "auto" else (["openai"] if os.environ.get("TAROT_LOCAL_URL") else []) + ["llama", "ollama"]
+        if prefer == "auto" and (bridge_choice() or os.environ.get("CODESPACE_NAME")):
+            order = ["openai"] * (1 if os.environ.get("TAROT_LOCAL_URL") else 0) + ["ollama", "llama"]
+            # you chose the bridge at startup, or this is a Codespace, which keeps no model of its own
         notes = []
         for k in order:
             try:
@@ -512,8 +542,12 @@ class Brain:
         names = ollama_models()
         if not names:
             raise RuntimeError(f"no Ollama server with models at {OLLAMA}")
-        want = os.environ.get("TAROT_OLLAMA_MODEL")
-        pick = want if want in names else next((n for p in OLLAMA_PREFER for n in names if p in n), names[0])
+        want = os.environ.get("TAROT_OLLAMA_MODEL") or bridge_choice()
+        if want in names:
+            pick = want
+        else:                                   # nothing is downloaded over the bridge, so size is free:
+            fam = [n for p in OLLAMA_PREFER for n in names if p in n.lower()] or names
+            pick = max(fam, key=params)         # take the biggest one already being served
         self.url, self.model, self.label = OLLAMA + "/v1", pick, f"Ollama {pick}"
         return True
 
