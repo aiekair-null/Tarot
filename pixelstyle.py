@@ -660,6 +660,7 @@ class Look:
 
 
 KIND_BADGE = {"pile": "PICK A PILE", "three": "3 CARD READING", "predict": "3 CARD READING",
+              "holiday": "HOLIDAY TIER REVIEW",
               "celtic": "10 CARD READING", "falling": "6 CARD READING", "fortune": "FORTUNE CAST"}
 
 
@@ -671,6 +672,8 @@ def kind_badge(sess):
         return "PICK A PILE"
     if sess.get("promo") == "year":
         return "YOUR YEAR AHEAD"
+    if sess.get("promo") == "holiday":
+        return "HOLIDAY TIER REVIEW"
     return KIND_BADGE.get(sess.get("key"), "A READING")
 
 
@@ -715,11 +718,11 @@ def make_thumbnail(sess, out_path):
         pile = sess.get("promo") == "pile"
         n = max(1, len(spread))
         cy = max(315, hook_bottom + 60)
-        gap = min(74, (W - 24) // n)
+        gap = min(74, (W - 24) // max(1, n))
         back = card_back()
-        for j in range(n):
+        for j in range(n if spread or pile else 0):   # a mode with no cards still gets a cover
             cx = W // 2 + (j - (n - 1) / 2) * gap
-            sp = back if pile else card_image(*spread[j])         # a pile keeps its secret on the cover
+            sp = back if (pile or j >= len(spread)) else card_image(*spread[j])   # a pile keeps its secret
             big = sp.resize((sp.width * 3, sp.height * 3), Image.NEAREST)
             paste_card(f, big, cx, cy, 1.0)
             if pile and j < len(stones):

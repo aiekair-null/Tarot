@@ -52,7 +52,7 @@ def session(reader=None, which=None):
         "open": list(OPEN),
         "close": list(CLOSE),
         "reading": "\n\n".join(" ".join(a[5]) for a in picks),
-        "profile": {}, "qa": [], "spirit_qs": [], "spread": [], "domain": "holiday",
+        "profile": "", "qa": [], "spirit_qs": [], "spread": [], "domain": "holiday",
         "plan": "", "mind": "", "falls": [], "channeled": "", "psy": "", "interesting": "",
     }
 
