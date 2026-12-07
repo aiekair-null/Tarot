@@ -38,6 +38,51 @@ CATALOG = {
 HELPER = "helper"
 OLLAMA_PREFER = ("qwen3", "qwen2.5", "llama3", "gemma", "mistral", "phi")
 BRIDGE = MODELS_DIR / "bridge.txt"      # the Ollama model chosen at startup; empty means run a local file
+CHOICE = MODELS_DIR / "brain.json"      # cloud or local, and which model on each
+OPENROUTER = os.environ.get("OPENROUTER_URL", "https://openrouter.ai/api/v1").rstrip("/")
+
+
+def choice():
+    try:
+        return json.loads(CHOICE.read_text())
+    except Exception:
+        return {}
+
+
+def set_choice(**kw):
+    d = choice()
+    d.update(kw)
+    try:
+        CHOICE.parent.mkdir(parents=True, exist_ok=True)
+        CHOICE.write_text(json.dumps(d, indent=1))
+    except Exception:
+        pass
+    return d
+
+
+def openrouter_key():
+    return (os.environ.get("OPENROUTER_API_KEY") or os.environ.get("OPENROUTER_KEY")
+            or choice().get("openrouter_key") or "").strip()
+
+
+def openrouter_models(limit=60):
+    """What OpenRouter will serve this key. Free models first -- they are the ones worth defaulting
+    to, and the list is otherwise hundreds long."""
+    try:
+        req = urllib.request.Request(OPENROUTER + "/models",
+                                     headers={"Authorization": "Bearer " + openrouter_key()})
+        with urllib.request.urlopen(req, timeout=12) as r:
+            data = json.load(r).get("data", [])
+    except Exception:
+        return []
+    def free(m):
+        p = m.get("pricing") or {}
+        try:
+            return float(p.get("prompt", 1)) == 0 and float(p.get("completion", 1)) == 0
+        except Exception:
+            return False
+    ids = [m["id"] for m in sorted(data, key=lambda m: (not free(m), m.get("id", "")))]
+    return ids[:limit]
 
 
 def params(name):
@@ -444,10 +489,32 @@ class Brain:
         self.fallback, self.load_errors, self.on_gpu = "", [], False
         self.llm = self.client = None
         self.url = self.model = ""
+        self.headers = {}
         self.progress = 0
         self.load_stage = "waking"
         if connect:
             self.connect()
+
+    def verify(self, timeout=45):
+        """Ask for one token and see who answers. Connecting only means an address resolved; this is
+        what tells you a model is actually loaded and willing, and what it calls itself."""
+        if self.kind in ("none", ""):
+            return None
+        try:
+            if self.kind in ("ollama", "openai", "openrouter"):
+                body = {"model": self.model, "messages": [{"role": "user", "content": "hi"}],
+                        "max_tokens": 1, "stream": False}
+                req = urllib.request.Request(self.url + "/chat/completions", json.dumps(body).encode(),
+                                             {"Content-Type": "application/json", **getattr(self, "headers", {})})
+                with urllib.request.urlopen(req, timeout=timeout) as r:
+                    return json.load(r).get("model") or self.model
+            if self.kind == "llama":
+                list(self.say([{"role": "user", "content": "hi"}], max_tokens=1))
+                return self.model or self.label
+        except Exception as e:
+            self.err = str(e)[:200]
+            return None
+        return self.model or self.label
 
     @property
     def online(self):
@@ -462,12 +529,16 @@ class Brain:
         prefer = (prefer or os.environ.get("TAROT_BACKEND", "auto")).lower()
         self.progress, self.load_stage = 5, "looking for a model"
         self.kind, self.label, self.err, self.llm, self.client = "none", "scripted knowledge (no model)", "", None, None
+        self.headers = {}
         if prefer in ("none", "scripted", "off"):
             return self
+        where = choice().get("where", "")
         order = [prefer] if prefer != "auto" else (["openai"] if os.environ.get("TAROT_LOCAL_URL") else []) + ["llama", "ollama"]
-        if prefer == "auto" and (bridge_choice() or os.environ.get("CODESPACE_NAME")):
-            order = ["openai"] * (1 if os.environ.get("TAROT_LOCAL_URL") else 0) + ["ollama", "llama"]
-            # you chose the bridge at startup, or this is a Codespace, which keeps no model of its own
+        if prefer == "auto":
+            if where == "cloud":                     # her mind in the cloud, the bridge as the net,
+                order = ["openrouter", "ollama", "llama"]     # and a local 3B as the floor
+            elif bridge_choice() or os.environ.get("CODESPACE_NAME"):
+                order = ["openai"] * (1 if os.environ.get("TAROT_LOCAL_URL") else 0) + ["ollama", "llama"]
         notes = []
         for k in order:
             try:
@@ -549,6 +620,22 @@ class Brain:
             fam = [n for p in OLLAMA_PREFER for n in names if p in n.lower()] or names
             pick = max(fam, key=params)         # take the biggest one already being served
         self.url, self.model, self.label = OLLAMA + "/v1", pick, f"Ollama {pick}"
+        return True
+
+    def _try_openrouter(self):
+        key = openrouter_key()
+        if not key:
+            raise RuntimeError("no OPENROUTER_API_KEY")
+        want = os.environ.get("TAROT_OPENROUTER_MODEL") or choice().get("openrouter")
+        if not want:
+            names = openrouter_models()
+            if not names:
+                raise RuntimeError("OpenRouter would not list its models (is the key right?)")
+            want = names[0]
+        self.url, self.model = OPENROUTER, want
+        self.headers = {"Authorization": "Bearer " + key,
+                        "HTTP-Referer": "https://github.com/aiekair-null/Tarot", "X-Title": "Veyra"}
+        self.label = f"OpenRouter {want}"
         return True
 
     def _try_openai(self):
@@ -641,7 +728,7 @@ class Brain:
                 if self.kind == "ollama" and self.thinks():
                     body["think"] = show_think
                 req = urllib.request.Request(self.url + "/chat/completions", json.dumps(body).encode(),
-                                             {"Content-Type": "application/json"})
+                                             {"Content-Type": "application/json", **getattr(self, "headers", {})})
                 with urllib.request.urlopen(req, timeout=600) as r:
                     for raw in r:
                         line = raw.decode("utf-8", "ignore").strip()

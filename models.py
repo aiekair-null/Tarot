@@ -47,6 +47,83 @@ def status():
     print(f"\nVeyra will use: {b.label}" + (f"   ({b.err})" if not b.online and b.err else ""))
 
 
+def confirm(where=None):
+    """Connect and wait until a model actually answers. Reaching an address is not the same as
+    having a mind on the other end of it, and the difference only shows on the first question."""
+    print("  Waking her up...", end="", flush=True)
+    b = brain.Brain().connect()
+    name = b.verify() if b.online else None
+    if name:
+        print(f"\r  Confirmed: {b.label}  ({name})" + " " * 20)
+        return b, name
+    why = (b.err or "no answer")[:120]
+    print(f"\r  {b.label or 'nothing'} did not answer: {why}" + " " * 10)
+    return b, None
+
+
+def openrouter_menu():
+    """Pick a model on OpenRouter. Free ones are listed first; they are what a daily reading should
+    cost, and the paid ones are a decision rather than a default."""
+    key = brain.openrouter_key()
+    if not key:
+        print("\n  No OpenRouter key here. Set OPENROUTER_API_KEY (in Codespaces: GitHub ->")
+        print("  Settings -> Codespaces -> Secrets), or paste one now to keep in models/brain.json.")
+        try:
+            k = input("  Key (Enter to skip): ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print(); return None
+        if not k:
+            return None
+        brain.set_choice(openrouter_key=k)
+    names = brain.openrouter_models()
+    if not names:
+        print("  OpenRouter would not list its models. Either the key is wrong or it is unreachable.")
+        return None
+    cur = brain.choice().get("openrouter")
+    print(f"\n  On OpenRouter ({len(names)} available, free ones first):")
+    for i, n in enumerate(names[:12], 1):
+        print(f"   {'*' if n == cur else ' '} {i}) {n}")
+    try:
+        a = input(f"  Which model? [Enter = {cur or names[0]}]: ").strip()
+    except (EOFError, KeyboardInterrupt):
+        print(); a = ""
+    pickd = names[int(a) - 1] if a.isdigit() and 1 <= int(a) <= min(12, len(names)) else (cur or names[0])
+    brain.set_choice(where="cloud", openrouter=pickd)
+    return pickd
+
+
+def cloud_first():
+    """OpenRouter, then the bridge, then whatever is on the disk. Each step is confirmed before she
+    starts, so a key that does not work is found now rather than halfway through a reading."""
+    if openrouter_menu():
+        b, name = confirm()
+        if name:
+            return True
+        print("  Falling back to the bridge.")
+    served = brain.ollama_models()
+    if served:
+        if bridge_menu():
+            b, name = confirm()
+            if name:
+                return True
+        print("  The bridge did not answer either.")
+    brain.set_choice(where="local")
+    try:
+        brain.BRIDGE.unlink()
+    except Exception:
+        pass
+    have = sorted(brain.MODELS_DIR.glob("*.gguf")) if brain.MODELS_DIR.exists() else []
+    small = [f for f in have if "3b" in f.name.lower()]
+    if small:
+        brain.ACTIVE.write_text(small[0].name)
+        print(f"  Falling back to {small[0].name} on this machine.")
+        confirm()
+        return True
+    print("  Nothing left to fall back to: no cloud, no bridge, no model file here.")
+    print("  Get the small one with:  python3 models.py download medium")
+    return False
+
+
 def bridge_menu():
     """Everything Ollama is serving, by parameter size, with the abliterated cut beside the instruct
     one for each. Nothing is downloaded over the bridge, so the only question is which to talk to."""
@@ -90,11 +167,22 @@ def bridge_menu():
 
 
 def pick():
-    """Bridge or local first, then which one. Enter keeps whatever was chosen last time."""
+    """Where should she think: in the cloud, or on this machine? Everything else follows from that."""
     helper = brain.CATALOG[brain.HELPER][1]           # the research helper is never her main brain
     files = sorted(f for f in brain.MODELS_DIR.glob("*.gguf") if f.name != helper) if brain.MODELS_DIR.exists() else []
     if not sys.stdin.isatty():
         return
+    was = brain.choice().get("where", "")
+    dflt = "1" if was == "cloud" else "2"
+    print(f"\n  1) A cloud brain -- OpenRouter{', now: ' + brain.choice().get('openrouter', '') if brain.choice().get('openrouter') else ''}"
+          f"\n  2) A local brain -- the bridge, or a model file on this machine")
+    try:
+        w = input(f"  Where should she think? [Enter = {dflt}]: ").strip() or dflt
+    except (EOFError, KeyboardInterrupt):
+        print(); return
+    if w == "1":
+        return cloud_first()
+    brain.set_choice(where="local")
     served = brain.ollama_models()
     if served:
         was = brain.bridge_choice()
