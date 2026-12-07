@@ -75,19 +75,36 @@ def openrouter_menu():
         if not k:
             return None
         brain.set_choice(openrouter_key=k)
-    names = brain.openrouter_models()
-    if not names:
+    shortlist = brain.ranked_models(10)
+    if not shortlist:
         print("  OpenRouter would not list its models. Either the key is wrong or it is unreachable.")
         return None
     cur = brain.choice().get("openrouter")
-    print(f"\n  On OpenRouter ({len(names)} available, free ones first):")
-    for i, n in enumerate(names[:12], 1):
-        print(f"   {'*' if n == cur else ' '} {i}) {n}")
+    print("\n  Ten worth using on OpenRouter, best first. All free.")
+    print("  (Free models are rate limited -- roughly 20 a minute and 50 a day on a fresh key.)\n")
+    for i, (mid, note, _free, ctx) in enumerate(shortlist, 1):
+        mark = "*" if mid == cur else " "
+        size = brain.params_of(mid)
+        print(f"  {mark}{i:2}) {mid}")
+        print(f"       {f'{size:g}B  ' if size else ''}{ctx // 1000}K context -- {note}")
+    print("   all) every free model, unranked")
     try:
-        a = input(f"  Which model? [Enter = {cur or names[0]}]: ").strip()
+        a = input(f"  Which model? [Enter = {cur or shortlist[0][0]}]: ").strip()
     except (EOFError, KeyboardInterrupt):
         print(); a = ""
-    pickd = names[int(a) - 1] if a.isdigit() and 1 <= int(a) <= min(12, len(names)) else (cur or names[0])
+    if a == "all":
+        names = brain.openrouter_models()
+        for i, n in enumerate(names[:40], 1):
+            print(f"   {i:2}) {n}")
+        try:
+            a = input("  Which one? ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print(); a = ""
+        pickd = names[int(a) - 1] if a.isdigit() and 1 <= int(a) <= len(names[:40]) else (cur or names[0])
+    elif a.isdigit() and 1 <= int(a) <= len(shortlist):
+        pickd = shortlist[int(a) - 1][0]
+    else:
+        pickd = cur or shortlist[0][0]
     brain.set_choice(where="cloud", openrouter=pickd)
     return pickd
 

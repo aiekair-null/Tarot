@@ -65,6 +65,69 @@ def openrouter_key():
             or choice().get("openrouter_key") or "").strip()
 
 
+# What to put at the top of the list, in order, with why. Matched loosely against whatever
+# OpenRouter is actually serving that day, so an id that disappears costs a line rather than a crash.
+# Checked December 2026; the free roster turns over fast, so treat the notes as a starting point.
+RECOMMENDED = [
+    ("hermes-4-405b",            "405B", "character writing and voice; the usual pick when a base model reads dry"),
+    ("nemotron-3-ultra",         "550B", "the biggest free one, 1M context; reasoning, so it can run long"),
+    ("trinity-large",            "big",  "built for storytelling and roleplay specifically"),
+    ("deepseek-v4.1-flash",      "big",  "most-used for roleplay; fast, 1M context, unmoderated"),
+    ("nemotron-3.5-super",       "big",  "1M context, quicker than Ultra"),
+    ("minimax-m3.1-flash",       "big",  "holds a scene well and answers quickly"),
+    ("gemma-4-31b",              "31B",  "small and fast; good when the lines are short"),
+    ("llama-4",                  "big",  "solid all-rounder"),
+    ("qwen-3",                   "big",  "even-handed, good at following a format"),
+    ("mistral-large",            "big",  "clean prose, less padding than most"),
+]
+
+
+def params_of(name):
+    """Billions of parameters out of a model id: 550b-a55b -> 550, hermes-4-405b -> 405."""
+    import re
+    m = re.findall(r"(\d+(?:\.\d+)?)\s*b\b", name.lower())
+    return max((float(x) for x in m), default=0.0)
+
+
+def ranked_models(limit=10):
+    """The shortlist: the recommended ones that are actually being served, in order, then the biggest
+    free models left over. Each entry is (id, note, free, context)."""
+    raw = openrouter_raw()
+    if not raw:
+        return []
+    def free(m):
+        p = m.get("pricing") or {}
+        try:
+            return float(p.get("prompt", 1)) == 0 and float(p.get("completion", 1)) == 0
+        except Exception:
+            return False
+    out, taken = [], set()
+    for frag, size, note in RECOMMENDED:
+        hit = next((m for m in raw if frag in m.get("id", "").lower()
+                    and free(m) and m["id"] not in taken), None)
+        if hit:
+            taken.add(hit["id"])
+            out.append((hit["id"], note, True, hit.get("context_length") or 0))
+    rest = sorted((m for m in raw if free(m) and m["id"] not in taken),
+                  key=lambda m: params_of(m["id"]), reverse=True)
+    for m in rest:
+        if len(out) >= limit:
+            break
+        n = params_of(m["id"])
+        out.append((m["id"], f"{n:g}B" if n else "free", True, m.get("context_length") or 0))
+    return out[:limit]
+
+
+def openrouter_raw():
+    try:
+        req = urllib.request.Request(OPENROUTER + "/models",
+                                     headers={"Authorization": "Bearer " + openrouter_key()})
+        with urllib.request.urlopen(req, timeout=12) as r:
+            return json.load(r).get("data", [])
+    except Exception:
+        return []
+
+
 def openrouter_models(limit=60):
     """What OpenRouter will serve this key. Free models first -- they are the ones worth defaulting
     to, and the list is otherwise hundreds long."""
