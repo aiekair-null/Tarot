@@ -30,7 +30,19 @@ def _grad(d, w, h, top, bot, to=0.68):
 
 
 def scene(w, h, t, seed=11):
-    """The snowy night she stands in: sky, stars, rigging, lights, ground, tree and presents."""
+    """The night she stands in. If assets/veyra/backdrop.png exists it is used as the scene, scaled
+    with hard pixels; otherwise it is a plain deep-night sky with stars, which beside her artwork
+    looks far better than anything I can assemble out of rectangles."""
+    import os
+    from pathlib import Path as _P
+    art = _P(os.environ.get("VEYRA_ART", _P(__file__).resolve().parent / "assets" / "veyra")) / "backdrop.png"
+    if art.exists():
+        bg = Image.open(art).convert("RGBA")
+        k = max(w / bg.width, h / bg.height)
+        bg = bg.resize((max(1, round(bg.width * k)), max(1, round(bg.height * k))), Image.NEAREST)
+        img = Image.new("RGBA", (w, h), NIGHT + (255,))
+        img.paste(bg, ((w - bg.width) // 2, (h - bg.height) // 2), bg)
+        return img
     img = Image.new("RGBA", (w, h), NIGHT + (255,))
     d = ImageDraw.Draw(img)
     _grad(d, w, h, NIGHT, NIGHT2)
@@ -39,30 +51,9 @@ def scene(w, h, t, seed=11):
         x, y = rng.randrange(w), rng.randrange(int(h * 0.55))
         v = rng.randrange(70, 150)
         d.point((x, y), fill=(v, v, min(255, v + 60)))
-    d.rectangle([0, int(h * 0.62), w, h], fill=(26, 30, 48))         # the ground
-    d.rectangle([0, int(h * 0.62), w, int(h * 0.64)], fill=(44, 52, 76))
-    for i in range(7):                                      # stage rigging, far back and dim
-        x = int(w * (0.02 + i * 0.16))
-        d.rectangle([x, int(h * 0.30), x + 3, int(h * 0.62)], fill=(38, 44, 62))
-    d.rectangle([0, int(h * 0.295), w, int(h * 0.305)], fill=(38, 44, 62))
-    tx, ty = int(w * 0.84), int(h * 0.62)                   # a tree in the corner
-    for k in range(4):
-        rad = int(w * (0.16 - k * 0.032))
-        top = ty - int(h * (0.07 + k * 0.055))
-        d.polygon([(tx - rad, top + int(h * 0.055)), (tx + rad, top + int(h * 0.055)), (tx, top)],
-                  fill=(26, 74, 58))
-    for i in range(10):
-        rng2 = random.Random(seed * 7 + i)
-        bx = tx - int(w * .11) + rng2.randrange(int(w * .22))
-        by = ty - int(h * .21) + rng2.randrange(int(h * .18))
-        c = LAMPS[i % len(LAMPS)]
-        d.rectangle([bx, by, bx + 3, by + 3], fill=c)
-    for i, (px, pw) in enumerate(((0.06, 0.09), (0.17, 0.07), (0.74, 0.08))):   # presents
-        x0, pw = int(w * px), int(w * pw)
-        y1 = int(h * 0.645)
-        d.rectangle([x0, y1 - pw, x0 + pw, y1], fill=(96, 36, 62) if i % 2 else (40, 72, 96))
-        d.rectangle([x0 + pw // 2 - 2, y1 - pw, x0 + pw // 2 + 1, y1], fill=GOLD)
-        d.rectangle([x0, y1 - pw // 2 - 2, x0 + pw, y1 - pw // 2 + 1], fill=GOLD)
+    # The tree, the presents and the stage rigging used to be drawn here out of triangles and
+    # rectangles. Beside her artwork they read as placeholder graphics, and a clean empty night is
+    # better than a cluttered crude one. A real backdrop belongs in assets/veyra/backdrop.png.
     swag = int(h * 0.035)                                   # a string of lights across the top
     for x in range(0, w, 3):
         y = int(swag + math.sin(x / w * math.pi * 2.2) * swag * 0.9)
