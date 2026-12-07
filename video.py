@@ -253,6 +253,13 @@ def fortune_script(sess):
     return scenes
 
 
+def holiday_script(sess):
+    """One scene per archetype, so the card on screen is always the one she is talking about."""
+    import holiday
+    return [{"name": name, "lines": [line], "card": None}
+            for name, line, _i in holiday.script(sess)]
+
+
 def pile_script(sess):
     """Pick a pile: the piles are shown face down with their stones while the viewer chooses, then each
     one in turn grows, turns over and is read on its own. The paragraphs are mapped straight across --
@@ -289,6 +296,8 @@ def pile_script(sess):
 
 
 def build_script(sess):
+    if sess.get("promo") == "holiday":
+        return holiday_script(sess)
     if sess.get("promo") == "pile":
         return pile_script(sess)
     """Scenes with their lines: [{'name', 'lines': [caption, ...], 'card': index or None}]"""
@@ -1602,6 +1611,13 @@ def render(sess, out_path, voice_kind, say=print, progress=None):
         say("Composing the music...")
         mix_audio(events, flips, total, wav, sfx)
         import pixelstyle
+        if sess.get("promo") == "holiday":                            # her own artwork, over the night scene
+            import hq
+            say("Drawing the frames (HQ)...")
+            made = hq.encode(scenes, events, total, wav, out_path, sess, FPS, progress)
+            if made:
+                thumb(sess, made, say)
+            return made
         if pixelstyle.wanted(trip) or sess.get("key") == "fortune":   # the promo's 8-bit look (TAROT_VIDEO_STYLE=classic for the old one)
             say("Drawing the frames (8-bit)...")
             made = pixelstyle.encode(scenes, events, total, wav, out_path, sess, FPS, progress)

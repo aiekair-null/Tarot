@@ -1855,6 +1855,21 @@ def trend_report(reader):
             fx.say(line[:220], "calm", "type")
 
 
+def holiday_video(reader=None):
+    """Veyra's Holiday Tier Review: five archetypes, rated, in the HQ look."""
+    import holiday, veyra_art
+    if not veyra_art.available():
+        fx.say("Her artwork is missing from assets/veyra, so the HQ look would have nobody in it.",
+               "dread", "type")
+        return
+    sess = holiday.session(reader)
+    fx.say("Five holiday archetypes, rated. This one runs about two minutes.", "hope", "fade")
+    path = make_and_share(sess)
+    if path:
+        Path(path).with_suffix(".txt").write_text(holiday.description(sess))
+    return path
+
+
 def pile_video(reader, long=False):
     """Pick a pile: the piles go down face first, the viewer chooses, then each pile is read in full.
     long makes the four-pile version with timestamps for the description; otherwise a three-pile Reel."""
@@ -2604,6 +2619,8 @@ def _do_action(reader, act):
         zodiac_videos(reader, None, 6)
     elif act == "trends":
         trend_report(reader)
+    elif act == "holiday":
+        holiday_video()
     elif act == "uploadset":
         upload_settings()
     elif act in ("upload", "share"):
@@ -2712,6 +2729,8 @@ def main():
     if arg == "psy":                                   # python3 tarot.py psy -> psilocybin mode on/off
         print("Psilocybin mode ON. Psyche engaged: dissociate() is running." if psyche.toggle() else "Psilocybin mode off.")
         return
+    if arg == "holiday":                              # python3 tarot.py holiday
+        return holiday_video()
     if arg in ("uploadset", "signin", "youtube"):      # python3 tarot.py signin -> where uploads go
         return upload_settings()
     if arg in ("upload", "uploads", "share"):          # python3 tarot.py upload [video.mp4]
