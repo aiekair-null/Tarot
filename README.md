@@ -242,12 +242,14 @@ actually land on Reels.
 1. **Save to your device**: a download link (port 8790, forwarded automatically in Codespaces).
 2. **YouTube**: it signs in the way a TV does -- Veyra shows a short code, you enter it at
    google.com/device on your phone. One-time setup in the Google Cloud console: enable *YouTube Data
-   API v3*, make an OAuth client of type *TVs and Limited Input devices*, and **press Publish App on
-   the consent screen so the publishing status reads "In production" before you sign in**. While it
-   says *Testing*, Google expires every refresh token after 7 days and uploads start failing a week
-   later for no visible reason; publishing is a toggle you flip yourself, not Google's review -- the
-   app stays "unverified" and you click past one warning screen. Then paste the client id and secret
-   into "Where uploads go" (or export `YT_CLIENT_ID` and `YT_CLIENT_SECRET`).
+   API v3*, make an OAuth client of type *TVs and Limited Input devices*, and **add your own Gmail
+   under Audience -> Test users**. Skip that and the code page answers "Error 403: access_denied --
+   has not completed the Google verification process", because a Testing app only admits listed
+   testers. The cost is that Google expires the token after 7 days, so you sign in again weekly.
+   Publishing the app removes that limit, but `youtube.upload` is a sensitive scope and an
+   unverified published app can be refused outright on this flow with no warning screen to click
+   past -- for one person on their own channel, Test user is the route that works. Then paste the
+   client id and secret into "Where uploads go" (or export `YT_CLIENT_ID` and `YT_CLIENT_SECRET`).
 
    Public, unlisted or private is option 7 in the same menu; `YT_PRIVACY` overrides it for a
    scheduled run. The first line of `<video>.txt` becomes the title, the rest the description, its

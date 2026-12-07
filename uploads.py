@@ -205,8 +205,14 @@ def finish_device_auth(dev, say=None, patience=None):
             wait += 5
             continue
         if err:
-            raise RuntimeError({"access_denied": "You turned the request down on your phone.",
-                                "expired_token": "The code ran out. Start again."}.get(err, _g_error(d)))
+            raise RuntimeError({
+                "access_denied":
+                    "Google refused it. If you did not press Deny yourself, the app is in Testing "
+                    "and your account is not on its test-user list: go to "
+                    "console.cloud.google.com/auth/audience, add your Gmail under Test users, and "
+                    "sign in again.",
+                "expired_token": "The code ran out. Start again.",
+            }.get(err, _g_error(d)))
         if not d.get("refresh_token"):              # approved, but nothing to keep: say so instead of waiting
             raise RuntimeError("Google approved it but sent no refresh token. Remove Veyra at "
                                "myaccount.google.com/permissions and sign in again.")
@@ -300,11 +306,13 @@ def set_thumbnail(vid, thumb, token=None, tries=3):
 
 YOUTUBE_SETUP = """To let Veyra post straight to YouTube:
   1. console.cloud.google.com -> new project -> APIs & Services -> Library -> enable "YouTube Data API v3".
-  2. OAuth consent screen (Branding / Audience): External, and press PUBLISH APP so the publishing
-     status reads "In production". Do this BEFORE signing in. While it says "Testing", Google expires
-     every refresh token after 7 days and the upload starts failing a week later for no visible
-     reason. Publishing does NOT mean passing Google's review: you stay "unverified", you click past
-     one warning screen when you sign in, and your own channel works fine.
+  2. OAuth consent screen (Audience): External, and add your own Gmail under "Test users".
+     Without that you get "Error 403: access_denied -- has not completed the Google verification
+     process" the moment you enter the code, because a Testing app only admits listed testers.
+     The cost of Testing is that Google expires the token after 7 days, so you sign in again weekly.
+     Publishing the app removes the 7-day limit, but youtube.upload is a sensitive scope, so an
+     unverified published app can be refused outright on this flow with no way to click past it.
+     For one person on their own channel, Test user is the route that works.
   3. Credentials -> Create credentials -> OAuth client ID -> application type "TVs and Limited Input
      devices". Copy the client ID and client secret.
   4. Paste them into "Where uploads go" in the PROMOS menu, or export YT_CLIENT_ID and
