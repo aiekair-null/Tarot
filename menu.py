@@ -119,6 +119,7 @@ class Menu:
         ui.put(bot, x, "╰" + "─" * (tw - 2) + "╯", edge)
         if shrink > 0:
             return
+        ui.put(bot, x + 2, f" {i + 1} ", edge)      # press this number to open the tile from anywhere
         name = TILES[i][0]
         rows = big_word(name)
         wa = ui.attr(DARK if chosen else WORD, LIGHT if chosen else 16, chosen)
@@ -197,6 +198,12 @@ class Menu:
             elif key in (curses.KEY_UP, curses.KEY_DOWN, ord("k"), ord("j")):
                 sel = (sel + 3) % 6
             elif key in (10, 13, curses.KEY_ENTER, ord(" ")):
+                _last["tile"] = sel
+                act = self.open(sel)
+                if act:
+                    return act
+            elif ord("1") <= key <= ord("6"):   # straight in, no arrowing about
+                sel = key - ord("1")
                 _last["tile"] = sel
                 act = self.open(sel)
                 if act:
