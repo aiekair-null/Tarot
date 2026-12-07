@@ -627,10 +627,10 @@ class Brain:
         if not key:
             raise RuntimeError("no OPENROUTER_API_KEY")
         want = os.environ.get("TAROT_OPENROUTER_MODEL") or choice().get("openrouter")
-        if not want:
-            names = openrouter_models()
-            if not names:
-                raise RuntimeError("OpenRouter would not list its models (is the key right?)")
+        names = openrouter_models()                  # also the reachability check: a backend that
+        if not names:                                # cannot be reached must fail here, or connect()
+            raise RuntimeError("OpenRouter did not answer (wrong key, or no way out to it)")
+        if not want:                                 # never falls through to the bridge behind it
             want = names[0]
         self.url, self.model = OPENROUTER, want
         self.headers = {"Authorization": "Bearer " + key,
