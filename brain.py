@@ -118,6 +118,26 @@ def ranked_models(limit=10):
     return out[:limit]
 
 
+def openrouter_ok():
+    """Does this key actually work? /api/v1/key needs authentication, unlike /models, which is public
+    and will happily answer a key that is wrong, expired or absent. Returns (ok, why not)."""
+    key = openrouter_key()
+    if not key:
+        return False, "no OPENROUTER_API_KEY"
+    try:
+        req = urllib.request.Request(OPENROUTER + "/key", headers={"Authorization": "Bearer " + key})
+        with urllib.request.urlopen(req, timeout=12) as r:
+            json.load(r)
+        return True, ""
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403):
+            return False, ("OpenRouter rejected the key (401). Check it at openrouter.ai/settings/keys "
+                           "-- a key that was pasted into a terminal may have lost characters.")
+        return False, f"OpenRouter answered {e.code}"
+    except Exception as e:
+        return False, f"could not reach OpenRouter: {str(e)[:90]}"
+
+
 def openrouter_raw():
     try:
         req = urllib.request.Request(OPENROUTER + "/models",
@@ -572,7 +592,7 @@ class Brain:
                 with urllib.request.urlopen(req, timeout=timeout) as r:
                     return json.load(r).get("model") or self.model
             if self.kind == "llama":
-                list(self.say([{"role": "user", "content": "hi"}], max_tokens=1))
+                list(self.stream([{"role": "user", "content": "hi"}], max_tokens=1, wait=False))
                 return self.model or self.label
         except Exception as e:
             self.err = str(e)[:200]
@@ -689,11 +709,14 @@ class Brain:
         key = openrouter_key()
         if not key:
             raise RuntimeError("no OPENROUTER_API_KEY")
+        ok, why = openrouter_ok()                    # the real check: /models is public, so listing
+        if not ok:                                   # it says nothing about whether the key works
+            raise RuntimeError(why)
         want = os.environ.get("TAROT_OPENROUTER_MODEL") or choice().get("openrouter")
-        names = openrouter_models()                  # also the reachability check: a backend that
-        if not names:                                # cannot be reached must fail here, or connect()
-            raise RuntimeError("OpenRouter did not answer (wrong key, or no way out to it)")
-        if not want:                                 # never falls through to the bridge behind it
+        if not want:
+            names = openrouter_models()
+            if not names:
+                raise RuntimeError("OpenRouter did not answer")
             want = names[0]
         self.url, self.model = OPENROUTER, want
         self.headers = {"Authorization": "Bearer " + key,

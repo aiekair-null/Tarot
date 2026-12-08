@@ -68,13 +68,18 @@ def openrouter_menu():
     if not key:
         print("\n  No OpenRouter key here. Set OPENROUTER_API_KEY (in Codespaces: GitHub ->")
         print("  Settings -> Codespaces -> Secrets), or paste one now to keep in models/brain.json.")
-        try:
-            k = input("  Key (Enter to skip): ").strip()
+        import getpass
+        try:                                        # never echoed: a key on screen is a key in a photo
+            k = getpass.getpass("  Key (hidden, Enter to skip): ").strip()
         except (EOFError, KeyboardInterrupt):
             print(); return None
         if not k:
             return None
         brain.set_choice(openrouter_key=k)
+        ok, why = brain.openrouter_ok()
+        if not ok:
+            print(f"  {why}")
+            return None
     shortlist = brain.ranked_models(10)
     if not shortlist:
         print("  OpenRouter would not list its models. Either the key is wrong or it is unreachable.")
