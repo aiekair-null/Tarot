@@ -61,18 +61,24 @@ def card(name, idx=0):
     OA.frame(cv, _jewel(name))
     OA.paint_scene(cv, theme, rng, "none", horizon, stars)
 
-    pw, ph = 30, 32                                  # the figure, as large as the window allows
-    px = _picture(name, pw, ph)
-    cx, cy = W // 2, 27
-    OA.glow_behind(cv, cx, cy, 15, theme)
-    if px:
-        lay = OA.Cv(W, H)
-        y0, x0 = cy - len(px) // 2, cx - len(px[0]) // 2
-        for y, row in enumerate(px):
-            for x, col in enumerate(row):
-                if col is not None:
-                    lay.put(x0 + x, y0 + y, col)
-        cv.stamp(OA.outline(lay))
+    cx, cy = 24, 26
+    OA.glow_behind(cv, cx, cy, 11, theme)   # smaller: at 16 it showed as a diamond
+                                            # behind any figure that left the middle open
+    lay = OA.Cv(W, H)                                # drawn around (0,0), the way an emblem is
+    try:
+        import tarot_figs
+        drew = tarot_figs.draw(OA._Shift(lay, cx, cy), name) is not None or True
+    except Exception:
+        drew = False
+    if not drew or all(v is None for row in lay.px for v in row):
+        px = _picture(name, 30, 32)                  # the old sprite, if the figure is missing
+        if px:
+            y0, x0 = cy - len(px) // 2, cx - len(px[0]) // 2
+            for y, row in enumerate(px):
+                for x, col in enumerate(row):
+                    if col is not None:
+                        lay.put(x0 + x, y0 + y, col)
+    cv.stamp(OA.outline(lay))
 
     cv.rect(OA.SX0, 51, OA.SX1 - OA.SX0, 7, OA.INK)  # the name plate, same as the oracle deck
     cv.rect(OA.SX0, 51, OA.SX1 - OA.SX0, 1, OA.GOLD)
