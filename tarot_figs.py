@@ -6,12 +6,18 @@ floating cups for the Two of Cups. The oracle deck instead draws its emblems wit
 these read as placeholders.
 
 So the same here. Every figure is a function taking the shifted layer L, drawing in roughly the
-space from -17 to 17 across and -20 to 20 down, and the composition follows the card it is: the
-Fool steps off his cliff, the Hermit holds his lamp, the Tower is struck. Fake 8-bit rather than
-real 8-bit -- nothing here is limited to a hardware palette, it just keeps hard pixel edges.
+space from -17 to 17 across and -20 to 22 down, and the composition follows the Rider-Waite-Smith
+card it is: the Fool steps off his cliff with a rose in his left hand, the Hermit holds his lamp
+high, the Tower is struck and the crown comes off.
 
-A shared person() does the bodies, so twenty-two majors and sixteen courts stay one deck instead of
-twenty-two separate drawings that happen to be the same size.
+Sixteen-bit, not eight. Nothing here is one flat fill: every solid gets a lit side, a shadow side
+and a dithered seam between them, because the difference between a Super Nintendo sprite and an
+NES sprite is intermediate tones, not resolution. Hard pixel edges throughout -- the shading is
+drawn, never resampled.
+
+A shared person() does the bodies and one light direction (upper left) governs the whole deck, so
+twenty-two majors and sixteen courts stay one deck instead of thirty-eight separate drawings that
+happen to be the same size.
 """
 import math
 
@@ -21,186 +27,569 @@ from oracle_art import (AMBER, AQUA, BLUE, BLUE_D, BROWN, BROWN_D, CREAM, GOLD, 
 
 SKIN = TAN
 SKIN_D = BROWN
+STONE = c(3, 3, 3)
+BAY = ((0, 8, 2, 10), (12, 4, 14, 6), (3, 11, 1, 9), (15, 7, 13, 5))
+
+
+# ---------------------------------------------------------------- the sixteen-bit toolkit
+
+def _cube(col):
+    v = col - 16
+    return v // 36, (v // 6) % 6, v % 6
+
+
+def _cl(v):
+    return 0 if v < 0 else 5 if v > 5 else int(v)
+
+
+def tone(col, k):
+    """Step a colour along a light ramp. Blue moves at half the rate of the other two so a
+    shadow cools and a highlight warms, but the shift is capped at the colour's own hue so
+    that grey stays grey and blue stays blue: without that cap SILVER's shadow came out
+    lilac and the Hermit went blue-haired. On GOLD this lands exactly on the deck's own
+    GOLD_D and GOLD_L, which is the sign the ramp agrees with the rest of the art."""
+    r, g, b = _cube(col)
+    db = int(math.ceil(k * .55)) if k < 0 else int(k * .55)
+    nr, ng, nb = _cl(r + k), _cl(g + k), _cl(b + db)
+    if k < 0 and nb - max(nr, ng) > b - max(r, g):
+        nb = _cl(max(nr, ng) + b - max(r, g))
+    elif k > 0 and nb - min(nr, ng) < b - min(r, g):
+        nb = _cl(min(nr, ng) + b - min(r, g))
+    if (nr, ng, nb) == (r, g, b) or ((nr, ng, nb) == (0, 0, 0) and (r, g, b) != (0, 0, 0)):
+        v = [r, g, b]                      # a colour already near the floor or the ceiling has
+        for i in (2, 1, 0) if k < 0 else (0, 1, 2):     # no room for a whole step, so move one
+            if (v[i] > 0) if k < 0 else (v[i] < 5):     # channel and keep the two tones apart
+                v[i] += -1 if k < 0 else 1
+                break
+        nr, ng, nb = v
+    return c(nr, ng, nb)
+
+
+def mix(L, x, y, w, h, a, b, t=.5):
+    """Two tones interleaved on an ordered-dither grid: depth without inventing a third
+    colour, which is how a 16-bit sky or a satin robe was always done."""
+    x, y, w, h = int(round(x)), int(round(y)), int(round(w)), int(round(h))
+    for j in range(h):
+        for i in range(w):
+            L.put(x + i, y + j, b if BAY[(y + j) % 4][(x + i) % 4] / 16. < t else a)
+
+
+def blend(a, b, t):
+    """A colour t of the way from a to b through the cube."""
+    ra, ga, ba = _cube(a)
+    rb, gb, bb = _cube(b)
+    return c(_cl(round(ra + (rb - ra) * t)), _cl(round(ga + (gb - ga) * t)),
+             _cl(round(ba + (bb - ba) * t)))
+
+
+def ramp(L, x, y, w, h, top, bot, bands=0):
+    """A vertical gradient in solid bands with the join between each pair dithered. A single
+    50/50 dither run the whole height reads as a checkerboard at this size, which is an
+    eight-bit look; banding with dithered joins is the sixteen-bit one."""
+    x, y, w, h = int(round(x)), int(round(y)), int(round(w)), int(round(h))
+    bands = bands or max(2, min(5, h // 4))
+    for j in range(h):
+        t = j / max(1, h - 1.)
+        k = min(bands - 1, int(t * bands))
+        f = t * bands - k
+        a = blend(top, bot, k / max(1., bands - 1.))
+        nxt = blend(top, bot, min(1., (k + 1) / max(1., bands - 1.)))
+        for i in range(w):
+            col = a
+            if f > .66 and BAY[(y + j) % 4][(x + i) % 4] / 16. < (f - .66) / .34:
+                col = nxt
+            L.put(x + i, y + j, col)
+
+
+def ball(L, x, y, r, col, k=1):
+    """A sphere: shadow rim, body, lit crescent up-left, specular. Every round thing in the
+    deck -- a head, a pommel, a fruit, a coin -- is built from this one gesture so they all
+    catch the light from the same place."""
+    L.disc(x, y, r, tone(col, -k))
+    L.disc(x - r * .16, y - r * .16, r * .9, col)
+    L.disc(x - r * .36, y - r * .36, r * .58, tone(col, k))
+    if r >= 2.4:
+        L.put(x - r * .45, y - r * .5, tone(col, k + 1))
+
+
+def seam(L, x, y0, y1, a, b):
+    """A one-pixel checkered join between two flats, down a column."""
+    for j in range(int(round(y0)), int(round(y1)) + 1):
+        L.put(x, j, b if (j + int(round(x))) % 2 else a)
+
+
+def panel(L, x, ytop, ybot, wtop, wbot, col, k=1, folds=True):
+    """A hanging cloth panel: shadow across the whole trapezoid, the base laid back over
+    all but the right quarter, the lit fold down the left, and a dithered seam on each
+    join. Flat-filling a robe is what made the old figures read as paper cut-outs."""
+    def trap(l, r):
+        return [(x - wtop + 2 * wtop * l, ytop), (x - wtop + 2 * wtop * r, ytop),
+                (x - wbot + 2 * wbot * r, ybot), (x - wbot + 2 * wbot * l, ybot)]
+    L.poly(trap(0, 1), tone(col, -k))
+    L.poly(trap(0, .74), col)
+    L.poly(trap(0, .3), tone(col, k))
+    for j in range(int(round(ytop)), int(round(ybot)) + 1):
+        t = (j - ytop) / max(1., ybot - ytop)
+        w = wtop + (wbot - wtop) * t
+        for frac, a, b in ((.3, tone(col, k), col), (.74, col, tone(col, -k))):
+            seam(L, int(round(x - w + 2 * w * frac)), j, j, a, b)
+    if folds and ybot - ytop > 7:                      # one crease, so the cloth has weight
+        L.line(x + wtop * .1, ytop + 3, x + wbot * .1, ybot - 1, tone(col, -k))
+
+
+def limb(L, x0, y0, x1, y1, col, w=2):
+    """A limb with its underside stepped down, so an arm reads as a tube and not a stripe."""
+    L.line(x0, y0, x1, y1, tone(col, -1), w + 1)
+    L.line(x0, y0, x1, y1, col, w)
+
+
+def _hair(L, x, hy, s, hair):
+    """A cap that comes down past the ears, so the head has a silhouette rather than a hat.
+    The mass is the base colour and only the crown is lifted -- dark hair stepped down any
+    further just merges into the outline."""
+    L.poly([(x - 3.4 * s, hy + 2.2 * s), (x - 3.6 * s, hy - 1.4 * s), (x - 2 * s, hy - 3.6 * s),
+            (x + 2 * s, hy - 3.6 * s), (x + 3.6 * s, hy - 1.4 * s), (x + 3.4 * s, hy + 2.2 * s),
+            (x + 2.6 * s, hy + 1.4 * s), (x + 2.7 * s, hy - .6 * s), (x - 2.7 * s, hy - .6 * s),
+            (x - 2.6 * s, hy + 1.4 * s)], hair)
+    L.poly([(x - 3.2 * s, hy - .8 * s), (x - 1.8 * s, hy - 3.4 * s), (x + .4 * s, hy - 3.4 * s),
+            (x - .6 * s, hy - 2 * s), (x - 2.2 * s, hy - .6 * s)], tone(hair, 1))
+    L.put(x + 3.1 * s, hy + .4 * s, tone(hair, -1))
+    L.put(x + 3 * s, hy - 1.6 * s, tone(hair, -1))
+
+
+def face(L, x, hy, s=1.0, skin=SKIN, eyes=INK, mouth=False):
+    """Two dots and, when there is room, a line. A face this size says everything it is
+    going to say in three pixels, so the shading around it has to do the rest."""
+    L.ell(x, hy, 2.9 * s, 3.2 * s, tone(skin, -1))
+    L.ell(x - .5 * s, hy - .4 * s, 2.5 * s, 2.8 * s, skin)
+    L.ell(x - 1 * s, hy - 1.2 * s, 1.6 * s, 1.7 * s, tone(skin, 1))
+    L.put(x - 1.2 * s, hy - .2 * s, eyes)
+    L.put(x + 1.2 * s, hy - .2 * s, eyes)
+    if mouth:
+        L.put(x, hy + 1.7 * s, tone(skin, -2))
 
 
 # ---------------------------------------------------------------- the shared body
 
+ARMS = {                      # pose -> (elbow, hand) for the left arm, then for the right,
+                              # as offsets from the shoulder line
+    "stand":    ((-4.4, 4.4), (-5.2, 9.2),   (4.4, 4.4), (5.2, 9.2)),
+    "hold":     ((-4.8, 4.2), (-2.2, 7.6),   (4.8, 4.2), (2.2, 7.6)),
+    "out":      ((-5.4, 1.6), (-10.0, 1.0),  (5.4, 1.6), (10.0, 1.0)),
+    "up":       ((-5.0, -.4), (-8.4, -5.6),  (5.0, -.4), (8.4, -5.6)),
+    "one_up":   ((-4.6, -1.0), (-7.4, -6.6), (4.4, 4.4), (5.2, 9.2)),
+    "right_up": ((-4.4, 4.4), (-5.2, 9.2),   (4.6, -1.0), (7.4, -6.6)),
+    "bless":    ((-4.6, 4.4), (-3.0, 8.2),   (4.8, -.6), (6.2, -5.2)),
+    "reach":    ((-5.2, 2.4), (-9.6, 4.6),   (4.4, 4.4), (5.2, 9.2)),
+    "sit":      ((-4.8, 3.4), (-7.6, 6.8),   (4.8, 3.4), (7.6, 6.8)),
+    "throne":   ((-5.0, 3.2), (-8.2, 6.6),   (5.0, 3.2), (8.2, 6.6)),
+}
+
+
 def person(L, x=0, y=0, robe=VIOLET, trim=GOLD, hair=BROWN_D, pose="stand", s=1.0,
-           skin=SKIN, head=True):
-    """A body, 20 pixels tall at s=1, standing on y. Poses change the arms and the hem, which is as
-    much as a figure this size can say; the rest is told by what is around it."""
-    def sc(v):
-        return v * s
-    hy = y - sc(16)
-    if pose in ("sit", "throne"):
-        hy = y - sc(14)
-    # robe
-    if pose in ("sit", "throne"):
-        L.poly([(x - sc(4), hy + sc(4)), (x + sc(4), hy + sc(4)),
-                (x + sc(9), y + sc(2)), (x - sc(9), y + sc(2))], robe)
-    else:
-        L.poly([(x - sc(4), hy + sc(4)), (x + sc(4), hy + sc(4)),
-                (x + sc(7), y + sc(2)), (x - sc(7), y + sc(2))], robe)
-    L.poly([(x - sc(1.5), hy + sc(4)), (x + sc(1.5), hy + sc(4)),
-            (x + sc(2.5), y + sc(1)), (x - sc(2.5), y + sc(1))], trim)
-    # arms
-    if pose == "up":
-        L.line(x - sc(3), hy + sc(6), x - sc(9), hy - sc(3), skin, 2)
-        L.line(x + sc(3), hy + sc(6), x + sc(9), hy - sc(3), skin, 2)
-    elif pose == "one_up":
-        L.line(x - sc(3), hy + sc(6), x - sc(7), hy - sc(4), skin, 2)
-        L.line(x + sc(3), hy + sc(6), x + sc(7), hy + sc(10), skin, 2)
-    elif pose == "out":
-        L.line(x - sc(3), hy + sc(6), x - sc(10), hy + sc(7), skin, 2)
-        L.line(x + sc(3), hy + sc(6), x + sc(10), hy + sc(7), skin, 2)
-    elif pose == "hold":
-        L.line(x - sc(3), hy + sc(6), x - sc(8), hy + sc(2), skin, 2)
-        L.line(x + sc(3), hy + sc(6), x + sc(8), hy + sc(2), skin, 2)
-    elif pose in ("sit", "throne"):
-        L.line(x - sc(4), hy + sc(6), x - sc(8), hy + sc(9), skin, 2)
-        L.line(x + sc(4), hy + sc(6), x + sc(8), hy + sc(9), skin, 2)
-    else:
-        L.line(x - sc(3), hy + sc(6), x - sc(6), hy + sc(11), skin, 2)
-        L.line(x + sc(3), hy + sc(6), x + sc(6), hy + sc(11), skin, 2)
+           skin=SKIN, head=True, feet=True, sleeve=None, hands=True):
+    """A body standing (or sitting) on y, 26 pixels tall at s=1, head to body about one to
+    four. Everything is shaded off a light from the upper left so the whole deck agrees
+    about where the sun is; a figure lit from somewhere else is the fastest way to break a
+    deck. Shoulders go down before the arms, or the arms disappear into the chest.
+
+    Returns the head's centre y, which is what every card needs in order to put a crown, a
+    halo, a hood or a helm on top of it."""
+    sleeve = robe if sleeve is None else sleeve
+    sit = pose in ("sit", "throne")
+    hy = y - (18.5 if sit else 21.5) * s
+    sy = hy + 5.0 * s                                   # the shoulder line
+    wtop, wbot = 4.4 * s, (8.8 if sit else 6.8) * s
+    if feet and not sit:                                # shoes first, so the hem laps them
+        for fx in (-3.4, 1.0):
+            L.rect(x + fx * s, y - .4 * s, 2.8 * s, 2.4 * s, tone(BROWN_D, 1))
+            L.rect(x + fx * s, y + 1.2 * s, 2.8 * s, .9 * s, BROWN_D)
+    panel(L, x, sy, y, wtop, wbot, robe)
+    L.rect(x - wbot, y - 1.2 * s, 2 * wbot, 1.4 * s, tone(robe, -2))   # the hem, its own shade
+    L.poly([(x - .9 * s, sy), (x + .9 * s, sy),                        # the robe's opening
+            (x + 1.6 * s, y - 1.2 * s), (x - 1.6 * s, y - 1.2 * s)], tone(trim, -1))
+    L.line(x - .9 * s, sy, x - 1.6 * s, y - 1.2 * s, trim)
+    gw = wtop + (wbot - wtop) * .42                                    # the girdle, kept
+    L.rect(x - gw, sy + 6.6 * s, 2 * gw, 1.6 * s, tone(trim, -1))      # inside the silhouette
+    L.rect(x - gw, sy + 6.6 * s, 2 * gw, .8 * s, trim)
+    L.ell(x, sy + 1 * s, 4.6 * s, 2.4 * s, robe)        # shoulders, rounded over the panel
+    L.ell(x - 1.2 * s, sy, 2.8 * s, 1.5 * s, tone(robe, 1))
+    L.ell(x + 3.2 * s, sy + 1.4 * s, 1.6 * s, 1.6 * s, tone(robe, -1))
+    el, hl, er, hr = ARMS.get(pose, ARMS["stand"])
+    for (ex, ey), (hx, hyy), side in ((el, hl, -1), (er, hr, 1)):
+        limb(L, x + side * 3.6 * s, sy + 1 * s, x + ex * s, sy + ey * s, sleeve, 3)
+        limb(L, x + ex * s, sy + ey * s, x + hx * s, sy + hyy * s, skin, 2)
+        if hands:
+            ball(L, x + hx * s, sy + hyy * s, 1.5 * s, skin)
+    L.rect(x - 1.2 * s, hy + 2.2 * s, 2.4 * s, 2.6 * s, tone(skin, -1))          # the neck
+    L.rect(x - 1.2 * s, hy + 2.2 * s, 1 * s, 2.6 * s, skin)
     if head:
-        L.disc(x, hy, sc(3.4), skin)
-        L.poly([(x - sc(4), hy - sc(1)), (x - sc(3), hy - sc(4)), (x + sc(3), hy - sc(4)),
-                (x + sc(4), hy - sc(1)), (x + sc(3), hy - sc(2)), (x - sc(3), hy - sc(2))], hair)
-        L.put(x - sc(1.4), hy, INK)
-        L.put(x + sc(1.4), hy, INK)
+        face(L, x, hy, s, skin)
+        _hair(L, x, hy, s, hair)
     return hy
 
 
-def crown(L, x, hy, col=GOLD, points=3, s=1.0):
-    pts = [(x - 4 * s, hy - 3 * s), (x + 4 * s, hy - 3 * s)]
+def crown(L, x, hy, col=GOLD, points=3, s=1.0, jewel=None):
+    """A two-pixel band with single-pixel spikes standing clear of it. Anything thicker at
+    this size stops being a crown and becomes a hat, which is what the old one was."""
+    w = 3.8 * s
     for i in range(points):
-        px = x - 4 * s + (8 * s) * (i + .5) / points
-        pts.append((px, hy - (7 if i == points // 2 else 6) * s))
-    L.poly([pts[0], pts[1]] + sorted(pts[2:], key=lambda p: -p[0]), col)
-    L.rect(x - 4 * s, hy - 4 * s, 8 * s, 2 * s, col)
+        px = x - w + (2 * w) * (i + .5) / max(1, points - .0) + w / points
+        px = x - w + (2 * w - 1) * i / max(1, points - 1)
+        h = (4.4 if i == points // 2 and points % 2 else 3.4) * s
+        L.line(px, hy - 3.6 * s, px, hy - 3.6 * s - h, tone(col, -1))
+        L.put(px, hy - 3.6 * s - h, tone(col, 2))
+    L.rect(x - w, hy - 4 * s, 2 * w, 2.2 * s, tone(col, -1))
+    L.rect(x - w, hy - 4 * s, 2 * w, 1, col)
+    L.put(x - w + 1, hy - 4 * s, tone(col, 2))
+    L.put(x, hy - 2.8 * s, jewel or tone(col, 2))
+
+
+def circle(L, x, y, r, col):
+    """A thin circle that survives a small radius. ring() measures distance per pixel, which
+    at r=3 fills a square; stepping round the angle instead keeps the curve."""
+    n = max(8, int(r * 7))
+    for k in range(n):
+        a = 2 * math.pi * k / n
+        L.put(x + r * math.cos(a), y + r * math.sin(a), col)
+
+
+def tiara(L, x, hy, tiers=3, col=GOLD, s=1.0):
+    """Stacked bands with a dark gap between each, which is the only way three tiers read on
+    a six-pixel head. One solid dome is what the old triple crown came out as."""
+    for k in range(tiers):
+        w = (4.2 - k * .8) * s
+        yy = hy - (4 + k * 3) * s
+        L.rect(x - w, yy - 2 * s, 2 * w, 2 * s, tone(col, -1))
+        L.rect(x - w, yy - 2 * s, 2 * w, 1, tone(col, 1))
+        L.rect(x - w, yy, 2 * w, .9 * s, tone(col, -3))
+    L.line(x, hy - (4 + tiers * 3) * s, x, hy - (6 + tiers * 3) * s, tone(col, 1))
+    L.put(x, hy - (6.6 + tiers * 3) * s, CREAM)
 
 
 def halo(L, x, y, r=7, col=GOLD):
+    """A nimbus: a solid ring with a dithered bloom just inside it."""
     L.ring(x, y, r, 1, col)
+    for a in range(0, 360, 12):
+        rr = math.radians(a)
+        if (a // 12) % 2 == 0:
+            L.put(x + (r - 1.4) * math.cos(rr), y + (r - 1.4) * math.sin(rr), tone(col, 1))
 
 
-def pillar(L, x, col=CREAM, top=-18, bot=16):
-    L.rect(x - 3, top, 6, bot - top, col)
-    L.rect(x - 4, top, 8, 2, GOLD_D)
-    L.rect(x - 4, bot - 2, 8, 3, GOLD_D)
+def pillar(L, x, col=CREAM, top=-19, bot=18, w=3.4):
+    """A column: lit down the left, shadowed down the right, with a capital and a base. The
+    two pillars are the one piece of architecture the deck repeats, so they get real form."""
+    L.rect(x - w, top, 2 * w, bot - top, tone(col, -1))
+    L.rect(x - w, top, 1.5 * w, bot - top, col)
+    L.rect(x - w, top, .8 * w, bot - top, tone(col, 1))
+    seam(L, int(x + w * .5), top, bot, col, tone(col, -1))
+    for (yy, hh) in ((top, 2.6), (bot - 2.6, 2.6)):
+        L.rect(x - w - 1.2, yy, 2 * w + 2.4, hh, tone(GOLD_D, 1))
+        L.rect(x - w - 1.2, yy, 2 * w + 2.4, 1, GOLD)
+        L.rect(x - w - 1.2, yy + hh - 1, 2 * w + 2.4, 1, tone(GOLD_D, -1))
 
 
-def throne(L, y=14, col=c(2, 1, 3)):
-    L.rect(-9, y - 17, 18, 19, col)
-    L.rect(-9, y - 17, 18, 2, GOLD_D)
-    L.rect(-9, y - 17, 2, 19, GOLD_D)
-    L.rect(7, y - 17, 2, 19, GOLD_D)
-    L.poly([(-9, y - 17), (0, y - 22), (9, y - 17)], col)
+def throne(L, y=16, col=c(2, 1, 3), top=-20):
+    """The seat back, drawn before the sitter. Panelled, studded and lit from the left."""
+    ramp(L, -10, top, 20, y - top, tone(col, 1), tone(col, -1))
+    L.rect(-10, top, 2, y - top, tone(col, 1))
+    L.rect(8, top, 2, y - top, tone(col, -2))
+    L.poly([(-10, top + 2), (0, top - 4), (10, top + 2)], tone(col, 1))
+    L.poly([(-8, top + 2), (0, top - 2), (8, top + 2)], tone(col, -1))
+    L.rect(-10, top + 2, 20, 1.4, GOLD_D)
+    L.rect(-10, top + 2, 20, .8, GOLD)
+    for yy in range(int(top) + 6, int(y) - 2, 6):       # studs down the frame
+        for xx in (-9, 9):
+            L.put(xx, yy, GOLD_L)
+            L.put(xx, yy + 1, GOLD_D)
 
 
-def mountains(L, y=12, col=c(2, 2, 3)):
-    L.poly([(-18, y), (-8, y - 9), (0, y), (8, y - 11), (18, y)], col)
+def throne_arms(L, y=16, col=c(2, 1, 3), finial=GOLD):
+    """The arms of the seat, drawn after the sitter so they pass in front of the robe."""
+    for sx in (-1, 1):
+        L.rect(sx * 8.5 - 2, y - 7, 4, 7, tone(col, -1) if sx > 0 else col)
+        L.rect(sx * 8.5 - 2, y - 7, 4, 1.4, tone(col, 1))
+        ball(L, sx * 8.5, y - 8.4, 2, finial)
 
 
-def water(L, y=8, col=TEAL):
-    L.rect(-17, y, 34, 12, col)
-    for i in range(-16, 17, 5):
-        L.line(i, y + 3, i + 3, y + 3, AQUA)
-        L.line(i + 2, y + 7, i + 5, y + 7, AQUA)
+def rock(L, x, y, w, h, col=STONE):
+    """A cut face of stone: banded strata, a lit top edge and chipped shadow. Flat grey is
+    what made the Fool's clifftop look like a plinth."""
+    ramp(L, x, y, w, h, tone(col, 1), tone(col, -2))
+    L.rect(x, y, w, 1, tone(col, 2))
+    for j in range(int(y) + 2, int(y + h), 3):
+        for i in range(int(x), int(x + w), 2):
+            L.put(i + (j % 3), j, tone(col, -2))
+        L.put(x + ((j * 5) % max(1, int(w))), j - 1, tone(col, 1))
 
+
+def mountains(L, y=10, col=c(2, 2, 3), snow=True):
+    """A ridge with a lit western face and a snow cap, three tones deep."""
+    L.poly([(-18, y + 6), (-9, y - 8), (-2, y + 2), (6, y - 11), (18, y + 6)], tone(col, -1))
+    L.poly([(-18, y + 6), (-9, y - 8), (-6, y + 6)], col)
+    L.poly([(-2, y + 2), (6, y - 11), (9, y + 6), (-1, y + 6)], col)
+    if snow:
+        L.poly([(-11, y - 5), (-9, y - 8), (-7, y - 5), (-9, y - 6)], CREAM)
+        L.poly([(3, y - 8), (6, y - 11), (9, y - 7), (6, y - 9)], CREAM)
+
+
+def water(L, y=8, col=TEAL, bot=22):
+    """A still pool: a dithered fall-off into the distance and broken highlight lines."""
+    ramp(L, -18, y, 36, bot - y, tone(col, 1), tone(col, -2))
+    for k, yy in enumerate(range(int(y) + 1, int(bot), 3)):
+        for i in range(-16 + (k % 2) * 3, 17, 7):
+            L.line(i, yy, i + 2 + (k % 2), yy, tone(AQUA, 0 if k % 2 else 1))
+
+
+def ground(L, y=16, col=GREEN_D, bot=23):
+    """A band of earth under a figure that needs to be standing on something definite."""
+    ramp(L, -18, y, 36, bot - y, tone(col, 1), tone(col, -1))
+    for i in range(-16, 17, 4):
+        L.put(i, y + 1, tone(col, 2))
+        L.put(i + 2, y + 3, tone(col, -2))
+
+
+# ---------------------------------------------------------------- the four suits
 
 def suit_icon(L, suit, x, y, s=1.0):
+    """The suit emblem as an object, not a glyph: the wand has bark and a leaf, the cup has
+    a stem and a highlight, the sword has a fuller and a cross-guard, the pentacle is a
+    struck coin with a pentagram cut into it."""
     if suit == "Wands":
-        L.line(x, y + 7 * s, x, y - 7 * s, BROWN, max(1, int(2 * s)))
-        L.disc(x, y - 7 * s, 2 * s, LEAF)
+        L.line(x + .8 * s, y + 8 * s, x + .8 * s, y - 6 * s, tone(BROWN, -2), max(2, int(2.4 * s)))
+        L.line(x, y + 8 * s, x, y - 6.4 * s, BROWN, max(1, int(2 * s)))
+        L.line(x - .7 * s, y + 8 * s, x - .7 * s, y - 6.4 * s, tone(BROWN, 1))
+        for k in range(-4, 5, 2):                        # bark, cut across the grain
+            L.put(x + .4 * s, y + k * 1.6 * s, tone(BROWN, -2))
+        ball(L, x, y - 7.4 * s, 1.6 * s, tone(BROWN, 1))
+        for dx, dy in ((-1, -1), (1, -1)):               # the two leaves it is still growing
+            L.ell(x + dx * 2.6 * s, y + dy * 3.4 * s - 3 * s, 2.2 * s, 1.3 * s, GREEN)
+            L.ell(x + dx * 2.8 * s, y + dy * 3.4 * s - 3.4 * s, 1.4 * s, .8 * s, LEAF)
     elif suit == "Cups":
-        L.poly([(x - 4 * s, y - 4 * s), (x + 4 * s, y - 4 * s), (x + 2 * s, y + 2 * s),
-                (x - 2 * s, y + 2 * s)], GOLD)
-        L.rect(x - 3 * s, y + 2 * s, 6 * s, 2 * s, GOLD_D)
-        L.rect(x - 3 * s, y - 4 * s, 6 * s, 1 * s, GOLD_L)
+        L.poly([(x - 4.4 * s, y - 4.6 * s), (x + 4.4 * s, y - 4.6 * s),
+                (x + 2.6 * s, y + 1.6 * s), (x - 2.6 * s, y + 1.6 * s)], tone(GOLD, -1))
+        L.poly([(x - 4.4 * s, y - 4.6 * s), (x + 1.4 * s, y - 4.6 * s),
+                (x + .6 * s, y + 1.6 * s), (x - 2.6 * s, y + 1.6 * s)], GOLD)
+        L.poly([(x - 3.8 * s, y - 4 * s), (x - 1.4 * s, y - 4 * s),
+                (x - 1.8 * s, y - .4 * s), (x - 3 * s, y - .4 * s)], tone(GOLD, 2))
+        L.rect(x - 4.6 * s, y - 5.2 * s, 9.2 * s, 1.4 * s, tone(GOLD, 1))    # the rim
+        L.rect(x - 4.6 * s, y - 5.2 * s, 4.6 * s, .8 * s, CREAM)
+        L.rect(x - .9 * s, y + 1.6 * s, 1.8 * s, 2.6 * s, tone(GOLD, -1))    # the stem
+        L.rect(x - .9 * s, y + 1.6 * s, .8 * s, 2.6 * s, GOLD)
+        L.ell(x, y + 4.6 * s, 3.2 * s, 1.3 * s, tone(GOLD, -1))              # the foot
+        L.ell(x - .6 * s, y + 4.2 * s, 2.4 * s, .8 * s, GOLD)
     elif suit == "Swords":
-        L.rect(x - 1 * s, y - 8 * s, 2 * s, 13 * s, SILVER)
-        L.rect(x - 4 * s, y + 4 * s, 8 * s, 2 * s, GOLD)
-        L.poly([(x - 1 * s, y - 8 * s), (x + 1 * s, y - 8 * s), (x, y - 11 * s)], WHITE)
+        L.poly([(x - 1.8 * s, y - 7 * s), (x + 1.8 * s, y - 7 * s),
+                (x + 1.8 * s, y + 4 * s), (x - 1.8 * s, y + 4 * s)], tone(SILVER, -1))
+        L.poly([(x - 1.8 * s, y - 7 * s), (x + .2 * s, y - 7 * s),
+                (x + .2 * s, y + 4 * s), (x - 1.8 * s, y + 4 * s)], SILVER)
+        L.line(x - .6 * s, y - 6.6 * s, x - .6 * s, y + 3.6 * s, WHITE)      # the fuller
+        L.poly([(x - 1.8 * s, y - 7 * s), (x + 1.8 * s, y - 7 * s), (x, y - 10.4 * s)], CREAM)
+        L.poly([(x, y - 7 * s), (x + 1.8 * s, y - 7 * s), (x, y - 10.4 * s)], tone(SILVER, -1))
+        L.rect(x - 4.6 * s, y + 4 * s, 9.2 * s, 2 * s, tone(GOLD, -1))       # the cross-guard
+        L.rect(x - 4.6 * s, y + 4 * s, 9.2 * s, .9 * s, GOLD)
+        L.rect(x - 1.2 * s, y + 6 * s, 2.4 * s, 3.4 * s, tone(BROWN, -1))    # the grip
+        L.rect(x - 1.2 * s, y + 6 * s, 1 * s, 3.4 * s, BROWN)
+        ball(L, x, y + 10 * s, 1.6 * s, GOLD)                                # the pommel
     else:
-        L.ring(x, y, 6 * s, max(1, int(1.6 * s)), GOLD)
-        L.line(x - 4 * s, y, x + 4 * s, y, GOLD_D)
-        L.line(x, y - 4 * s, x, y + 4 * s, GOLD_D)
+        ball(L, x, y, 6 * s, GOLD)                                           # a struck coin
+        L.ring(x, y, 5.4 * s, 1, tone(GOLD, -2))
+        pts = [(x + 4 * s * math.cos(math.radians(a)), y + 4 * s * math.sin(math.radians(a)))
+               for a in range(-90, 270, 72)]
+        for i in range(5):                                                   # the pentagram
+            L.line(*pts[i], *pts[(i + 2) % 5], tone(GOLD, -2))
+        for i in range(5):
+            L.put(*pts[i], tone(GOLD, 2))
+
+
+# ---------------------------------------------------------------- the majors
+
+def sunburst(L, x, y, r, core=GOLD_L, ray=GOLD, step=30, reach=1.7):
+    """A sun or a star: a shaded ball with rays stepped out from it. Used wherever a light
+    source is the subject rather than the lighting."""
+    for a in range(0, 360, step):
+        rr = math.radians(a)
+        L.line(x + r * .9 * math.cos(rr), y + r * .9 * math.sin(rr),
+               x + r * reach * math.cos(rr), y + r * reach * math.sin(rr), ray)
+    ball(L, x, y, r, core)
+
+
+def rose(L, x, y, r=2.2, col=WHITE):
+    """Five petals and a heart. The Fool's rose, the Death banner's, the Magician's bed."""
+    for a in range(-90, 270, 72):
+        rr = math.radians(a)
+        L.disc(x + r * .62 * math.cos(rr), y + r * .62 * math.sin(rr), r * .55, col)
+    L.disc(x, y, r * .5, tone(col, -1))
+    L.put(x - r * .3, y - r * .4, tone(col, 1))
+
+
+def orb(L, x, y, r, col=GOLD):
+    """A globe with a band and a cross, for the hands that hold the world."""
+    ball(L, x, y, r, col)
+    L.ring(x, y, r * .95, 1, tone(col, -2))
+    L.line(x - r, y, x + r, y, tone(col, -2))
+    L.line(x, y - r * 1.9, x, y - r * .6, tone(col, 1))
+    L.line(x - r * .6, y - r * 1.4, x + r * .6, y - r * 1.4, tone(col, 1))
 
 
 # ---------------------------------------------------------------- the majors
 
 def m_fool(L):
-    L.poly([(-18, 20), (4, 20), (4, 12), (-18, 12)], c(2, 3, 1))     # the clifftop he is leaving
-    L.poly([(4, 12), (8, 20), (4, 20)], c(1, 2, 0))
-    hy = person(L, -2, 12, robe=GOLD, trim=RED, hair=AMBER, pose="one_up")
-    L.line(5, hy - 1, 11, hy - 12, BROWN, 2)                         # the stick over his shoulder
-    L.disc(12, hy - 14, 3, RED_D)                                    # and the bundle on the end
-    L.line(10, hy - 13, 14, hy - 15, GOLD_D)
-    L.disc(-11, 9, 2.4, WHITE)                                       # the little dog at his heel
-    L.ell(-13, 11, 3, 2, WHITE)
-    L.put(-10, 8, INK)
-    L.disc(-12, -14, 5, GOLD_L)                                      # the sun he is not looking at
+    """0. The white rose is in his left hand and the wand with its wallet is over his right
+    shoulder -- the pair of details the old drawing had backwards. He looks up and away from
+    the drop. The sun goes behind him on the left, where the deck's light already comes from."""
+    sunburst(L, -12, -15, 4)
+    rock(L, -18, 14, 21, 9, tone(BROWN, 1))                          # the clifftop he leaves
+    L.poly([(3, 14), (7, 19), (7, 23), (3, 23)], tone(BROWN, -1))    # crumbling at the edge
+    L.rect(-18, 13, 21, 2, GREEN_D)
+    L.rect(-18, 13, 21, 1, tone(GREEN_D, 2))
+    for x in range(-17, 4, 4):
+        L.line(x, 13, x + 1, 10, LEAF)
+    mix(L, 7, 17, 11, 6, c(1, 0, 1), INK, .75)                       # and nothing past it
+    hy = person(L, -4, 13, robe=GOLD, trim=RED, hair=AMBER, pose="reach",
+                sleeve=GREEN, s=.92, feet=False)
+    L.line(0, hy + 4, 9, hy - 7, tone(BROWN, -1), 3)                 # the wand over his shoulder
+    L.line(0, hy + 4, 9, hy - 7, BROWN, 2)
+    L.poly([(7, hy - 13), (14, hy - 12), (15, hy - 6), (8, hy - 7)], tone(RED_D, 1))
+    L.poly([(7, hy - 13), (11, hy - 12.4), (11, hy - 6.4), (8, hy - 7)], RED)   # the wallet
+    L.rect(6, hy - 13.6, 9, 1.4, GOLD_D)
+    rose(L, -14, hy + 6, 1.8, CREAM)                                 # the white rose
+    L.ell(-12, 10.4, 2.8, 1.8, CREAM)                                # the little dog, bounding
+    L.ell(-14.4, 8.8, 1.8, 1.6, tone(CREAM, 1))
+    L.line(-9.6, 9.6, -8.4, 7.4, CREAM, 2)
+    L.poly([(-15.8, 8), (-14.6, 6.6), (-14, 8.2)], tone(CREAM, -2))
+    L.line(-13.6, 11.6, -13.6, 13, tone(CREAM, -2))
+    L.line(-10.6, 11.6, -10.6, 13, tone(CREAM, -2))
+    L.put(-15.2, 9, INK)
 
 
 def m_magician(L):
-    L.rect(-12, 6, 24, 3, BROWN)                                     # his table
-    L.rect(-12, 9, 24, 7, BROWN_D)
-    hy = person(L, 0, 6, robe=RED, trim=WHITE, pose="one_up")
-    L.line(-8, hy - 12, -6, hy - 3, GOLD_L, 2)                       # one hand up, one down
-    L.disc(-8, hy - 13, 2, WHITE)
-    L.ring(0, hy - 11, 5, 1, GOLD, 200, 340)                         # the lemniscate over his head
-    L.ring(0, hy - 11, 2, 1, GOLD_L)
-    suit_icon(L, "Cups", -8, 3, .5)
-    suit_icon(L, "Swords", -2, 2, .4)
-    suit_icon(L, "Pentacles", 4, 3, .4)
-    suit_icon(L, "Wands", 10, 3, .5)
+    """I. One hand up with the double-ended wand and one pointing to the ground: the whole
+    card is that gesture. He stands behind the table, so the table does his legs for him and
+    all four suits get to be big enough to tell apart."""
+    circle(L, -3.4, -16, 3, GOLD)                                    # the lemniscate
+    circle(L, 3.4, -16, 3, GOLD)
+    circle(L, -3.4, -16, 2, GOLD_L)
+    circle(L, 3.4, -16, 2, GOLD_L)
+    hy = person(L, 0, 14, robe=CREAM, trim=GOLD, hair=BROWN_D, pose="one_up",
+                sleeve=CREAM, s=.95, feet=False)
+    L.poly([(4, hy + 2), (9, hy + 1), (12, hy + 12), (5, hy + 13)], tone(RED, -1))  # red cloak
+    L.poly([(4, hy + 2), (7, hy + 1.6), (9, hy + 12.4), (5, hy + 13)], RED)
+    L.line(-8, hy - 7, -8, hy - 16, tone(GOLD, -1), 3)               # the double-ended wand
+    L.line(-8, hy - 7, -8, hy - 16, GOLD_L, 2)
+    ball(L, -8, hy - 16.4, 1.6, CREAM)
+    ball(L, -8, hy - 6.6, 1.6, CREAM)
+    L.rect(-15, 13, 30, 2.2, tone(BROWN, 2))                         # his table
+    L.rect(-15, 13, 30, 1, CREAM)
+    ramp(L, -14, 15.2, 28, 8, BROWN, tone(BROWN, -2))
+    suit_icon(L, "Cups", -11, 8, .62)
+    suit_icon(L, "Swords", -4, 7.5, .52)
+    suit_icon(L, "Pentacles", 4, 8, .52)
+    suit_icon(L, "Wands", 11, 7, .62)
+    rose(L, -16, 20, 2.2, ROSE)                                      # roses below, lilies above
+    rose(L, 16, 20, 2.2, ROSE)
 
 
 def m_priestess(L):
-    pillar(L, -12, CREAM)
-    pillar(L, 12, c(1, 1, 2))
-    L.rect(-9, -16, 18, 30, c(1, 0, 2))                              # the veil between them
-    for y in range(-14, 13, 4):
-        L.line(-8, y, 8, y, c(2, 1, 3))
-    hy = person(L, 0, 12, robe=BLUE, trim=WHITE, hair=BROWN_D, pose="hold")
-    L.ring(0, hy - 7, 4, 1, SILVER, 180, 360)                        # the crescent crown
-    L.rect(-3, hy + 6, 6, 7, CREAM)                                  # the scroll on her lap
-    L.ring(0, hy + 2, 2, 1, GOLD)
+    """II. The black pillar on the left and the white on the right with the pomegranate veil
+    strung between them; the horned diadem; the TORA scroll held where it can be seen rather
+    than hidden in her mantle, because at this size a hidden scroll is no scroll."""
+    ramp(L, -11, -19, 22, 37, c(2, 0, 3), c(1, 0, 2))                # the veil between them
+    for j in range(-17, 17, 6):                                      # pomegranates on the veil
+        for i in range(-8, 9, 7):
+            x = i + (3.5 if (j // 6) % 2 else 0)
+            ball(L, x, j, 1.8, tone(ROSE, -1))
+            L.put(x, j - 2.2, LEAF)
+    pillar(L, -14, c(1, 1, 1), -20, 21, 2.6)
+    pillar(L, 14, CREAM, -20, 21, 2.6)
+    hy = person(L, 0, 18, robe=BLUE, trim=CREAM, hair=BROWN_D, pose="hold",
+                sleeve=tone(BLUE, 1), s=.92, feet=False)
+    L.ring(0, hy - 5, 3.6, 1.4, SILVER, 195, 345)                    # the horned diadem
+    ball(L, 0, hy - 5, 1.4, CREAM)
+    L.rect(-5, hy + 8, 10, 4.6, CREAM)                               # the TORA scroll
+    L.rect(-5, hy + 8, 10, 1.2, WHITE)
+    L.rect(-5, hy + 11.4, 10, 1.2, tone(CREAM, -2))
+    ball(L, -5.6, hy + 10.2, 1.6, tone(CREAM, -1))
+    ball(L, 5.6, hy + 10.2, 1.6, tone(CREAM, -1))
+    for i in (-2, 0, 2):
+        L.put(i, hy + 9.8, tone(BROWN, -1))
+    L.ring(0, 21, 4.4, 1.6, SILVER, 200, 340)                        # the crescent at her feet
 
 
 def m_empress(L):
-    L.rect(-17, 10, 34, 8, GREEN_D)
-    for x in range(-15, 16, 5):
-        L.line(x, 10, x, 5, LEAF)
-        L.disc(x, 4, 1.4, ROSE)
-    hy = person(L, 0, 10, robe=ROSE, trim=GOLD, hair=AMBER, pose="sit")
-    crown(L, 0, hy, GOLD, 5)
-    L.ring(0, hy + 5, 3, 1, GOLD)
-    L.disc(13, -12, 3, GOLD_L)
+    """III. The twelve-star diadem, the sceptre in her right hand (the viewer's left) and the
+    heart shield with the sign of Venus on the other side. She is sitting in ripe wheat, which
+    is the only background the card needs."""
+    ramp(L, -18, 9, 36, 14, tone(AMBER, -1), tone(BROWN, -1))        # the field of wheat
+    for x in range(-17, 18, 3):
+        h = 6 + (x % 5)
+        L.line(x, 20, x, 9 - h + 6, tone(AMBER, -1))
+        L.line(x, 12 - (x % 3), x, 9 - h + 6, AMBER)
+        L.put(x, 8 - h + 6, GOLD_L)
+    hy = person(L, 0, 15, robe=ROSE, trim=CREAM, hair=AMBER, pose="sit",
+                sleeve=tone(ROSE, 1), s=.95)
+    for i in range(-2, 3):                                           # the diadem of twelve stars
+        L.put(i * 2, hy - 4.6 - (0 if i % 2 else 1.2), GOLD_L)
+        L.put(i * 2, hy - 3.6 - (0 if i % 2 else 1.2), GOLD_D)
+    L.line(-11, hy + 8, -11, hy - 5, tone(GOLD, -1), 3)              # the sceptre, in her right
+    L.line(-11, hy + 8, -11, hy - 5, GOLD, 2)
+    orb(L, -11, hy - 7, 2.4, GOLD_L)
+    L.poly([(8, hy + 5), (15, hy + 5), (15, hy + 11), (11.5, hy + 14), (8, hy + 11)],
+           tone(CREAM, -2))                                          # the heart shield
+    L.poly([(8, hy + 5), (11.5, hy + 5), (11.5, hy + 14), (8, hy + 11)], CREAM)
+    circle(L, 11.5, hy + 8, 2, GREEN_D)
+    L.line(11.5, hy + 10, 11.5, hy + 12.6, GREEN_D)
+    L.line(10, hy + 11.4, 13, hy + 11.4, GREEN_D)
 
 
 def m_emperor(L):
-    throne(L, 14, c(3, 0, 0))
-    hy = person(L, 0, 12, robe=RED_D, trim=GOLD, hair=SILVER, pose="throne")
-    crown(L, 0, hy, GOLD, 3)
-    for x in (-9, 9):                                                # the rams at the corners
-        L.ring(x, -8, 2, 1, GOLD_D)
-    L.rect(-1, hy + 2, 2, 9, GOLD)                                   # the sceptre
-    L.ring(0, hy + 1, 2, 1, GOLD_L)
+    """IV. The ankh sceptre in his right hand and the orb in his left, the way Waite has it.
+    Rams' heads front the arms of the throne and his beard is white: at this size the beard
+    does more than the armour would, so it gets the pixels."""
+    throne(L, 20, tone(STONE, -1), -15)
+    hy = person(L, 0, 17, robe=RED, trim=GOLD, hair=SILVER, pose="throne",
+                sleeve=SILVER, s=.95)
+    L.poly([(-2.8, hy + 2), (2.8, hy + 2), (2, hy + 6.4), (0, hy + 7.4), (-2, hy + 6.4)],
+           tone(CREAM, -1))                                          # the long white beard
+    L.poly([(-2.8, hy + 2), (0, hy + 2), (-.6, hy + 6.6), (-2, hy + 6.4)], CREAM)
+    crown(L, 0, hy, GOLD, 3, jewel=RED)
+    L.line(-10, hy + 9, -10, hy - 3, tone(GOLD, -1), 3)              # the ankh sceptre
+    L.line(-10, hy + 9, -10, hy - 3, GOLD, 2)
+    circle(L, -9.6, hy - 5, 2.2, GOLD_L)
+    circle(L, -9.6, hy - 5, 2.2, GOLD_L)
+    L.rect(-13, hy - 2.4, 7, 1.4, GOLD)
+    L.rect(-13, hy - 2.4, 7, .8, GOLD_L)
+    orb(L, 10, hy + 7, 2.6, GOLD)
+    throne_arms(L, 20, tone(STONE, -1), tone(TAN, -1))
+    for sx in (-1, 1):                                               # the rams at the arms
+        L.poly([(sx * 8.5 - 2, 10.6), (sx * 8.5 + 2, 10.6), (sx * 8.5, 13.4)], tone(TAN, -2))
+        L.put(sx * 8.5 - 1.4, 11.2, INK)
+        L.put(sx * 8.5 + 1.4, 11.2, INK)
+        L.put(sx * 8.5 - 2.4, 10, tone(TAN, 1))
+        L.put(sx * 8.5 + 2.4, 10, tone(TAN, 1))
 
 
 def m_hierophant(L):
-    pillar(L, -13, c(2, 2, 2))
-    pillar(L, 13, c(2, 2, 2))
-    hy = person(L, 0, 10, robe=RED, trim=WHITE, pose="one_up")
-    L.poly([(-4, hy - 3), (4, hy - 3), (3, hy - 10), (-3, hy - 10)], GOLD)   # the triple crown
-    L.rect(-4, hy - 6, 8, 1, GOLD_L)
-    L.rect(-4, hy - 9, 8, 1, GOLD_L)
-    L.rect(-1, hy + 3, 2, 12, GOLD_D)                                # the staff
-    L.line(-3, hy + 5, 3, hy + 5, GOLD)
-    for x in (-6, 6):                                                # the two before him
-        L.disc(x, 14, 2.2, CREAM)
+    """V. Triple crown, two grey pillars, the right hand up in benediction and the triple-cross
+    staff in the left. The two tonsured ministers kneel with the crossed keys between them;
+    they are what tells you this is the Hierophant and not another king."""
+    ramp(L, -11, -19, 22, 34, tone(STONE, -2), c(1, 1, 1))           # the hall behind him
+    pillar(L, -14, STONE, -20, 15, 2.8)
+    pillar(L, 14, STONE, -20, 15, 2.8)
+    hy = person(L, 0, 14, robe=RED, trim=CREAM, hair=SILVER, pose="bless",
+                sleeve=tone(RED, 1), s=.92)
+    tiara(L, 0, hy, 3, GOLD, .8)
+    L.line(-10, hy + 11, -10, hy - 10, tone(GOLD, -1), 3)            # the triple-cross staff
+    L.line(-10, hy + 11, -10, hy - 10, GOLD, 2)
+    for k, w in enumerate((1.6, 2.4, 3.2)):
+        L.rect(-10 - w, hy - 9 + k * 3, 2 * w + 1, 1.2, GOLD_L)
+    for sx in (-1, 1):                                               # the crossed keys
+        L.line(-4 * sx, 21, 4 * sx, 15, tone(GOLD, -1), 2)
+        L.line(-4 * sx, 21, 4 * sx, 15, GOLD)
+        circle(L, -4.6 * sx, 21.4, 1.6, GOLD_L)
+    for sx in (-1, 1):                                               # the two who kneel
+        person(L, sx * 9.5, 24, robe=CREAM if sx < 0 else c(1, 1, 2), trim=GOLD_D,
+               hair=tone(BROWN, -1), pose="hold", s=.56, feet=False)
 
 
 def m_lovers(L):
