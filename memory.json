@@ -1353,7 +1353,6 @@
     ]
   },
   "veyra_notes": [
-    "The CLI tools in BlackArch are essential for executing complex wireless tasks efficiently.",
     "The `airodump-ng` command with the `--output-format` flag is crucial for saving captured data in a structured format.",
     "The `.pcap` format ensures that all captured packets are preserved for subsequent analysis.",
     "The `.pcap` file is essential for offline analysis and debugging of wireless networks.",
@@ -1412,6 +1411,23 @@
     "The `.pcap` format ensures comprehensive data retention for subsequent inspections.",
     "The `.pcap` format ensures comprehensive data retention for subsequent inspections.",
     "The `.pcap` format ensures comprehensive data retention for subsequent inspections.",
-    "BlackArch includes 'wpa_supplicant' for Wi-Fi testing."
+    "BlackArch includes 'wpa_supplicant' for Wi-Fi testing.",
+    "BlackArch's best hacking methods involve leveraging pre-installed tools like aircrack-ng for WiFi audits and nmap for network discovery. These tools are optimized for quick penetration testing tasks, making BlackArch ideal for real-time sec"
+  ],
+  "oracle_log": [
+    {
+      "date": "2026-12-07",
+      "question": "",
+      "cards": [
+        "Raven",
+        "Feather",
+        "Watcher"
+      ],
+      "noticed": [
+        "",
+        "",
+        ""
+      ]
+    }
   ]
 }
