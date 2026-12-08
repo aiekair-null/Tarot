@@ -822,84 +822,251 @@ def m_justice(L):
         L.ell(x - .4, hy + 8.6, 1.8, .9, GOLD_L)
 
 
+def horse(L, x, y, s=1.0, col=CREAM, face=1, mane=None, rear=False):
+    """A horse in profile, standing on y: barrel, chest, neck, wedge head, four legs, mane
+    and tail. Death rides one, the Sun's child rides one and four knights ride one, so it is
+    worth building once properly instead of four ellipses in a row."""
+    mane = tone(col, -2) if mane is None else mane
+    f = face
+    for dx, dy, h in ((-5.2, 0, 8), (-3.0, .6, 8), (4.4, 0, 8), (6.4, .4, 7.6)):
+        L.rect(x + f * dx - 1.1 * s, y - h * s + dy, 2.2 * s, h * s, tone(col, -2))
+        L.rect(x + f * dx - 1.1 * s, y - h * s + dy, 1.1 * s, h * s, tone(col, -1))
+        L.rect(x + f * dx - 1.3 * s, y - 1.2 * s + dy, 2.6 * s, 1.4 * s, tone(BROWN, -1))
+    L.ell(x, y - 11 * s, 7.6 * s, 4.4 * s, tone(col, -1))                  # the barrel
+    L.ell(x - f * .8 * s, y - 11.8 * s, 6.6 * s, 3.4 * s, col)
+    L.ell(x - f * 2.6 * s, y - 13 * s, 3.6 * s, 1.8 * s, tone(col, 1))
+    L.poly([(x + f * 4 * s, y - 14.4 * s), (x + f * 7.4 * s, y - 8.6 * s),   # chest and neck
+            (x + f * 10.4 * s, y - 15.4 * s), (x + f * 9 * s, y - 19.4 * s),
+            (x + f * 5.4 * s, y - 17.4 * s)], tone(col, -1))
+    L.poly([(x + f * 4 * s, y - 14.4 * s), (x + f * 7.6 * s, y - 10.6 * s),
+            (x + f * 9.6 * s, y - 16.6 * s), (x + f * 5.4 * s, y - 17.4 * s)], col)
+    L.poly([(x + f * 8.4 * s, y - 19.6 * s), (x + f * 14.6 * s, y - 17.4 * s),  # the head
+            (x + f * 14.8 * s, y - 14.6 * s), (x + f * 9.6 * s, y - 15.6 * s)], tone(col, -1))
+    L.poly([(x + f * 8.4 * s, y - 19.6 * s), (x + f * 13.6 * s, y - 17.6 * s),
+            (x + f * 13.4 * s, y - 16.4 * s), (x + f * 9.2 * s, y - 17 * s)], col)
+    L.put(x + f * 10.6 * s, y - 17.8 * s, INK)
+    L.poly([(x + f * 8 * s, y - 20 * s), (x + f * 9.4 * s, y - 23 * s),      # an ear
+            (x + f * 9.8 * s, y - 19.6 * s)], tone(col, -1))
+    for k in range(5):                                                       # the mane
+        L.line(x + f * (5 + k * .9) * s, y - (17.6 + k * .6) * s,
+               x + f * (3.6 + k * .9) * s, y - (20.4 + k * .7) * s, mane)
+    for k in range(6):                                                       # and the tail
+        L.line(x - f * 7.2 * s, y - (13 - k * .8) * s,
+               x - f * (11 + k * .5) * s, y - (11 - k * 1.4) * s, mane)
+    return y - 15 * s                       # where a rider's seat goes
+
+
 def m_hanged(L):
-    L.rect(-14, -18, 28, 3, BROWN)                                   # the gallows
-    L.rect(-12, -15, 2, 6, BROWN_D)
-    L.rect(10, -15, 2, 6, BROWN_D)
-    L.line(0, -15, 0, -9, CREAM)
-    hy = person(L, 0, 2, robe=BLUE, trim=RED, hair=AMBER, pose="hold", head=False)
-    L.disc(0, 6, 3.4, SKIN)                                          # upside down: head at the foot
-    L.poly([(-4, 5), (4, 5), (3, 8), (-3, 8)], AMBER)
-    for a in range(0, 360, 45):
-        L.put(5 * math.cos(math.radians(a)), 6 + 5 * math.sin(math.radians(a)), GOLD_L)
-    L.line(-4, -6, 4, -2, SKIN, 2)
+    """XII. He hangs by one foot from a living tau cross, the free leg crossed behind the
+    knee to make a four, hands out of sight behind his back, a nimbus round his head. Waite
+    is firm that the face shows entrancement and not suffering, so he gets no grimace."""
+    L.rect(-15, -20, 30, 3.4, tone(BROWN, 1))                   # the beam, still in leaf
+    L.rect(-15, -20, 30, 1.2, tone(BROWN, 2))
+    for sx in (-1, 1):
+        L.rect(sx * 12 - 1.6, -16.6, 3.2, 8, tone(BROWN, -1))
+        L.rect(sx * 12 - 1.6, -16.6, 1.4, 8, BROWN)
+        for k in range(3):
+            L.ell(sx * (14.6 - k * .6), -14 + k * 3.2, 2.2, 1.2, GREEN_D)
+            L.ell(sx * (14.6 - k * .6), -14.4 + k * 3.2, 1.4, .8, LEAF)
+    L.line(-1, -16.6, -1, -13, CREAM)                           # the rope
+    L.rect(-3.4, -13.6, 5, 1.6, tone(CREAM, -2))                # round the bound ankle
+    L.line(-2.2, -12, -2.2, -1, tone(c(2, 0, 2), -1), 3)        # the leg he hangs by
+    L.line(-2.2, -12, -2.2, -1, c(3, 1, 3), 2)
+    L.line(0, -2, 6.6, -7, tone(c(2, 0, 2), -1), 3)             # and the four, crossed behind
+    L.line(0, -2, 6.6, -7, c(3, 1, 3), 2)
+    L.line(6.6, -7, 3.4, -1.4, tone(c(2, 0, 2), -1), 3)
+    L.line(6.6, -7, 3.4, -1.4, c(2, 0, 2), 2)
+    panel(L, -1, -1, 10, 3.4, 5.4, BLUE)                        # the tunic, hanging down
+    L.rect(-6.4, 9, 10.8, 1.4, tone(BLUE, -2))
+    for sx in (-1, 1):                                          # arms behind his back
+        L.line(-1 + sx * 3.4, 3, -1 + sx * 5.6, 8, tone(BLUE, -1), 2)
+    L.rect(-2.2, 10, 2.6, 2.4, tone(SKIN, -1))
+    halo(L, -1, 16, 6.6, GOLD_L)
+    for a in range(0, 360, 20):
+        rr = math.radians(a)
+        L.put(-1 + 5.4 * math.cos(rr), 16 + 5.4 * math.sin(rr), GOLD)
+    L.poly([(-4.6, 13.2), (2.6, 13.2), (3.4, 16.6), (-5.4, 16.6)], AMBER)     # hair, falling up
+    face(L, -1, 16.4, 1.15, SKIN)
 
 
 def m_death(L):
-    mountains(L, 16, c(1, 1, 1))
-    hy = person(L, 0, 14, robe=c(1, 1, 1), trim=SILVER, pose="hold", head=False)
-    L.disc(0, hy, 3.4, CREAM)                                        # the skull
-    L.put(-1.4, hy - .5, INK)
-    L.put(1.4, hy - .5, INK)
-    L.rect(-1, hy + 2, 2, 1, INK)
-    L.line(9, hy - 8, 9, hy + 10, BROWN)                             # the scythe
-    L.ring(9, hy - 8, 6, 1, SILVER, 180, 290)
-    L.disc(-11, -12, 2.4, GOLD_L)                                    # the sun still rising
+    """XIII. The skeleton rides in black armour under the black banner with the white Mystic
+    Rose on it, and the sun comes up between two towers on the skyline behind. The king's
+    crown in the dust is all there is room for of the four who fall."""
+    for sx in (-1, 1):                                          # the two towers, and the sun
+        ramp(L, sx * 13 - 2.6, -4, 5.2, 14, tone(STONE, -1), tone(STONE, -3))
+        L.poly([(sx * 13 - 3.4, -4), (sx * 13 + 3.4, -4), (sx * 13, -8)], tone(STONE, -2))
+    sunburst(L, 0, -2, 3.4, GOLD_L, GOLD, 45, 1.9)
+    sy = horse(L, -1, 21, .82, CREAM)
+    L.line(9, sy - 4, 9, -18, tone(BROWN, -1), 2)               # the staff of the black banner
+    L.poly([(9, -18), (17, -16.4), (17, -7.4), (9, -9)], c(1, 0, 1))
+    L.poly([(9, -18), (13, -17.2), (13, -8.2), (9, -9)], c(2, 0, 2))
+    rose(L, 13, -13, 3, CREAM)                                  # the Mystic Rose, five petals
+    hy = person(L, 1, sy + 3, robe=c(1, 0, 1), trim=tone(SILVER, -1), pose="hold",
+                sleeve=tone(STONE, -1), s=.78, head=False, feet=False, hands=False)
+    L.ell(1, hy, 3, 3.3, CREAM)                                 # the skull
+    L.ell(.6, hy - .6, 2.6, 2.6, WHITE)
+    L.disc(-.4, hy - .2, 1, INK)
+    L.disc(2, hy - .2, 1, INK)
+    L.rect(.2, hy + 1.8, 1.6, 1, INK)
+    for i in range(-2, 3):
+        L.put(1 + i * .9, hy + 3.2, INK if i % 2 else CREAM)
+    L.poly([(-2.4, hy - 3.2), (4.4, hy - 3.2), (3.4, hy - 6.4), (-1.4, hy - 6.4)],
+           tone(STONE, -1))                                      # the black helm
+    L.rect(-2.6, hy - 3.6, 7.2, 1.2, STONE)
+    for k, col in ((0, RED), (1, tone(RED, -1))):                # its plume
+        L.line(1 + k, hy - 6.4, 1 + k, hy - 10.4, col)
+    crown(L, -12, 22, GOLD, 3, .8)                               # the king's crown, in the dust
 
 
 def m_temperance(L):
-    water(L, 12, TEAL)
-    hy = person(L, 0, 12, robe=WHITE, trim=GOLD, hair=AMBER, pose="hold")
-    halo(L, 0, hy - 1, 6, GOLD_L)
-    for x, d in ((-8, -1), (8, 1)):                                  # the two cups, pouring
-        L.poly([(x - 3, hy + 1), (x + 3, hy + 1), (x + 2, hy + 5), (x - 2, hy + 5)], GOLD)
-    for i in range(6):
-        L.put(-5 + i * 2, hy + 3 + abs(i - 2.5), AQUA)
-    L.poly([(-7, hy - 6), (-2, hy - 9), (-2, hy - 3)], WHITE)        # a wing
-    L.poly([(7, hy - 6), (2, hy - 9), (2, hy - 3)], WHITE)
+    """XIV. One foot on the land and one in the water, the sun disc on her forehead, the
+    square and triangle on her breast, and the stream running from the upper cup to the
+    lower. The path behind goes to the mountains with the crown of light over them."""
+    water(L, 10, TEAL, 23)
+    rock(L, -18, 9, 16, 14, tone(BROWN, 1))                     # the land, on her other side
+    mountains(L, -3, c(2, 2, 3))
+    sunburst(L, 2, -16, 2.4, GOLD_L, GOLD, 45, 2.2)
+    for k in range(5):                                          # the path to the heights
+        L.line(-2 + k * .6, 12 - k * 1.6, 2 - k * .6, 12 - k * 1.6, tone(AMBER, -1))
+    hy = person(L, 0, 19, robe=CREAM, trim=GOLD, hair=AMBER, pose="hold",
+                sleeve=CREAM, s=.95, feet=False)
+    wings(L, 0, hy + 5, 13, 7, c(4, 2, 2))
+    halo(L, 0, hy, 6, GOLD_L)
+    L.put(0, hy - 3.6, GOLD_L)                                  # the sun disc on her forehead
+    L.rect(-2.2, hy + 5.4, 4.4, 4, tone(CREAM, -2))             # the square and the triangle
+    L.poly([(-1.8, hy + 8.6), (1.8, hy + 8.6), (0, hy + 5.8)], GOLD)
+    for sx, yy in ((-1, 2), (1, 7)):                            # the two cups, and the stream
+        L.poly([(sx * 8 - 3.4, hy + yy), (sx * 8 + 3.4, hy + yy),
+                (sx * 8 + 2, hy + yy + 4.4), (sx * 8 - 2, hy + yy + 4.4)], tone(GOLD, -1))
+        L.poly([(sx * 8 - 3.4, hy + yy), (sx * 8, hy + yy),
+                (sx * 8 - .6, hy + yy + 4.4), (sx * 8 - 2, hy + yy + 4.4)], GOLD)
+        L.rect(sx * 8 - 3.6, hy + yy - .8, 7.2, 1.2, GOLD_L)
+    for k in range(9):
+        L.put(-5.6 + k * 1.5, hy + 3.4 + k * .55, AQUA if k % 2 else WHITE)
 
 
 def m_devil(L):
-    L.rect(-17, -20, 34, 40, c(1, 0, 1))
-    hy = person(L, 0, 8, robe=c(2, 0, 1), trim=RED_D, hair=c(2, 0, 0), pose="one_up")
-    L.poly([(-5, hy - 3), (-7, hy - 9), (-2, hy - 5)], CREAM)        # horns
-    L.poly([(5, hy - 3), (7, hy - 9), (2, hy - 5)], CREAM)
-    L.put(-1.4, hy, RED)
-    L.put(1.4, hy, RED)
-    for x in (-10, 10):                                              # the two chained below
-        L.disc(x, 13, 2.4, SKIN_D)
-        L.line(x, 15, 0, 12, GOLD_D)
-    L.poly([(-13, hy + 2), (-6, hy - 2), (-6, hy + 6)], c(1, 0, 0))  # bat wings
-    L.poly([(13, hy + 2), (6, hy - 2), (6, hy + 6)], c(1, 0, 0))
+    """XV. The goat-headed one on his half cube with the reversed pentagram on his brow, the
+    right hand up and the inverted torch down, and the two chained below him with horns of
+    their own. The sky is shut: no stars get through on this card."""
+    ramp(L, -18, -20, 36, 44, c(1, 0, 2), INK)
+    ramp(L, -10, 13, 20, 10, tone(STONE, -1), c(1, 1, 1))       # the half cube
+    L.rect(-10, 13, 20, 1.4, STONE)
+    L.ring(0, 17, 2.2, 1.2, GOLD_D)
+    for sx in (-1, 1):                                          # bat wings, behind him
+        L.poly([(sx * 4, -6), (sx * 17, -12), (sx * 16, 0), (sx * 5, 1)], c(1, 0, 0))
+        for k in range(3):
+            L.line(sx * 5, -5, sx * (15 - k * 1.6), -9 + k * 4, tone(RED_D, 1))
+        L.line(sx * 4, -6, sx * 17, -12, tone(RED, -1))
+    hy = person(L, 0, 13, robe=c(2, 0, 1), trim=c(3, 1, 0), pose="bless",
+                sleeve=c(2, 0, 1), s=.86, head=False, feet=False)
+    L.ell(0, hy + .6, 4, 4.4, tone(TAN, -2))                    # the goat head
+    L.ell(-.6, hy, 3.4, 3.8, tone(TAN, -1))
+    L.poly([(-2.6, hy + 2.6), (2.6, hy + 2.6), (0, hy + 6)], tone(TAN, -2))  # its long muzzle
+    L.poly([(-1.6, hy + 2.8), (1.6, hy + 2.8), (0, hy + 5)], tone(BROWN, -1))
+    for sx in (-1, 1):                                          # the horns, and the long ears
+        L.line(sx * 3.4, hy - 2.2, sx * 6.4, hy - 7, tone(CREAM, -2), 3)
+        L.line(sx * 3.4, hy - 2.2, sx * 6.4, hy - 7, CREAM, 2)
+        L.line(sx * 6.4, hy - 7, sx * 4, hy - 9.6, tone(CREAM, -1), 2)
+        L.ell(sx * 3.4, hy + 1.8, 1.8, 1, tone(TAN, -2))
+    L.put(-1.4, hy + .2, GOLD_L)
+    L.put(1.4, hy + .2, GOLD_L)
+    for k in range(5):                                          # the reversed pentagram
+        aa = math.radians(90 + k * 72)
+        bb = math.radians(90 + ((k + 2) % 5) * 72)
+        L.line(1.7 * math.cos(aa), hy - 3.6 + 1.7 * math.sin(aa),
+               1.7 * math.cos(bb), hy - 3.6 + 1.7 * math.sin(bb), WHITE)
+    L.line(-8.4, hy + 4, -8.4, hy + 10, tone(BROWN, -1), 2)     # the inverted torch
+    flame(L, -8.4, hy + 14, .7, (RED, ORANGE, AMBER))
+    for sx in (-1, 1):                                          # the two who are chained
+        person(L, sx * 14, 23, robe=tone(SKIN, -1), trim=SKIN, hair=tone(BROWN, -1),
+               pose="stand", s=.6, skin=tone(SKIN, -1), feet=False, head=False)
+        ball(L, sx * 14, 10.4, 2.2, tone(SKIN, -1))
+        L.put(sx * 14 - 1, 10.2, INK)
+        L.put(sx * 14 + 1, 10.2, INK)
+        for hx in (-1.6, 1.6):                                  # with horns of their own
+            L.line(sx * 14 + hx, 8.6, sx * 14 + hx * 1.5, 6.6, tone(CREAM, -2))
+        for k in range(5):                                      # and the chain to the ring
+            L.put(sx * (12.4 - k * 2.4), 13.4 + k * .9, GOLD_D)
 
 
 def m_tower(L):
-    L.poly([(-8, 18), (8, 18), (6, -10), (-6, -10)], c(2, 2, 2))     # the tower
-    L.poly([(-8, -10), (8, -10), (0, -16)], c(3, 1, 0))              # its crown, knocked off
-    L.rect(-3, 0, 3, 5, INK)
-    L.rect(1, 8, 3, 5, INK)
-    L.line(-14, -20, -4, -12, GOLD_L, 2)                             # the lightning
-    L.line(-4, -12, -8, -6, WHITE, 2)
-    for (x, y) in ((-12, 6), (12, 2)):                               # the two falling
-        L.disc(x, y, 2.2, CREAM)
-        L.line(x, y + 2, x + 2, y + 6, CREAM, 2)
-    for i in range(10):
-        L.put(-14 + i * 3, -2 + (i % 3) * 5, GOLD)
+    """XVI. The bolt takes the crown off the top, which is the whole event of the card. Two
+    figures go head first with the yods falling beside them. The crag under the tower is
+    stepped two tones darker than the stone, or the tower has nothing to stand out from."""
+    ramp(L, -18, -20, 36, 44, c(1, 0, 2), INK)
+    L.poly([(-13, 23), (13, 23), (9, 11), (-9, 11)], c(1, 1, 1))             # the crag
+    L.poly([(-13, 23), (-9, 11), (-4, 23)], tone(STONE, -3))
+    ramp(L, -8, -7, 16, 19, tone(STONE, 1), tone(STONE, -2))                 # the tower
+    L.rect(-8, -7, 3.4, 19, tone(STONE, 2))
+    L.rect(4.6, -7, 3.4, 19, tone(STONE, -3))
+    for j in range(-5, 12, 4):                                               # its courses
+        L.line(-8, j, 8, j, tone(STONE, -2))
+        L.put(-8 + ((j + 7) * 3) % 15, j + 2, tone(STONE, -2))
+    for (wx, wy) in ((-4.4, 0), (1.4, 6)):                                   # its windows, alight
+        L.rect(wx, wy, 3, 4, INK)
+        L.poly([(wx, wy + 4), (wx + 3, wy + 4), (wx + 2.6, wy + 1), (wx + .4, wy + 1)], ORANGE)
+        L.put(wx + 1, wy + 3, GOLD_L)
+    L.rect(-9, -9, 18, 2, tone(STONE, -1))                                   # the parapet
+    for i in range(-9, 9, 4):
+        L.rect(i, -11, 2.4, 2, tone(STONE, -1))
+    L.poly([(2, -16), (15, -13.4), (14.4, -10), (2.6, -12.6)], tone(GOLD, -1))   # the crown, off
+    L.poly([(2, -16), (15, -13.4), (14.6, -14.8), (2.4, -17.2)], GOLD)
+    for k in range(4):
+        L.line(4 + k * 3.2, -16.4 - k * .6, 4.4 + k * 3.2, -19.4 - k * .6, GOLD_L)
+    L.line(-17, -19, -9, -13, WHITE, 3)                                      # and the bolt
+    L.line(-17, -19, -9, -13, GOLD_L, 2)
+    L.line(-9, -13, -13, -8, WHITE, 3)
+    L.line(-9, -13, -13, -8, GOLD_L, 2)
+    for (x, y, f) in ((-13, 2, -1), (13, 7, 1)):                             # the two who fall
+        L.poly([(x - 2.4, y - 4), (x + 2.4, y - 4), (x + 1.6 * f, y + 2.6),
+                (x - 1.6 * f, y + 3.2)], tone(c(2, 0, 2), 1))                # tunic, above them
+        L.line(x - 2.6, y - 3, x - 6 * f, y - 6, SKIN, 2)                    # arms, thrown up
+        L.line(x + 2.6, y - 3, x + 5.4 * f, y - 7, SKIN, 2)
+        ball(L, x, y + 5, 2.4, SKIN)                                         # head at the bottom
+        L.put(x - 1, y + 4.6, INK)
+        L.put(x + 1, y + 4.6, INK)
+    for k in range(13):                                                      # the yods
+        yx, yy = -16 + (k * 11) % 33, -12 + (k * 7) % 31
+        L.put(yx, yy, GOLD_L)
+        L.put(yx, yy + 1, GOLD)
 
 
 def m_star(L):
-    water(L, 12, BLUE_D)
-    L.disc(0, -12, 3, WHITE)                                         # the great star
+    """XVII. Left knee on the land and right foot in the water, pouring from two ewers -- one
+    into the pool and one onto the ground in five streams. The great eight-rayed star has
+    seven smaller ones about it and the bird is in the tree on her right."""
+    water(L, 12, BLUE_D, 23)
+    rock(L, -18, 11, 13, 12, tone(GREEN_D, 1))
+    sunburst(L, 0, -14, 3.6, WHITE, GOLD_L, 45, 2.4)
     for a in range(0, 360, 45):
-        r = math.radians(a)
-        L.line(0, -12, 7 * math.cos(r), -12 + 7 * math.sin(r), GOLD_L)
-    for (x, y) in ((-13, -16), (13, -16), (-9, -5), (9, -5), (0, -20)):
-        L.disc(x, y, 1.4, GOLD)
-    hy = person(L, 0, 13, robe=AQUA, trim=WHITE, hair=AMBER, pose="hold")
-    for x in (-7, 7):
-        L.poly([(x - 2, hy + 2), (x + 2, hy + 2), (x + 1, hy + 6), (x - 1, hy + 6)], SILVER)
-    for i in range(5):
-        L.put(-6 + i, hy + 7 + i, AQUA)
+        rr = math.radians(a + 22.5)
+        L.line(0 + 4 * math.cos(rr), -14 + 4 * math.sin(rr),
+               0 + 6.4 * math.cos(rr), -14 + 6.4 * math.sin(rr), GOLD)
+    for (x, y) in ((-14, -17), (-8, -7), (8, -7), (14, -17), (-15, -6), (15, -5), (0, -22)):
+        for a in range(0, 360, 90):                             # the seven lesser stars
+            rr = math.radians(a)
+            L.put(x + 2 * math.cos(rr), y + 2 * math.sin(rr), GOLD)
+        ball(L, x, y, 1.4, GOLD_L)
+    tree(L, 14, 14, 11, BROWN, GREEN_D)                         # the tree, with the bird in it
+    L.ell(14.6, 4.6, 2, 1.2, CREAM)
+    L.poly([(13, 4.2), (15.6, 3.4), (15.4, 5)], tone(CREAM, -1))
+    L.put(12.4, 4, GOLD)
+    L.ell(-9, 20, 5, 3, tone(SKIN, -1))                         # the knee she has on the land
+    hy = person(L, -4, 20, robe=SKIN, trim=tone(SKIN, 1), hair=AMBER, pose="out",
+                skin=SKIN, s=.8, feet=False)
+    for cx, cy, d in ((-13, hy + 5, -1), (6, hy + 5, 1)):       # the two ewers, in her hands
+        L.ell(cx, cy, 3, 2.6, tone(GOLD, -1))
+        L.ell(cx - .8, cy - .8, 2.2, 1.8, GOLD)
+        L.poly([(cx + d * 1.4, cy - 2.6), (cx + d * 3.6, cy - 1), (cx + d * 3.4, cy + .6),
+                (cx + d * 1.4, cy - .6)], tone(GOLD, -2))       # the lip it pours from
+    for k in range(7):                                          # one onto the land
+        L.put(-16.4 + k * .4, hy + 6 + k * 1.3, AQUA if k % 2 else WHITE)
+    for k in range(6):                                          # and one into the pool
+        L.put(9.6 + k * .5, hy + 6 + k * 1.2, AQUA if k % 2 else WHITE)
+    for k in range(5):
+        L.line(-16 + k * 1.6, 20 - k * .6, -15 + k * 1.6, 18 - k * .6, AQUA)
 
 
 def m_moon(L):
