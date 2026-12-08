@@ -93,9 +93,9 @@ if [ "${TAROT_HELPER:-1}" != "0" ] && [ ! -f "$HELPER_FILE" ]; then
     python3 models.py download helper || echo "(couldn't fetch the helper now; she'll try again next start)"
 fi
 
-# Research mode: asked at each start of her menu or chat (VEYRA_RESEARCH=1 / 0 answers it ahead of time).
-# Yes = Veyra chat runs on that Qwen 3B Instruct instead of the 8B, with far more room to remember.
-if [ -z "${VEYRA_RESEARCH:-}" ] && [[ "${1:-}" =~ ^(|chat|bid)$ ]]; then
+# Research mode: asked only when her chat starts (veyra chat), never when tarot.py's menu opens
+# (VEYRA_RESEARCH=1 / 0 answers it ahead of time).
+if [ -z "${VEYRA_RESEARCH:-}" ] && [[ "${1:-}" =~ ^(chat|bid)$ ]]; then
     if python3 doctor.py --research-ask; then export VEYRA_RESEARCH=1; else export VEYRA_RESEARCH=0; fi
 fi
 
@@ -115,5 +115,6 @@ case "${1:-}" in
     update)    exec git -C "$HERE" pull --rebase --autostash ;;
 esac
 
-python3 models.py pick || true                  # which downloaded model to think with (Enter keeps it)
+python3 models.py pick || true                  # cloud or local brain (Enter keeps it, Esc leaves it as is)
+export VEYRA_BRAIN_ASKED=1                       # so tarot.py doesn't ask it a second time
 exec python3 tarot.py "$@"

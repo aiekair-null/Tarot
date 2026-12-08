@@ -188,20 +188,31 @@ def bridge_menu():
     return chosen
 
 
+def _utf8():
+    """Can this terminal draw the alchemy signs and arrows?"""
+    enc = (getattr(sys.stdout, "encoding", "") or "").lower()
+    return "utf" in enc or os.environ.get("PYTHONUTF8") == "1"
+
+
 def pick():
     """Where should she think: in the cloud, or on this machine? Everything else follows from that."""
     helper = brain.CATALOG[brain.HELPER][1]           # the research helper is never her main brain
     files = sorted(f for f in brain.MODELS_DIR.glob("*.gguf") if f.name != helper) if brain.MODELS_DIR.exists() else []
     if not sys.stdin.isatty():
         return
+    import fx
     was = brain.choice().get("where", "")
-    dflt = "1" if was == "cloud" else "2"
-    print(f"\n  1) A cloud brain -- OpenRouter{', now: ' + brain.choice().get('openrouter', '') if brain.choice().get('openrouter') else ''}"
-          f"\n  2) A local brain -- the bridge, or a model file on this machine")
-    try:
-        w = input(f"  Where should she think? [Enter = {dflt}]: ").strip() or dflt
-    except (EOFError, KeyboardInterrupt):
+    now = brain.choice().get("openrouter", "")
+    uni = _utf8()
+    print(f"\n  {fx.RESET}Where should she think?")
+    try:                                              # cloud shimmers like the ocean, local burns red and transmutes
+        i = fx.choose_shimmer(
+            [(f"1) A cloud brain -- OpenRouter{', now: ' + now if now else ''}", "ocean"),
+             ("2) A local brain -- the bridge, or a model file on this machine", "transmute")],
+            default=0 if was == "cloud" else 1, unicode_ok=uni)
+    except (fx.Back, EOFError, KeyboardInterrupt):     # Esc: leave the brain as it was
         print(); return
+    w = str(i + 1)
     if w == "1":
         return cloud_first()
     brain.set_choice(where="local")
@@ -211,14 +222,16 @@ def pick():
         if not files:
             print(f"\n  No model file here; Ollama is serving {len(served)}.")
             return bridge_menu()
-        dflt = "1" if was else "2"
-        print(f"\n  1) The bridge -- {len(served)} model(s) on Ollama{', now: ' + was if was else ''}"
-              f"\n  2) A model file on this machine ({len(files)} here)")
+        print("\n  Which local brain?")
         try:
-            w = input(f"  Which? [Enter = {dflt}]: ").strip() or dflt
-        except (EOFError, KeyboardInterrupt):
+            i = fx.choose_shimmer(
+                [(f"1) The bridge -- {len(served)} model(s) on Ollama{', now: ' + was if was else ''}", "transmute"),
+                 (f"2) A model file on this machine ({len(files)} here)", "transmute")],
+                default=0 if was else 1, unicode_ok=uni)
+        except (fx.Back, EOFError, KeyboardInterrupt):
             print()
             return
+        w = str(i + 1)
         if w == "1":
             return bridge_menu()
         try:

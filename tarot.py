@@ -2747,6 +2747,13 @@ def main():
             return print("No videos yet. Make one with: python3 tarot.py pile")
         return share_menu(src)
     fx.banner("✦   V   E   Y   R   A   ✦", "sheen")
+    if arg in ("", "read", "promo", "live", "fall") and not os.environ.get("VEYRA_BRAIN_ASKED") and sys.stdin.isatty():
+        try:                                           # started without the veyra launcher: ask cloud or local here
+            import models
+            models.pick()
+        except Exception:
+            pass
+        os.environ["VEYRA_BRAIN_ASKED"] = "1"
     reader = Reader()
     ready = getattr(reader, "brain_ready", None)       # no opening animation: just wait for the model
     if ready and not ready.is_set():

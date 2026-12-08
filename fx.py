@@ -493,3 +493,112 @@ def shimmer_until(text, done, indent=2):
     _out("\r" + " " * indent + paint(text, SHEEN, 0.5, 0.05) + "\n")
 MOODS["sheen"] = SHEEN
 SPEED["sheen"] = 1.0
+
+
+# ---- the animated chooser: Up/Down (or a number) picks, Enter confirms, Esc steps back --------------------
+# "ocean": white foam riding purple and deep-blue swells.  "transmute": red letters that keep turning into
+# alchemical signs and back.  "plain": no animation.
+OCEAN = [26, 27, 33, 39, 63, 99, 135, 141, 147, 153, 189, 195, 231, 255]
+EMBER = [124, 160, 196, 197, 203, 210, 203, 196, 160]
+ALCHEMY = "☉☽☿♀♂♃♄△▽⊕✶✧"
+ALCHEMY_ASCII = "*+#%&$@?"
+
+
+def _ocean(text, t):
+    import math
+    out, top = [], len(OCEAN) - 1
+    for i, ch in enumerate(text):
+        v = 0.5 + 0.32 * math.sin(i * 0.33 - t * 2.4) + 0.18 * math.sin(i * 0.11 + t * 1.1)
+        out.append(f"\x1b[38;5;{_V(OCEAN[max(0, min(top, int(v * top + 0.5)))])}m{ch}")
+    return "".join(out) + RESET
+
+
+def _transmute(text, t, state, glyphs):
+    import random
+    frame = int(t * 20)
+    for i, ch in enumerate(text):                          # a few letters start turning each frame
+        if ch.strip() and i not in state and random.random() < 0.015:
+            state[i] = (random.choice(glyphs), frame + random.randint(2, 7))
+    out = []
+    for i, ch in enumerate(text):
+        g = state.get(i)
+        if g and g[1] <= frame:
+            del state[i]
+            g = None
+        if g:
+            out.append(f"\x1b[1;38;5;{_V(217)}m{g[0]}\x1b[22m")
+        else:
+            shade = EMBER[int((t * 3 + i * 0.12) % len(EMBER))]
+            out.append(f"\x1b[38;5;{_V(shade)}m{ch}")
+    return "".join(out) + RESET
+
+
+def choose_shimmer(options, default=0, prompt="", unicode_ok=True):
+    """options: [(label, style)]. Returns the chosen index; raises Back on Esc. Falls back to a typed
+    number when there's no real terminal (or TAROT_FAST=1)."""
+    n = len(options)
+    try:
+        import termios, tty, select
+        fd = sys.stdin.fileno()
+        if FAST or not os.isatty(fd) or not sys.stdout.isatty():
+            raise OSError
+        old = termios.tcgetattr(fd)
+    except Exception:
+        for i, (label, _style) in enumerate(options):
+            print(f"  {label}")
+        a = input(f"  {prompt}[Enter = {default + 1}]: ").strip()
+        return int(a) - 1 if a.isdigit() and 1 <= int(a) <= n else default
+
+    glyphs = ALCHEMY if unicode_ok else ALCHEMY_ASCII
+    marks = ("▸ ", "  ") if unicode_ok else ("> ", "  ")
+    sel, states, t0 = default, [{} for _ in options], time.time()
+    hint = f"  {prompt}\x1b[2m↑/↓ · Enter · Esc keeps it\x1b[22m" if unicode_ok else f"  {prompt}up/down, Enter, Esc keeps it"
+
+    def draw(first=False, final=False):
+        t = time.time() - t0
+        W = max(20, shutil.get_terminal_size((80, 24)).columns - 4)   # one screen row per option, always
+        s = [] if first else [f"\x1b[{n + 1}A"]
+        for i, (label, style) in enumerate(options):
+            label = label[:W]
+            if style == "ocean":
+                body = _ocean(label, t if not final else 0.4)
+            elif style == "transmute":
+                body = _transmute(label, t, states[i] if not final else {}, glyphs)
+            else:
+                body = label
+            dim = "" if i == sel else "\x1b[2m"
+            s.append(f"\r\x1b[2K{dim}{marks[0] if i == sel else marks[1]}{body}\x1b[22m{RESET}\n")
+        s.append("\r\x1b[2K" + (hint if not final else "") + RESET + "\n")
+        _out("".join(s))
+
+    try:
+        tty.setcbreak(fd)
+        _out("\x1b[?25l")
+        draw(first=True)
+        while True:
+            draw()
+            if not select.select([fd], [], [], 0.05)[0]:
+                continue
+            k = os.read(fd, 16)
+            if k == b"\x1b" and select.select([fd], [], [], 0.06)[0]:
+                k += os.read(fd, 16)                       # the rest of an arrow key's escape sequence
+            if k in (b"\x1b[A", b"\x1bOA", b"k"):
+                sel = (sel - 1) % n
+            elif k in (b"\x1b[B", b"\x1bOB", b"j", b"\t"):
+                sel = (sel + 1) % n
+            elif k in (b"\r", b"\n"):
+                break
+            elif k.isdigit() and 1 <= int(k) <= n:
+                sel = int(k) - 1
+                break
+            elif k == b"\x1b":
+                raise Back
+            elif k == b"\x03":
+                raise KeyboardInterrupt
+    finally:
+        termios.tcsetattr(fd, termios.TCSADRAIN, old)
+        try:
+            draw(final=True)
+        finally:
+            _out("\x1b[?25h")
+    return sel
