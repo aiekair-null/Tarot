@@ -2621,7 +2621,7 @@ def _do_action(reader, act):
         trend_report(reader)
     elif act == "voice":
         import voicepick
-        voicepick.menu(fx.prompt_plain if hasattr(fx, "prompt_plain") else input, print)
+        voicepick.menu(lambda q: (fx.say(q, "calm", "fade"), fx.prompt())[1], lambda t: fx.show(t, "calm"))
     elif act == "holiday":
         holiday_video()
     elif act == "uploadset":

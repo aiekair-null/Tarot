@@ -44,41 +44,36 @@ def _xterm(i):
 _CARDS = {}
 
 
+def fit_scale(n, avail, card_w=48, pad=6, cap=3):
+    """The biggest whole-number scale at which n cards fit across avail pixels. Layouts used to
+    hardcode a scale against a 24x34 sprite; measuring instead means the card art can change size
+    again without every scene needing to be re-tuned by hand."""
+    if n <= 0:
+        return 1
+    return max(1, min(cap, int((avail - pad * (n + 1)) // (n * card_w))))
+
+
 def card_image(card, rev=False):
-    """The real card art from art.py (all 78 cards) as a 24x34 pixel sprite with its suit-colored border."""
+    """The card in the oracle deck's clothes: gold frame, corner jewels, a painted sky behind the
+    figure and a name plate. 48x64, twice the old sprite, which is why every multiplier below is
+    half what it was -- the card keeps its size on screen and gains the detail."""
     key = (card, bool(rev))
     if key in _CARDS:
         return _CARDS[key]
-    import art
     try:
-        _, border, _ = art.tags(card)
-        px = art.card_pixels(card, 18, 20)
+        import tarot_art
+        _CARDS[key] = tarot_art.image(card, rev)
     except Exception:
-        _CARDS[key] = VP.card_sprite("face", hash(card) % 997, 24, 34)
-        return _CARDS[key]
-    w, h = 24, 34
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    b = _xterm(border)
-    d.rectangle((0, 0, w - 1, h - 1), fill=_xterm(art.CARD_BG), outline=b)
-    d.rectangle((1, 1, w - 2, h - 2), outline=tuple(c // 2 for c in b))
-    pic = Image.new("RGBA", (18, 20), (0, 0, 0, 0))
-    for y, row in enumerate(px):
-        for x, c in enumerate(row):
-            if c is not None:
-                pic.putpixel((x, y), _xterm(c) + (255,))
-    im.paste(pic, (3, 4), pic)
-    for x in range(4, w - 4, 2):                     # the little rule under the picture
-        d.point((x, 27), fill=b)
-    d.rectangle((w // 2 - 1, 29, w // 2 + 1, 31), fill=b)
-    if rev:
-        im = im.rotate(180)
-    _CARDS[key] = im
-    return im
+        _CARDS[key] = VP.card_sprite("face", hash(card) % 997, 48, 64)
+    return _CARDS[key]
 
 
 def card_back():
-    return VP.card_sprite("back", 0, 24, 34)
+    try:
+        import tarot_art
+        return tarot_art.back_image()
+    except Exception:
+        return VP.card_sprite("back", 0, 48, 64)
 
 
 BAND_Y = 23                       # the headline band sits under the header bar
@@ -299,8 +294,8 @@ class Look:
         R.draw_veyra(f, t, env, 38, self.top - 2, scale=0.62, aura=False)
         put_text(f, 150, self.top, label.upper()[:22], GOLD, scale=2, center=True)
         n = len(cards)
-        sc = 4 if n == 1 else 3 if n == 2 else 2
-        gap = 24 * sc + 10
+        sc = fit_scale(n, W - 20)
+        gap = 48 * sc + 8
         for j, (card, rev) in enumerate(cards):
             cx, cy = 135 + (j - (n - 1) / 2) * gap, 176
             p = min(1.0, max(0.0, (lt - j * 0.25) / 0.55))
@@ -358,7 +353,7 @@ class Look:
                 cx, cy = 135 + (j - (n - 1) / 2) * gap, 186
                 bob = math.sin(t * 1.6 + j * 1.1) * 2.5
                 paste_glow(f, R.aura, cx, cy + bob, 0.4 + 0.18 * math.sin(t * 2 + j))
-                big = self.back.resize((self.back.width * 2, self.back.height * 2), Image.NEAREST)
+                big = self.back.resize((self.back.width * 1, self.back.height * 1), Image.NEAREST)
                 paste_card(f, big, cx, cy + bob, 1.0)
                 if j < len(stones):
                     st = item_image(stones[j])
@@ -377,7 +372,7 @@ class Look:
         sp = card_image(card, rev) if (card is not None and turn >= 0.5) else self.back
         fl = 1.0 if turn == 0 else max(0.08, abs(2 * turn - 1))
         paste_glow(f, R.aura, 135, 158, 0.8 + 0.18 * math.sin(t * 2))
-        big = sp.resize((sp.width * 4, sp.height * 4), Image.NEAREST)
+        big = sp.resize((sp.width * 2, sp.height * 2), Image.NEAREST)
         paste_card(f, big, 135, 158, fl)
         if card and lt > REVEAL_AT + 0.5:
             put_text(f, 135, 242, str(card).upper()[:44], WHITE, center=True)
@@ -403,8 +398,9 @@ class Look:
         f.paste(R.bg_img["sanctum"]); R.sky(f, t, "sanctum"); R.motes_(f, t, (255, 210, 120))
         cards = self.all_cards()[:15]
         per = 5 if len(cards) > 6 else max(1, len(cards))
-        sc = 2 if len(cards) > 3 else 3
-        cw, chh = 24 * sc + 4, 34 * sc + 6
+        per = min(per, 5)
+        sc = fit_scale(per, W - 16, cap=2)
+        cw, chh = 48 * sc + 4, 64 * sc + 6
         rows = [cards[i:i + per] for i in range(0, len(cards), per)]
         y0 = (self.top + 20) if len(rows) > 1 else (self.top + 34)
         for r, row in enumerate(rows):
@@ -417,7 +413,7 @@ class Look:
                 im = card_image(card, rev)
                 big = im.resize((im.width * sc, im.height * sc), Image.NEAREST)
                 f.paste(big, (int(cx - big.width / 2), int(cy - big.height / 2)), big)
-        put_text(f, 135, self.top, "THE SPREAD", GOLD, scale=2, center=True)
+        put_text(f, 135, self.top - 10, "THE SPREAD", GOLD, scale=2, center=True)
         R.header(f, t, "TABLE")
 
     # ---- the fortune table: pieces fall; the one she reads glows and grows big
@@ -575,7 +571,7 @@ class Look:
         if name == "hook" and self.fortune:                 # the cold open of a cast: the heart piece grows big at once
             self.fortune_scene(f, t, lt, env, dict(sc, name="piecehook"))
         elif name == "hook":                                # the cold open: the key card falls, the line is already there
-            self.card_scene(f, t, lt, env, sc["hook_cards"], sc.get("label", ""), [], "drop")
+            self.card_scene(f, t, lt, env, sc.get("hook_cards") or [], sc.get("label", ""), [], "drop")
         elif sc.get("show"):                                # a Reel scene: the cards it names, one or two
             self.card_scene(f, t, lt, env, [tuple(c) for c in sc["show"]], sc.get("label", ""), [], sc.get("mode", "up"))
         elif name in ("intro", "hello") or (sc is self.scenes[0] and not name.startswith(("card", "drop"))):
@@ -723,7 +719,7 @@ def make_thumbnail(sess, out_path):
         for j in range(n if spread or pile else 0):   # a mode with no cards still gets a cover
             cx = W // 2 + (j - (n - 1) / 2) * gap
             sp = back if (pile or j >= len(spread)) else card_image(*spread[j])   # a pile keeps its secret
-            big = sp.resize((sp.width * 3, sp.height * 3), Image.NEAREST)
+            big = sp.resize((sp.width * 2, sp.height * 2), Image.NEAREST)
             paste_card(f, big, cx, cy, 1.0)
             if pile and j < len(stones):
                 st = item_image(stones[j])
