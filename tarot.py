@@ -2619,6 +2619,9 @@ def _do_action(reader, act):
         zodiac_videos(reader, None, 6)
     elif act == "trends":
         trend_report(reader)
+    elif act == "voice":
+        import voicepick
+        voicepick.menu(fx.prompt_plain if hasattr(fx, "prompt_plain") else input, print)
     elif act == "holiday":
         holiday_video()
     elif act == "uploadset":
@@ -2729,6 +2732,9 @@ def main():
     if arg == "psy":                                   # python3 tarot.py psy -> psilocybin mode on/off
         print("Psilocybin mode ON. Psyche engaged: dissociate() is running." if psyche.toggle() else "Psilocybin mode off.")
         return
+    if arg == "voice":                                # python3 tarot.py voice
+        import voicepick
+        return voicepick.menu()
     if arg == "holiday":                              # python3 tarot.py holiday
         return holiday_video()
     if arg in ("uploadset", "signin", "youtube"):      # python3 tarot.py signin -> where uploads go

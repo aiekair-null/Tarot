@@ -5,9 +5,19 @@ from pathlib import Path
 
 VOICES_DIR = Path(os.environ.get("TAROT_VOICES_DIR", "voices"))
 VOICES = {   # free Piper voices (rhasspy/piper-voices on Hugging Face)
-    "amy": "en/en_US/amy/medium/en_US-amy-medium",
+    # high is a different model size, not a setting: ~114 MB against ~63 MB, and it is the single
+    # biggest thing you can do for how she sounds. medium is kept for a small disk.
+    "cori": "en/en_GB/cori/high/en_GB-cori-high",                 # British, warm, the best fit
+    "lessac": "en/en_US/lessac/high/en_US-lessac-high",           # American, clear and even
+    "ljspeech": "en/en_US/ljspeech/high/en_US-ljspeech-high",     # American, softer
+    "amy": "en/en_US/amy/medium/en_US-amy-medium",                # medium: smaller, plainer
     "jenny": "en/en_GB/jenny_dioco/medium/en_GB-jenny_dioco-medium",
 }
+VOICE_NOTES = {"cori": "British, warm, high quality (114 MB)",
+               "lessac": "American, clear and even, high quality (114 MB)",
+               "ljspeech": "American, softer, high quality (114 MB)",
+               "amy": "American, plain, medium quality (63 MB)",
+               "jenny": "British, medium quality (63 MB)"}
 HF = "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
 
 
@@ -110,9 +120,27 @@ def ffmpeg_has_flite():
         return False
 
 
+def _saved_voice():
+    """Whichever voice was chosen last, kept beside the other machine-local choices."""
+    try:
+        import json
+        return json.loads((Path("models") / "brain.json").read_text()).get("voice")
+    except Exception:
+        return None
+
+
+def _on_disk():
+    """A voice already downloaded beats a better one that is not here yet: changing the default
+    must never quietly drop her onto espeak while a 114 MB file downloads."""
+    for k, rel in VOICES.items():
+        if (VOICES_DIR / (rel.rsplit("/", 1)[1] + ".onnx")).exists():
+            return k
+    return None
+
+
 def voice_model(name=None):
-    name = name or os.environ.get("TAROT_VOICE", "amy")
-    rel = VOICES.get(name, VOICES["amy"])
+    name = name or os.environ.get("TAROT_VOICE") or _saved_voice() or _on_disk() or "cori"
+    rel = VOICES.get(name, VOICES["cori"])
     return VOICES_DIR / (rel.rsplit("/", 1)[1] + ".onnx")
 
 

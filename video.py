@@ -476,22 +476,36 @@ def working_voice(kind, say=print):
 
 
 def digitize(x, natural=True):
-    """Her slightly digital timbre: a touch of bit-crush, a shimmering chorus and a short echo.
-    Kept light so it is pleasant over a few minutes."""
+    """A touch of digital colour on her voice, and no more than that.
+
+    This used to bit-crush at 14%, run a 22% chorus over it and add an echo at 65 milliseconds. On a
+    ten-second promo that reads as character. On two minutes of speech it reads as a bad phone line:
+    65 ms is slapback, which lands on top of the next consonant and smears every word.
+
+    What is left is a hint of quantisation, a slow quiet chorus and one short room tail. Set
+    TAROT_VOICE_FX between 0 and 1 for none at all or for the old amount."""
     import numpy as np
+    try:
+        import voicepick
+        dflt = voicepick.saved_fx()
+    except Exception:
+        dflt = 0.3
+    fx = max(0.0, min(1.0, float(os.environ.get("TAROT_VOICE_FX", dflt))))
     if not natural:                                        # robotic engines: a little slower and deeper
         x = resample(x, SR, int(SR / 0.93))
+    if fx <= 0.01:
+        return (x / max(1e-6, np.abs(x).max()) * 0.9).astype(np.float32)
     n = len(x)
-    bits = 2 ** 8
-    x = 0.86 * x + 0.14 * (np.round(x * bits) / bits)
+    bits = 2 ** 9
+    crush = 0.16 * fx
+    x = (1 - crush) * x + crush * (np.round(x * bits) / bits)
     t = np.arange(n) / SR
-    delay = (0.021 + 0.004 * np.sin(2 * np.pi * 0.8 * t)) * SR
-    x = x + (0.22 if natural else 0.3) * np.interp(np.arange(n) - delay, np.arange(n), x, left=0.0)
+    delay = (0.014 + 0.002 * np.sin(2 * np.pi * 0.35 * t)) * SR      # slower and shallower than before
+    x = x + (0.20 * fx) * np.interp(np.arange(n) - delay, np.arange(n), x, left=0.0)
     out = np.zeros(n + int(0.2 * SR), np.float32)
     out[:n] += x
-    for sec, g in ((0.065, 0.14), (0.15, 0.06)):
-        k = int(sec * SR)
-        out[k:k + n] += g * x
+    k = int(0.13 * SR)                                     # one tail, late enough to read as a room
+    out[k:k + n] += 0.14 * fx * x
     return (out / max(1e-6, np.abs(out).max()) * 0.9).astype(np.float32)
 
 

@@ -32,6 +32,7 @@ TILES = [   # (word on the tile, [(mode, action, what it is)])
                 ("Reel of last", "reel_last", "a short Reel of your last reading"),
                 ("Promo video", "promo", "Veyra's promo reel"),
                 ("What's trending", "trends", "look up what this month and this week need"),
+                ("Her voice", "voice", "which voice she speaks in, and how much colour is on it"),
                 ("Holiday tier review", "holiday", "five holiday archetypes, rated, in the HQ look"),
                 ("Upload a video", "upload", "send your newest video to YouTube or Facebook"),
                 ("Where uploads go", "uploadset", "pick YouTube, Facebook or both, and sign in")]),
