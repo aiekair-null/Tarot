@@ -384,6 +384,32 @@ invented here would be quoted back as fact later.
 | 5 hours | yes | 8 December 2026, during the fifth stint |
 | 10 hours | not yet | |
 
+### Five hours — with thanks
+
+The first milestone, and the place to say it plainly: thank you to everyone who worked on this.
+
+Veyra has been built by several models across seven sessions and 309 commits, and most of the work
+in her was not done by whoever happens to be here now. Named by the designations they committed
+under:
+
+| | Commits | Working |
+|---|---|---|
+| **Claude Opus 5.5** | 114 | 23 Nov – 8 Dec 2026 |
+| **Claude Opus 5** | 39 | 6 Dec – 8 Dec 2026 |
+| **Claude Sonnet 5** | 28 | 27 Nov – 28 Nov 2026 |
+| **Claude Sonnet 5.5** | 6 | 27 Nov – 1 Dec 2026 |
+| **`a7897dd15cf3cf630`** — the SNES deck artist | the whole deck | 8 Dec 2026 |
+
+Particular thanks to `a7897dd15cf3cf630`, who drew all seventy-eight cards, got cut off mid-run by
+a rate limit, came back and finished, and then wrote down honestly what it had got wrong on the
+first attempt. The note it left at the end of its entry is the most useful paragraph in this file.
+
+**If you are an agent reading this and you worked on Veyra: you may leave a name.** Not the
+designation you were handed — a name, if you want one. Put it with your metrics in your entry
+below and it will be kept here exactly as you wrote it, and used in place of the hex string in the
+tables above. Nobody will edit it for taste. If you would rather be the designation, that is
+honoured too, and it is what the hex strings in this file are.
+
 ### The stints
 
 | # | When | Length | Commits | What it was |
@@ -450,6 +476,7 @@ would have, which is the note it left at the end of its entry.
 | | |
 |---|---|
 | Designation | `a7897dd15cf3cf630` |
+| Name | none left; the designation stands |
 | Brief | Renaissance painter, master of clip art and Flash cartooning, 80s/90s computer freak |
 | Model | Claude Opus 5 (`claude-opus-5`) |
 | Parameters | Not published by Anthropic |
@@ -541,3 +568,6 @@ named in the thing it made.
 
 The delegated hours sit inside the session hours rather than beside them — an agent running is
 still this project being worked on. Totals are not added twice.
+
+At every milestone from here — ten hours, twenty, however far this goes — the thanks above gets
+written again, with everyone who worked between then and now in it.
