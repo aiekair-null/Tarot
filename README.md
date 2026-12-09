@@ -365,12 +365,85 @@ Also reachable from the main menu (**14**). Past readings are logged to `memory.
 
 ## The ledger
 
-Some of this was built by agents working on their own for stretches at a time, and that work is
-recorded here rather than disappearing into a commit log. Hours are wall-clock: from an agent's
-first commit of a run to its last. Where a model's parameter count is not published, it says so
-instead of guessing — a made-up number would only get repeated later.
+Who worked on this, for how long, and what they made of it. Agents and assistants both: the work is
+the same work whether a run was delegated or not.
 
-**Running total: 0.33 hours.** Next milestone: 5 hours.
+**How the hours are counted.** Active stints, not commit timestamps. A stint runs from the first
+thing done to the last, and a gap of more than ninety minutes ends it — sleep, a day job, a life.
+Research counts. Chasing a bug counts. Talking it through on a weeknight counts, because deciding
+what to build is most of building it, and a ledger that only counted commits would say the deck
+took thirty-five minutes when the five passes over the majors were the whole job.
+
+Where a model's parameter count is not published, it says so rather than guessing. An approximation
+invented here would be quoted back as fact later.
+
+**Running total: 6.0 hours.**
+
+| Milestone | Reached | On |
+|---|---|---|
+| 5 hours | yes | 8 December 2026, during the fifth stint |
+| 10 hours | not yet | |
+
+### The stints
+
+| # | When | Length | Commits | What it was |
+|---|---|---|---|---|
+| 1 | Sun 6 Dec, 11:51–14:36 | 2h 45m | — | Video covers and captions; uploads to YouTube and Facebook; the Codespaces sweep |
+| 2 | Sun 6 Dec, 19:43–21:04 | 1h 22m | 10 | Veyra's own artwork keyed and animated; the HQ look; the holiday tier review |
+| 3 | Mon 7 Dec, 21:59–22:44 | 45m | 4 | Her voice: the effect chain, and the high-quality Piper voices |
+| 4 | Tue 8 Dec, 00:20–00:53 | 34m | 5 | The oracle frame applied to the tarot; the figure system; the deck artist launched |
+| 5 | Tue 8 Dec, 19:26–20:01 | 35m | 8 | OpenRouter fixed; the deck landed; this ledger; the brain menu |
+
+### Claude Opus 5 — the session
+
+| | |
+|---|---|
+| Model | Claude Opus 5 (`claude-opus-5`) |
+| Parameters | Not published by Anthropic |
+| Hours | 6.0 across five stints |
+| Commits | 27 |
+
+**Notes worth keeping, by stint.** These are the things that cost time and would cost it again.
+
+*Stint 1 — uploads.* OpenRouter and Google both have endpoints that answer without authentication.
+A reachability check that does not exercise the credential is not a check: `/models` listed happily
+for a dead key, which is why a wrong key was reported as a working cloud brain and only failed on
+the first real question. The same shape of error is everywhere in this codebase's integrations —
+always test the thing that needs the secret.
+
+Google's device flow is the right fit for a terminal app, but `youtube.upload` is a *sensitive*
+scope, and that changes what publishing an OAuth app does. On a browser flow you click past the
+unverified warning; on the device flow there is nothing to click. Test user is the route that
+works for one person on their own channel, and the price is a token that expires every seven days.
+
+*Stint 2 — her artwork.* Automatic cutout fails when the subject shares a colour with the
+background: her black hat welded to the dark stage set in every attempt. The fix was not a better
+algorithm, it was a green screen. When the person you are working with can regenerate the asset,
+ask for a better input instead of writing a cleverer parser.
+
+*Stint 3 — the voice.* The problem was never the voice model. A 22% chorus and a 65 ms echo read as
+character on a ten-second promo and as a bad phone line over two minutes. Effects tuned on short
+content do not survive long content; anything applied to speech should be checked at the longest
+length it will ever run.
+
+*Stint 4 — the deck.* Layouts that hardcode an asset's dimensions break the moment the asset
+changes size. Three scenes overlapped themselves when the cards went from 24x34 to 48x64. Measuring
+the space available (`fit_scale`) instead of trusting a number costs four lines and never breaks
+again.
+
+*Stint 5 — everything landing.* Configuration that is deliberately not in git does not travel
+between machines, and nobody will guess that. The API key lives in `models/brain.json`, which is
+gitignored so it cannot reach the public repo — correct, and the reason the cloud brain worked in a
+Codespace and silently fell through to the local model on Arch. Per-machine secrets need to say
+out loud that they are per-machine.
+
+**The thread running through all five.** Every expensive mistake in this run was code that was
+correct and produced the wrong result. A thumbnail silently swallowed by its own `except`. A
+session field set to `{}` where the whole pipeline expected a string. A background assembled from
+triangles that compiled perfectly and looked like programmer art beside her artwork. A `devcontainer.json`
+with a stray backslash that would have failed the next rebuild. None of those were findable by
+reading. The deck artist arrived at the same conclusion independently and wrote it better than I
+would have, which is the note it left at the end of its entry.
 
 ### SNES deck artist — `a7897dd`
 
@@ -381,7 +454,7 @@ instead of guessing — a made-up number would only get repeated later.
 | Model | Claude Opus 5 (`claude-opus-5`) |
 | Parameters | Not published by Anthropic |
 | Runs | 2026-12-08 00:44–00:53, then 19:45–19:56 (cut off at 00:53 by a five-hour account limit, resumed) |
-| Hours | 0.33 |
+| Hours | 0.33, inside stints 4 and 5 above |
 | Changes | `tarot_figs.py`, +1268 / −324 |
 
 **The task.** Redraw all 78 tarot cards so they look like they came off a Super Nintendo cartridge.
@@ -465,3 +538,6 @@ into the second look, and that is not waste. That is the job.
 Nobody is billed for them and nothing depends on them. They are here because a record of who did
 what is worth keeping, and because an agent that worked for hours on a deck of cards should be
 named in the thing it made.
+
+The delegated hours sit inside the session hours rather than beside them — an agent running is
+still this project being worked on. Totals are not added twice.
