@@ -1070,54 +1070,149 @@ def m_star(L):
 
 
 def m_moon(L):
-    water(L, 13, BLUE_D)
-    L.disc(0, -11, 7, CREAM)                                         # the moon with a face
-    L.disc(3, -12, 5.5, c(1, 1, 2))
-    for a in range(0, 360, 30):
-        L.put(10 * math.cos(math.radians(a)), -11 + 10 * math.sin(math.radians(a)), GOLD_L)
-    for x in (-11, 11):                                              # the two towers
-        L.rect(x - 3, -2, 6, 14, c(2, 2, 2))
-        L.poly([(x - 3, -2), (x + 3, -2), (x, -7)], c(2, 2, 2))
-    for x in (-5, 5):                                                # and the two dogs
-        L.ell(x, 9, 3, 2, SILVER if x < 0 else c(2, 2, 1))
-        L.disc(x + (2 if x > 0 else -2), 7, 1.6, SILVER if x < 0 else c(2, 2, 1))
-    for i in range(6):
-        L.put(-8 + i * 3, 15 + (i % 2), AQUA)
+    """XVIII. The crescent sits inside the full disc with a face on it, the yods fall, the
+    path runs between the two towers, the dog and the wolf give tongue and the crayfish is
+    coming out of the pool. Everything on this card is on the way somewhere."""
+    water(L, 15, BLUE_D, 23)
+    for sx in (-1, 1):                                          # the two towers
+        ramp(L, sx * 12 - 3, 0, 6, 16, tone(STONE, -1), tone(STONE, -3))
+        L.poly([(sx * 12 - 3.8, 0), (sx * 12 + 3.8, 0), (sx * 12, -5)], tone(STONE, -2))
+        L.rect(sx * 12 - 1.2, 5, 2.4, 3.4, INK)
+        L.rect(sx * 12 - 1.2, 5.6, 2.4, 2.2, ORANGE)
+    for k in range(6):                                          # the path between them
+        w = 1 + k * .55
+        L.rect(-w, 15 - k * 1.4, 2 * w, 1.4, tone(AMBER, -2) if k % 2 else tone(BROWN, 1))
+    ball(L, 0, -12, 7.4, CREAM)                                 # the full disc
+    for a2 in range(0, 360, 24):                                # its rays, long and short
+        rr = math.radians(a2)
+        L.line(0 + 8 * math.cos(rr), -12 + 8 * math.sin(rr),
+               0 + (12.4 if a2 % 48 else 10.4) * math.cos(rr),
+               -12 + (12.4 if a2 % 48 else 10.4) * math.sin(rr), GOLD_L)
+    L.disc(3.2, -12.8, 5.6, c(2, 1, 4))                         # and the crescent, with a face
+    L.put(-2.6, -13.4, INK)
+    L.put(-2.6, -11, INK)
+    L.poly([(-4.4, -10.2), (-3, -9.4), (-4.2, -9)], tone(BROWN, -1))
+    for k in range(8):                                          # the yods coming down
+        L.put(-11 + (k * 7) % 23, -4 + (k * 5) % 9, GOLD_L)
+        L.put(-11 + (k * 7) % 23, -3 + (k * 5) % 9, GOLD)
+    for sx, col in ((-1, tone(TAN, 1)), (1, tone(STONE, 1))):   # the dog and the wolf, baying
+        L.ell(sx * 10, 20.4, 3.2, 2.6, tone(col, -1))           # haunches, sitting
+        L.ell(sx * 10 - sx, 19.8, 2.4, 2, col)
+        L.poly([(sx * 8.6, 21.6), (sx * 6.2, 14.6), (sx * 8.4, 13.8),       # chest and neck
+                (sx * 11, 20.6)], col)
+        L.poly([(sx * 8.6, 21.6), (sx * 6.2, 14.6), (sx * 7.4, 14.2), (sx * 9.6, 21)],
+               tone(col, 1))
+        L.poly([(sx * 7.6, 14.6), (sx * 8.8, 12), (sx * 5, 10.4), (sx * 4.4, 13)], col)
+        L.poly([(sx * 8.8, 12), (sx * 9.8, 8.6), (sx * 6.6, 11)], tone(col, -1))   # the ear
+        L.put(sx * 7, 12, INK)
+        L.rect(sx * 7.6 - 1, 18.6, 2, 4, tone(col, -1))         # a foreleg
+        L.line(sx * 12.8, 19.4, sx * 14.4, 15.6, tone(col, -2), 2)          # and the tail
+    L.ell(0, 22, 3.4, 1.8, tone(RED, -1))                       # the crayfish, coming out
+    L.ell(0, 21.4, 2.6, 1.2, RED)
+    for sx in (-1, 1):
+        L.line(sx * 2.4, 21.4, sx * 4.6, 19.6, tone(RED, -1))
+        L.line(sx * 1.4, 20.4, sx * 2.2, 18.6, tone(RED, -1))
+    L.put(-1, 20.6, INK)
+    L.put(1, 20.6, INK)
 
 
 def m_sun(L):
-    L.disc(0, -9, 8, GOLD_L)                                         # the sun
-    for a in range(0, 360, 30):
-        r = math.radians(a)
-        L.line(9 * math.cos(r), -9 + 9 * math.sin(r), 14 * math.cos(r), -9 + 14 * math.sin(r), GOLD)
-    L.disc(0, -9, 5, AMBER)
-    L.put(-2, -10, ORANGE)
-    L.put(2, -10, ORANGE)
-    L.rect(-17, 10, 34, 8, GREEN_D)                                  # the wall of sunflowers
-    for x in range(-14, 15, 7):
-        L.disc(x, 8, 2.4, GOLD)
-        L.line(x, 10, x, 14, LEAF)
-    person(L, 0, 12, robe=CREAM, trim=GOLD, hair=AMBER, pose="up", s=.8)
+    """XIX. The child rides the white horse bareback under the great sun with the face, and
+    carries the red banner. The wall of sunflowers is behind, which is what keeps the card
+    from being a sun and a horse in an empty field."""
+    ball(L, 0, -13, 7, GOLD_L)                                  # the sun, with a face
+    for a2 in range(0, 360, 15):                                # straight rays and wavy
+        rr = math.radians(a2)
+        L.line(0 + 7.4 * math.cos(rr), -13 + 7.4 * math.sin(rr),
+               0 + (12 if a2 % 30 else 10) * math.cos(rr),
+               -13 + (12 if a2 % 30 else 10) * math.sin(rr), GOLD if a2 % 30 else AMBER)
+    L.put(-2.4, -14, ORANGE)
+    L.put(2.4, -14, ORANGE)
+    L.poly([(-2.4, -10.6), (2.4, -10.6), (0, -9)], ORANGE)
+    ramp(L, -18, 4, 36, 6, tone(STONE, -1), tone(STONE, -3))    # the grey wall
+    L.rect(-18, 4, 36, 1, STONE)
+    for x in range(-15, 16, 8):                                 # and the sunflowers on it
+        L.line(x, 4, x, -1, GREEN_D)
+        L.ell(x - 2, 1.4, 2, 1.2, LEAF)
+        for a2 in range(0, 360, 45):
+            rr = math.radians(a2)
+            L.disc(x + 2.8 * math.cos(rr), -2.6 + 2.8 * math.sin(rr), 1.4, GOLD)
+        ball(L, x, -2.6, 1.8, tone(BROWN, 1))
+    sy = horse(L, 2, 22, .76, CREAM, face=-1)                   # facing left, to clear the flag
+    hy = person(L, 1, sy + 2, robe=SKIN, trim=tone(SKIN, 1), hair=AMBER, pose="right_up",
+                skin=SKIN, s=.56, feet=False)
+    for a2 in range(190, 351, 32):                              # the wreath on his head
+        rr = math.radians(a2)
+        L.put(1 + 3.6 * math.cos(rr), hy + 3.6 * math.sin(rr), LEAF)
+    L.line(8, sy + 2, 8, sy - 13, tone(BROWN, -1), 2)           # the red banner
+    L.poly([(8, sy - 13), (16, sy - 11.6), (16, sy - 4.6), (8, sy - 6)], tone(RED, -1))
+    L.poly([(8, sy - 13), (12, sy - 12.2), (12, sy - 5.2), (8, sy - 6)], RED)
 
 
 def m_judgement(L):
-    for a in range(-60, 61, 20):                                     # the trumpet's blast
-        L.line(0, -16, 12 * math.sin(math.radians(a)), -16 + 12 * math.cos(math.radians(a)), GOLD_L)
-    L.poly([(-12, -18), (-4, -16), (-4, -13), (-12, -14)], GOLD)
-    L.disc(-13, -16, 2, GOLD_D)
-    for x, col in ((-9, CREAM), (0, SKIN), (9, CREAM)):              # the risen, arms up
-        person(L, x, 17, robe=col, trim=SILVER, pose="up", s=.7)
-    L.rect(-17, 15, 34, 5, c(2, 2, 3))
+    """XX. The angel leans out of the cloud with the trumpet and the cross banner, and the
+    dead come up out of the grey coffins with their arms raised -- the man on the left, the
+    woman on the right and the child between them with its back turned."""
+    water(L, 12, c(1, 1, 3), 23)
+    for k in range(3):                                          # the cloud he leans out of
+        L.ell(-6 + k * 7, -16 + (k % 2) * 2, 6.4, 3.2, tone(SILVER, -3))
+        L.ell(-7 + k * 7, -17 + (k % 2) * 2, 5, 2.2, tone(SILVER, -2))
+    wings(L, -1, -13, 10, 5, CREAM, up=True)
+    ball(L, -1, -15.4, 2.6, SKIN)
+    L.poly([(-3.6, -16.6), (1.6, -16.6), (1, -19), (-3, -19)], AMBER)
+    L.put(-2, -15.6, INK)
+    L.put(0, -15.6, INK)
+    L.poly([(2, -14), (14, -17.4), (14, -12.4), (2, -12)], tone(GOLD, -1))   # the trumpet
+    L.poly([(2, -14), (9, -15.8), (9, -12.8), (2, -12)], GOLD)
+    L.rect(13, -17.6, 2, 5.6, GOLD_L)
+    L.line(7, -13.4, 7, -7.4, tone(CREAM, -2))                  # the banner on it
+    L.poly([(7, -11.4), (14, -10.4), (14, -5.4), (7, -6.4)], CREAM)
+    L.rect(9.4, -10.6, 1.8, 4.4, RED)
+    L.rect(8, -9, 4.6, 1.6, RED)
+    for sx, cx in ((-1, -12), (1, 12)):                         # the two grey coffins
+        ramp(L, cx - 5, 15, 10, 8, tone(STONE, -1), tone(STONE, -3))
+        L.rect(cx - 5, 15, 10, 1.2, STONE)
+    ramp(L, -5, 18, 10, 5, tone(STONE, -1), tone(STONE, -3))
+    person(L, -12, 17, robe=tone(SKIN, -1), trim=SKIN, hair=BROWN_D, pose="up",
+           skin=SKIN, s=.62, feet=False)
+    person(L, 12, 17, robe=tone(SKIN, -1), trim=SKIN, hair=AMBER, pose="up",
+           skin=SKIN, s=.62, feet=False)
+    hy = person(L, 0, 19, robe=tone(SKIN, -1), trim=SKIN, hair=BROWN_D, pose="up",
+                skin=SKIN, s=.56, feet=False, head=False)
+    ball(L, 0, hy, 2.2, tone(SKIN, -1))                         # the child, with its back turned
+    L.poly([(-2.4, hy - 1), (2.4, hy - 1), (2, hy + 1.6), (-2, hy + 1.6)], BROWN_D)
 
 
 def m_world(L):
-    for a in range(0, 360, 6):                                       # the wreath
-        r = math.radians(a)
-        L.disc(13 * math.cos(r), -1 + 15 * math.sin(r), 1.6, GREEN if a % 24 else LEAF)
-    L.ring(0, -1, 14, 1, GOLD_D)
-    person(L, 0, 10, robe=VIOLET, trim=GOLD, hair=AMBER, pose="out", s=.8)
-    for (x, y) in ((-13, -17), (13, -17), (-13, 15), (13, 15)):
-        L.disc(x, y, 2.4, GOLD)
+    """XXI. She dances inside the laurel wreath with a wand in each hand and a scarf about
+    her, and the four creatures hold the corners. The wreath is bound with red at the top and
+    the bottom, which is the detail that stops it being a plain green ring."""
+    for a2 in range(0, 360, 7):                                 # the wreath
+        rr = math.radians(a2)
+        x, y = 12.4 * math.cos(rr), -1 + 15.4 * math.sin(rr)
+        L.disc(x, y, 2.2, tone(GREEN_D, -1))
+        L.disc(x - .6, y - .6, 1.6, GREEN if (a2 // 7) % 3 else LEAF)
+    for yy in (-16.8, 14.8):                                    # bound top and bottom with red
+        L.rect(-3.4, yy, 6.8, 2.6, tone(RED, -1))
+        L.rect(-3.4, yy, 6.8, 1, RED)
+        L.poly([(-3.4, yy + .4), (-6.4, yy - 2), (-6, yy + 3)], RED)
+        L.poly([(3.4, yy + .4), (6.4, yy - 2), (6, yy + 3)], tone(RED, -1))
+    hy = person(L, 0, 14, robe=SKIN, trim=tone(SKIN, 1), hair=AMBER, pose="out",
+                skin=SKIN, s=.86, feet=False)
+    L.poly([(-5, hy + 3), (5, hy + 4), (7, hy + 13), (-3, hy + 12)], tone(VIOLET, -1))
+    L.poly([(-5, hy + 3), (0, hy + 3.4), (1.4, hy + 12.6), (-3, hy + 12)], VIOLET)
+    for sx in (-1, 1):                                          # a wand in each hand
+        L.line(sx * 8.4, hy + 1, sx * 8.4, hy + 9, tone(BROWN, -2), 3)
+        L.line(sx * 8.4, hy + 1, sx * 8.4, hy + 9, tone(BROWN, 1), 2)
+        ball(L, sx * 8.4, hy - .4, 1.8, GOLD_L)
+    for (x, y, col, wing) in ((-14, -17, CREAM, True), (14, -17, tone(BROWN, 1), True),
+                              (-14, 18, AMBER, False), (14, 18, tone(TAN, -1), False)):
+        for sx in (-1, 1):                                      # the four at the corners
+            L.poly([(x + sx, y), (x + sx * 5, y - 2.6), (x + sx * 4.4, y + 2.6)],
+                   tone(col, -2) if sx > 0 else tone(col, -1))
+        ball(L, x, y, 2.4, col)
+        L.put(x - 1, y - .4, INK)
+        L.put(x + 1, y - .4, INK)
 
 
 MAJORS = {
