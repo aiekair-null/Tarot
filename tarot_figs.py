@@ -619,6 +619,32 @@ def tree(L, x, ybase, h=12, trunk=BROWN, leaf=GREEN):
         L.disc(x + dx - 1.4, ybase - h * dy - 1.4, r * .4, tone(leaf, 1))
 
 
+def cherub(L, x, y, kind, s=1.0):
+    """One of the four living creatures, at the size a corner allows: a winged head with the
+    one feature that names it. Four identical blobs told you nothing about which was which."""
+    col = {"angel": CREAM, "eagle": tone(BROWN, 1), "lion": AMBER, "bull": TAN}[kind]
+    for sx in (-1, 1):
+        L.poly([(x + sx * s, y - s), (x + sx * 5 * s, y - 3 * s), (x + sx * 4.4 * s, y + 2.6 * s)],
+               tone(col, -2) if sx > 0 else tone(col, -1))
+        L.line(x + sx * s, y - s, x + sx * 5 * s, y - 3 * s, tone(col, 1))
+    ball(L, x, y, 2.4 * s, col)
+    if kind == "angel":
+        L.poly([(x - 2.6 * s, y - 1.4 * s), (x - 1.6 * s, y - 3.4 * s),
+                (x + 1.6 * s, y - 3.4 * s), (x + 2.6 * s, y - 1.4 * s)], AMBER)
+    elif kind == "eagle":
+        L.poly([(x - .6 * s, y + .4 * s), (x - 4 * s, y + 1.6 * s),
+                (x - .6 * s, y + 2.4 * s)], GOLD)          # the hooked beak
+    elif kind == "lion":
+        for a in range(0, 360, 45):
+            rr = math.radians(a)
+            L.put(x + 3.2 * s * math.cos(rr), y + 3.2 * s * math.sin(rr), tone(ORANGE, -2))
+    else:
+        for sx in (-1, 1):
+            L.line(x + sx * 1.8 * s, y - 2 * s, x + sx * 3.4 * s, y - 3.6 * s, CREAM)
+    L.put(x - s, y - .4 * s, INK)
+    L.put(x + s, y - .4 * s, INK)
+
+
 def m_lovers(L):
     """VI. The angel above with the sun behind him, the woman on the left under the tree
     with the serpent in it, the man on the right under the tree that is on fire. She looks
@@ -787,14 +813,9 @@ def m_wheel(L):
     L.put(-1.2, -17.4, INK)
     L.put(1.2, -17.4, INK)
     L.line(6, -14, 6, -20, SILVER, 2)
-    for (x, y, col) in ((-14, -16, CREAM), (14, -16, tone(BROWN, 1)),
-                        (-14, 18, tone(TAN, -1)), (14, 18, AMBER)):    # the four at the corners
-        for sx in (-1, 1):
-            L.poly([(x + sx, y), (x + sx * 5, y - 2.6), (x + sx * 4.4, y + 2.6)],
-                   tone(col, -2) if sx > 0 else tone(col, -1))
-        ball(L, x, y, 2.4, col)
-        L.put(x - 1, y - .4, INK)
-        L.put(x + 1, y - .4, INK)
+    for (x, y, kind) in ((-14, -16, "angel"), (14, -16, "eagle"),
+                         (-14, 18, "bull"), (14, 18, "lion")):         # the four at the corners
+        cherub(L, x, y, kind)
 
 
 def m_justice(L):
@@ -1129,16 +1150,16 @@ def m_sun(L):
     L.put(-2.4, -14, ORANGE)
     L.put(2.4, -14, ORANGE)
     L.poly([(-2.4, -10.6), (2.4, -10.6), (0, -9)], ORANGE)
-    ramp(L, -18, 4, 36, 6, tone(STONE, -1), tone(STONE, -3))    # the grey wall
-    L.rect(-18, 4, 36, 1, STONE)
-    for x in range(-15, 16, 8):                                 # and the sunflowers on it
-        L.line(x, 4, x, -1, GREEN_D)
-        L.ell(x - 2, 1.4, 2, 1.2, LEAF)
+    ramp(L, -18, 1, 36, 5, tone(STONE, -1), tone(STONE, -3))    # the grey wall
+    L.rect(-18, 1, 36, 1, STONE)
+    for x in range(-15, 16, 8):                                 # and the sunflowers over it
+        L.line(x, 1, x, -3, GREEN_D)
+        L.ell(x - 2, -1.6, 2, 1.2, LEAF)
         for a2 in range(0, 360, 45):
             rr = math.radians(a2)
-            L.disc(x + 2.8 * math.cos(rr), -2.6 + 2.8 * math.sin(rr), 1.4, GOLD)
-        ball(L, x, -2.6, 1.8, tone(BROWN, 1))
-    sy = horse(L, 2, 22, .76, CREAM, face=-1)                   # facing left, to clear the flag
+            L.disc(x + 2.8 * math.cos(rr), -5 + 2.8 * math.sin(rr), 1.4, GOLD)
+        ball(L, x, -5, 1.8, tone(BROWN, 1))
+    sy = horse(L, 3, 23, .78, CREAM, face=-1)                   # facing left, to clear the flag
     hy = person(L, 1, sy + 2, robe=SKIN, trim=tone(SKIN, 1), hair=AMBER, pose="right_up",
                 skin=SKIN, s=.56, feet=False)
     for a2 in range(190, 351, 32):                              # the wreath on his head
@@ -1205,14 +1226,9 @@ def m_world(L):
         L.line(sx * 8.4, hy + 1, sx * 8.4, hy + 9, tone(BROWN, -2), 3)
         L.line(sx * 8.4, hy + 1, sx * 8.4, hy + 9, tone(BROWN, 1), 2)
         ball(L, sx * 8.4, hy - .4, 1.8, GOLD_L)
-    for (x, y, col, wing) in ((-14, -17, CREAM, True), (14, -17, tone(BROWN, 1), True),
-                              (-14, 18, AMBER, False), (14, 18, tone(TAN, -1), False)):
-        for sx in (-1, 1):                                      # the four at the corners
-            L.poly([(x + sx, y), (x + sx * 5, y - 2.6), (x + sx * 4.4, y + 2.6)],
-                   tone(col, -2) if sx > 0 else tone(col, -1))
-        ball(L, x, y, 2.4, col)
-        L.put(x - 1, y - .4, INK)
-        L.put(x + 1, y - .4, INK)
+    for (x, y, kind) in ((-14, -17, "angel"), (14, -17, "eagle"),
+                         (-14, 18, "lion"), (14, 18, "bull")):   # the four at the corners
+        cherub(L, x, y, kind)
 
 
 MAJORS = {
