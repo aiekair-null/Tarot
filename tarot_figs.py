@@ -1353,16 +1353,50 @@ def court(L, rank, suit):
         suit_icon(L, suit, 10, hy + (4 if rank == "King" else 9), .8)
 
 
+# A wand and a sword are twice as tall as they are wide and a cup and a coin are not, so the
+# two shapes cannot share one arrangement. Tall suits go wide and shallow; squat suits keep
+# the pattern a tarot reader expects to count.
+TALL = {1: [1], 2: [2], 3: [3], 4: [4], 5: [5], 6: [3, 3], 7: [4, 3], 8: [4, 4],
+        9: [5, 4], 10: [5, 5]}
+WIDE = {1: [1], 2: [2], 3: [3], 4: [2, 2], 5: [2, 1, 2], 6: [3, 3], 7: [3, 1, 3],
+        8: [4, 4], 9: [3, 3, 3], 10: [3, 4, 3]}
+NAT = {"Wands": (10, 17.5), "Cups": (9.5, 11.5), "Swords": (9.5, 22), "Pentacles": (12.5, 12.5)}
+
+
+def _ace(L, suit):
+    """The Ace is the emblem held out of a cloud, which is how Smith drew all four of them --
+    and it is the one pip that gets to be big enough to show what the emblem is made of. The
+    cloud is a cluster of lobes with a flat underside; one smooth blob reads as a glove."""
+    for (cx, cy, r) in ((-15, 13, 4.4), (-11.4, 10.6, 4), (-7.6, 11.6, 3.4), (-12, 14.4, 3.6)):
+        L.disc(cx, cy, r, tone(SILVER, -1))
+        L.disc(cx - .8, cy - 1, r * .78, CREAM)
+        L.put(cx - r * .5, cy - r * .6, WHITE)
+    L.rect(-18, 15, 13, 2.4, tone(SILVER, -2))               # its flat underside
+    limb(L, -9.4, 11.6, -4.2, 7.4, tone(CREAM, -2), 4)       # the sleeve out of it
+    limb(L, -9.4, 11.6, -4.2, 7.4, CREAM, 3)
+    limb(L, -5, 8.4, -1.6, 6.2, tone(SKIN, -1), 3)
+    suit_icon(L, suit, 2, -2, 1.55)
+    ball(L, -.6, 6, 2.6, SKIN)                               # the hand closed on it
+    L.put(1.2, 4.8, tone(SKIN, -1))
+
+
 def pips(L, n, suit):
-    """The minor arcana: the suit, counted out, in the arrangement the deck uses."""
-    rows = {1: [1], 2: [2], 3: [3], 4: [2, 2], 5: [2, 1, 2], 6: [3, 3], 7: [3, 1, 3],
-            8: [2, 2, 2, 2], 9: [3, 3, 3], 10: [2, 3, 3, 2]}[n]
-    s = .95 if n <= 3 else .72 if n <= 6 else .56
-    step_y = 30 / max(1, len(rows))
-    y = -14 + step_y / 2
+    """The minor arcana: the suit counted out. The scale comes from the arrangement rather
+    than a table of guesses, so a row of five swords and a row of three cups each end up
+    filling their line with a gap left between them -- the old fixed scales had eights,
+    nines and tens overlapping into one vertical smear."""
+    if n == 1:
+        return _ace(L, suit)
+    rows = (TALL if suit in ("Wands", "Swords") else WIDE)[n]
+    natw, nath = NAT[suit]
+    gap = .82 if suit in ("Wands", "Swords") and max(rows) > 3 else .88
+    s = min(31. / max(rows) / natw, 37. / len(rows) / nath) * gap
+    s = min(s, 1.3)
+    step_y = 37. / len(rows)
+    y = -18 + step_y / 2
     for row in rows:
-        step_x = 26 / max(1, row)
-        x = -13 + step_x / 2
+        step_x = 31. / row
+        x = -15.5 + step_x / 2
         for _ in range(row):
             suit_icon(L, suit, x, y, s)
             x += step_x
