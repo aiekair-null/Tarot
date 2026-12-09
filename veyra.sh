@@ -117,4 +117,22 @@ esac
 
 python3 models.py pick || true                  # cloud or local brain (Enter keeps it, Esc leaves it as is)
 export VEYRA_BRAIN_ASKED=1                       # so tarot.py doesn't ask it a second time
-exec python3 tarot.py "$@"
+# Keep the tail of a run that dies before Python can catch it -- a segfault in a C extension, a
+# killed process, or an error while the crash handler is still being imported. Python's own reports
+# go to crashes/ ; this is the net underneath that.
+mkdir -p crashes 2>/dev/null
+LOG="crashes/last-run.log"
+if command -v script >/dev/null 2>&1; then
+    script -qefc "python3 tarot.py $*" "$LOG" </dev/tty
+    rc=$?
+else
+    python3 tarot.py "$@" 2>&1 | tee "$LOG"
+    rc=${PIPESTATUS[0]}
+fi
+if [ "$rc" -ne 0 ] && [ "$rc" -ne 130 ]; then
+    echo
+    echo "  She stopped unexpectedly (exit $rc)."
+    echo "  What was on screen is in $LOG, and any traceback is in crashes/."
+    echo "  Send me whichever is newest and I can read what happened."
+fi
+exit "$rc"

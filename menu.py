@@ -83,13 +83,22 @@ class Menu:
 
     # ---- layout
     def rects(self):
+        """Six tiles, with the bottom row meeting the status bar rather than stopping short of it.
+
+        Dividing the height by two and rounding down left a dead row above the bar on most
+        terminals. The bottom row takes the remainder instead, and the whole grid is pinned up from
+        the bar, so the last line of a tile is always the line above it."""
         h, w = self.ui.h, self.ui.w
         gx, gy = 3, 1
         tw = max(14, (w - 4 - 2 * gx) // 3)
-        th = max(5, min(11, (h - 5 - gy) // 2))
         x0 = max(0, (w - (3 * tw + 2 * gx)) // 2)
-        y0 = 3
-        return [(y0 + (i // 3) * (th + gy), x0 + (i % 3) * (tw + gx), th, tw) for i in range(6)]
+        bar = h - 1                                       # the status bar owns the last row
+        avail = max(10, bar - 3 - gy)                     # everything between the help line and it
+        th = max(5, min(11, avail // 2))
+        th2 = max(5, min(13, avail - th))                 # the odd row goes to the bottom tiles
+        y0 = max(3, bar - (th + gy + th2))                # pinned up from the bar, not down from 3
+        return [(y0 if i < 3 else y0 + th + gy, x0 + (i % 3) * (tw + gx),
+                 th if i < 3 else th2, tw) for i in range(6)]
 
     # ---- drawing
     def backdrop(self):
