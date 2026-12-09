@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-08 01:44",
+ "question": "A Three-Card reading (past, present, future) for Cancer",
+ "profile": "sign: Cancer (water)",
+ "qa": [],
+ "spirit_qs": [
+  "Which of your gifts do you hide because it makes others uncomfortable? What truth do you already know and keep rearranging your life to avoid?",
+  "What is the least dramatic obstacle in your way, the one you keep ignoring? What is changing, and what is staying the same, when it comes to a choice that is coming? Which of your many worries is the real one, and which are only its disguises, and how does release control to find direction touch it?",
+  "How does your evenings settle if you do nothing? What should you begin, and what should you let go?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "Knight of Swords",
+   false
+  ],
+  [
+   "Four of Wands",
+   true
+  ],
+  [
+   "The World",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Cancer. 1 Major Arcana marks the turning point; the rest is yours to steer. Court cards (Knight of Swords) mean people, or roles you are playing, matter here.\n\n[mood=mystic fx=type] THE PAST: Knight of Swords. Behind you: racing thoughts, ambition without a pause. That season of ambition is the soil this grew from. Zodiac lens: Cancer's water element meets the Air (intellect, conflict) current of Swords; upright, this current can move openly. I asked the deck: Which of your gifts do you hide because it makes others uncomfortable? What truth do you already know and keep rearranging your life to avoid? To \"Which of your gifts do you hide because it makes others uncomfortable?\" it answers: Act decisively, but think before you charge. The anima and animus are the inner figures of the opposite side of the psyche; we often meet them first as projections onto other people. Jupiter stands behind this one. Jupiter is the giver of growth, luck, law and the generous long view; its stones are lapis lazuli, amethyst, sodalite, and its number is 4.\n\n[mood=grief fx=fade] THE PRESENT: Four of Wands (reversed). Right now the energy is stuck or turned inward: tension at home, a canceled celebration, instability. Zodiac lens: Cancer's water element challenges the Fire (action, passion) current of Wands; reversed, this current turns inward or slows. I asked the deck: What is the least dramatic obstacle in your way, the one you keep ignoring? What is changing, and what is staying the same, when it comes to a choice that is coming? Which of your many worries is the real one, and which are only its disguises, and how does release control to find direction touch it? To \"What is the least dramatic obstacle in your way, the one you keep ignoring?\" it answers: Tension at home, a canceled celebration, instability; face that, then celebrate and honor what has been built. Its sign is Aries, which pairs with nettle and bloodstone, and which presses on the head when it is troubled.\n\n[mood=hope fx=shimmer] THE FUTURE: The World. Where this heads if the path holds: completion and wholeness. The signpost says: finish what you started and celebrate it. Zodiac lens: Cancer's water element grounds this Major Arcana lesson in completion; upright, this current can move openly. I asked the deck: How does your evenings settle if you do nothing? What should you begin, and what should you let go? To \"How does your evenings settle if you do nothing?\" it answers: Finish what you started and celebrate it. Sallie Nichols' Jungian reading would call it the Self realized, the mandala complete, and its work for you is to feel whole, and be ready to begin again. Because it fell upright, the waxing crescent suits it: the first pull of growth; take one small action toward the wish, light a candle for it.\n\n[mood=storm fx=pulse] The story runs from ambition through celebration toward completion. Past into present: Swords and Wands are elementally friendly: they reinforce each other. Present into future: a Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands.\n\n[mood=mystic fx=fade] In the Jungian view: The World is the Self realized, the mandala complete; its task for you is to feel whole, and be ready to begin again. Projection is how we hand our unlived parts to other people; whoever fascinates or infuriates you most is carrying something of yours. Synchronicities tend to arrive at turning points and charged moments, when the unconscious is loud, which is exactly when people go looking for a reading.\n\n[mood=channel fx=shimmer] Now the backward reading. The World, completion, is the attractor: suppose it is already at work. Then the Knight of Swords at the heart of things is not just a cause but a response, a shape the situation takes in order to reach The World. J. W. Dunne's 'An Experiment with Time' collected dreams that seemed to contain the days ahead and proposed that we sometimes glimpse the future through them.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: What is one piece away from finished?\n\n[mood=hope fx=shimmer] Thank you for trusting the table. The rest of the story is yours to write.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (20k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Court cards (Knight of Swords) mean people, or roles you are playing, matter here.",
+  "THE PRESENT: Four of Wands (reversed).",
+  "Zodiac lens: Cancer's water element challenges the Fire (action, passion) current of Wands; reversed, this current turns inward or slows.",
+  "What should you begin, and what should you let go?",
+  "In the Jungian view: The World is the Self realized, the mandala complete; its task for you is to feel whole, and be ready to begin again.",
+  "The World, completion, is the attractor: suppose it is already at work.",
+  "Then the Knight of Swords at the heart of things is not just a cause but a response, a shape the situation takes in order to reach The World.",
+  "A question to carry home: What is one piece away from finished?"
+ ],
+ "hook": [
+  [
+   "\u264b",
+   "\u264f",
+   "\u2653"
+  ],
+  [
+   "\u2648",
+   "\u2649",
+   "\u264d"
+  ],
+  "CANCER December MUST SEE!!!",
+  "Take a breath - this one is gentle"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

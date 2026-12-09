@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-08 02:02",
+ "question": "A Three-Card reading (past, present, future) for Libra",
+ "profile": "sign: Libra (air)",
+ "qa": [],
+ "spirit_qs": [
+  "What have you outsourced to someone else because owning it feels too heavy?",
+  "What old rule are you still obeying when it comes to your work? If the obstacle were a person, what would it say it wants from you?",
+  "What does the next step look like if it is boring and small? What would you do about your evenings if you were not afraid? What belief about money, love, or work did you absorb without choosing?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "Ace of Pentacles",
+   false
+  ],
+  [
+   "Page of Cups",
+   false
+  ],
+  [
+   "Three of Cups",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Libra. No Major Arcana fell, which means this is in your hands, built from everyday choices. Cups gather here (2): Water (emotion, relationships). At heart this is about feelings and relationships. Every card stands upright: the energy flows openly. Court cards (Page of Cups) mean people, or roles you are playing, matter here.\n\n[mood=hope fx=shimmer] THE PAST: Ace of Pentacles. Behind you: a grounded start. That season of new financial opportunity is the soil this grew from. Zodiac lens: Libra's air element challenges the Earth (wealth, work) current of Pentacles; upright, this current can move openly. I asked the deck: What have you outsourced to someone else because owning it feels too heavy? To \"What have you outsourced to someone else because owning it feels too heavy?\" it answers: Plant the seed; take the practical opportunity. In delayed-choice experiments, what an observer chooses to measure later appears to decide how a particle behaved earlier; physicists argue about what that means, but it is a good symbol for hindsight changing what a moment was. Jung thought of time as partly a matter of meaning, so the question is not only what comes next, but what this moment belongs with. The old catalogues of spirits name Foras, a president whose office is teaching logic, herbs, stones, and giving long life. I mention it as lore, not as an invitation.\n\n[mood=mystic fx=type] THE PRESENT: Page of Cups. Right now: gentle intuition, a dreamy idea. The energy in the room is creative opportunity, intuitive message, inner child. Zodiac lens: Libra's air element meets the Water (emotion, relationships) current of Cups; upright, this current can move openly. I asked the deck: What old rule are you still obeying when it comes to your work? If the obstacle were a person, what would it say it wants from you? To \"What old rule are you still obeying when it comes to your work?\" it answers: Listen to the soft message or the creative nudge. J. W. Dunne's 'An Experiment with Time' collected dreams that seemed to contain the days ahead and proposed that we sometimes glimpse the future through them. Jung's word for it was synchronicity: a meaningful coincidence between an inner state and an outer event, linked by meaning and not by any cause we can trace. If you wish to work with it, the tradition says to begin on Monday, during the hour ruled by the Moon.\n\n[mood=hope fx=shimmer] THE FUTURE: Three of Cups. Where this heads if the path holds: joy shared with your people. The signpost says: lean on friends and celebrate together. Zodiac lens: Libra's air element meets the Water (emotion, relationships) current of Cups; upright, this current can move openly. I asked the deck: What does the next step look like if it is boring and small? What would you do about your evenings if you were not afraid? What belief about money, love, or work did you absorb without choosing? To \"What does the next step look like if it is boring and small?\" it answers: Lean on friends and celebrate together. The anima and animus are the inner figures of the opposite side of the psyche; we often meet them first as projections onto other people. Reading backward from the outcome, ask what each earlier card would have to be doing for the last card to be where this is going. The old tables give this card to Mercury, the messenger: words, contracts, errands, wit and cunning. Its day is Wednesday, its metal quicksilver, its colour orange or mixed colours.\n\n[mood=storm fx=pulse] The story runs from new financial opportunity through creative opportunity toward celebration. Past into present: Pentacles and Cups are elementally friendly: they reinforce each other. Present into future: both Cups: they amplify each other, doubling the theme of feelings and relationships.\n\n[mood=mystic fx=fade] The shadow is whatever we refuse to see in ourselves; Jung thought it was usually eighty percent gold, buried with the dark.\n\n[mood=channel fx=shimmer] Now the backward reading. The Three of Cups, celebration, is the attractor: suppose it is already at work. Then the Ace of Pentacles at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Three of Cups. In delayed-choice experiments, what an observer chooses to measure later appears to decide how a particle behaved earlier; physicists argue about what that means, but it is a good symbol for hindsight changing what a moment was.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: Who nourishes you, and who drains you?\n\n[mood=hope fx=shimmer] The spirits have said their piece. Carry what helps; leave the rest on the cloth.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (20k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Court cards (Page of Cups) mean people, or roles you are playing, matter here.",
+  "If the obstacle were a person, what would it say it wants from you?",
+  "I asked the deck: What does the next step look like if it is boring and small?",
+  "What would you do about your evenings if you were not afraid?",
+  "What belief about money, love, or work did you absorb without choosing?",
+  "The Three of Cups, celebration, is the attractor: suppose it is already at work.",
+  "Then the Ace of Pentacles at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Three of Cups.",
+  "A question to carry home: Who nourishes you, and who drains you?"
+ ],
+ "hook": [
+  [
+   "\u264e",
+   "\u264a",
+   "\u2652"
+  ],
+  [
+   "\u264b",
+   "\u264f",
+   "\u264c"
+  ],
+  "LIBRA December MUST SEE!!!",
+  "A reading about effort, timing and what you're building"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

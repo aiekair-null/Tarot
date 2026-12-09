@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-08 02:15",
+ "question": "A Three-Card reading (past, present, future) for Sagittarius",
+ "profile": "sign: Sagittarius (fire)",
+ "qa": [],
+ "spirit_qs": [
+  "What would be gentler when it comes to your friendships when you are tired? Which of your habits is a quiet form of punishment?",
+  "What belief about money, love, or work did you absorb without choosing? What has changed in the last three months that you still talk about as if it hadn't?",
+  "How will you know, concretely, that you have turned the corner? What could you start, stop, or ask for when it comes to your work right now? What have you been calling impossible that is only inconvenient?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "Justice",
+   false
+  ],
+  [
+   "Three of Pentacles",
+   true
+  ],
+  [
+   "Page of Swords",
+   true
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Sagittarius. 1 Major Arcana marks the turning point; the rest is yours to steer. Many reversals: energy is blocked, delayed, or turned inward. The work is inside first. Court cards (Page of Swords) mean people, or roles you are playing, matter here.\n\n[mood=mystic fx=type] THE PAST: Justice. Behind you: honest self-assessment; owning consequences. That season of fairness is the soil this grew from. Zodiac lens: Sagittarius' fire element grounds this Major Arcana lesson in fairness; upright, this current can move openly. I asked the deck: What would be gentler when it comes to your friendships when you are tired? Which of your habits is a quiet form of punishment? To \"What would be gentler when it comes to your friendships when you are tired?\" it answers: Be honest, weigh it fairly, accept the consequences. Depth psychology sees conscience, the inner judge here, and its invitation is to weigh your own acts honestly. J. W. Dunne's 'An Experiment with Time' collected dreams that seemed to contain the days ahead and proposed that we sometimes glimpse the future through them. In the planetary scheme this card carries Venus: Friday, copper, green, and the smell of rose.\n\n[mood=storm fx=type] THE PRESENT: Three of Pentacles (reversed). Right now the energy is stuck or turned inward: lack of teamwork, poor-quality work, ignored input. Zodiac lens: Sagittarius' fire element meets the Earth (wealth, work) current of Pentacles; reversed, this current turns inward or slows. I asked the deck: What belief about money, love, or work did you absorb without choosing? What has changed in the last three months that you still talk about as if it hadn't? To \"What belief about money, love, or work did you absorb without choosing?\" it answers: Lack of teamwork, poor-quality work, ignored input; face that, then collaborate and value good craft. Jung's idea of the Self is the centre and the whole of the psyche; mandala images, circles and squares, mark its appearance, as in the World card and the Wheel. A stone that speaks to it is labradorite: protecting the aura and showing the gift behind the gloom.\n\n[mood=storm fx=type] THE FUTURE: Page of Swords (reversed). Ahead, if the pattern holds: gossip, hasty judgments, malicious words. To shift it: ask questions and stay alert. Zodiac lens: Sagittarius' fire element harmonizes with the Air (intellect, conflict) current of Swords; reversed, this current turns inward or slows. I asked the deck: How will you know, concretely, that you have turned the corner? What could you start, stop, or ask for when it comes to your work right now? What have you been calling impossible that is only inconvenient? To \"How will you know, concretely, that you have turned the corner?\" it answers: Spiteful gossip, hasty judgment, scattered thoughts; face that, then ask questions and stay alert. Individuation was Jung's word for the lifelong work of becoming who you actually are, rather than who you were told to be. If the future can shape the present, then the outcome card is not a destination you will reach but a force already at work on you today. Candle workers would choose yellow here, for thought, study, joy and confidence.\n\n[mood=storm fx=pulse] The story runs from fairness through teamwork toward curiosity. Past into present: a Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands. Present into future: Pentacles and Swords are elementally hostile: friction, a tug-of-war between work, money and the body and thoughts, words and conflict.\n\n[mood=mystic fx=fade] In the Jungian view: Justice is conscience, the inner judge; its task for you is to weigh your own acts honestly. Jung held that a symbol is the best possible expression of something not yet fully known; a card works like that, a picture that carries more than any word for it. Jung and the physicist Wolfgang Pauli explored synchronicity together; both suspected that mind and matter are two faces of one deeper order.\n\n[mood=channel fx=shimmer] Now the backward reading. The Page of Swords (reversed), gossip, is the attractor: suppose it is already at work. Then Justice at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Page of Swords. In delayed-choice experiments, what an observer chooses to measure later appears to decide how a particle behaved earlier; physicists argue about what that means, but it is a good symbol for hindsight changing what a moment was.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: What question do you want to ask but have been afraid to?\n\n[mood=hope fx=shimmer] This reading is a signpost. You are the traveler. Thank you for sitting with me.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (20k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Court cards (Page of Swords) mean people, or roles you are playing, matter here.",
+  "THE PRESENT: Three of Pentacles (reversed).",
+  "Zodiac lens: Sagittarius' fire element meets the Earth (wealth, work) current of Pentacles; reversed, this current turns inward or slows.",
+  "THE FUTURE: Page of Swords (reversed).",
+  "What could you start, stop, or ask for when it comes to your work right now?",
+  "The Page of Swords (reversed), gossip, is the attractor: suppose it is already at work.",
+  "Then Justice at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Page of Swords.",
+  "A question to carry home: What question do you want to ask but have been afraid to?"
+ ],
+ "hook": [
+  [
+   "\u2650",
+   "\u2648",
+   "\u264c"
+  ],
+  [
+   "\u264d",
+   "\u2653",
+   "\u2651"
+  ],
+  "SAGITTARIUS December MUST SEE!!!",
+  "A reading about what you've been carrying, and how to set it down"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

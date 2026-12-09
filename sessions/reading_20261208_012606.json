@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-08 01:26",
+ "question": "A Three-Card reading (past, present, future) for Aries",
+ "profile": "sign: Aries (fire)",
+ "qa": [],
+ "spirit_qs": [
+  "Where do you still flinch, and what do you want to be safe to do instead? How do you make peace with what has been? Who needs a message from you, and what is the simplest true version of it?",
+  "What season of your life does this feel like: planting, growing, harvesting or fallow?",
+  "What does the outcome want from you? What would a good ending look like when it comes to your faith or sense of meaning?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "Four of Wands",
+   false
+  ],
+  [
+   "Ace of Wands",
+   false
+  ],
+  [
+   "Nine of Wands",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Aries. No Major Arcana fell, which means this is in your hands, built from everyday choices. Wands gather here (3): Fire (action, passion). At heart this is about drive, passion and action. Every card stands upright: the energy flows openly.\n\n[mood=hope fx=shimmer] THE PAST: Four of Wands. Behind you: harmony, belonging, relief. That season of celebration is the soil this grew from. Zodiac lens: Aries' fire element resonates with the Fire (action, passion) current of Wands; upright, this current can move openly. I asked the deck: Where do you still flinch, and what do you want to be safe to do instead? How do you make peace with what has been? Who needs a message from you, and what is the simplest true version of it? To \"Where do you still flinch, and what do you want to be safe to do instead?\" it answers: Celebrate and honor what has been built. The collective unconscious, in Jung's picture, holds the shared images of humanity, which is why a card from the fifteenth century can still land. Reading backward from the outcome, ask what each earlier card would have to be doing for the last card to be where this is going. Its element is fire, held in the south by Michael, hour of noon; the tools for it are a candle or a blade.\n\n[mood=hope fx=shimmer] THE PRESENT: Ace of Wands. Right now: creative fire, a surge of motivation. The energy in the room is inspiration, power, creation, new opportunity. Zodiac lens: Aries' fire element resonates with the Fire (action, passion) current of Wands; upright, this current can move openly. I asked the deck: What season of your life does this feel like: planting, growing, harvesting or fallow? To \"What season of your life does this feel like: planting, growing, harvesting or fallow?\" it answers: Act on the spark now while it is hot. Daryl Bem's 2011 'Feeling the Future' study reported small effects of future events on present behaviour; replications mostly failed, so treat it as a provocation, not a result. Put lavender nearby; the old herbals give it to calm, sleep and peace in the home.\n\n[mood=mystic fx=type] THE FUTURE: Nine of Wands. Where this heads if the path holds: you endure and finish strong. The signpost says: keep going; you are nearly there. Zodiac lens: Aries' fire element resonates with the Fire (action, passion) current of Wands; upright, this current can move openly. I asked the deck: What does the outcome want from you? What would a good ending look like when it comes to your faith or sense of meaning? To \"What does the outcome want from you?\" it answers: Keep going; you are nearly there. If the future can shape the present, then the outcome card is not a destination you will reach but a force already at work on you today. Because it fell upright, the new moon suits it: a dark threshold: set an intention quietly, begin nothing loudly; plant the seed, write the wish, say little.\n\n[mood=storm fx=pulse] The story runs from celebration through inspiration toward resilience. Past into present: both Wands: they amplify each other, doubling the theme of drive, passion and action. Present into future: both Wands: they amplify each other, doubling the theme of drive, passion and action.\n\n[mood=mystic fx=fade] Individuation was Jung's word for the lifelong work of becoming who you actually are, rather than who you were told to be.\n\n[mood=channel fx=shimmer] Now the backward reading. The Nine of Wands, resilience, is the attractor: suppose it is already at work. Then the Four of Wands at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Nine of Wands. In delayed-choice experiments, what an observer chooses to measure later appears to decide how a particle behaved earlier; physicists argue about what that means, but it is a good symbol for hindsight changing what a moment was.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: Where are you armoring against something that is not attacking?\n\n[mood=hope fx=shimmer] The spirits have said their piece. Carry what helps; leave the rest on the cloth.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (20k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Wands gather here (3): Fire (action, passion).",
+  "Zodiac lens: Aries' fire element resonates with the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "Zodiac lens: Aries' fire element resonates with the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "I asked the deck: What season of your life does this feel like: planting, growing, harvesting or fallow?",
+  "Zodiac lens: Aries' fire element resonates with the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "The Nine of Wands, resilience, is the attractor: suppose it is already at work.",
+  "Then the Four of Wands at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Nine of Wands.",
+  "A question to carry home: Where are you armoring against something that is not attacking?"
+ ],
+ "hook": [
+  [
+   "\u2648",
+   "\u264c",
+   "\u2650"
+  ],
+  [
+   "\u264e",
+   "\u2649",
+   "\u264f"
+  ],
+  "ARIES December MUST SEE!!!",
+  "Take a breath - this one is gentle"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

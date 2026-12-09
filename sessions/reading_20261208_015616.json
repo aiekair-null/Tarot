@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-08 01:56",
+ "question": "A Three-Card reading (past, present, future) for Virgo",
+ "profile": "sign: Virgo (earth)",
+ "qa": [],
+ "spirit_qs": [
+  "What role do you play for others that you would love to retire? What needs to be cleansed, in your home, your schedule, or your mind? Where is a conversation you are avoiding heading this week?",
+  "What would be easier if you were braver, and what would be easier if you were kinder to yourself? Where is your energy going that you would not choose to spend it?",
+  "Where is this heading if you do not change course? How will you know, concretely, that you have turned the corner?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "Four of Pentacles",
+   false
+  ],
+  [
+   "Judgement",
+   false
+  ],
+  [
+   "Two of Swords",
+   true
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Virgo. 1 Major Arcana marks the turning point; the rest is yours to steer.\n\n[mood=mystic fx=type] THE PAST: Four of Pentacles. Behind you: the grip of security. That season of conservation is the soil this grew from. Zodiac lens: Virgo's earth element resonates with the Earth (wealth, work) current of Pentacles; upright, this current can move openly. I asked the deck: What role do you play for others that you would love to retire? What needs to be cleansed, in your home, your schedule, or your mind? Where is a conversation you are avoiding heading this week? To \"What role do you play for others that you would love to retire?\" it answers: Protect what matters, but do not grip too tight. Acausal does not mean random: it means the link is by pattern and meaning, like the way the same melody can sound in two rooms. If the future can shape the present, then the outcome card is not a destination you will reach but a force already at work on you today. Earth belongs to the north: face that way, think of Uriel, and keep salt, a stone, a coin close.\n\n[mood=hope fx=shimmer] THE PRESENT: Judgement. Right now: an inner summons, forgiveness, rising to your better self. The energy in the room is reflection, awakening, calling, absolution. Zodiac lens: Virgo's earth element grounds this Major Arcana lesson in reflection; upright, this current can move openly. I asked the deck: What would be easier if you were braver, and what would be easier if you were kinder to yourself? Where is your energy going that you would not choose to spend it? To \"What would be easier if you were braver, and what would be easier if you were kinder to yourself?\" it answers: Answer the call and forgive what needs forgiving. In delayed-choice experiments, what an observer chooses to measure later appears to decide how a particle behaved earlier; physicists argue about what that means, but it is a good symbol for hindsight changing what a moment was. The Qabalists link it to the letter Shin, the tooth, and to path 31 on the Tree of Life.\n\n[mood=storm fx=type] THE FUTURE: Two of Swords (reversed). Ahead, relief: forced choice, information overload, the blindfold coming off. Help it along: take off the blindfold and decide. Zodiac lens: Virgo's earth element challenges the Air (intellect, conflict) current of Swords; reversed, this current turns inward or slows. I asked the deck: Where is this heading if you do not change course? How will you know, concretely, that you have turned the corner? To \"Where is this heading if you do not change course?\" it answers: Forced choice, information overload, the blindfold coming off; face that, then take off the blindfold and decide. In the lists of seventy-two, Gremory the duke stands for telling things past and to come, and winning affection; it works well as a symbol for what this card stirs.\n\n[mood=storm fx=pulse] The story runs from conservation through reflection toward difficult choices. Past into present: a Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands. Present into future: a Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands.\n\n[mood=mystic fx=fade] In the Jungian view: Judgement is the call of individuation, being summoned by what you are meant to become; its task for you is to answer the call you keep hearing. Jung noticed that dreams and symbols compensate: they show what consciousness has left out, so ask what a card is leaving in the room. A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say.\n\n[mood=channel fx=shimmer] Now the backward reading. The Two of Swords (reversed), forced decision, is the attractor: suppose it is already at work. Then the Four of Pentacles at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Two of Swords. Daryl Bem's 2011 'Feeling the Future' study reported small effects of future events on present behaviour; replications mostly failed, so treat it as a provocation, not a result.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: What are you refusing to look at to keep the peace?\n\n[mood=hope fx=shimmer] The cards are gathered with gratitude. What they showed is a lantern, not a cage; walk where it lights.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (20k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "I asked the deck: What would be easier if you were braver, and what would be easier if you were kinder to yourself?",
+  "Where is your energy going that you would not choose to spend it?",
+  "THE FUTURE: Two of Swords (reversed).",
+  "I asked the deck: Where is this heading if you do not change course?",
+  "How will you know, concretely, that you have turned the corner?",
+  "The Two of Swords (reversed), forced decision, is the attractor: suppose it is already at work.",
+  "Then the Four of Pentacles at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Two of Swords.",
+  "A question to carry home: What are you refusing to look at to keep the peace?"
+ ],
+ "hook": [
+  [
+   "\u264d",
+   "\u2649",
+   "\u2651"
+  ],
+  [
+   "\u264a",
+   "\u2652",
+   "\u2650"
+  ],
+  "VIRGO December MUST SEE!!!",
+  "If this found you, sit with it a moment"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

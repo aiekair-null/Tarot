@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-08 01:13",
+ "question": "A Three-Card reading (past, present, future) for Aquarius",
+ "profile": "sign: Aquarius (air)",
+ "qa": [],
+ "spirit_qs": [
+  "What would an unflattering friend say about a loss you have not finished with? What would you say to the child you were during the hardest year?",
+  "What is asking for your attention when it comes to a conversation you are avoiding this month? What is the weather like when it comes to your evenings this season? What needs to be said out loud, and to whom?",
+  "What does Justice say about how this unfolds? What does the world look like on the other side of this decision? What is the best version of this that is actually possible?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "The Devil",
+   false
+  ],
+  [
+   "Justice",
+   true
+  ],
+  [
+   "The Tower",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Aquarius. Fate is loud on this table: 3 of 3 cards are Major Arcana, so this is bigger than day-to-day choices.\n\n[mood=dread fx=glitch] THE PAST: The Devil. Behind you: shadow, patterns you feel unable to leave. That season of shadow self is the soil this grew from. Zodiac lens: Aquarius' air element grounds this Major Arcana lesson in shadow self; upright, this current can move openly. I asked the deck: What would an unflattering friend say about a loss you have not finished with? What would you say to the child you were during the hardest year? To \"What would an unflattering friend say about a loss you have not finished with?\" it answers: Name what binds you and loosen its grip. In Jungian terms this is the shadow and the complexes that bind us; it asks you to see what owns you and take it back. Because it fell upright, the waxing gibbous suits it: refinement before the peak; adjust, practise, tidy the details of the working.\n\n[mood=storm fx=type] THE PRESENT: Justice (reversed). Right now the energy is stuck or turned inward: unfairness, dodging responsibility, bias, a delayed verdict. Zodiac lens: Aquarius' air element grounds this Major Arcana lesson in dishonest actions; reversed, this current turns inward or slows. I asked the deck: What is asking for your attention when it comes to a conversation you are avoiding this month? What is the weather like when it comes to your evenings this season? What needs to be said out loud, and to whom? To \"What is asking for your attention when it comes to a conversation you are avoiding this month?\" it answers: Unfairness, dodging responsibility, bias, a delayed verdict; face that, then be honest, weigh it fairly, accept the consequences. Jung used the I Ching the same way, treating a cast as a snapshot of the moment, not a machine that predicts it. Friday belongs to Anael, and the Olympic spirit of Venus is Hagith.\n\n[mood=dread fx=glitch] THE FUTURE: The Tower. Where this heads if the path holds: sudden change that clears the ground. The signpost says: let the false structure fall instead of propping it up. Zodiac lens: Aquarius' air element grounds this Major Arcana lesson in sudden upheaval; upright, this current can move openly. I asked the deck: What does Justice say about how this unfolds? What does the world look like on the other side of this decision? What is the best version of this that is actually possible? To \"What does Justice say about how this unfolds?\" it answers: Let the false structure fall instead of propping it up. In Jungian terms this is the collapse of an inflated ego-structure; it asks you to let the false structure fall and live in the open. Fennel is the plant for it: strength, clarity and the courage to speak.\n\n[mood=storm fx=pulse] The story runs from shadow self through fairness toward sudden upheaval. Past into present: two Major Arcana side by side: fate speaking twice, so this is a turning point, not a passing mood. Present into future: two Major Arcana side by side: fate speaking twice, so this is a turning point, not a passing mood.\n\n[mood=mystic fx=fade] In the Jungian view: The Devil is the shadow and the complexes that bind us; its task for you is to see what owns you and take it back; Justice (reversed) is conscience, the inner judge; its task for you is to weigh your own acts honestly; The Tower is the collapse of an inflated ego-structure; its task for you is to let the false structure fall and live in the open. The anima and animus are the inner figures of the opposite side of the psyche; we often meet them first as projections onto other people. Jung thought of time as partly a matter of meaning, so the question is not only what comes next, but what this moment belongs with.\n\n[mood=channel fx=shimmer] Now the backward reading. The Tower, sudden upheaval, is the attractor: suppose it is already at work. Then The Devil at the heart of things is not just a cause but a response, a shape the situation takes in order to reach The Tower. Another retrocausal habit is to ask 'what is this card for?' instead of 'what caused it?': the end it serves, which is the old idea of final cause, the one Jung called finalism.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: What was built on a lie, and what is already shaking?\n\n[mood=hope fx=shimmer] This reading is a signpost. You are the traveler. Thank you for sitting with me.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (20k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "THE PRESENT: Justice (reversed).",
+  "I asked the deck: What does Justice say about how this unfolds?",
+  "What does the world look like on the other side of this decision?",
+  "What is the best version of this that is actually possible?",
+  "To \"What does Justice say about how this unfolds?\" it answers: Let the false structure fall instead of propping it up.",
+  "The Tower, sudden upheaval, is the attractor: suppose it is already at work.",
+  "Then The Devil at the heart of things is not just a cause but a response, a shape the situation takes in order to reach The Tower.",
+  "A question to carry home: What was built on a lie, and what is already shaking?"
+ ],
+ "hook": [
+  [
+   "\u2652",
+   "\u264a",
+   "\u264e"
+  ],
+  [
+   "\u2649",
+   "\u2651",
+   "\u264f"
+  ],
+  "AQUARIUS December MUST SEE!!!",
+  "Three cards were drawn - a few of them asked for honesty"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

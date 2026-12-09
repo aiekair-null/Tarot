@@ -1,254 +1,94 @@
 {
-  "insights": "The reading reveals a struggle between emotional nostalgia and the need for forward motion. You're caught in cycles of past comfort versus present action, with an undercurrent of trust issues around outcomes.",
+  "insights": "Sagittarius' past is rooted in a need for fairness and accountability, symbolizing the foundation of personal integrity. The present reflects reversed Three of Pentacles suggesting stalled collaboration or unmet expectations; while Page of Swords (reversed) hints at internalized doubt about communication with others.",
   "skill_notes": {
-    "skill": "Pattern recognition & Retrocausality"
+    "skill": "Retrocausality as an interpretive lens"
   },
   "focus": [
-    "Emotional Anchoring Amidst Change",
-    "Releasing Past Comforts For Growth",
-    "Trust In Cycles Of Transformation"
+    "Reassess fairness in relationships",
+    "Release self-imposed barriers to honest dialogue",
+    "Align actions with values"
   ],
   "card_counts": {
-    "The Fool": 5,
+    "The Fool": 6,
     "Queen of Wands": 5,
-    "Ace of Wands": 10,
-    "Justice": 7,
+    "Ace of Wands": 11,
+    "Justice": 9,
     "Ten of Cups": 10,
     "Five of Swords": 9,
-    "Four of Wands": 6,
+    "Four of Wands": 8,
     "Strength": 7,
     "King of Swords": 11,
     "Five of Cups": 7,
-    "Page of Cups": 9,
+    "Page of Cups": 10,
     "The Hierophant": 7,
     "Knight of Cups": 9,
-    "Four of Pentacles": 11,
-    "Nine of Cups": 6,
+    "Four of Pentacles": 12,
+    "Nine of Cups": 7,
     "Six of Swords": 5,
     "Eight of Pentacles": 4,
     "Five of Wands": 9,
     "Three of Wands": 8,
     "Knight of Pentacles": 10,
-    "Ace of Swords": 6,
+    "Ace of Swords": 7,
     "Death": 5,
     "Ten of Wands": 8,
     "Ten of Swords": 4,
-    "Six of Cups": 7,
-    "Ace of Pentacles": 7,
+    "Six of Cups": 8,
+    "Ace of Pentacles": 8,
     "Four of Cups": 11,
-    "The Lovers": 3,
-    "Wheel of Fortune": 6,
+    "The Lovers": 4,
+    "Wheel of Fortune": 7,
     "Nine of Swords": 8,
     "Two of Pentacles": 8,
     "Seven of Wands": 5,
     "King of Cups": 4,
-    "The Emperor": 7,
+    "The Emperor": 8,
     "Knight of Wands": 11,
     "Seven of Swords": 10,
     "Three of Swords": 4,
     "Eight of Swords": 10,
-    "Three of Cups": 6,
+    "Three of Cups": 7,
     "Five of Pentacles": 2,
-    "The Sun": 6,
-    "The Chariot": 10,
+    "The Sun": 7,
+    "The Chariot": 11,
     "Eight of Cups": 4,
     "Four of Swords": 6,
     "Queen of Pentacles": 6,
-    "Temperance": 5,
+    "Temperance": 6,
     "Seven of Pentacles": 9,
-    "Nine of Wands": 6,
-    "King of Pentacles": 7,
+    "Nine of Wands": 7,
+    "King of Pentacles": 8,
     "The Hanged Man": 9,
-    "Page of Wands": 7,
-    "The Tower": 8,
-    "Three of Pentacles": 4,
+    "Page of Wands": 8,
+    "The Tower": 9,
+    "Three of Pentacles": 5,
     "Two of Wands": 6,
     "Nine of Pentacles": 8,
     "The Star": 7,
-    "Ten of Pentacles": 4,
+    "Ten of Pentacles": 5,
     "The Empress": 5,
     "Page of Pentacles": 5,
     "Six of Pentacles": 3,
-    "Queen of Swords": 5,
+    "Queen of Swords": 6,
     "Queen of Cups": 9,
     "The High Priestess": 5,
     "The Hermit": 8,
-    "Two of Swords": 5,
-    "The Devil": 5,
+    "Two of Swords": 6,
+    "The Devil": 7,
     "Six of Wands": 8,
     "Ace of Cups": 5,
     "King of Wands": 11,
     "The Moon": 5,
     "The Magician": 5,
     "Eight of Wands": 3,
-    "The World": 6,
-    "Two of Cups": 6,
-    "Judgement": 4,
-    "Page of Swords": 6,
-    "Knight of Swords": 4,
+    "The World": 7,
+    "Two of Cups": 8,
+    "Judgement": 5,
+    "Page of Swords": 7,
+    "Knight of Swords": 6,
     "Seven of Cups": 1
   },
   "readings": [
-    {
-      "date": "2026-11-23",
-      "question": "for romance",
-      "cards": [
-        "Knight of Pentacles",
-        "King of Pentacles",
-        "The Emperor (reversed)"
-      ],
-      "summary": "   The cards gather around us, like shadows in a misty forest. The air hangs heavy with the scent of old wood and damp earth; it is as if this reading asks you to dig deep beneath your surface to find"
-    },
-    {
-      "date": "2026-11-23",
-      "question": "A Live Reading",
-      "cards": [
-        "The Hermit (reversed)",
-        "Six of Swords",
-        "Queen of Cups",
-        "The Lovers (reversed)",
-        "King of Cups",
-        "Four of Wands (reversed)"
-      ],
-      "summary": "The Hermit falls upside down. The first card fell upside down: your concern is tangled in isolation turning to loneliness, hiding from help, lost direction. To \"What do you need to understand about a "
-    },
-    {
-      "date": "2026-11-23",
-      "question": "any leo with a problem",
-      "cards": [
-        "Six of Wands (reversed)",
-        "The Hanged Man",
-        "Page of Wands",
-        "Nine of Swords (reversed)",
-        "The Fool (reversed)",
-        "Four of Pentacles",
-        "Ten of Wands",
-        "Ace of Cups (reversed)",
-        "Five of Swords",
-        "King of Wands"
-      ],
-      "summary": "   You stand at the threshold of a journey cloaked in shadows and uncertainty. The tableau before you is fraught with tension, where past traumas are not yet fully processed but hover like specters at"
-    },
-    {
-      "date": "2026-11-23",
-      "question": "A Live Reading",
-      "cards": [
-        "Four of Cups",
-        "The Hanged Man (reversed)",
-        "Strength (reversed)",
-        "Page of Wands",
-        "Nine of Pentacles (reversed)",
-        "Knight of Cups"
-      ],
-      "summary": "The Four of Cups falls. My grimoire says: A messy office party where Jessica feels left out, struggling to find a place within the team. The first card out of the deck names your concern: apathy, medi"
-    },
-    {
-      "date": "2026-11-24",
-      "question": "A Live Reading",
-      "cards": [
-        "Three of Wands",
-        "Five of Swords",
-        "The Moon",
-        "Two of Wands (reversed)",
-        "Ace of Cups",
-        "Nine of Wands (reversed)"
-      ],
-      "summary": "The Three of Wands falls. The first card out of the deck names your concern: expansion, foresight, overseas opportunities, enterprise. In your life it looks like foresight, patience watching the horiz"
-    },
-    {
-      "date": "2026-11-24",
-      "question": "A Live Reading",
-      "cards": [
-        "Queen of Cups",
-        "The Hierophant",
-        "King of Wands",
-        "Four of Pentacles",
-        "Queen of Swords",
-        "Death",
-        "King of Pentacles"
-      ],
-      "summary": "The Queen of Cups falls. My grimoire says: An individual grappling with deep intuition and compassionate boundaries. The first card out of the deck names your concern: compassion, warmth, emotional st"
-    },
-    {
-      "date": "2026-11-24",
-      "question": "A Live Reading",
-      "cards": [
-        "Four of Swords",
-        "Two of Pentacles",
-        "Six of Pentacles",
-        "Page of Cups",
-        "Page of Pentacles (reversed)",
-        "Knight of Pentacles (reversed)"
-      ],
-      "summary": "The Four of Swords falls. My grimoire says: The team has just completed a grueling project deadline, and amidst the initial relief comes an unsettling feeling of needing to step back from their work b"
-    },
-    {
-      "date": "2026-11-25",
-      "question": "A Live Reading",
-      "cards": [
-        "The Emperor (reversed)",
-        "Two of Wands",
-        "Two of Swords",
-        "Page of Wands",
-        "Three of Pentacles (reversed)",
-        "Nine of Cups",
-        "The High Priestess"
-      ],
-      "summary": "The Emperor falls upside down. The first card fell upside down: your concern is tangled in tyranny, rigid control, a father-figure conflict, chaos from no discipline. Zodiac lens: Aquarius' air elemen"
-    },
-    {
-      "date": "2026-11-25",
-      "question": "A Live Reading",
-      "cards": [
-        "Ace of Swords (reversed)",
-        "Seven of Swords (reversed)",
-        "The Moon",
-        "Ace of Pentacles",
-        "Four of Wands",
-        "Ace of Wands"
-      ],
-      "summary": "The Ace of Swords falls upside down. My grimoire says: A team leader who needs to take a step back from their high-stress project, feeling overwhelmed with tasks. The first card fell upside down: your"
-    },
-    {
-      "date": "2026-11-25",
-      "question": "A Live Reading",
-      "cards": [
-        "Eight of Swords (reversed)",
-        "The Magician (reversed)",
-        "Eight of Wands",
-        "The Devil (reversed)",
-        "Six of Wands",
-        "Two of Pentacles"
-      ],
-      "summary": "The Eight of Swords falls upside down. For this card, upside down is relief: seeing the exit, the blindfold off, release. Zodiac lens: Aries' fire element harmonizes with the Air (intellect, conflict)"
-    },
-    {
-      "date": "2026-11-26",
-      "question": "A Live Reading",
-      "cards": [
-        "Eight of Cups",
-        "Five of Wands",
-        "King of Wands",
-        "The Chariot",
-        "Ace of Cups",
-        "Ace of Swords"
-      ],
-      "summary": "The Eight of Cups falls. My grimoire says: Reversed: After a decade-long career in corporate law, she feels stuck and unfulfilled, yearning for new experiences but hesitant to leave behind what's fami"
-    },
-    {
-      "date": "2026-11-26",
-      "question": "A Live Reading",
-      "cards": [
-        "Seven of Pentacles",
-        "Queen of Wands",
-        "Ten of Swords (reversed)",
-        "Knight of Cups",
-        "The Hermit",
-        "Four of Swords (reversed)",
-        "The World (reversed)"
-      ],
-      "summary": "The Seven of Pentacles falls. My grimoire says: When you finally landed the promotion at work, after months of relentless effort and sacrifice in both time and resources, only to find that your hard-e"
-    },
     {
       "date": "2026-11-26",
       "question": "for her",
@@ -825,6 +665,126 @@
         "Page of Cups"
       ],
       "summary": "   The cards form a storm of unresolved tension, where your restless energy collides with the weight you carry. The Pentacles dominate like an unyielding tide\u2014pushing against air\u2019s natural flow and de"
+    },
+    {
+      "date": "2026-12-08",
+      "question": "A Three-Card reading (past, present, future) for Capricorn",
+      "cards": [
+        "Six of Cups",
+        "The Emperor",
+        "Temperance"
+      ],
+      "summary": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Capricorn. Fate is loud on this table: 2 of 3 cards are Major Arcana, so this is bigger than day-to-day choices. Every card stand"
+    },
+    {
+      "date": "2026-12-08",
+      "question": "A Three-Card reading (past, present, future) for Aquarius",
+      "cards": [
+        "The Devil",
+        "Justice (reversed)",
+        "The Tower"
+      ],
+      "summary": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Aquarius. Fate is loud on this table: 3 of 3 cards are Major Arcana, so this is bigger than day-to-day choices.  [mood=dread fx=g"
+    },
+    {
+      "date": "2026-12-08",
+      "question": "A Three-Card reading (past, present, future) for Pisces",
+      "cards": [
+        "The Devil",
+        "Two of Cups (reversed)",
+        "Page of Wands"
+      ],
+      "summary": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Pisces. 1 Major Arcana marks the turning point; the rest is yours to steer. Court cards (Page of Wands) mean people, or roles you"
+    },
+    {
+      "date": "2026-12-08",
+      "question": "A Three-Card reading (past, present, future) for Aries",
+      "cards": [
+        "Four of Wands",
+        "Ace of Wands",
+        "Nine of Wands"
+      ],
+      "summary": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Aries. No Major Arcana fell, which means this is in your hands, built from everyday choices. Wands gather here (3): Fire (action,"
+    },
+    {
+      "date": "2026-12-08",
+      "question": "A Three-Card reading (past, present, future) for Taurus",
+      "cards": [
+        "Ace of Swords",
+        "King of Pentacles",
+        "The Sun"
+      ],
+      "summary": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Taurus. 1 Major Arcana marks the turning point; the rest is yours to steer. Every card stands upright: the energy flows openly. C"
+    },
+    {
+      "date": "2026-12-08",
+      "question": "A Three-Card reading (past, present, future) for Gemini",
+      "cards": [
+        "The Chariot (reversed)",
+        "Knight of Swords (reversed)",
+        "Wheel of Fortune"
+      ],
+      "summary": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Gemini. Fate is loud on this table: 2 of 3 cards are Major Arcana, so this is bigger than day-to-day choices. Many reversals: ene"
+    },
+    {
+      "date": "2026-12-08",
+      "question": "A Three-Card reading (past, present, future) for Cancer",
+      "cards": [
+        "Knight of Swords",
+        "Four of Wands (reversed)",
+        "The World"
+      ],
+      "summary": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Cancer. 1 Major Arcana marks the turning point; the rest is yours to steer. Court cards (Knight of Swords) mean people, or roles "
+    },
+    {
+      "date": "2026-12-08",
+      "question": "A Three-Card reading (past, present, future) for Leo",
+      "cards": [
+        "Nine of Cups",
+        "The Fool",
+        "Ten of Pentacles"
+      ],
+      "summary": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Leo. 1 Major Arcana marks the turning point; the rest is yours to steer. Every card stands upright: the energy flows openly.  [mo"
+    },
+    {
+      "date": "2026-12-08",
+      "question": "A Three-Card reading (past, present, future) for Virgo",
+      "cards": [
+        "Four of Pentacles",
+        "Judgement",
+        "Two of Swords (reversed)"
+      ],
+      "summary": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Virgo. 1 Major Arcana marks the turning point; the rest is yours to steer.  [mood=mystic fx=type] THE PAST: Four of Pentacles. Be"
+    },
+    {
+      "date": "2026-12-08",
+      "question": "A Three-Card reading (past, present, future) for Libra",
+      "cards": [
+        "Ace of Pentacles",
+        "Page of Cups",
+        "Three of Cups"
+      ],
+      "summary": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Libra. No Major Arcana fell, which means this is in your hands, built from everyday choices. Cups gather here (2): Water (emotion"
+    },
+    {
+      "date": "2026-12-08",
+      "question": "A Three-Card reading (past, present, future) for Scorpio",
+      "cards": [
+        "Two of Cups",
+        "Queen of Swords",
+        "The Lovers (reversed)"
+      ],
+      "summary": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Scorpio. 1 Major Arcana marks the turning point; the rest is yours to steer. Court cards (Queen of Swords) mean people, or roles "
+    },
+    {
+      "date": "2026-12-08",
+      "question": "A Three-Card reading (past, present, future) for Sagittarius",
+      "cards": [
+        "Justice",
+        "Three of Pentacles (reversed)",
+        "Page of Swords (reversed)"
+      ],
+      "summary": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Sagittarius. 1 Major Arcana marks the turning point; the rest is yours to steer. Many reversals: energy is blocked, delayed, or t"
     }
   ],
   "channelings": [
@@ -862,7 +822,8 @@
     ],
     "Four of Wands": [
       "A garden once tended but now neglected, symbolizing a past relationship forgotten and unattended.",
-      ".."
+      "..",
+      "A community gathering where the host feels a deep sense of responsibility to ensure everyone's comfort and safety."
     ],
     "Strength": [
       ".."
@@ -881,13 +842,16 @@
       "In the context of a recent stressful work project, the Six of Cups appeared in a reversed position, symbolizing unresolved childhood emotions and nostalgia for simpler times\u2014situations at home that need to be reconciled before moving forward professionally.",
       "A reunion with a mentor who once guided you in your career, offering wisdom from the past.",
       "Nostalgia, comfort in memories; a call to revisit what once brought joy but may now hinder growth",
-      "A child's birthday party where laughter fades into silence, revealing unspoken grief."
+      "A child's birthday party where laughter fades into silence, revealing unspoken grief.",
+      "A child's birthday party where the parents forgot to bring cake, but everyone still laughed and shared stories."
     ],
     "Four of Pentacles": [
-      "A business meeting where a team member holds onto old contracts, causing delays and misunderstandings."
+      "A business meeting where a team member holds onto old contracts, causing delays and misunderstandings.",
+      "A person hoards resources out of fear, but finds peace when they share what's truly needed."
     ],
     "Ace of Pentacles": [
-      "The Ace of Pentacles, upright: A new client approaches you with an opportunity to start a small business incubator program in your community. This initiative aligns perfectly with your recent focus on manifesting stability and prosperity through grounded action."
+      "The Ace of Pentacles, upright: A new client approaches you with an opportunity to start a small business incubator program in your community. This initiative aligns perfectly with your recent focus on manifesting stability and prosperity through grounded action.",
+      "A new job offer or inheritance that feels too heavy to handle alone"
     ],
     "Four of Swords": [
       "The team has just completed a grueling project deadline, and amidst the initial relief comes an unsettling feeling of needing to step back from their work before moving on. They've been so focused and intense that they're now craving a period of rest and reflection together."
@@ -924,7 +888,8 @@
     "Ace of Swords": [
       "A conversation with a mentor who helped her clarify her goals for the future",
       "A team leader who needs to take a step back from their high-stress project, feeling overwhelmed with tasks.",
-      "New ideas emerging; clarity in thought that cuts through confusion like light breaking dawn"
+      "New ideas emerging; clarity in thought that cuts through confusion like light breaking dawn",
+      "A Taurus student discovers a hidden truth about their family history, leading to emotional release and clarity."
     ],
     "Ace of Wands": [
       "A project stalled due to internal conflicts, leaving the creator feeling fizzled and like there\u2019s an unfulfilled spark.",
@@ -984,7 +949,8 @@
     ],
     "Two of Cups": [
       "In the current scenario, a newlyweds' honeymoon is marked by mutual understanding and harmony, with both partners finding their individual desires respected, ensuring an effortless journey of growth together.",
-      "A newlywed couple navigating their first months together, finding harmony in shared goals and individual desires."
+      "A newlywed couple navigating their first months together, finding harmony in shared goals and individual desires.",
+      "A couple sharing a drink at sunset, both feeling seen but hesitant about the future"
     ],
     "Seven of Wands": [
       "Reversed: A recent disagreement with a colleague at work led to an argument over project priorities. Despite feeling defensive and standing firm, the conversation left her emotionally drained and questioning whether she was truly justified in holding her ground. The Seven of Wands Tarot card has ill"
@@ -1049,7 +1015,8 @@
       "A friend's departure that clears the way for a deeper relationship"
     ],
     "The Chariot": [
-      "A runner training for a marathon, pushing through pain to reach the finish line."
+      "A runner training for a marathon, pushing through pain to reach the finish line.",
+      "A failed attempt at leadership or progress, where internal conflict prevents forward motion; symbolizes a need for self-discipline and clarity."
     ],
     "King of Pentacles": [
       "Practical mastery, financial stability; authority through discipline and resourcefulness in material matters"
@@ -1078,6 +1045,12 @@
     ],
     "Page of Pentacles": [
       "A young apprentice learning the trade, balancing ambition with humility."
+    ],
+    "The Devil": [
+      "A past relationship that ended in emotional entanglement, leaving lingering guilt or regret."
+    ],
+    "Nine of Cups": [
+      "A celebration after a hard-earned success, but the joy fades if unshared."
     ]
   },
   "combos": {
@@ -1128,7 +1101,14 @@
     "Five of Swords + Seven of Pentacles": "Conflict lingering over unfinished work; time has passed but resolution feels distant.",
     "King of Wands + Queen of Wands": "Dual leadership in action\u2014vision and execution working together to ignite progress",
     "Queen of Cups + The Tower": "An unexpected event challenges one's ability to provide compassion, requiring self-reflection and realignment",
-    "Page of Pentacles + Six of Cups": "Stuck in a loop where safety feels like loss and memory becomes an anchor that holds you back."
+    "Page of Pentacles + Six of Cups": "Stuck in a loop where safety feels like loss and memory becomes an anchor that holds you back.",
+    "Six of Cups + The Emperor": "The tension between emotional memory and structured authority; a leader who remembers their roots while maintaining control",
+    "Ace of Wands + Nine of Wands": "The spark of new ideas meets tested endurance; success is built on both courage and perseverance",
+    "King of Pentacles + The Sun": "Abundant success in practical matters met with public recognition; the perfect time for celebration after hard work",
+    "Knight of Swords + Wheel of Fortune": "Stagnation in action meets the inevitability of change\u2014suggests that letting go of rigid control opens space for new opportunities to emerge",
+    "Nine of Cups + The Fool": "New beginnings fueled by past fulfillment\u2014leverage what's already earned to step into something bold and new",
+    "Page of Cups + Three of Cups": "Relational growth through shared emotional experiences and communal support systems.",
+    "Queen of Swords + The Lovers": "Clarity in decision-making clashing with suppressed emotional needs or unspoken fears around commitment and truth-telling."
   },
   "feedback": [
     {
@@ -1422,11 +1402,6 @@
         "Raven",
         "Feather",
         "Watcher"
-      ],
-      "noticed": [
-        "",
-        "",
-        ""
       ]
     }
   ]

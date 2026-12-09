@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-08 01:06",
+ "question": "A Three-Card reading (past, present, future) for Capricorn",
+ "profile": "sign: Capricorn (earth)",
+ "qa": [],
+ "spirit_qs": [
+  "What would you admit if no one were listening? What would be gentler when it comes to your work in the next three months?",
+  "What is the real reason you came to the cards tonight, underneath the stated one? What are you afraid will happen if you move on your ambitions?",
+  "What is the smallest honest step you could take before the weekend?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "Six of Cups",
+   false
+  ],
+  [
+   "The Emperor",
+   false
+  ],
+  [
+   "Temperance",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Capricorn. Fate is loud on this table: 2 of 3 cards are Major Arcana, so this is bigger than day-to-day choices. Every card stands upright: the energy flows openly.\n\n[mood=mystic fx=type] THE PAST: Six of Cups. Behind you: memories, innocence, healing the inner child. That season of nostalgia is the soil this grew from. Zodiac lens: Capricorn's earth element harmonizes with the Water (emotion, relationships) current of Cups; upright, this current can move openly. I asked the deck: What would you admit if no one were listening? What would be gentler when it comes to your work in the next three months? To \"What would you admit if no one were listening?\" it answers: Draw on the sweetness of the past without living there. Jung noticed that dreams and symbols compensate: they show what consciousness has left out, so ask what a card is leaving in the room. In the planetary scheme this card carries the Sun: Sunday, gold, yellow or gold, and the smell of frankincense.\n\n[mood=mystic fx=type] THE PRESENT: The Emperor. Right now: boundaries, taking charge of your own life. The energy in the room is authority, structure, solid foundation, control, stability. Zodiac lens: Capricorn's earth element grounds this Major Arcana lesson in authority; upright, this current can move openly. I asked the deck: What is the real reason you came to the cards tonight, underneath the stated one? What are you afraid will happen if you move on your ambitions? To \"What is the real reason you came to the cards tonight, underneath the stated one?\" it answers: Set the rules, build the structure, take charge. Depth psychology sees the Father archetype, order and the law within here, and its invitation is to build a structure that protects rather than imprisons. A retrocausal way to read a spread starts at the end: let the final card be an attractor that pulls on every card before it, like a magnet beneath the table. The full moon is its natural time (everything lit and exposed), so charge tools, give thanks, read signs, finish workings of love and abundance.\n\n[mood=hope fx=shimmer] THE FUTURE: Temperance. Where this heads if the path holds: balance restored; a blend that finally works. The signpost says: find the middle path and go slowly. Zodiac lens: Capricorn's earth element grounds this Major Arcana lesson in balance; upright, this current can move openly. I asked the deck: What is the smallest honest step you could take before the weekend? To \"What is the smallest honest step you could take before the weekend?\" it answers: Find the middle path and go slowly. Sallie Nichols' Jungian reading would call it the transcendent function, the third thing that forms from two, and its work for you is to pour opposites into one another until something new appears. Jung thought of time as partly a matter of meaning, so the question is not only what comes next, but what this moment belongs with. Work with it near a waxing crescent, the first pull of growth. The tradition says to take one small action toward the wish, light a candle for it.\n\n[mood=storm fx=pulse] The story runs from nostalgia through authority toward balance. Past into present: a Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands. Present into future: two Major Arcana side by side: fate speaking twice, so this is a turning point, not a passing mood.\n\n[mood=mystic fx=fade] In the Jungian view: The Emperor is the Father archetype, order and the law within; its task for you is to build a structure that protects rather than imprisons; Temperance is the transcendent function, the third thing that forms from two; its task for you is to pour opposites into one another until something new appears. The persona is the mask we show the world; trouble starts when we forget it is a mask. Jung's famous example is the scarab: a patient told him a dream of a golden beetle just as a real beetle tapped at the window, and the story broke open her stuck mind.\n\n[mood=channel fx=shimmer] Now the backward reading. Temperance, balance, is the attractor: suppose it is already at work. Then the Six of Cups at the heart of things is not just a cause but a response, a shape the situation takes in order to reach Temperance. Memory works a little this way: a later event changes what an earlier one meant, so the story you will tell in a year is already pulling at the one you live now.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: Where have you tipped too far, and what would balance feel like?\n\n[mood=hope fx=shimmer] I return the cards to the deck and the choice to you. Go gently.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (20k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "In the planetary scheme this card carries the Sun: Sunday, gold, yellow or gold, and the smell of frankincense.",
+  "I asked the deck: What is the real reason you came to the cards tonight, underneath the stated one?",
+  "What are you afraid will happen if you move on your ambitions?",
+  "The full moon is its natural time (everything lit and exposed), so charge tools, give thanks, read signs, finish workings of love and abundance.",
+  "I asked the deck: What is the smallest honest step you could take before the weekend?",
+  "Temperance, balance, is the attractor: suppose it is already at work.",
+  "Then the Six of Cups at the heart of things is not just a cause but a response, a shape the situation takes in order to reach Temperance.",
+  "A question to carry home: Where have you tipped too far, and what would balance feel like?"
+ ],
+ "hook": [
+  [
+   "\u2651",
+   "\u2649",
+   "\u264d"
+  ],
+  [
+   "\u2650",
+   "\u2652",
+   "\u2648"
+  ],
+  "CAPRICORN December MUST SEE!!!",
+  "Three cards were drawn - here's what they said"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

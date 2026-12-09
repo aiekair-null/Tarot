@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-08 01:31",
+ "question": "A Three-Card reading (past, present, future) for Taurus",
+ "profile": "sign: Taurus (earth)",
+ "qa": [],
+ "spirit_qs": [
+  "What is the real reason you have not forgiven someone? What do you not want to admit when it comes to your evenings? What are you avoiding looking at?",
+  "What is the real reason you came to the cards tonight, underneath the stated one? What is changing, and what is staying the same, when it comes to your money? How does a choice that is coming settle if you do nothing?",
+  "What needs to be said out loud, and to whom? What will you tell yourself on the day this feels finished?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "Ace of Swords",
+   false
+  ],
+  [
+   "King of Pentacles",
+   false
+  ],
+  [
+   "The Sun",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Taurus. 1 Major Arcana marks the turning point; the rest is yours to steer. Every card stands upright: the energy flows openly. Court cards (King of Pentacles) mean people, or roles you are playing, matter here.\n\n[mood=hope fx=shimmer] THE PAST: Ace of Swords. Behind you: mental clarity cutting through fog. That season of breakthrough is the soil this grew from. Zodiac lens: Taurus' earth element challenges the Air (intellect, conflict) current of Swords; upright, this current can move openly. I asked the deck: What is the real reason you have not forgiven someone? What do you not want to admit when it comes to your evenings? What are you avoiding looking at? To \"What is the real reason you have not forgiven someone?\" it answers: Say the true thing plainly. The transcendent function is the new attitude that appears when two opposites are held together long enough; it is not a compromise but a third thing. If you wish to work with it, the tradition says to begin on Thursday, in an hour of Jupiter.\n\n[mood=mystic fx=type] THE PRESENT: King of Pentacles. Right now: earned mastery. The energy in the room is abundance, business acumen, security, leadership. Zodiac lens: Taurus' earth element resonates with the Earth (wealth, work) current of Pentacles; upright, this current can move openly. I asked the deck: What is the real reason you came to the cards tonight, underneath the stated one? What is changing, and what is staying the same, when it comes to your money? How does a choice that is coming settle if you do nothing? To \"What is the real reason you came to the cards tonight, underneath the stated one?\" it answers: Lead with practical wisdom and generosity. Jung noticed that dreams and symbols compensate: they show what consciousness has left out, so ask what a card is leaving in the room. Retrocausality is the idea that effects can run backward in time; some readings of physics, such as time-symmetric and transactional interpretations, allow it. Rose is the plant for it: love, in every sense, and the heart's courage.\n\n[mood=hope fx=shimmer] THE FUTURE: The Sun. Where this heads if the path holds: success and joy in plain daylight. The signpost says: be open, be seen, enjoy it. Zodiac lens: Taurus' earth element grounds this Major Arcana lesson in joy; upright, this current can move openly. I asked the deck: What needs to be said out loud, and to whom? What will you tell yourself on the day this feels finished? To \"What needs to be said out loud, and to whom?\" it answers: Be open, be seen, enjoy it. Memory works a little this way: a later event changes what an earlier one meant, so the story you will tell in a year is already pulling at the one you live now. Candle workers would choose gold here, for the Sun, success, recognition and joy.\n\n[mood=storm fx=pulse] The story runs from breakthrough through abundance toward joy. Past into present: Swords and Pentacles are elementally hostile: friction, a tug-of-war between thoughts, words and conflict and work, money and the body. Present into future: a Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands.\n\n[mood=mystic fx=fade] In the Jungian view: The Sun is the divine child, consciousness in daylight; its task for you is to be seen in plain joy. Jung noticed that dreams and symbols compensate: they show what consciousness has left out, so ask what a card is leaving in the room. Synchronicities tend to arrive at turning points and charged moments, when the unconscious is loud, which is exactly when people go looking for a reading.\n\n[mood=channel fx=shimmer] Now the backward reading. The Sun, joy, is the attractor: suppose it is already at work. Then the Ace of Swords at the heart of things is not just a cause but a response, a shape the situation takes in order to reach The Sun. In delayed-choice experiments, what an observer chooses to measure later appears to decide how a particle behaved earlier; physicists argue about what that means, but it is a good symbol for hindsight changing what a moment was.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: What would feel like pure daylight for you right now?\n\n[mood=hope fx=shimmer] This reading is a signpost. You are the traveler. Thank you for sitting with me.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (20k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Court cards (King of Pentacles) mean people, or roles you are playing, matter here.",
+  "I asked the deck: What needs to be said out loud, and to whom?",
+  "What will you tell yourself on the day this feels finished?",
+  "Candle workers would choose gold here, for the Sun, success, recognition and joy.",
+  "In the Jungian view: The Sun is the divine child, consciousness in daylight; its task for you is to be seen in plain joy.",
+  "The Sun, joy, is the attractor: suppose it is already at work.",
+  "Then the Ace of Swords at the heart of things is not just a cause but a response, a shape the situation takes in order to reach The Sun.",
+  "A question to carry home: What would feel like pure daylight for you right now?"
+ ],
+ "hook": [
+  [
+   "\u2649",
+   "\u264d",
+   "\u2651"
+  ],
+  [
+   "\u264f",
+   "\u2650",
+   "\u2652"
+  ],
+  "TAURUS December MUST SEE!!!",
+  "A reading about effort, timing and what you're building"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

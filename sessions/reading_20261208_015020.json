@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-08 01:50",
+ "question": "A Three-Card reading (past, present, future) for Leo",
+ "profile": "sign: Leo (fire)",
+ "qa": [],
+ "spirit_qs": [
+  "What are you avoiding looking at? What are you ready to release when it comes to your health?",
+  "What would you do with an extra hour tonight if nobody needed anything from you? What is the fire in you asking for: movement, rest, feeling, or form?",
+  "What one small action would change the most? What can you delegate, drop, or defer so that the important thing gets room? What does Fool say about how this unfolds, and how does release control to find direction touch it?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "Nine of Cups",
+   false
+  ],
+  [
+   "The Fool",
+   false
+  ],
+  [
+   "Ten of Pentacles",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Leo. 1 Major Arcana marks the turning point; the rest is yours to steer. Every card stands upright: the energy flows openly.\n\n[mood=hope fx=shimmer] THE PAST: Nine of Cups. Behind you: the wish granted, pleasure. That season of wish fulfillment is the soil this grew from. Zodiac lens: Leo's fire element challenges the Water (emotion, relationships) current of Cups; upright, this current can move openly. I asked the deck: What are you avoiding looking at? What are you ready to release when it comes to your health? To \"What are you avoiding looking at?\" it answers: Let yourself enjoy what you wished for. In his 1952 essay he called synchronicity an acausal connecting principle, a way events can belong together without one causing the other. The decan that rules it lies in Pisces: water, mutable, herb of mugwort, stone of aquamarine. Notice your feet; it often knows first.\n\n[mood=mystic fx=type] THE PRESENT: The Fool. Right now: the itch to start over; curiosity before fear. The energy in the room is new beginnings, innocence, spontaneity, a leap of faith. Zodiac lens: Leo's fire element grounds this Major Arcana lesson in new beginnings; upright, this current can move openly. I asked the deck: What would you do with an extra hour tonight if nobody needed anything from you? What is the fire in you asking for: movement, rest, feeling, or form? To \"What would you do with an extra hour tonight if nobody needed anything from you?\" it answers: Take the first small step before you feel ready. Another retrocausal habit is to ask 'what is this card for?' instead of 'what caused it?': the end it serves, which is the old idea of final cause, the one Jung called finalism. Jung and the physicist Wolfgang Pauli explored synchronicity together; both suspected that mind and matter are two faces of one deeper order. Its Hebrew letter is Aleph, the ox; it runs along path 11 between the spheres of the Tree.\n\n[mood=hope fx=shimmer] THE FUTURE: Ten of Pentacles. Where this heads if the path holds: lasting security and legacy. The signpost says: think long-term and build what lasts. Zodiac lens: Leo's fire element meets the Earth (wealth, work) current of Pentacles; upright, this current can move openly. I asked the deck: What one small action would change the most? What can you delegate, drop, or defer so that the important thing gets room? What does Fool say about how this unfolds, and how does release control to find direction touch it? To \"What one small action would change the most?\" it answers: Think long-term and build what lasts. In delayed-choice experiments, what an observer chooses to measure later appears to decide how a particle behaved earlier; physicists argue about what that means, but it is a good symbol for hindsight changing what a moment was. On this view a tarot spread is a synchronistic event: the cards do not cause the future, they mirror a moment in which inner and outer are lined up. The waxing gibbous is its natural time (refinement before the peak), so adjust, practise, tidy the details of the working.\n\n[mood=storm fx=pulse] The story runs from wish fulfillment through new beginnings toward wealth. Past into present: a Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands. Present into future: a Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands.\n\n[mood=mystic fx=fade] In the Jungian view: The Fool is the Self not yet born into the ego, the eternal youth; its task for you is to step off the edge before the plan is finished. The anima and animus are the inner figures of the opposite side of the psyche; we often meet them first as projections onto other people. In his 1952 essay he called synchronicity an acausal connecting principle, a way events can belong together without one causing the other.\n\n[mood=channel fx=shimmer] Now the backward reading. The Ten of Pentacles, wealth, is the attractor: suppose it is already at work. Then the Nine of Cups at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Ten of Pentacles. If the future can shape the present, then the outcome card is not a destination you will reach but a force already at work on you today.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: What legacy are you building, and is it yours to build?\n\n[mood=hope fx=shimmer] Thank you for trusting the table. The rest of the story is yours to write.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (20k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Zodiac lens: Leo's fire element challenges the Water (emotion, relationships) current of Cups; upright, this current can move openly.",
+  "What is the fire in you asking for: movement, rest, feeling, or form?",
+  "Zodiac lens: Leo's fire element meets the Earth (wealth, work) current of Pentacles; upright, this current can move openly.",
+  "What can you delegate, drop, or defer so that the important thing gets room?",
+  "What does Fool say about how this unfolds, and how does release control to find direction touch it?",
+  "The Ten of Pentacles, wealth, is the attractor: suppose it is already at work.",
+  "Then the Nine of Cups at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Ten of Pentacles.",
+  "A question to carry home: What legacy are you building, and is it yours to build?"
+ ],
+ "hook": [
+  [
+   "\u264c",
+   "\u2648",
+   "\u2650"
+  ],
+  [
+   "\u264f",
+   "\u2649",
+   "\u2653"
+  ],
+  "LEO December MUST SEE!!!",
+  "A reading about effort, timing and what you're building"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

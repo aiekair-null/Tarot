@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-08 01:19",
+ "question": "A Three-Card reading (past, present, future) for Pisces",
+ "profile": "sign: Pisces (water)",
+ "qa": [],
+ "spirit_qs": [
+  "What needs a gentler hand than you have been giving it? What does your evenings need in order to heal?",
+  "If your week were weather, what would the forecast be, and who is standing out in it? What pattern in your past is trying to arrange the present?",
+  "What decision are you postponing by researching it? What kind of ending would feel like peace? How would you like this to end, and what is the first move toward that?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "The Devil",
+   false
+  ],
+  [
+   "Two of Cups",
+   true
+  ],
+  [
+   "Page of Wands",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Pisces. 1 Major Arcana marks the turning point; the rest is yours to steer. Court cards (Page of Wands) mean people, or roles you are playing, matter here.\n\n[mood=dread fx=glitch] THE PAST: The Devil. Behind you: shadow, patterns you feel unable to leave. That season of shadow self is the soil this grew from. Zodiac lens: Pisces' water element grounds this Major Arcana lesson in shadow self; upright, this current can move openly. I asked the deck: What needs a gentler hand than you have been giving it? What does your evenings need in order to heal? To \"What needs a gentler hand than you have been giving it?\" it answers: Name what binds you and loosen its grip. J. W. Dunne's 'An Experiment with Time' collected dreams that seemed to contain the days ahead and proposed that we sometimes glimpse the future through them. One name from the Solomonic lists suits this: Amy, a president said to be for teaching astrology and the arts, and showing treasure. Treat it as old folklore, a mirror, not a command.\n\n[mood=grief fx=fade] THE PRESENT: Two of Cups (reversed). Right now the energy is stuck or turned inward: imbalance, a bond breaking, miscommunication. Zodiac lens: Pisces' water element resonates with the Water (emotion, relationships) current of Cups; reversed, this current turns inward or slows. I asked the deck: If your week were weather, what would the forecast be, and who is standing out in it? What pattern in your past is trying to arrange the present? To \"If your week were weather, what would the forecast be, and who is standing out in it?\" it answers: Imbalance, a bond breaking, miscommunication; face that, then meet the other person halfway. Active imagination is Jung's method of letting an inner image speak, by following it with attention without steering it; sitting with a single card can work the same way. Synchronicities tend to arrive at turning points and charged moments, when the unconscious is loud, which is exactly when people go looking for a reading. Hold labradorite while you think on it; it is kept for protecting the aura and showing the gift behind the gloom.\n\n[mood=mystic fx=type] THE FUTURE: Page of Wands. Where this heads if the path holds: exciting news or a new spark. The signpost says: explore it playfully, like a beginner. Zodiac lens: Pisces' water element challenges the Fire (action, passion) current of Wands; upright, this current can move openly. I asked the deck: What decision are you postponing by researching it? What kind of ending would feel like peace? How would you like this to end, and what is the first move toward that? To \"What decision are you postponing by researching it?\" it answers: Explore it playfully, like a beginner. Another retrocausal habit is to ask 'what is this card for?' instead of 'what caused it?': the end it serves, which is the old idea of final cause, the one Jung called finalism. In the lists of seventy-two, Flauros the duke stands for answering all things true, and burning enemies who attack the magician; it works well as a symbol for what this card stirs.\n\n[mood=storm fx=pulse] The story runs from shadow self through partnership toward exploration. Past into present: a Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands. Present into future: Cups and Wands are elementally hostile: friction, a tug-of-war between feelings and relationships and drive, passion and action.\n\n[mood=mystic fx=fade] In the Jungian view: The Devil is the shadow and the complexes that bind us; its task for you is to see what owns you and take it back. Jung noticed that dreams and symbols compensate: they show what consciousness has left out, so ask what a card is leaving in the room. Jung's word for it was synchronicity: a meaningful coincidence between an inner state and an outer event, linked by meaning and not by any cause we can trace.\n\n[mood=channel fx=shimmer] Now the backward reading. The Page of Wands, exploration, is the attractor: suppose it is already at work. Then The Devil at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Page of Wands. Another retrocausal habit is to ask 'what is this card for?' instead of 'what caused it?': the end it serves, which is the old idea of final cause, the one Jung called finalism.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: What are you curious enough to try badly?\n\n[mood=hope fx=shimmer] The cards are gathered with gratitude. What they showed is a lantern, not a cage; walk where it lights.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (20k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Court cards (Page of Wands) mean people, or roles you are playing, matter here.",
+  "THE PRESENT: Two of Cups (reversed).",
+  "Zodiac lens: Pisces' water element challenges the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "How would you like this to end, and what is the first move toward that?",
+  "In the Jungian view: The Devil is the shadow and the complexes that bind us; its task for you is to see what owns you and take it back.",
+  "The Page of Wands, exploration, is the attractor: suppose it is already at work.",
+  "Then The Devil at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Page of Wands.",
+  "A question to carry home: What are you curious enough to try badly?"
+ ],
+ "hook": [
+  [
+   "\u2653",
+   "\u264b",
+   "\u264f"
+  ],
+  [
+   "\u264c",
+   "\u2651",
+   "\u2650"
+  ],
+  "PISCES December MUST SEE!!!",
+  "A reading about the people who feel like home"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

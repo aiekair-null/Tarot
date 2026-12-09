@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-08 02:08",
+ "question": "A Three-Card reading (past, present, future) for Scorpio",
+ "profile": "sign: Scorpio (water)",
+ "qa": [],
+ "spirit_qs": [
+  "What wound is old enough that it has stopped teaching and started repeating? What truth do you already know and keep rearranging your life to avoid?",
+  "What is changing, and what is staying the same, when it comes to a loss you have not finished with? What is the shape of the thing you most want to start, and how does balance material and emotional needs touch it?",
+  "What is the next small action when it comes to the people you spend most time with in the next three months? What would closure look like without the other person's cooperation?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "Two of Cups",
+   false
+  ],
+  [
+   "Queen of Swords",
+   false
+  ],
+  [
+   "The Lovers",
+   true
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Scorpio. 1 Major Arcana marks the turning point; the rest is yours to steer. Court cards (Queen of Swords) mean people, or roles you are playing, matter here.\n\n[mood=hope fx=shimmer] THE PAST: Two of Cups. Behind you: harmony, mutual recognition. That season of partnership is the soil this grew from. Zodiac lens: Scorpio's water element resonates with the Water (emotion, relationships) current of Cups; upright, this current can move openly. I asked the deck: What wound is old enough that it has stopped teaching and started repeating? What truth do you already know and keep rearranging your life to avoid? To \"What wound is old enough that it has stopped teaching and started repeating?\" it answers: Meet the other person halfway. Synchronicities tend to arrive at turning points and charged moments, when the unconscious is loud, which is exactly when people go looking for a reading. Jung noticed that dreams and symbols compensate: they show what consciousness has left out, so ask what a card is leaving in the room. An herb that agrees with it is frankincense, kept for lifting the mood of a room and drawing the sacred.\n\n[mood=mystic fx=type] THE PRESENT: Queen of Swords. Right now: clarity with a scar behind it. The energy in the room is clear boundaries, direct communication, objectivity. Zodiac lens: Scorpio's water element meets the Air (intellect, conflict) current of Swords; upright, this current can move openly. I asked the deck: What is changing, and what is staying the same, when it comes to a loss you have not finished with? What is the shape of the thing you most want to start, and how does balance material and emotional needs touch it? To \"What is changing, and what is staying the same, when it comes to a loss you have not finished with?\" it answers: Set clear boundaries and speak directly. Memory works a little this way: a later event changes what an earlier one meant, so the story you will tell in a year is already pulling at the one you live now. If you burn something for this, make it green; that colour is for money, growth, health and luck.\n\n[mood=grief fx=fade] THE FUTURE: The Lovers (reversed). Ahead, if the pattern holds: disharmony, misalignment, bad choices, self-doubt. To shift it: choose with your values, not only your wants. Zodiac lens: Scorpio's water element grounds this Major Arcana lesson in disharmony; reversed, this current turns inward or slows. I asked the deck: What is the next small action when it comes to the people you spend most time with in the next three months? What would closure look like without the other person's cooperation? To \"What is the next small action when it comes to the people you spend most time with in the next three months?\" it answers: Misalignment, temptation, avoiding a decision, a relationship out of sync; face that, then choose with your values, not only your wants. J. W. Dunne's 'An Experiment with Time' collected dreams that seemed to contain the days ahead and proposed that we sometimes glimpse the future through them. Jung used the I Ching the same way, treating a cast as a snapshot of the moment, not a machine that predicts it. The old catalogues of spirits name Amy, a president whose office is teaching astrology and the arts, and showing treasure. I mention it as lore, not as an invitation.\n\n[mood=storm fx=pulse] The story runs from partnership through clear boundaries toward love. Past into present: Cups and Swords are neutral elements: they coexist and need you to link them. Present into future: a Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands.\n\n[mood=mystic fx=fade] In the Jungian view: The Lovers (reversed) is the meeting of anima and animus, the conjunction of opposites; its task for you is to choose from the whole heart, not one part of it. The collective unconscious, in Jung's picture, holds the shared images of humanity, which is why a card from the fifteenth century can still land. Jung and the physicist Wolfgang Pauli explored synchronicity together; both suspected that mind and matter are two faces of one deeper order.\n\n[mood=channel fx=shimmer] Now the backward reading. The Lovers (reversed), disharmony, is the attractor: suppose it is already at work. Then the Two of Cups at the heart of things is not just a cause but a response, a shape the situation takes in order to reach The Lovers. In delayed-choice experiments, what an observer chooses to measure later appears to decide how a particle behaved earlier; physicists argue about what that means, but it is a good symbol for hindsight changing what a moment was.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: Which choice would you make if it matched who you really are?\n\n[mood=hope fx=shimmer] The cards are gathered with gratitude. What they showed is a lantern, not a cage; walk where it lights.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (20k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Court cards (Queen of Swords) mean people, or roles you are playing, matter here.",
+  "I asked the deck: What wound is old enough that it has stopped teaching and started repeating?",
+  "What is the shape of the thing you most want to start, and how does balance material and emotional needs touch it?",
+  "THE FUTURE: The Lovers (reversed).",
+  "In the Jungian view: The Lovers (reversed) is the meeting of anima and animus, the conjunction of opposites; its task for you is to choose from the whole heart, not one part of it.",
+  "The Lovers (reversed), disharmony, is the attractor: suppose it is already at work.",
+  "Then the Two of Cups at the heart of things is not just a cause but a response, a shape the situation takes in order to reach The Lovers.",
+  "A question to carry home: Which choice would you make if it matched who you really are?"
+ ],
+ "hook": [
+  [
+   "\u264f",
+   "\u264b",
+   "\u2653"
+  ],
+  [
+   "\u264e",
+   "\u2649",
+   "\u2651"
+  ],
+  "SCORPIO December MUST SEE!!!",
+  "The cards had a lot to say about the heart"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}
