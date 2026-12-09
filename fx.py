@@ -533,6 +533,28 @@ def _transmute(text, t, state, glyphs):
     return "".join(out) + RESET
 
 
+DEAD_GLYPHS = "\u2591\u2592\u2593\u25a0\u25a1\u2022\u00b7\u2500\u253c\u2592ABCDEF0123456789\u00a7\u00b6\u2020"
+DEAD_ASCII = "#%*.:-=+?!/\\|_0123456789ABCDEF"
+
+
+def _dead_row(width, t, row, unicode_ok=True):
+    """A row of the terminal above, still shimmering with whatever was in it. Not random noise --
+    the same cells each time, decaying and reviving on their own clocks, so it reads as something
+    left behind rather than as static."""
+    pool = DEAD_GLYPHS if unicode_ok else DEAD_ASCII
+    out = []
+    for x in range(width):
+        seed = (x * 7919 + row * 104729) % 9973
+        life = math.sin(t * (0.3 + (seed % 17) / 34.0) + seed) 
+        if life < 0.55:
+            out.append(" ")
+            continue
+        ch = pool[(seed + int(t * (1 + seed % 3))) % len(pool)]
+        shade = 236 + int((life - 0.55) / 0.45 * 6)
+        out.append(f"\x1b[38;5;{shade}m{ch}")
+    return "".join(out) + RESET
+
+
 def choose_shimmer(options, default=0, prompt="", unicode_ok=True):
     """options: [(label, style)]. Returns the chosen index; raises Back on Esc. Falls back to a typed
     number when there's no real terminal (or TAROT_FAST=1)."""
@@ -553,11 +575,30 @@ def choose_shimmer(options, default=0, prompt="", unicode_ok=True):
     marks = ("▸ ", "  ") if unicode_ok else ("> ", "  ")
     sel, states, t0 = default, [{} for _ in options], time.time()
     hint = f"  {prompt}\x1b[2m↑/↓ · Enter · Esc keeps it\x1b[22m" if unicode_ok else f"  {prompt}up/down, Enter, Esc keeps it"
+    DEAD = 0 if FAST else 3                        # rows of the terminal above, still shimmering
+    TRACE = 6                                      # rows the arrow travels through after a pick
+    H, V, TOP, BOT, TIP = ("─", "│", "┐", "┘", "◄") if unicode_ok else ("-", "|", "+", "+", "<")
+    HEAD = "▼" if unicode_ok else "v"
+    rows_total = DEAD + n + 1 + TRACE
+    trace = {"on": False, "step": 0, "path": [], "tint": ""}
+
+    def build_path(col, run=6, depth=4, back=None):
+        """Out along the chosen row, a corner down, the drop, then a corner left and the arrow."""
+        back = run + 12 if back is None else back
+        p = [(0, col + i, H) for i in range(run)]
+        p.append((0, col + run, TOP))
+        p += [(d, col + run, V) for d in range(1, depth + 1)]
+        p.append((depth + 1, col + run, BOT))
+        p += [(depth + 1, col + run - 1 - i, H) for i in range(back - 1)]
+        p.append((depth + 1, col + run - back, TIP))
+        return p
 
     def draw(first=False, final=False):
         t = time.time() - t0
         W = max(20, shutil.get_terminal_size((80, 24)).columns - 4)   # one screen row per option, always
-        s = [] if first else [f"\x1b[{n + 1}A"]
+        s = [] if first else [f"\x1b[{rows_total - 1}A"]
+        for r in range(DEAD):                      # the dead band, fading in toward the options
+            s.append("\r\x1b[2K  " + _dead_row(min(W, 58), t * (0.5 + r * 0.25), r, unicode_ok) + "\n")
         for i, (label, style) in enumerate(options):
             label = label[:W]
             if style == "ocean":
@@ -567,9 +608,30 @@ def choose_shimmer(options, default=0, prompt="", unicode_ok=True):
             else:
                 body = label
             dim = "" if i == sel else "\x1b[2m"
-            s.append(f"\r\x1b[2K{dim}{marks[0] if i == sel else marks[1]}{body}\x1b[22m{RESET}\n")
-        s.append("\r\x1b[2K" + (hint if not final else "") + RESET + "\n")
+            row = f"{marks[0] if i == sel else marks[1]}{body}\x1b[22m{RESET}"
+            s.append(f"\r\x1b[2K{dim}{row}")
+            s.append(_trace_on_row(i - sel) + "\n")
+        s.append("\r\x1b[2K" + (hint if not final else "") + RESET)
+        s.append(_trace_on_row(n - sel) + "\n")
+        for r in range(1, TRACE):
+            s.append("\r\x1b[2K" + _trace_on_row(n - sel + r) + "\n")
         _out("".join(s))
+
+    def _trace_on_row(dr):
+        """Whatever the arrow has drawn on the row dr below the chosen one, as absolute columns."""
+        if not trace["on"]:
+            return ""
+        cells = {c: ch for (d, c, ch) in trace["path"][:trace["step"]] if d == dr}
+        if trace["step"] < len(trace["path"]):     # the live head, out in front of the line
+            hd, hc, _ = trace["path"][trace["step"]]
+            if hd == dr:
+                cells[hc] = HEAD if hd else trace["path"][trace["step"]][2]
+        if not cells:
+            return ""
+        out = []
+        for c in sorted(cells):
+            out.append(f"\x1b[{max(1, c)}G{trace['tint']}{cells[c]}{RESET}")
+        return "".join(out)
 
     try:
         tty.setcbreak(fd)
@@ -598,6 +660,14 @@ def choose_shimmer(options, default=0, prompt="", unicode_ok=True):
     finally:
         termios.tcsetattr(fd, termios.TCSADRAIN, old)
         try:
+            if not FAST:                       # the arrow travels while the options keep shimmering
+                trace["tint"] = "\x1b[38;5;45m" if options[sel][1] == "ocean" else "\x1b[38;5;203m"
+                trace["path"] = build_path(max(len(l) for l, _ in options) + 4)
+                trace["on"] = True
+                for step in range(len(trace["path"]) + 1):
+                    trace["step"] = step
+                    draw()
+                    time.sleep(0.05 if step <= 7 else 0.022)
             draw(final=True)
         finally:
             _out("\x1b[?25h")
