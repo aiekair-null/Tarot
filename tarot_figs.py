@@ -181,6 +181,7 @@ ARMS = {                      # pose -> (elbow, hand) for the left arm, then for
     "right_up": ((-4.4, 4.4), (-5.2, 9.2),   (4.6, -1.0), (7.4, -6.6)),
     "bless":    ((-4.6, 4.4), (-3.0, 8.2),   (4.8, -.6), (6.2, -5.2)),
     "reach":    ((-5.2, 2.4), (-9.6, 4.6),   (4.4, 4.4), (5.2, 9.2)),
+    "present":  ((-4.4, 4.4), (-5.2, 9.2),   (5.8, 2.0), (9.4, 2.6)),
     "sit":      ((-4.8, 3.4), (-7.6, 6.8),   (4.8, 3.4), (7.6, 6.8)),
     "throne":   ((-5.0, 3.2), (-8.2, 6.6),   (5.0, 3.2), (8.2, 6.6)),
 }
@@ -1241,29 +1242,115 @@ MAJORS = {
     "The Sun": m_sun, "Judgement": m_judgement, "The World": m_world,
 }
 
-ROBE = {"Wands": RED, "Cups": BLUE, "Swords": c(2, 2, 3), "Pentacles": GREEN_D}
+# suit -> robe, mantle, seat, the horse under its knight, the crest on its throne
+COURT = {
+    "Wands":     (RED, ORANGE, c(2, 1, 0), tone(ORANGE, -1), "lion"),
+    "Cups":      (BLUE, AQUA, c(0, 1, 3), CREAM, "fish"),
+    "Swords":    (c(2, 2, 3), SKY, c(1, 1, 2), SILVER, "moth"),
+    "Pentacles": (GREEN_D, LEAF, c(0, 2, 1), tone(BROWN, 1), "bull"),
+}
+ROBE = {k: v[0] for k, v in COURT.items()}       # art.py still asks for this by suit
+
+
+def crest(L, x, y, kind, s=1.0):
+    """The device on the back of a throne, or on a knight's shield. One per suit, so the four
+    courts of a rank are told apart by something other than the colour of the cloth."""
+    if kind == "lion":
+        for a in range(0, 360, 45):
+            rr = math.radians(a)
+            L.disc(x + 3 * s * math.cos(rr), y + 3 * s * math.sin(rr), 1.4 * s, tone(ORANGE, -1))
+        ball(L, x, y, 2.4 * s, AMBER)
+        L.put(x - s, y - .4 * s, INK)
+        L.put(x + s, y - .4 * s, INK)
+    elif kind == "fish":
+        L.ell(x, y, 4 * s, 2.2 * s, tone(AQUA, -1))
+        L.ell(x - .8 * s, y - .6 * s, 3 * s, 1.4 * s, AQUA)
+        L.poly([(x + 3.4 * s, y), (x + 6 * s, y - 2.4 * s), (x + 6 * s, y + 2.4 * s)],
+               tone(AQUA, -2))
+        L.put(x - 2.2 * s, y - .4 * s, INK)
+    elif kind == "moth":
+        for sx in (-1, 1):
+            L.ell(x + sx * 3 * s, y - 1.4 * s, 2.8 * s, 2.4 * s, tone(LILAC, -1))
+            L.ell(x + sx * 2.6 * s, y + 2 * s, 2 * s, 1.8 * s, tone(VIOLET, 1))
+            L.put(x + sx * 3 * s, y - 1.4 * s, CREAM)
+        L.rect(x - .6 * s, y - 3 * s, 1.2 * s, 6 * s, tone(BROWN, 1))
+    else:
+        L.poly([(x - 3.2 * s, y + 1 * s), (x + 3.2 * s, y + 1 * s), (x, y + 4.4 * s)],
+               tone(TAN, -2))
+        ball(L, x, y, 2.8 * s, TAN)
+        for sx in (-1, 1):                                   # the horns of the bull
+            L.line(x + sx * 2.4 * s, y - 1.8 * s, x + sx * 4.6 * s, y - 3.4 * s, CREAM, 2)
+            L.line(x + sx * 4.6 * s, y - 3.4 * s, x + sx * 4.2 * s, y - 5 * s, CREAM)
+        L.put(x - 1.2 * s, y - .4 * s, INK)
+        L.put(x + 1.2 * s, y - .4 * s, INK)
+
+
+def long_hair(L, x, hy, s, col):
+    """Hair past the shoulders. The queens and the kings sit the same way and wear the same
+    crown shape; the hair and the beard are what tell you which of the two you are holding."""
+    L.poly([(x - 3.6 * s, hy - 1), (x - 5.4 * s, hy + 4 * s), (x - 4.6 * s, hy + 9 * s),
+            (x - 2.8 * s, hy + 9 * s), (x - 2.8 * s, hy + 2 * s)], tone(col, -1))
+    L.poly([(x + 3.6 * s, hy - 1), (x + 5.4 * s, hy + 4 * s), (x + 4.6 * s, hy + 9 * s),
+            (x + 2.8 * s, hy + 9 * s), (x + 2.8 * s, hy + 2 * s)], tone(col, -2))
+    L.line(x - 4.6 * s, hy + 1, x - 5.2 * s, hy + 7 * s, col)
+
+
+def helm(L, x, hy, s, col=SILVER, plume=RED):
+    """A closed helm with a slit and a plume swept back. The quickest way to say knight, as
+    long as the plume lies back over the shoulder -- straight up it reads as a chimney."""
+    L.poly([(x - 3.4 * s, hy + 3 * s), (x - 3.4 * s, hy - 1.8 * s), (x, hy - 4 * s),
+            (x + 3.4 * s, hy - 1.8 * s), (x + 3.4 * s, hy + 3 * s)], tone(col, -1))
+    L.poly([(x - 3.4 * s, hy + 3 * s), (x - 3.4 * s, hy - 1.8 * s), (x - .8, hy - 3.8 * s),
+            (x - 1.2 * s, hy + 3 * s)], col)
+    L.rect(x - 3.4 * s, hy - .4 * s, 6.8 * s, 1.4 * s, INK)
+    L.rect(x - 3.4 * s, hy + 2 * s, 6.8 * s, 1, tone(col, -2))
+    for k in range(3):                                       # the plume, swept back
+        L.line(x - .6 * s + k * .8, hy - 4 * s, x - (5.4 + k) * s, hy - (7 - k) * s,
+               plume if k < 2 else tone(plume, 1))
+    L.line(x - 5.4 * s, hy - 7 * s, x - 8.4 * s, hy - 5.6 * s, tone(plume, -1))
 
 
 def court(L, rank, suit):
-    """A court card: the figure on or before a throne, holding the suit. One drawing with four
-    costumes and four seats beats sixteen separate drawings that drift apart."""
-    if rank in ("Queen", "King"):
-        throne(L, 15, c(1, 1, 2) if suit != "Wands" else c(2, 1, 1))
-    hy = person(L, -1, 13, robe=ROBE[suit], trim=GOLD,
-                hair=AMBER if rank in ("Page", "Queen") else SILVER if rank == "King" else BROWN_D,
-                pose="throne" if rank in ("Queen", "King") else "hold",
-                s=.85 if rank == "Page" else 1.0)
-    if rank == "King":
-        crown(L, -1, hy, GOLD, 3)
-    elif rank == "Queen":
-        crown(L, -1, hy, GOLD_L, 5, s=.8)
+    """A court card. One drawing with four ranks and four suits beats sixteen drawings that
+    drift apart -- but the rank has to be legible before the suit is, so a page stands in the
+    open, a knight is on a horse, and the two who sit are told apart by a beard and a braid
+    rather than by the colour of their robes."""
+    robe, cloak, seat, nag, device = COURT[suit]
+    if rank == "Page":
+        ground(L, 17, tone(seat, 1), 23)
+        hy = person(L, -4, 20, robe=robe, trim=cloak, hair=AMBER, pose="present",
+                    sleeve=cloak, s=.9)
+        L.poly([(-8.4, hy - 2.6), (.4, hy - 2.6), (-1, hy - 6.4), (-6.6, hy - 6.4)],
+               tone(cloak, -1))                              # a soft cap, not a crown
+        L.poly([(-8.4, hy - 2.6), (-3, hy - 2.6), (-4.4, hy - 6.2), (-6.6, hy - 6.4)], cloak)
+        L.rect(-8.8, hy - 3.4, 9.6, 1.4, tone(cloak, -2))
+        L.put(1.4, hy - 4.4, tone(cloak, 1))
+        suit_icon(L, suit, 10, hy + 6, .92)
     elif rank == "Knight":
-        L.poly([(-5, hy - 3), (5, hy - 3), (4, hy - 7), (-4, hy - 7)], SILVER)
-        L.poly([(-4, hy - 7), (4, hy - 7), (0, hy - 10)], RED_D)
-        L.ell(0, 17, 9, 4, BROWN_D)
+        sy = horse(L, 0, 23, .94, nag, face=1)
+        L.poly([(-6, sy - 6), (-1, sy - 7), (1, sy + 4), (-11, sy + 6)], tone(cloak, -2))
+        L.poly([(-6, sy - 6), (-3.4, sy - 6.6), (-4.4, sy + 5), (-11, sy + 6)],
+               tone(cloak, -1))                              # the cape, behind the saddle
+        hy = person(L, -2, sy + 5, robe=tone(SILVER, -1), trim=cloak, pose="present",
+                    sleeve=SILVER, s=.7, head=False, feet=False)
+        helm(L, -2, hy, .88, SILVER, cloak)
+        crest(L, -7, hy + 8.4, device, .54)                  # the device on his shield
+        suit_icon(L, suit, 10, hy - 1, .74)                  # held clear of the horse's head
     else:
-        L.poly([(-5, hy - 3), (5, hy - 3), (0, hy - 8)], ROBE[suit])
-    suit_icon(L, suit, 10, hy + 2, .9)
+        throne(L, 23, tone(seat, -1), -18 if rank == "King" else -13)
+        hy = person(L, 0, 20, robe=robe, trim=cloak, hair=SILVER if rank == "King" else AMBER,
+                    pose="throne", sleeve=cloak, s=.95)
+        crest(L, 0, -13 if rank == "King" else -8, device, .85)
+        if rank == "King":
+            L.poly([(-2.8, hy + 2), (2.8, hy + 2), (2, hy + 6.6), (0, hy + 7.6),
+                    (-2, hy + 6.6)], tone(CREAM, -2))        # the beard
+            L.poly([(-2.8, hy + 2), (0, hy + 2), (-.6, hy + 6.8), (-2, hy + 6.6)], CREAM)
+            crown(L, 0, hy, GOLD, 3, jewel=cloak)
+        else:
+            long_hair(L, 0, hy, .95, AMBER)
+            crown(L, 0, hy, GOLD_L, 5, s=.92, jewel=cloak)
+        throne_arms(L, 23, tone(seat, -1), GOLD if rank == "King" else GOLD_L)
+        suit_icon(L, suit, 10, hy + (4 if rank == "King" else 9), .8)
 
 
 def pips(L, n, suit):
