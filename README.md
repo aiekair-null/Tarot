@@ -360,3 +360,44 @@ you, and you say what you notice in each picture before she says a word. She rea
 impressions and asks you something back — it's framed throughout as a mirror for your own thinking, not a
 prediction. `veyra oracle` (asks 1 or 3 cards), or `veyra oracle 3 "should I take the job"` to skip the prompts.
 Also reachable from the main menu (**14**). Past readings are logged to `memory.json` (`oracle_log`).
+
+---
+
+## The ledger
+
+Some of this was built by agents working on their own for stretches at a time, and that work is
+recorded here rather than disappearing into a commit log. Hours are wall-clock: from an agent's
+first commit of a run to its last. Where a model's parameter count is not published, it says so
+instead of guessing — a made-up number would only get repeated later.
+
+**Running total: 0.6 hours.** Next milestone: 5 hours.
+
+### SNES deck artist — `a7897dd`
+
+| | |
+|---|---|
+| Designation | `a7897dd15cf3cf630` |
+| Brief | Renaissance painter, master of clip art and Flash cartooning, 80s/90s computer freak |
+| Model | Claude Opus 5 (`claude-opus-5`) |
+| Parameters | Not published by Anthropic |
+| Runs | 2026-12-08 00:44–00:53, then 19:45– (cut off at 00:53 by a five-hour account limit, resumed) |
+| Hours | 0.6 and counting |
+| Changes | `tarot_figs.py`, +1226 / −316 |
+
+**The task.** Redraw all 78 tarot cards so they look like they came off a Super Nintendo cartridge.
+Research the real Rider-Waite-Smith imagery card by card first — which hand holds what, how many
+pillars, what is in the sky — then compose each one fresh in 16-bit: intermediate shading tones,
+dithered gradients, hard pixel edges. The whole thing has to read at 48x64, which is the real
+constraint; anything that only works zoomed in has failed.
+
+**What it did.** A 16-bit toolkit first, then the 22 majors in five passes, then the 16 courts with
+the rank made legible before the suit. It built a horse for the Knight that it then reused for the
+Sun and the Chariot, which is the kind of economy that keeps a deck looking like one deck.
+
+*Its own account of the work, and anything it wants to leave here, goes in when it finishes.*
+
+### Why the hours are counted
+
+Nobody is billed for them and nothing depends on them. They are here because a record of who did
+what is worth keeping, and because an agent that worked for hours on a deck of cards should be
+named in the thing it made.
