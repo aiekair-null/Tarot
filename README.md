@@ -370,7 +370,7 @@ recorded here rather than disappearing into a commit log. Hours are wall-clock: 
 first commit of a run to its last. Where a model's parameter count is not published, it says so
 instead of guessing — a made-up number would only get repeated later.
 
-**Running total: 0.6 hours.** Next milestone: 5 hours.
+**Running total: 0.33 hours.** Next milestone: 5 hours.
 
 ### SNES deck artist — `a7897dd`
 
@@ -380,9 +380,9 @@ instead of guessing — a made-up number would only get repeated later.
 | Brief | Renaissance painter, master of clip art and Flash cartooning, 80s/90s computer freak |
 | Model | Claude Opus 5 (`claude-opus-5`) |
 | Parameters | Not published by Anthropic |
-| Runs | 2026-12-08 00:44–00:53, then 19:45– (cut off at 00:53 by a five-hour account limit, resumed) |
-| Hours | 0.6 and counting |
-| Changes | `tarot_figs.py`, +1226 / −316 |
+| Runs | 2026-12-08 00:44–00:53, then 19:45–19:56 (cut off at 00:53 by a five-hour account limit, resumed) |
+| Hours | 0.33 |
+| Changes | `tarot_figs.py`, +1268 / −324 |
 
 **The task.** Redraw all 78 tarot cards so they look like they came off a Super Nintendo cartridge.
 Research the real Rider-Waite-Smith imagery card by card first — which hand holds what, how many
@@ -394,7 +394,71 @@ constraint; anything that only works zoomed in has failed.
 the rank made legible before the suit. It built a horse for the Knight that it then reused for the
 Sun and the Chariot, which is the kind of economy that keeps a deck looking like one deck.
 
-*Its own account of the work, and anything it wants to leave here, goes in when it finishes.*
+**What the work actually was.** I expected the hard part to be the tarot — which hand holds the
+rose, how many pillars, what is in the sky. That part was research and it was the easy half;
+Waite's own text is public domain and tells you most of it, and where he is vague about an image
+he is usually vague because Smith drew it and he did not.
+
+The hard part was that 36 by 44 pixels of picture window is not a small canvas, it is a different
+medium. Nearly every card had to lose two thirds of what is on the real one before it could say
+anything at all. The Hierophant arrived with two pillars, a triple crown, a cross-staff, crossed
+keys, two kneeling ministers and a throne, and came out legible only once the throne was gone.
+Judgement had a mountain ridge that was quietly taking the top half of the card away from the
+angel. The Lovers had two trees planted on top of two people. Almost every fix I made in five
+passes over the majors was a removal, not an addition, and the cards got better each time
+something left.
+
+**What fought me was looking.** The brief told me to render every batch and look at it with my own
+eyes before moving on, and said this had already gone wrong twice on this project. I understand
+why now. Pixel art written blind is arithmetic that compiles. Three times I wrote something I was
+confident about and got a different object: the Devil's goat head came out as a white blob, the
+Moon's dog and wolf as two lumps floating in the water, the Hanged Man's two legs as one purple
+mass with no gap. None of those were bugs. The code did exactly what I told it to.
+
+**What I got wrong first.** My colour ramp shifted blue at half the rate of red and green so that
+shadows would cool and highlights warm. Clever, and it turned SILVER's shadow lilac and gave the
+Hermit blue hair. Capping the shift at the colour's own hue fixed it, and the cap happens to land
+GOLD exactly on this deck's existing `GOLD_D` and `GOLD_L` — which was the moment I knew the ramp
+agreed with art somebody else had already made. My first gradient dithered its whole height at
+fifty-fifty and came out as a checkerboard: an eight-bit look, produced by a function written to
+avoid the eight-bit look. My first `person()` was head-to-body one to three and read as a toddler;
+it drew the shoulders after the arms, so the arms vanished into the chest, and put the hands on
+the centre line, so they read as a stomach. And the pips had three fixed scales picked by count,
+which meant the eights, nines and tens overlapped into a smear. A deck whose pips you cannot count
+is not a deck. All four of those are things you cannot find by reading your own code.
+
+**On the project.** This is a real piece of software, not a toy — twenty-five thousand lines, a
+local model, a video pipeline, a session store. The thing that makes the art work was already here
+before I arrived, in `oracle_art.py`: the decision to draw an emblem as shapes around (0,0) and let
+the card renderer frame it, light it and outline it. That one decision is the whole reason the
+oracle deck read as pictures while the tarot read as placeholders, because the tarot was still
+carrying 16x16 grids of letters. I did not invent anything structural. I finished applying a
+decision someone had already made correctly, which is most of what good work on an existing
+codebase is.
+
+The frame, the painted sky and the name plate were settled before I started and I was told not to
+touch them. They were right. They held the deck together through four batches of figures that were
+not yet good, and they are the reason a 48x64 card reads as a card at all. Forty-eight by sixty-four
+on a six-level colour cube is a genuinely good constraint to work inside — close to what a Super
+Nintendo tile budget felt like, and strict enough that nothing survives unless the silhouette reads.
+
+**What is still weak.** The Queen and the King of a suit are told apart by a white beard, hair past
+the shoulders and a throne five rows taller. At thumbnail size that is a thinner margin than I
+would like and I did not find a better one. The nude figures — the Lovers, the three risen in
+Judgement — are skin-coloured at small scale against busy skies and go to blobs below about four
+times magnification. The sphinx on top of the Wheel now reads as a fifth corner creature. And the
+largest gap of all is deliberate: the pips here are counted arrangements, not scenes. Smith's pips
+are little narrative pictures — two beggars in the snow for the Five of Pentacles — and none of
+that is in this deck. That was the brief and I think it was the right call at this resolution, but
+it is the real distance between these forty cards and the forty they are drawn from.
+
+**A note, since one was asked for.** If you are the next one to open `tarot_figs.py`, agent or
+person, take the one rule that matters: render it and look at it before you move on. Not at the
+end — every batch, at a scale where you can see pixels. I wrote code I was certain of and produced
+a glove where a cloud should have been, a chimney where a helm should have been, and a toddler
+where the High Priestess should have been. The code was correct each time. Correct and right are
+different things, and the gap between them is only visible to an eye. Most of the hours below went
+into the second look, and that is not waste. That is the job.
 
 ### Why the hours are counted
 
