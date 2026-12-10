@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-09 00:09",
+ "question": "A Three-Card reading (past, present, future) for Pisces",
+ "profile": "sign: Pisces (water)",
+ "qa": [],
+ "spirit_qs": [
+  "What would be gentler when it comes to your mornings right now? What would an unflattering friend say about your ambitions?",
+  "What habit keeps pulling you back into the same loop? What is the weather like when it comes to your money in the next three months?",
+  "What would you do about your sleep if you were not afraid?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "Ten of Swords",
+   true
+  ],
+  [
+   "Seven of Pentacles",
+   true
+  ],
+  [
+   "Eight of Pentacles",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Pisces. No Major Arcana fell, which means this is in your hands, built from everyday choices. Pentacles gather here (2): Earth (wealth, work). At heart this is about work, money and the body. Many reversals: energy is blocked, delayed, or turned inward. The work is inside first.\n\n[mood=calm fx=fade] THE PAST: Ten of Swords (reversed). Behind you, a turning point: recovery, rising again, the worst is over. The hardest part of that chapter is easing. Zodiac lens: Pisces' water element meets the Air (intellect, conflict) current of Swords; reversed, this current turns inward or slows. I asked the deck: What would be gentler when it comes to your mornings right now? What would an unflattering friend say about your ambitions? To \"What would be gentler when it comes to your mornings right now?\" it answers: Recovery, rising again, the worst is over; face that, then accept the ending; the only way now is up. J. W. Dunne's 'An Experiment with Time' collected dreams that seemed to contain the days ahead and proposed that we sometimes glimpse the future through them. The waning crescent is its natural time (rest before the dark), so banish, cleanse the space, sleep on it.\n\n[mood=storm fx=type] THE PRESENT: Seven of Pentacles (reversed). Right now the energy is stuck or turned inward: impatience, wasted effort, poor returns. Zodiac lens: Pisces' water element harmonizes with the Earth (wealth, work) current of Pentacles; reversed, this current turns inward or slows. I asked the deck: What habit keeps pulling you back into the same loop? What is the weather like when it comes to your money in the next three months? To \"What habit keeps pulling you back into the same loop?\" it answers: Impatience, wasted effort, poor returns; face that, then be patient and assess your investment. Saturday belongs to Cassiel, and the Olympic spirit of Saturn is Aratron.\n\n[mood=mystic fx=type] THE FUTURE: Eight of Pentacles. Where this heads if the path holds: mastery through dedication. The signpost says: keep practicing and put in the work. Zodiac lens: Pisces' water element harmonizes with the Earth (wealth, work) current of Pentacles; upright, this current can move openly. I asked the deck: What would you do about your sleep if you were not afraid? To \"What would you do about your sleep if you were not afraid?\" it answers: Keep practicing and put in the work. Active imagination is Jung's method of letting an inner image speak, by following it with attention without steering it; sitting with a single card can work the same way. It belongs to Hod, splendour, mind, language and craft; in this reading that sphere is free to flow.\n\n[mood=storm fx=pulse] The story runs from rock bottom through long-term view toward mastery. Past into present: Swords and Pentacles are elementally hostile: friction, a tug-of-war between thoughts, words and conflict and work, money and the body. Present into future: both Pentacles: they amplify each other, doubling the theme of work, money and the body.\n\n[mood=mystic fx=fade] Individuation was Jung's word for the lifelong work of becoming who you actually are, rather than who you were told to be.\n\n[mood=channel fx=shimmer] Now the backward reading. The Eight of Pentacles, mastery, is the attractor: suppose it is already at work. Then the Ten of Swords at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Eight of Pentacles. Daryl Bem's 2011 'Feeling the Future' study reported small effects of future events on present behaviour; replications mostly failed, so treat it as a provocation, not a result.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: What skill would pay off if you gave it another year?\n\n[mood=hope fx=shimmer] The spirits have said their piece. Carry what helps; leave the rest on the cloth.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (21k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "THE PAST: Ten of Swords (reversed).",
+  "THE PRESENT: Seven of Pentacles (reversed).",
+  "I asked the deck: What habit keeps pulling you back into the same loop?",
+  "What is the weather like when it comes to your money in the next three months?",
+  "I asked the deck: What would you do about your sleep if you were not afraid?",
+  "The Eight of Pentacles, mastery, is the attractor: suppose it is already at work.",
+  "Then the Ten of Swords at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Eight of Pentacles.",
+  "A question to carry home: What skill would pay off if you gave it another year?"
+ ],
+ "hook": [
+  [
+   "\u2653",
+   "\u264b",
+   "\u264f"
+  ],
+  [
+   "\u264d",
+   "\u2649",
+   "\u264e"
+  ],
+  "PISCES December MUST SEE!!!",
+  "Three cards were drawn - a few of them asked for honesty"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-09 01:00",
+ "question": "A Three-Card reading (past, present, future) for Libra",
+ "profile": "sign: Libra (air)",
+ "qa": [],
+ "spirit_qs": [
+  "What are you ready to release when it comes to the place you live? What would you stop apologizing for if you were not afraid?",
+  "What is in your way when it comes to the way you speak to yourself? What is changing, and what is staying the same, when it comes to your friendships? If the obstacle were a person, what would it say it wants from you?",
+  "What does the next step look like if it is boring and small? Where is your friendships heading when you are honest? What one small action would change the most?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "Nine of Pentacles",
+   true
+  ],
+  [
+   "Queen of Cups",
+   true
+  ],
+  [
+   "Ace of Swords",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Libra. No Major Arcana fell, which means this is in your hands, built from everyday choices. Many reversals: energy is blocked, delayed, or turned inward. The work is inside first. Court cards (Queen of Cups) mean people, or roles you are playing, matter here.\n\n[mood=grief fx=fade] THE PAST: Nine of Pentacles (reversed). Behind you, something blocked or unfinished: overspending, an image of wealth, loneliness in luxury. Its echo has not faded yet. Zodiac lens: Libra's air element challenges the Earth (wealth, work) current of Pentacles; reversed, this current turns inward or slows. I asked the deck: What are you ready to release when it comes to the place you live? What would you stop apologizing for if you were not afraid? To \"What are you ready to release when it comes to the place you live?\" it answers: Overspending, an image of wealth, loneliness in luxury; face that, then enjoy the independence you have earned. J. W. Dunne's 'An Experiment with Time' collected dreams that seemed to contain the days ahead and proposed that we sometimes glimpse the future through them. In his 1952 essay he called synchronicity an acausal connecting principle, a way events can belong together without one causing the other. If you wish to work with it, the tradition says to begin on Friday, during the hour ruled by Venus.\n\n[mood=storm fx=type] THE PRESENT: Queen of Cups (reversed). Right now the energy is stuck or turned inward: codependency, emotional overwhelm, martyrdom. Zodiac lens: Libra's air element meets the Water (emotion, relationships) current of Cups; reversed, this current turns inward or slows. I asked the deck: What is in your way when it comes to the way you speak to yourself? What is changing, and what is staying the same, when it comes to your friendships? If the obstacle were a person, what would it say it wants from you? To \"What is in your way when it comes to the way you speak to yourself?\" it answers: Codependency, emotional overwhelm, martyrdom; face that, then lead with compassion and keep your boundaries. The persona is the mask we show the world; trouble starts when we forget it is a mask. If you wish to work with it, the tradition says to begin on Monday, when the Moon rules the hour.\n\n[mood=hope fx=shimmer] THE FUTURE: Ace of Swords. Where this heads if the path holds: a breakthrough of clarity. The signpost says: say the true thing plainly. Zodiac lens: Libra's air element resonates with the Air (intellect, conflict) current of Swords; upright, this current can move openly. I asked the deck: What does the next step look like if it is boring and small? Where is your friendships heading when you are honest? What one small action would change the most? To \"What does the next step look like if it is boring and small?\" it answers: Say the true thing plainly. Jung used the I Ching the same way, treating a cast as a snapshot of the moment, not a machine that predicts it. Memory works a little this way: a later event changes what an earlier one meant, so the story you will tell in a year is already pulling at the one you live now. If you wish to work with it, the tradition says to begin on Wednesday, in an hour of Mercury.\n\n[mood=storm fx=pulse] The story runs from luxury through compassion toward breakthrough. Past into present: Pentacles and Cups are elementally friendly: they reinforce each other. Present into future: Cups and Swords are neutral elements: they coexist and need you to link them.\n\n[mood=mystic fx=fade] Projection is how we hand our unlived parts to other people; whoever fascinates or infuriates you most is carrying something of yours.\n\n[mood=channel fx=shimmer] Now the backward reading. The Ace of Swords, breakthrough, is the attractor: suppose it is already at work. Then the Nine of Pentacles at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Ace of Swords. Retrocausality is the idea that effects can run backward in time; some readings of physics, such as time-symmetric and transactional interpretations, allow it.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: What truth is ready to be said plainly?\n\n[mood=hope fx=shimmer] I return the cards to the deck and the choice to you. Go gently.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (21k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Court cards (Queen of Cups) mean people, or roles you are playing, matter here.",
+  "THE PAST: Nine of Pentacles (reversed).",
+  "THE PRESENT: Queen of Cups (reversed).",
+  "Where is your friendships heading when you are honest?",
+  "What one small action would change the most?",
+  "The Ace of Swords, breakthrough, is the attractor: suppose it is already at work.",
+  "Then the Nine of Pentacles at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Ace of Swords.",
+  "A question to carry home: What truth is ready to be said plainly?"
+ ],
+ "hook": [
+  [
+   "\u264e",
+   "\u264a",
+   "\u2652"
+  ],
+  [
+   "\u2650",
+   "\u264c",
+   "\u2649"
+  ],
+  "LIBRA December MUST SEE!!!",
+  "Three cards were drawn - a few of them asked for honesty"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

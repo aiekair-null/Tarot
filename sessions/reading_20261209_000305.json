@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-09 00:03",
+ "question": "A Three-Card reading (past, present, future) for Aquarius",
+ "profile": "sign: Aquarius (air)",
+ "qa": [],
+ "spirit_qs": [
+  "What would you stop apologizing for if you were not afraid? What would be gentler when it comes to your free time this month?",
+  "What is the truest thing about where you stand today? What is the shape of the thing you are most afraid to lose?",
+  "What would you do about your daily routine if you were not afraid?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "King of Wands",
+   false
+  ],
+  [
+   "Queen of Swords",
+   false
+  ],
+  [
+   "Four of Pentacles",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Aquarius. No Major Arcana fell, which means this is in your hands, built from everyday choices. Every card stands upright: the energy flows openly. Court cards (King of Wands, Queen of Swords) mean people, or roles you are playing, matter here.\n\n[mood=mystic fx=type] THE PAST: King of Wands. Behind you: leadership with heart, honor. That season of natural leader is the soil this grew from. Zodiac lens: Aquarius' air element harmonizes with the Fire (action, passion) current of Wands; upright, this current can move openly. I asked the deck: What would you stop apologizing for if you were not afraid? What would be gentler when it comes to your free time this month? To \"What would you stop apologizing for if you were not afraid?\" it answers: Lead with vision and take the first step. Jung held that a symbol is the best possible expression of something not yet fully known; a card works like that, a picture that carries more than any word for it. Daryl Bem's 2011 'Feeling the Future' study reported small effects of future events on present behaviour; replications mostly failed, so treat it as a provocation, not a result. Tuesday belongs to Samael, and the Olympic spirit of Mars is Phaleg.\n\n[mood=mystic fx=type] THE PRESENT: Queen of Swords. Right now: clarity with a scar behind it. The energy in the room is clear boundaries, direct communication, objectivity. Zodiac lens: Aquarius' air element resonates with the Air (intellect, conflict) current of Swords; upright, this current can move openly. I asked the deck: What is the truest thing about where you stand today? What is the shape of the thing you are most afraid to lose? To \"What is the truest thing about where you stand today?\" it answers: Set clear boundaries and speak directly. Jung noticed that dreams and symbols compensate: they show what consciousness has left out, so ask what a card is leaving in the room. A blue candle fits it: calm, truthful speech, healing and sleep.\n\n[mood=mystic fx=type] THE FUTURE: Four of Pentacles. Where this heads if the path holds: security kept, at the cost of flow. The signpost says: protect what matters, but do not grip too tight. Zodiac lens: Aquarius' air element challenges the Earth (wealth, work) current of Pentacles; upright, this current can move openly. I asked the deck: What would you do about your daily routine if you were not afraid? To \"What would you do about your daily routine if you were not afraid?\" it answers: Protect what matters, but do not grip too tight. A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say. The old catalogues of spirits name Uvall, a duke whose office is winning love and friendship, and knowing things to come. I mention it as lore, not as an invitation.\n\n[mood=storm fx=pulse] The story runs from natural leader through clear boundaries toward conservation. Past into present: Wands and Swords are elementally friendly: they reinforce each other. Present into future: Swords and Pentacles are elementally hostile: friction, a tug-of-war between thoughts, words and conflict and work, money and the body.\n\n[mood=mystic fx=fade] The anima and animus are the inner figures of the opposite side of the psyche; we often meet them first as projections onto other people.\n\n[mood=channel fx=shimmer] Now the backward reading. The Four of Pentacles, conservation, is the attractor: suppose it is already at work. Then the King of Wands at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Four of Pentacles. If the future can shape the present, then the outcome card is not a destination you will reach but a force already at work on you today.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: What are you gripping, and what is it protecting you from?\n\n[mood=hope fx=shimmer] This reading is a signpost. You are the traveler. Thank you for sitting with me.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (21k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Court cards (King of Wands, Queen of Swords) mean people, or roles you are playing, matter here.",
+  "Zodiac lens: Aquarius' air element harmonizes with the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "I asked the deck: What is the truest thing about where you stand today?",
+  "What is the shape of the thing you are most afraid to lose?",
+  "I asked the deck: What would you do about your daily routine if you were not afraid?",
+  "The Four of Pentacles, conservation, is the attractor: suppose it is already at work.",
+  "Then the King of Wands at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Four of Pentacles.",
+  "A question to carry home: What are you gripping, and what is it protecting you from?"
+ ],
+ "hook": [
+  [
+   "\u2652",
+   "\u264a",
+   "\u264e"
+  ],
+  [
+   "\u2650",
+   "\u264d",
+   "\u264f"
+  ],
+  "AQUARIUS December MUST SEE!!!",
+  "Three cards were drawn - here's what they said about your path"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

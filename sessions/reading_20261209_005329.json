@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-09 00:53",
+ "question": "A Three-Card reading (past, present, future) for Virgo",
+ "profile": "sign: Virgo (earth)",
+ "qa": [],
+ "spirit_qs": [
+  "How would you like to speak to yourself when you stumble? What grief have you not yet had the time or the room to feel?",
+  "What story about yourself have you outgrown but still tell? If the obstacle were a person, what would it say it wants from you? What are you pretending is smaller than it is?",
+  "What one small action would change the most? Where is your work heading when you are honest?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "The Hierophant",
+   false
+  ],
+  [
+   "Three of Pentacles",
+   false
+  ],
+  [
+   "The World",
+   true
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Virgo. Fate is loud on this table: 2 of 3 cards are Major Arcana, so this is bigger than day-to-day choices.\n\n[mood=mystic fx=type] THE PAST: The Hierophant. Behind you: a belief system, a teacher, asking what you were taught and still hold. That season of spiritual wisdom is the soil this grew from. Zodiac lens: Virgo's earth element grounds this Major Arcana lesson in spiritual wisdom; upright, this current can move openly. I asked the deck: How would you like to speak to yourself when you stumble? What grief have you not yet had the time or the room to feel? To \"How would you like to speak to yourself when you stumble?\" it answers: Seek good counsel and the proven path. Depth psychology sees the persona and the collective teaching here, and its invitation is to ask which inherited rules are truly yours. Jung's famous example is the scarab: a patient told him a dream of a golden beetle just as a real beetle tapped at the window, and the story broke open her stuck mind. In the lists of seventy-two, Flauros the duke stands for answering all things true, and burning enemies who attack the magician; it works well as a symbol for what this card stirs.\n\n[mood=mystic fx=type] THE PRESENT: Three of Pentacles. Right now: pride in craft. The energy in the room is teamwork, collaboration, craftsmanship, learning. Zodiac lens: Virgo's earth element resonates with the Earth (wealth, work) current of Pentacles; upright, this current can move openly. I asked the deck: What story about yourself have you outgrown but still tell? If the obstacle were a person, what would it say it wants from you? What are you pretending is smaller than it is? To \"What story about yourself have you outgrown but still tell?\" it answers: Collaborate and value good craft. Reading backward from the outcome, ask what each earlier card would have to be doing for the last card to be where this is going. Work with it near a waxing gibbous, refinement before the peak. The tradition says to adjust, practise, tidy the details of the working.\n\n[mood=grief fx=fade] THE FUTURE: The World (reversed). Ahead, if the pattern holds: lack of closure, delays, unfinished business. To shift it: finish what you started and celebrate it. Zodiac lens: Virgo's earth element grounds this Major Arcana lesson in lack of closure; reversed, this current turns inward or slows. I asked the deck: What one small action would change the most? Where is your work heading when you are honest? To \"What one small action would change the most?\" it answers: Unfinished business, a missing last step, delayed closure; face that, then finish what you started and celebrate it. On this view a tarot spread is a synchronistic event: the cards do not cause the future, they mirror a moment in which inner and outer are lined up. If you burn something for this, make it yellow; that colour is for thought, study, joy and confidence.\n\n[mood=storm fx=pulse] The story runs from spiritual wisdom through teamwork toward completion. Past into present: a Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands. Present into future: a Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands.\n\n[mood=mystic fx=fade] In the Jungian view: The Hierophant is the persona and the collective teaching; its task for you is to ask which inherited rules are truly yours; The World (reversed) is the Self realized, the mandala complete; its task for you is to feel whole, and be ready to begin again. Jung held that a symbol is the best possible expression of something not yet fully known; a card works like that, a picture that carries more than any word for it. Acausal does not mean random: it means the link is by pattern and meaning, like the way the same melody can sound in two rooms.\n\n[mood=channel fx=shimmer] Now the backward reading. The World (reversed), lack of closure, is the attractor: suppose it is already at work. Then The Hierophant at the heart of things is not just a cause but a response, a shape the situation takes in order to reach The World. Memory works a little this way: a later event changes what an earlier one meant, so the story you will tell in a year is already pulling at the one you live now.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: What is one piece away from finished?\n\n[mood=hope fx=shimmer] The cards are gathered with gratitude. What they showed is a lantern, not a cage; walk where it lights.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (21k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "If the obstacle were a person, what would it say it wants from you?",
+  "What are you pretending is smaller than it is?",
+  "THE FUTURE: The World (reversed).",
+  "I asked the deck: What one small action would change the most?",
+  "Where is your work heading when you are honest?",
+  "The World (reversed), lack of closure, is the attractor: suppose it is already at work.",
+  "Then The Hierophant at the heart of things is not just a cause but a response, a shape the situation takes in order to reach The World.",
+  "A question to carry home: What is one piece away from finished?"
+ ],
+ "hook": [
+  [
+   "\u264d",
+   "\u2649",
+   "\u2651"
+  ],
+  [
+   "\u264f",
+   "\u264b",
+   "\u2652"
+  ],
+  "VIRGO December MUST SEE!!!",
+  "Three cards were drawn - here's what they said"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

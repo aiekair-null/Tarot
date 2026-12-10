@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-09 00:24",
+ "question": "A Three-Card reading (past, present, future) for Taurus",
+ "profile": "sign: Taurus (earth)",
+ "qa": [],
+ "spirit_qs": [
+  "What would you do if you believed you were allowed to be both good and difficult? What are you using, whether food, work, scrolling or helping, to avoid sitting still?",
+  "What is the truest thing about where you stand today?",
+  "What could you start, stop, or ask for when it comes to your closest relationship this month?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "Seven of Wands",
+   false
+  ],
+  [
+   "Seven of Pentacles",
+   true
+  ],
+  [
+   "The High Priestess",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Taurus. 1 Major Arcana marks the turning point; the rest is yours to steer.\n\n[mood=mystic fx=type] THE PAST: Seven of Wands. Behind you: standing your ground when challenged. That season of defense is the soil this grew from. Zodiac lens: Taurus' earth element meets the Fire (action, passion) current of Wands; upright, this current can move openly. I asked the deck: What would you do if you believed you were allowed to be both good and difficult? What are you using, whether food, work, scrolling or helping, to avoid sitting still? To \"What would you do if you believed you were allowed to be both good and difficult?\" it answers: Hold your ground and defend what matters. The collective unconscious, in Jung's picture, holds the shared images of humanity, which is why a card from the fifteenth century can still land. Its element is fire, held in the south by Michael, hour of noon; the tools for it are a candle or a blade.\n\n[mood=storm fx=type] THE PRESENT: Seven of Pentacles (reversed). Right now the energy is stuck or turned inward: impatience, wasted effort, poor returns. Zodiac lens: Taurus' earth element resonates with the Earth (wealth, work) current of Pentacles; reversed, this current turns inward or slows. I asked the deck: What is the truest thing about where you stand today? To \"What is the truest thing about where you stand today?\" it answers: Impatience, wasted effort, poor returns; face that, then be patient and assess your investment. J. W. Dunne's 'An Experiment with Time' collected dreams that seemed to contain the days ahead and proposed that we sometimes glimpse the future through them. Jung and the physicist Wolfgang Pauli explored synchronicity together; both suspected that mind and matter are two faces of one deeper order. Its sign is Taurus, which pairs with rose and emerald, and which presses on the throat when it is troubled.\n\n[mood=mystic fx=type] THE FUTURE: The High Priestess. Where this heads if the path holds: the truth surfaces quietly and your instinct proves right. The signpost says: wait, watch, and trust what you sense before you act. Zodiac lens: Taurus' earth element grounds this Major Arcana lesson in intuition; upright, this current can move openly. I asked the deck: What could you start, stop, or ask for when it comes to your closest relationship this month? To \"What could you start, stop, or ask for when it comes to your closest relationship this month?\" it answers: Wait, watch, and trust what you sense before you act. Depth psychology sees the anima or the inner feminine, the guardian of the unconscious here, and its invitation is to listen to what has not yet been said aloud. The Arbatel names Phul for the Moon, and the old angel tables give Monday to Gabriel.\n\n[mood=storm fx=pulse] The story runs from defense through long-term view toward intuition. Past into present: Wands and Pentacles are neutral elements: they coexist and need you to link them. Present into future: a Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands.\n\n[mood=mystic fx=fade] In the Jungian view: The High Priestess is the anima or the inner feminine, the guardian of the unconscious; its task for you is to listen to what has not yet been said aloud. The transcendent function is the new attitude that appears when two opposites are held together long enough; it is not a compromise but a third thing. Acausal does not mean random: it means the link is by pattern and meaning, like the way the same melody can sound in two rooms.\n\n[mood=channel fx=shimmer] Now the backward reading. The High Priestess, intuition, is the attractor: suppose it is already at work. Then the Seven of Wands at the heart of things is not just a cause but a response, a shape the situation takes in order to reach The High Priestess. A retrocausal way to read a spread starts at the end: let the final card be an attractor that pulls on every card before it, like a magnet beneath the table.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: What do you already know but have not admitted?\n\n[mood=hope fx=shimmer] Thank you for trusting the table. The rest of the story is yours to write.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (21k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Zodiac lens: Taurus' earth element meets the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "What are you using, whether food, work, scrolling or helping, to avoid sitting still?",
+  "THE PRESENT: Seven of Pentacles (reversed).",
+  "I asked the deck: What is the truest thing about where you stand today?",
+  "I asked the deck: What could you start, stop, or ask for when it comes to your closest relationship this month?",
+  "The High Priestess, intuition, is the attractor: suppose it is already at work.",
+  "Then the Seven of Wands at the heart of things is not just a cause but a response, a shape the situation takes in order to reach The High Priestess.",
+  "A question to carry home: What do you already know but have not admitted?"
+ ],
+ "hook": [
+  [
+   "\u2649",
+   "\u264d",
+   "\u2651"
+  ],
+  [
+   "\u2653",
+   "\u264c",
+   "\u264b"
+  ],
+  "TAURUS December MUST SEE!!!",
+  "If this found you, sit with it a moment"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

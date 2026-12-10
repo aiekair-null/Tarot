@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-09 01:08",
+ "question": "A Three-Card reading (past, present, future) for Scorpio",
+ "profile": "sign: Scorpio (water)",
+ "qa": [],
+ "spirit_qs": [
+  "What is ready to be released for good? Which mask have you worn so long it feels like a face, and how does release over-control touch it?",
+  "What is asking for your attention when it comes to your creative life when you are tired? What is the weather like when it comes to the place you live right now?",
+  "What are you moving toward, as opposed to away from? What would a good ending look like when it comes to your work?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "The Hermit",
+   false
+  ],
+  [
+   "Seven of Wands",
+   true
+  ],
+  [
+   "Knight of Swords",
+   true
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Scorpio. 1 Major Arcana marks the turning point; the rest is yours to steer. Many reversals: energy is blocked, delayed, or turned inward. The work is inside first. Court cards (Knight of Swords) mean people, or roles you are playing, matter here.\n\n[mood=mystic fx=type] THE PAST: The Hermit. Behind you: a retreat, a search for your own light. That season of soul-searching is the soil this grew from. Zodiac lens: Scorpio's water element grounds this Major Arcana lesson in soul-searching; upright, this current can move openly. I asked the deck: What is ready to be released for good? Which mask have you worn so long it feels like a face, and how does release over-control touch it? To \"What is ready to be released for good?\" it answers: Step back and find your own answer in the quiet. In Jungian terms this is the Wise Old Man, the senex in a lantern; it asks you to withdraw until the inner voice can be heard. Retrocausality is the idea that effects can run backward in time; some readings of physics, such as time-symmetric and transactional interpretations, allow it. The old catalogues of spirits name Paimon, a king whose office is teaching arts and sciences and revealing secrets. I mention it as lore, not as an invitation.\n\n[mood=storm fx=type] THE PRESENT: Seven of Wands (reversed). Right now the energy is stuck or turned inward: feeling overwhelmed, giving in, burnout from defense. Zodiac lens: Scorpio's water element challenges the Fire (action, passion) current of Wands; reversed, this current turns inward or slows. I asked the deck: What is asking for your attention when it comes to your creative life when you are tired? What is the weather like when it comes to the place you live right now? To \"What is asking for your attention when it comes to your creative life when you are tired?\" it answers: Feeling overwhelmed, giving in, burnout from defense; face that, then hold your ground and defend what matters. Fire belongs to the south: face that way, think of Michael, and keep a candle or a blade close.\n\n[mood=storm fx=type] THE FUTURE: Knight of Swords (reversed). Ahead, if the pattern holds: haste without thought, aggression, chaotic energy. To shift it: act decisively, but think before you charge. Zodiac lens: Scorpio's water element meets the Air (intellect, conflict) current of Swords; reversed, this current turns inward or slows. I asked the deck: What are you moving toward, as opposed to away from? What would a good ending look like when it comes to your work? To \"What are you moving toward, as opposed to away from?\" it answers: Recklessness, harsh words, burning bridges; face that, then act decisively, but think before you charge. Memory works a little this way: a later event changes what an earlier one meant, so the story you will tell in a year is already pulling at the one you live now. In the lists of seventy-two, Bune the duke stands for bringing wealth, eloquence and wisdom; it works well as a symbol for what this card stirs.\n\n[mood=storm fx=pulse] The story runs from soul-searching through defense toward ambition. Past into present: a Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands. Present into future: Wands and Swords are elementally friendly: they reinforce each other.\n\n[mood=mystic fx=fade] In the Jungian view: The Hermit is the Wise Old Man, the senex in a lantern; its task for you is to withdraw until the inner voice can be heard. Jung's idea of the Self is the centre and the whole of the psyche; mandala images, circles and squares, mark its appearance, as in the World card and the Wheel. Jung thought of time as partly a matter of meaning, so the question is not only what comes next, but what this moment belongs with.\n\n[mood=channel fx=shimmer] Now the backward reading. The Knight of Swords (reversed), haste without thought, is the attractor: suppose it is already at work. Then The Hermit at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Knight of Swords. In delayed-choice experiments, what an observer chooses to measure later appears to decide how a particle behaved earlier; physicists argue about what that means, but it is a good symbol for hindsight changing what a moment was.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: What are you charging toward without thinking about the cost?\n\n[mood=hope fx=shimmer] The spirits have said their piece. Carry what helps; leave the rest on the cloth.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (21k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Court cards (Knight of Swords) mean people, or roles you are playing, matter here.",
+  "THE PRESENT: Seven of Wands (reversed).",
+  "Zodiac lens: Scorpio's water element challenges the Fire (action, passion) current of Wands; reversed, this current turns inward or slows.",
+  "THE FUTURE: Knight of Swords (reversed).",
+  "What would a good ending look like when it comes to your work?",
+  "The Knight of Swords (reversed), haste without thought, is the attractor: suppose it is already at work.",
+  "Then The Hermit at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Knight of Swords.",
+  "A question to carry home: What are you charging toward without thinking about the cost?"
+ ],
+ "hook": [
+  [
+   "\u264f",
+   "\u264b",
+   "\u2653"
+  ],
+  [
+   "\u2652",
+   "\u2651",
+   "\u2648"
+  ],
+  "SCORPIO December MUST SEE!!!",
+  "If this found you, sit with it a moment"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

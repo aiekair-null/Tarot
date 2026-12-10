@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-09 00:38",
+ "question": "A Three-Card reading (past, present, future) for Cancer",
+ "profile": "sign: Cancer (water)",
+ "qa": [],
+ "spirit_qs": [
+  "What do you judge hardest in other people, and where does it live in you, and how does reconnect your inner wisdom touch it?",
+  "What is changing, and what is staying the same, when it comes to your family? What is the weather like when it comes to your free time in the next three months?",
+  "What could you start, stop, or ask for when it comes to a choice that is coming in the next three months? What would help to write down tonight, so tomorrow's you can act on it?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "The Moon",
+   true
+  ],
+  [
+   "Three of Swords",
+   true
+  ],
+  [
+   "Nine of Swords",
+   true
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Cancer. 1 Major Arcana marks the turning point; the rest is yours to steer. Swords gather here (2): Air (intellect, conflict). At heart this is about thoughts, words and conflict. Many reversals: energy is blocked, delayed, or turned inward. The work is inside first.\n\n[mood=calm fx=fade] THE PAST: The Moon (reversed). Behind you, a turning point: fog clearing, secrets surfacing, release of fear. The hardest part of that chapter is easing. Zodiac lens: Cancer's water element grounds this Major Arcana lesson in release of fear; reversed, this current turns inward or slows. I asked the deck: What do you judge hardest in other people, and where does it live in you, and how does reconnect your inner wisdom touch it? To \"What do you judge hardest in other people, and where does it live in you, and how does reconnect your inner wisdom touch it?\" it answers: Fog clearing, secrets surfacing, release of fear; face that, then do not act on fear; get more facts first. In Jungian terms this is the unconscious in its night aspect, the night-sea journey; it asks you to cross the dark without demanding that it be understood. Reversed, that work is being resisted or turned inward. Jung used the I Ching the same way, treating a cast as a snapshot of the moment, not a machine that predicts it. It sits in Pisces (water, mutable), where the old lists place mugwort and aquamarine, and where the body speaks through the feet.\n\n[mood=calm fx=fade] THE PRESENT: Three of Swords (reversed). Right now the weight is lifting: healing, releasing pain, grief easing. Zodiac lens: Cancer's water element meets the Air (intellect, conflict) current of Swords; reversed, this current turns inward or slows. I asked the deck: What is changing, and what is staying the same, when it comes to your family? What is the weather like when it comes to your free time in the next three months? To \"What is changing, and what is staying the same, when it comes to your family?\" it answers: Healing, releasing pain, grief easing; face that, then let yourself feel the hurt so it can heal. Synchronicities tend to arrive at turning points and charged moments, when the unconscious is loud, which is exactly when people go looking for a reading. There is a pentacle of Saturn in the old Key: a seal for protection from harm and from what hides in the dark.\n\n[mood=calm fx=fade] THE FUTURE: Nine of Swords (reversed). Ahead, relief: relief, getting help, facing the fear in daylight. Help it along: say the worry out loud to someone you trust. Zodiac lens: Cancer's water element meets the Air (intellect, conflict) current of Swords; reversed, this current turns inward or slows. I asked the deck: What could you start, stop, or ask for when it comes to a choice that is coming in the next three months? What would help to write down tonight, so tomorrow's you can act on it? To \"What could you start, stop, or ask for when it comes to a choice that is coming in the next three months?\" it answers: Relief, getting help, facing the fear in daylight; face that, then say the worry out loud to someone you trust. Active imagination is Jung's method of letting an inner image speak, by following it with attention without steering it; sitting with a single card can work the same way. The decan that rules it lies in Gemini: air, mutable, herb of lavender, stone of agate. Notice your hands and lungs; it often knows first.\n\n[mood=storm fx=pulse] The story runs from illusion through heartbreak toward anxiety. Past into present: a Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands. Present into future: both Swords: they amplify each other, doubling the theme of thoughts, words and conflict.\n\n[mood=mystic fx=fade] In the Jungian view: The Moon (reversed) is the unconscious in its night aspect, the night-sea journey; its task for you is to cross the dark without demanding that it be understood. Projection is how we hand our unlived parts to other people; whoever fascinates or infuriates you most is carrying something of yours. In his 1952 essay he called synchronicity an acausal connecting principle, a way events can belong together without one causing the other.\n\n[mood=channel fx=shimmer] Now the backward reading. The Nine of Swords (reversed), recovery from anxiety, is the attractor: suppose it is already at work. Then The Moon at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Nine of Swords. Memory works a little this way: a later event changes what an earlier one meant, so the story you will tell in a year is already pulling at the one you live now.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: What do you worry about at 3 a.m., and who have you told?\n\n[mood=hope fx=shimmer] The spirits have said their piece. Carry what helps; leave the rest on the cloth.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (21k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "THE PAST: The Moon (reversed).",
+  "THE PRESENT: Three of Swords (reversed).",
+  "THE FUTURE: Nine of Swords (reversed).",
+  "I asked the deck: What could you start, stop, or ask for when it comes to a choice that is coming in the next three months?",
+  "In the Jungian view: The Moon (reversed) is the unconscious in its night aspect, the night-sea journey; its task for you is to cross the dark without demanding that it be understood.",
+  "The Nine of Swords (reversed), recovery from anxiety, is the attractor: suppose it is already at work.",
+  "Then The Moon at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Nine of Swords.",
+  "A question to carry home: What do you worry about at 3 a.m., and who have you told?"
+ ],
+ "hook": [
+  [
+   "\u264b",
+   "\u264f",
+   "\u2653"
+  ],
+  [
+   "\u264c",
+   "\u2648",
+   "\u264e"
+  ],
+  "CANCER December MUST SEE!!!",
+  "Some cards are heavy - and heavy cards still show the way through"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-09 00:46",
+ "question": "A Three-Card reading (past, present, future) for Leo",
+ "profile": "sign: Leo (fire)",
+ "qa": [],
+ "spirit_qs": [
+  "Where are you being less than honest when it comes to your creative life? What does rest honestly look like for you this month?",
+  "Who benefits from you staying small, and what do they do to keep it that way, and how does reconnect your inner wisdom touch it?",
+  "What does the outcome want from you? What is the smallest honest step you could take before the weekend? Where are you being less than honest when it comes to the one thing you cannot stop thinking about?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "Seven of Wands",
+   false
+  ],
+  [
+   "Seven of Pentacles",
+   true
+  ],
+  [
+   "Four of Cups",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Leo. No Major Arcana fell, which means this is in your hands, built from everyday choices.\n\n[mood=mystic fx=type] THE PAST: Seven of Wands. Behind you: standing your ground when challenged. That season of defense is the soil this grew from. Zodiac lens: Leo's fire element resonates with the Fire (action, passion) current of Wands; upright, this current can move openly. I asked the deck: Where are you being less than honest when it comes to your creative life? What does rest honestly look like for you this month? To \"Where are you being less than honest when it comes to your creative life?\" it answers: Hold your ground and defend what matters. In his 1952 essay he called synchronicity an acausal connecting principle, a way events can belong together without one causing the other. Retrocausality is the idea that effects can run backward in time; some readings of physics, such as time-symmetric and transactional interpretations, allow it. Candle workers would choose yellow here, for thought, study, joy and confidence.\n\n[mood=storm fx=type] THE PRESENT: Seven of Pentacles (reversed). Right now the energy is stuck or turned inward: impatience, wasted effort, poor returns. Zodiac lens: Leo's fire element meets the Earth (wealth, work) current of Pentacles; reversed, this current turns inward or slows. I asked the deck: Who benefits from you staying small, and what do they do to keep it that way, and how does reconnect your inner wisdom touch it? To \"Who benefits from you staying small, and what do they do to keep it that way, and how does reconnect your inner wisdom touch it?\" it answers: Impatience, wasted effort, poor returns; face that, then be patient and assess your investment. Its element is earth, held in the north by Uriel, hour of midnight; the tools for it are salt, a stone, a coin.\n\n[mood=dread fx=glitch] THE FUTURE: Four of Cups. Where this heads if the path holds: an offer you can still choose to see. The signpost says: look up and notice what is being offered. Zodiac lens: Leo's fire element challenges the Water (emotion, relationships) current of Cups; upright, this current can move openly. I asked the deck: What does the outcome want from you? What is the smallest honest step you could take before the weekend? Where are you being less than honest when it comes to the one thing you cannot stop thinking about? To \"What does the outcome want from you?\" it answers: Look up and notice what is being offered. Daryl Bem's 2011 'Feeling the Future' study reported small effects of future events on present behaviour; replications mostly failed, so treat it as a provocation, not a result. The Moon stands behind this one. The Moon is the tide: dreams, memory, the body's rhythm, and what rises at night; its stones are moonstone, selenite, pearl, and its number is 9.\n\n[mood=storm fx=pulse] The story runs from defense through long-term view toward apathy. Past into present: Wands and Pentacles are neutral elements: they coexist and need you to link them. Present into future: Pentacles and Cups are elementally friendly: they reinforce each other.\n\n[mood=mystic fx=fade] Projection is how we hand our unlived parts to other people; whoever fascinates or infuriates you most is carrying something of yours.\n\n[mood=channel fx=shimmer] Now the backward reading. The Four of Cups, apathy, is the attractor: suppose it is already at work. Then the Seven of Wands at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Four of Cups. Reading backward from the outcome, ask what each earlier card would have to be doing for the last card to be where this is going.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: What offer have you not looked at because you were sulking?\n\n[mood=hope fx=shimmer] The spirits have said their piece. Carry what helps; leave the rest on the cloth.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (21k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Zodiac lens: Leo's fire element resonates with the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "THE PRESENT: Seven of Pentacles (reversed).",
+  "Zodiac lens: Leo's fire element meets the Earth (wealth, work) current of Pentacles; reversed, this current turns inward or slows.",
+  "Zodiac lens: Leo's fire element challenges the Water (emotion, relationships) current of Cups; upright, this current can move openly.",
+  "The Moon is the tide: dreams, memory, the body's rhythm, and what rises at night; its stones are moonstone, selenite, pearl, and its number is 9.",
+  "The Four of Cups, apathy, is the attractor: suppose it is already at work.",
+  "Then the Seven of Wands at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Four of Cups.",
+  "A question to carry home: What offer have you not looked at because you were sulking?"
+ ],
+ "hook": [
+  [
+   "\u264c",
+   "\u2648",
+   "\u2650"
+  ],
+  [
+   "\u2653",
+   "\u2649",
+   "\u264f"
+  ],
+  "LEO December MUST SEE!!!",
+  "A reading about the people who feel like home"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

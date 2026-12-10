@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-09 00:31",
+ "question": "A Three-Card reading (past, present, future) for Gemini",
+ "profile": "sign: Gemini (air)",
+ "qa": [],
+ "spirit_qs": [
+  "How would you like to speak to yourself when you stumble? What wound is old enough that it has stopped teaching and started repeating?",
+  "What is asking for your attention when it comes to your work this week?",
+  "What are you moving toward, as opposed to away from? How will you know, concretely, that you have turned the corner? How do you make peace with what has been?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "The Hanged Man",
+   true
+  ],
+  [
+   "The World",
+   true
+  ],
+  [
+   "Death",
+   true
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Gemini. Fate is loud on this table: 3 of 3 cards are Major Arcana, so this is bigger than day-to-day choices. Many reversals: energy is blocked, delayed, or turned inward. The work is inside first.\n\n[mood=calm fx=fade] THE PAST: The Hanged Man (reversed). Behind you, something blocked or unfinished: stalling, martyrdom, sacrificing for nothing. Its echo has not faded yet. Zodiac lens: Gemini's air element grounds this Major Arcana lesson in stalling; reversed, this current turns inward or slows. I asked the deck: How would you like to speak to yourself when you stumble? What wound is old enough that it has stopped teaching and started repeating? To \"How would you like to speak to yourself when you stumble?\" it answers: Stalling, martyrdom, sacrificing for nothing; face that, then pause, let go of control, look from a new angle. Sallie Nichols' Jungian reading would call it the ego surrendered, the suspended attitude, and its work for you is to see the situation upside down and wait. Reversed, that work is being resisted or turned inward. In his 1952 essay he called synchronicity an acausal connecting principle, a way events can belong together without one causing the other. Of the Olympic spirits that rule the planets, Hagith governs Venus; the angel of Friday is Anael.\n\n[mood=grief fx=fade] THE PRESENT: The World (reversed). Right now the energy is stuck or turned inward: unfinished business, a missing last step, delayed closure. Zodiac lens: Gemini's air element grounds this Major Arcana lesson in lack of closure; reversed, this current turns inward or slows. I asked the deck: What is asking for your attention when it comes to your work this week? To \"What is asking for your attention when it comes to your work this week?\" it answers: Unfinished business, a missing last step, delayed closure; face that, then finish what you started and celebrate it. Yarrow is the plant for it: courage, boundaries and divination.\n\n[mood=calm fx=fade] THE FUTURE: Death (reversed). Ahead, if the pattern holds: resistance to change, stagnation, fear of moving on. To shift it: let the ending happen so the new can begin. Zodiac lens: Gemini's air element grounds this Major Arcana lesson in resistance to change; reversed, this current turns inward or slows. I asked the deck: What are you moving toward, as opposed to away from? How will you know, concretely, that you have turned the corner? How do you make peace with what has been? To \"What are you moving toward, as opposed to away from?\" it answers: Clinging to what is over, stagnation, fear of the ending; face that, then let the ending happen so the new can begin. Depth psychology sees the necessary death of an old identity, the nigredo here, and its invitation is to let an old self end. Reversed, that work is being resisted or turned inward. Mars stands behind this one. Mars is the cutting edge: courage, heat, boundaries, and the fight worth having; its stones are bloodstone, garnet, red jasper, and its number is 5.\n\n[mood=storm fx=pulse] The story runs from surrender through completion toward transformation. Past into present: two Major Arcana side by side: fate speaking twice, so this is a turning point, not a passing mood. Present into future: two Major Arcana side by side: fate speaking twice, so this is a turning point, not a passing mood.\n\n[mood=mystic fx=fade] In the Jungian view: The Hanged Man (reversed) is the ego surrendered, the suspended attitude; its task for you is to see the situation upside down and wait; The World (reversed) is the Self realized, the mandala complete; its task for you is to feel whole, and be ready to begin again; Death (reversed) is the necessary death of an old identity, the nigredo; its task for you is to let an old self end. The collective unconscious, in Jung's picture, holds the shared images of humanity, which is why a card from the fifteenth century can still land. Jung used the I Ching the same way, treating a cast as a snapshot of the moment, not a machine that predicts it.\n\n[mood=channel fx=shimmer] Now the backward reading. Death (reversed), resistance to change, is the attractor: suppose it is already at work. Then The Hanged Man at the heart of things is not just a cause but a response, a shape the situation takes in order to reach Death. J. W. Dunne's 'An Experiment with Time' collected dreams that seemed to contain the days ahead and proposed that we sometimes glimpse the future through them.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: What is already over that you are still holding onto?\n\n[mood=hope fx=shimmer] This reading is a signpost. You are the traveler. Thank you for sitting with me.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (21k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "THE PAST: The Hanged Man (reversed).",
+  "What wound is old enough that it has stopped teaching and started repeating?",
+  "THE PRESENT: The World (reversed).",
+  "THE FUTURE: Death (reversed).",
+  "Depth psychology sees the necessary death of an old identity, the nigredo here, and its invitation is to let an old self end.",
+  "Death (reversed), resistance to change, is the attractor: suppose it is already at work.",
+  "Then The Hanged Man at the heart of things is not just a cause but a response, a shape the situation takes in order to reach Death.",
+  "A question to carry home: What is already over that you are still holding onto?"
+ ],
+ "hook": [
+  [
+   "\u264a",
+   "\u264e",
+   "\u2652"
+  ],
+  [
+   "\u2653",
+   "\u264c",
+   "\u264f"
+  ],
+  "GEMINI December MUST SEE!!!",
+  "The deck chose these cards, not me"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

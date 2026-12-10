@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-09 01:15",
+ "question": "A Three-Card reading (past, present, future) for Sagittarius",
+ "profile": "sign: Sagittarius (fire)",
+ "qa": [],
+ "spirit_qs": [
+  "What would be gentler when it comes to your sleep when you are honest? What are you hungry for that you feel ashamed to want?",
+  "What pattern in your past is trying to arrange the present?",
+  "What is the next small action when it comes to your friendships in the next three months? Where is this heading if you keep walking this path?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "The Chariot",
+   true
+  ],
+  [
+   "The Tower",
+   false
+  ],
+  [
+   "Six of Swords",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Sagittarius. Fate is loud on this table: 2 of 3 cards are Major Arcana, so this is bigger than day-to-day choices.\n\n[mood=storm fx=type] THE PAST: The Chariot (reversed). Behind you, something blocked or unfinished: losing control, aggression, spinning wheels, no clear direction. Its echo has not faded yet. Zodiac lens: Sagittarius' fire element grounds this Major Arcana lesson in lack of control; reversed, this current turns inward or slows. I asked the deck: What would be gentler when it comes to your sleep when you are honest? What are you hungry for that you feel ashamed to want? To \"What would be gentler when it comes to your sleep when you are honest?\" it answers: Losing control, aggression, spinning wheels, no clear direction; face that, then commit to one direction and drive through. Jung used the I Ching the same way, treating a cast as a snapshot of the moment, not a machine that predicts it. The Seal of Solomon, a six-pointed star of two triangles, joins fire and water, above and below; tradition says it held the spirits Solomon bound.\n\n[mood=dread fx=glitch] THE PRESENT: The Tower. Right now: an awakening that clears false foundations. The energy in the room is sudden upheaval, revelation, disaster, awakening. Zodiac lens: Sagittarius' fire element grounds this Major Arcana lesson in sudden upheaval; upright, this current can move openly. I asked the deck: What pattern in your past is trying to arrange the present? To \"What pattern in your past is trying to arrange the present?\" it answers: Let the false structure fall instead of propping it up. Retrocausality is the idea that effects can run backward in time; some readings of physics, such as time-symmetric and transactional interpretations, allow it. If you burn something for this, make it red; that colour is for courage, passion, will and the drive to act.\n\n[mood=hope fx=shimmer] THE FUTURE: Six of Swords. Where this heads if the path holds: a transition that brings relief. The signpost says: move toward calmer waters. Zodiac lens: Sagittarius' fire element harmonizes with the Air (intellect, conflict) current of Swords; upright, this current can move openly. I asked the deck: What is the next small action when it comes to your friendships in the next three months? Where is this heading if you keep walking this path? To \"What is the next small action when it comes to your friendships in the next three months?\" it answers: Move toward calmer waters. Synchronicities tend to arrive at turning points and charged moments, when the unconscious is loud, which is exactly when people go looking for a reading. Another retrocausal habit is to ask 'what is this card for?' instead of 'what caused it?': the end it serves, which is the old idea of final cause, the one Jung called finalism. Hold amber while you think on it; it is kept for warmth, protection and old memory.\n\n[mood=storm fx=pulse] The story runs from control through sudden upheaval toward transition. Past into present: two Major Arcana side by side: fate speaking twice, so this is a turning point, not a passing mood. Present into future: a Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands.\n\n[mood=mystic fx=fade] In the Jungian view: The Chariot (reversed) is the ego holding opposing instincts in one direction; its task for you is to steer rather than be dragged; The Tower is the collapse of an inflated ego-structure; its task for you is to let the false structure fall and live in the open. Jung's idea of the Self is the centre and the whole of the psyche; mandala images, circles and squares, mark its appearance, as in the World card and the Wheel. Jung thought of time as partly a matter of meaning, so the question is not only what comes next, but what this moment belongs with.\n\n[mood=channel fx=shimmer] Now the backward reading. The Six of Swords, transition, is the attractor: suppose it is already at work. Then The Chariot at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Six of Swords. In delayed-choice experiments, what an observer chooses to measure later appears to decide how a particle behaved earlier; physicists argue about what that means, but it is a good symbol for hindsight changing what a moment was.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: What would you leave behind to cross the water?\n\n[mood=hope fx=shimmer] I return the cards to the deck and the choice to you. Go gently.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (21k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "THE PAST: The Chariot (reversed).",
+  "I asked the deck: What pattern in your past is trying to arrange the present?",
+  "Zodiac lens: Sagittarius' fire element harmonizes with the Air (intellect, conflict) current of Swords; upright, this current can move openly.",
+  "I asked the deck: What is the next small action when it comes to your friendships in the next three months?",
+  "Where is this heading if you keep walking this path?",
+  "The Six of Swords, transition, is the attractor: suppose it is already at work.",
+  "Then The Chariot at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Six of Swords.",
+  "A question to carry home: What would you leave behind to cross the water?"
+ ],
+ "hook": [
+  [
+   "\u2650",
+   "\u2648",
+   "\u264c"
+  ],
+  [
+   "\u2651",
+   "\u264d",
+   "\u264e"
+  ],
+  "SAGITTARIUS December MUST SEE!!!",
+  "Three cards were drawn - a few of them asked for honesty"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

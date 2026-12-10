@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-08 23:55",
+ "question": "A Three-Card reading (past, present, future) for Capricorn",
+ "profile": "sign: Capricorn (earth)",
+ "qa": [],
+ "spirit_qs": [
+  "What do you not want to admit when it comes to an old promise? What role do you play for others that you would love to retire? What are you ready to release when it comes to your ambitions?",
+  "What are you afraid will happen if you move on your money? What did you decide a long time ago that you have never re-examined? What is asking for your attention when it comes to the people you spend most time with right now?",
+  "What does Page of Swords say about how this unfolds? What could you finish this week that would lighten everything else?"
+ ],
+ "key": "three",
+ "spread": [
+  [
+   "Knight of Pentacles",
+   false
+  ],
+  [
+   "Page of Swords",
+   false
+  ],
+  [
+   "Eight of Swords",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Capricorn. No Major Arcana fell, which means this is in your hands, built from everyday choices. Swords gather here (2): Air (intellect, conflict). At heart this is about thoughts, words and conflict. Every card stands upright: the energy flows openly. Court cards (Knight of Pentacles, Page of Swords) mean people, or roles you are playing, matter here.\n\n[mood=mystic fx=type] THE PAST: Knight of Pentacles. Behind you: consistency, dependable effort. That season of hard work is the soil this grew from. Zodiac lens: Capricorn's earth element resonates with the Earth (wealth, work) current of Pentacles; upright, this current can move openly. I asked the deck: What do you not want to admit when it comes to an old promise? What role do you play for others that you would love to retire? What are you ready to release when it comes to your ambitions? To \"What do you not want to admit when it comes to an old promise?\" it answers: Stay steady and keep doing the work. Jung's idea of the Self is the centre and the whole of the psyche; mandala images, circles and squares, mark its appearance, as in the World card and the Wheel. The old tables give this card to Saturn, the keeper of limits, time, and the thing you cannot talk your way around. Its day is Saturday, its metal lead, its colour black.\n\n[mood=mystic fx=type] THE PRESENT: Page of Swords. Right now: curiosity, a restless mind. The energy in the room is curiosity, mental agility, vigilance, watchfulness. Zodiac lens: Capricorn's earth element challenges the Air (intellect, conflict) current of Swords; upright, this current can move openly. I asked the deck: What are you afraid will happen if you move on your money? What did you decide a long time ago that you have never re-examined? What is asking for your attention when it comes to the people you spend most time with right now? To \"What are you afraid will happen if you move on your money?\" it answers: Ask questions and stay alert. A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say. Juniper is the plant for it: purifying smoke and protection of a threshold.\n\n[mood=dread fx=glitch] THE FUTURE: Eight of Swords. Where this heads if the path holds: freedom once you see your own power. The signpost says: notice the exit; the bindings are looser than they feel. Zodiac lens: Capricorn's earth element challenges the Air (intellect, conflict) current of Swords; upright, this current can move openly. I asked the deck: What does Page of Swords say about how this unfolds? What could you finish this week that would lighten everything else? To \"What does Page of Swords say about how this unfolds?\" it answers: Notice the exit; the bindings are looser than they feel. Thursday belongs to Sachiel, and the Olympic spirit of Jupiter is Bethor.\n\n[mood=storm fx=pulse] The story runs from hard work through curiosity toward restriction. Past into present: Pentacles and Swords are elementally hostile: friction, a tug-of-war between work, money and the body and thoughts, words and conflict. Present into future: both Swords: they amplify each other, doubling the theme of thoughts, words and conflict.\n\n[mood=mystic fx=fade] Individuation was Jung's word for the lifelong work of becoming who you actually are, rather than who you were told to be.\n\n[mood=channel fx=shimmer] Now the backward reading. The Eight of Swords, restriction, is the attractor: suppose it is already at work. Then the Knight of Pentacles at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Eight of Swords. Another retrocausal habit is to ask 'what is this card for?' instead of 'what caused it?': the end it serves, which is the old idea of final cause, the one Jung called finalism.\n\n[CHANNEL]\n\n[mood=calm fx=fade] A question to carry home: What is the bind made of, and is the door actually locked?\n\n[mood=hope fx=shimmer] This reading is a signpost. You are the traveler. Thank you for sitting with me.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (21k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Court cards (Knight of Pentacles, Page of Swords) mean people, or roles you are playing, matter here.",
+  "What is asking for your attention when it comes to the people you spend most time with right now?",
+  "I asked the deck: What does Page of Swords say about how this unfolds?",
+  "What could you finish this week that would lighten everything else?",
+  "To \"What does Page of Swords say about how this unfolds?\" it answers: Notice the exit; the bindings are looser than they feel.",
+  "The Eight of Swords, restriction, is the attractor: suppose it is already at work.",
+  "Then the Knight of Pentacles at the heart of things is not just a cause but a response, a shape the situation takes in order to reach the Eight of Swords.",
+  "A question to carry home: What is the bind made of, and is the door actually locked?"
+ ],
+ "hook": [
+  [
+   "\u2651",
+   "\u2649",
+   "\u264d"
+  ],
+  [
+   "\u2648",
+   "\u2650",
+   "\u264f"
+  ],
+  "CAPRICORN December MUST SEE!!!",
+  "The cards spoke about work, worth and patience"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}
