@@ -8,7 +8,7 @@ who thinks with a free model running on your own machine. Needs a 256-color term
 import crashlog
 crashlog.install()                      # a crash in a window that closes is still readable
 import shutil
-import curses, locale, math, os, random, sys, textwrap, time
+import curses, locale, math, os, random, re, sys, textwrap, time
 from vivid import vivid
 import subprocess
 from pathlib import Path
