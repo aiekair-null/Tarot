@@ -1,0 +1,191 @@
+{
+ "date": "2026-12-12 01:50",
+ "question": "A Live Reading",
+ "profile": "sign: Taurus (earth)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "falling",
+ "spread": [
+  [
+   "Ten of Pentacles",
+   false
+  ],
+  [
+   "Knight of Pentacles",
+   false
+  ],
+  [
+   "The Hierophant",
+   true
+  ],
+  [
+   "Page of Wands",
+   true
+  ],
+  [
+   "Ace of Wands",
+   false
+  ],
+  [
+   "Six of Swords",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "The spirits have said their piece. Carry what helps; leave the rest on the cloth.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in qwen2.5-3b-instruct-q4_k_m.gguf (32k context)",
+ "falls": {
+  "pairs": [],
+  "questions": [
+   "What are you pretending is smaller than it is? What is quietly growing in your life that you have not yet named, and how does release inner resistance touch it?",
+   "What would an unflattering friend say about the way you ask for what you need? What do you not want to admit when it comes to your home? Where are you being unfair, even a little, and calling it fairness?",
+   "What does a loss you have not finished with know that you do not? What would your intuition choose when it comes to your evenings?",
+   "What is the strongest thing you have done about an old promise? What resource are you underusing because it feels too ordinary? Who could help you with your creative life, and what would you ask them?",
+   "What would a wiser version of you do about your home? How can you turn feeling practical into something useful?",
+   "How do you make peace with what has been? What would a good ending look like when it comes to the people you spend most time with?"
+  ],
+  "log": [
+   {
+    "question": "What are you pretending is smaller than it is? What is quietly growing in your life that you have not yet named, and how does release inner resistance touch it?",
+    "opener": "She whispers to the cards:",
+    "feeling": "on the edge of something",
+    "passes": 1,
+    "slot": 0,
+    "idx": [
+     0
+    ],
+    "cards": [
+     [
+      "Ten of Pentacles",
+      false
+     ]
+    ],
+    "text": "The Ten of Pentacles falls. What I have learned about this card: Legacy, family harmony\u2014symbolizing a desire for stability through shared values or inherited wealth/gifts. The first card out of the deck names your concern: wealth, family legacy, long-term security, tradition. In your life it looks like roots, belonging. Zodiac lens: Taurus' earth element resonates with the Earth (wealth, work) current of Pentacles; upright, this current can move openly. To \"What are you pretending is smaller than it is?\" it answers: Think long-term and build what lasts. Another retrocausal habit is to ask 'what is this card for?' instead of 'what caused it?': the end it serves, which is the old idea of final cause, the one Jung called finalism. Hold turquoise while you think on it; it is kept for protection on journeys and honest friendship. In the planetary scheme this card carries Mercury: Wednesday, quicksilver, orange or mixed colours, and the smell of lavender. The old catalogues of spirits name Vepar, a duke whose office is guiding ships and the waters they ride. I mention it as lore, not as an invitation. Lon Milo DuQuette's 'Understanding Aleister Crowley's Thoth Tarot' is a gentler, humorous guide through that deck and its Qabalistic scaffolding. A small working: On a Sunday, burn a yellow or gold candle and write what you actually know against what you fear; read both aloud. It asks you: What legacy are you building, and is it yours to build?"
+   },
+   {
+    "question": "What would an unflattering friend say about the way you ask for what you need? What do you not want to admit when it comes to your home? Where are you being unfair, even a little, and calling it fairness?",
+    "opener": "Veyra turns the question over:",
+    "feeling": "hopeful",
+    "passes": 1,
+    "slot": 1,
+    "idx": [
+     1
+    ],
+    "cards": [
+     [
+      "Knight of Pentacles",
+      false
+     ]
+    ],
+    "text": "The Knight of Pentacles falls. What I have learned about this card: A construction worker who consistently shows up for projects, but feels unseen or undervalued. What stands in the way: hard work, pushed too far. Consistency, dependable effort is what pushes back. Zodiac lens: Taurus' earth element resonates with the Earth (wealth, work) current of Pentacles; upright, this current can move openly. To \"What would an unflattering friend say about the way you ask for what you need?\" it answers: Stay steady and keep doing the work. J. W. Dunne's 'An Experiment with Time' collected dreams that seemed to contain the days ahead and proposed that we sometimes glimpse the future through them. One name from the Solomonic lists suits this: Orias, a marquis said to be for teaching astrology and changing people's shapes and favour. Treat it as old folklore, a mirror, not a command. Hold labradorite while you think on it; it is kept for protecting the aura and showing the gift behind the gloom. Juniper is the plant for it: purifying smoke and protection of a threshold. It asks you: Is your steadiness serving you, or have you become stuck?"
+   },
+   {
+    "question": "What does a loss you have not finished with know that you do not? What would your intuition choose when it comes to your evenings?",
+    "opener": "Card, tell us:",
+    "feeling": "unsure about security",
+    "passes": 1,
+    "slot": 2,
+    "idx": [
+     2
+    ],
+    "cards": [
+     [
+      "The Hierophant",
+      true
+     ]
+    ],
+    "text": "The Hierophant falls upside down. What I have learned about this card: A teacher who once guided you through a spiritual or intellectual journey, but whose teachings now feel restrictive. Hidden from you, and turned inward: rebelling against rules, an unorthodox path, stifling conformity. Zodiac lens: Taurus' earth element grounds this Major Arcana lesson in rebellion; reversed, this current turns inward or slows. To \"What does a loss you have not finished with know that you do not?\" it answers: Rebelling against rules, an unorthodox path, stifling conformity; face that, then seek good counsel and the proven path. Picture a belief system, a teacher, asking what you were taught and still hold, but stalled or turned inward. Sallie Nichols' Jungian reading would call it the persona and the collective teaching, and its work for you is to ask which inherited rules are truly yours. Reversed, that work is being resisted or turned inward. Mint is the plant for it: money, travel and a fresh mind. The last quarter is its natural time (a crisis of release), so forgive, cut cords, let go of what no longer fits. In the lists of seventy-two, Glasya-Labolas the president stands for teaching arts and foretelling bloodshed, and winning friends; it works well as a symbol for what this card stirs. Friday belongs to Anael, and the Olympic spirit of Venus is Hagith. It asks you: Which inherited rule are you following without having chosen it?"
+   },
+   {
+    "question": "What is the strongest thing you have done about an old promise? What resource are you underusing because it feels too ordinary? Who could help you with your creative life, and what would you ask them?",
+    "opener": "She whispers to the cards:",
+    "feeling": "focused on money",
+    "passes": 1,
+    "slot": 3,
+    "idx": [
+     3
+    ],
+    "cards": [
+     [
+      "Page of Wands",
+      true
+     ]
+    ],
+    "text": "The Page of Wands falls upside down. Help is there but blocked: ideas with no follow-through, a flaky newcomer. Clear the way and it reaches you. Zodiac lens: Taurus' earth element meets the Fire (action, passion) current of Wands; reversed, this current turns inward or slows. To \"What is the strongest thing you have done about an old promise?\" it answers: Ideas with no follow-through, a flaky newcomer; face that, then explore it playfully, like a beginner. Picture enthusiasm, trying a new craft, but stalled or turned inward. Synchronicities tend to arrive at turning points and charged moments, when the unconscious is loud, which is exactly when people go looking for a reading. A stone that speaks to it is labradorite: protecting the aura and showing the gift behind the gloom. Because it fell turned, the waning gibbous suits it: sharing what the peak taught; teach, give back, journal what was revealed. Its element is fire, held in the south by Michael, hour of noon; the tools for it are a candle or a blade. Bibliomancy asks a question and opens a book at random; the line your eye falls on becomes a prompt, not a verdict. If you burn something for this, make it gold; that colour is for the Sun, success, recognition and joy. It asks you: What are you curious enough to try badly?"
+   },
+   {
+    "question": "What would a wiser version of you do about your home? How can you turn feeling practical into something useful?",
+    "opener": "Card, tell us:",
+    "feeling": "practical",
+    "passes": 3,
+    "slot": 4,
+    "idx": [
+     4
+    ],
+    "cards": [
+     [
+      "Ace of Wands",
+      false
+     ]
+    ],
+    "text": "The Ace of Wands falls. What I have learned about this card: A failed project or unfulfilled ambition that left a lingering sense of 'what if?'. What to do next: act on the spark now while it is hot. Zodiac lens: Taurus' earth element meets the Fire (action, passion) current of Wands; upright, this current can move openly. To \"What would a wiser version of you do about your home?\" it answers: Act on the spark now while it is hot. Here is how it might look this month: creative fire, a surge of motivation. The collective unconscious, in Jung's picture, holds the shared images of humanity, which is why a card from the fifteenth century can still land. Jung thought of time as partly a matter of meaning, so the question is not only what comes next, but what this moment belongs with. In the planetary scheme this card carries Mars: Tuesday, iron, red, and the smell of dragon's blood. Its number puts it in Kether, the crown, the first spark of being; in this reading that sphere is free to flow. Because it fell upright, the first quarter suits it: a crisis of action, where the plan meets friction; decide, commit, push through the first resistance. Candle workers would choose red here, for courage, passion, will and the drive to act. Put yarrow nearby; the old herbals give it to courage, boundaries and divination. To turn it into practice: On a Tuesday, light a red candle and do the one thing you have been avoiding while it burns, however small. It asks you: What are you eager to begin?"
+   },
+   {
+    "question": "How do you make peace with what has been? What would a good ending look like when it comes to the people you spend most time with?",
+    "opener": "Card, tell us:",
+    "feeling": "lighter than before",
+    "passes": 2,
+    "slot": 5,
+    "idx": [
+     5
+    ],
+    "cards": [
+     [
+      "Six of Swords",
+      false
+     ]
+    ],
+    "text": "The Six of Swords falls. What I have learned about this card: Someone moving away from unresolved emotions and conflicts after a turbulent marriage dissolution. Where it settles: a transition that brings relief. Zodiac lens: Taurus' earth element challenges the Air (intellect, conflict) current of Swords; upright, this current can move openly. To \"How do you make peace with what has been?\" it answers: Move toward calmer waters. Picture it: healing passage. The transcendent function is the new attitude that appears when two opposites are held together long enough; it is not a compromise but a third thing. Its element is air, held in the east by Raphael, hour of dawn; the tools for it are a feather, incense smoke, a bell. Vervain is the plant for it: protection, blessing and a clear conscience. Among the seals of Solomon's tradition, Mercury has a seal for eloquence and persuasive speech. One thing to do with it: Hold a lapis or sodalite stone and speak the hard sentence out loud once, alone, before saying it to anyone. It asks you: What would you leave behind to cross the water?"
+   }
+  ],
+  "slots": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ]
+ },
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "A small working: On a Sunday, burn a yellow or gold candle and write what you actually know against what you fear; read both aloud.",
+  "The Knight of Pentacles falls.",
+  "The Hierophant falls upside down.",
+  "The Page of Wands falls upside down.",
+  "Zodiac lens: Taurus' earth element meets the Fire (action, passion) current of Wands; reversed, this current turns inward or slows.",
+  "If you burn something for this, make it gold; that colour is for the Sun, success, recognition and joy.",
+  "Zodiac lens: Taurus' earth element meets the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "To turn it into practice: On a Tuesday, light a red candle and do the one thing you have been avoiding while it burns, however small."
+ ]
+}
