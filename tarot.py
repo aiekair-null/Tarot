@@ -2619,6 +2619,14 @@ def _do_action(reader, act):
         year_ahead_videos(reader)
     elif act == "zodiac":
         zodiac_videos(reader, None, 6)
+    elif act == "cosmic":                              # four decks in layers for a sign, hands-off, then the video
+        import cosmic
+        try:
+            _, z, _, _ = choose_zodiac(reader, "Cosmic message: choose your sign, or AUTOMATIC for every sign")
+        except fx.Back:
+            z = None
+        if z:
+            cosmic.run(reader, None if z == AUTOMATIC else [z])
     elif act == "trends":
         trend_report(reader)
     elif act == "voice":
@@ -2713,6 +2721,9 @@ def main():
         return predictive_videos(Reader(), {a.lower() for a in sys.argv[2:]} or None)
     if arg in ("zodiac", "zodiac6"):                   # python3 tarot.py zodiac [sign ...] -> a ten-card video per sign (zodiac6: six cards)
         return zodiac_videos(Reader(), {a.lower() for a in sys.argv[2:]} or None, 6 if arg == "zodiac6" else 10)
+    if arg == "cosmic":                                # python3 tarot.py cosmic [sign ...] -> the layered four-deck reading + video
+        import cosmic
+        return cosmic.run(Reader(), sys.argv[2:] or None)
     if arg in ("pile", "pilelong"):                    # python3 tarot.py pile  -> a pick-a-pile Reel (pilelong: four piles, in full)
         return pile_video(Reader(), long=arg == "pilelong")
     if arg == "yearahead":                             # python3 tarot.py yearahead [sign ...]  -> the year ahead, one video per sign

@@ -15,6 +15,7 @@ LIST_BG = 235
 TILES = [   # (word on the tile, [(mode, action, what it is)])
     ("TAROT", [("Three-Card", "three", "past, present and future: three cards"),
                ("Celtic Cross", "celtic", "ten cards for a layered situation"),
+               ("Cosmic message", "cosmic", "four decks in layers for a sign, her picks, then the video"),
                ("Live Reading", "live", "Veyra asks the deck her own questions and six cards fall"),
                ("Predictive", "predict", "what is coming and when: strict three-card spreads"),
                ("Veyra chooses", "choose", "she listens first, then picks the spread"),
