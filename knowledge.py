@@ -335,10 +335,12 @@ def compose_reading(question, qa, spirit_qs, key, spread, channeled=(), rng=None
     sp = SPREADS[key]
     note = element_note(profile_element(profile), spread)
     paras = [f"[mood=mystic fx=fade] You asked: \"{question.rstrip('.')}\" {impression(spread)}" + (f" {note}" if note else "")]
-    for (label, _), (card, rev) in zip(sp["positions"], spread):
+    import weave
+    for i, ((label, _), (card, rev)) in enumerate(zip(sp["positions"], spread)):
         mood, fxn = tone(card, rev)
+        w = weave.sprinkle(i, spread, rng)            # Jung / cause and effect as the card turns, now and then
         paras.append(f"[mood={mood} fx={fxn}] {label.upper()}: {card}{' (reversed)' if rev else ''}. "
-                     + position_meaning(card, rev, label, dom))
+                     + (w + " " if w else "") + position_meaning(card, rev, label, dom))
     if key == "falling":
         falls = falls or {}
         for i, q in enumerate(falls.get("questions", [])):

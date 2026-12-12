@@ -3,10 +3,12 @@
   1. Opening: welcome the sign; the reading covers love, money and the soul's path.
   2. The Moonlit Intuition deck: the bottom card first, then her picks: the situation, the energy around it.
   3. A charm cast: small objects, two initials and a number fall on the table.
-  4. Deck switch, the Cyber Angels: asked about love, money and the soul's path, with chakras and a jumper.
+  4. Deck switch, the Angel cards: asked about love, money and the soul's path, with the sky each answers to.
   5. Deck switch, the tarot: two story rows, love then money, with the people's signs and timing.
   6. The thread: whatever kept coming back across the decks, named, with a short lesson.
-  7. Clarifiers from the Transmission cards, then the close.
+  7. Two clarifier cards, then the close.
+
+Jung, cause and effect and the backward read are woven into the card moments, never a separate part.
 
 Veyra lays each deck in a half circle and walks along it, back and forth, and picks each card herself. It is never
 a dice roll: the pick follows the question, the sign, the moment and what she chose before, and she never repeats an
@@ -19,23 +21,24 @@ import re
 import time
 from pathlib import Path
 
-import cyber_angels
+import angels
 import oracle_deck
+import weave
 
 PICKS = Path.home() / ".veyra_cosmic_picks.json"       # her past pick patterns, so she never repeats one
 SYS = random.SystemRandom()
 
-# The Transmission cards: short closing clarifiers, Veyra's own words.
+# The clarifier cards: short closing messages, Veyra's own words.
 TRANSMISSIONS = [
-    ("Quiet Signal", "the love meant for you doesn't need you to audition for it"),
+    ("Quiet Love", "the love meant for you doesn't need you to audition for it"),
     ("Already Enough", "you don't have to prove your worth before you're allowed to receive"),
-    ("Clean Exit", "what ended was a door closing behind you, not in front of you"),
-    ("Return Path", "what's yours finds its way back without being chased"),
-    ("Full Bandwidth", "you're allowed to take up all the space you need"),
-    ("Soft Reboot", "starting over isn't failing; it's choosing again with more data"),
+    ("Clean Ending", "what ended was a door closing behind you, not in front of you"),
+    ("The Return", "what's yours finds its way back without being chased"),
+    ("Room to Breathe", "you're allowed to take up all the space you need"),
+    ("Fresh Start", "starting over isn't failing; it's choosing again with more data"),
     ("Steady Hands", "you can hold this, and you won't have to hold it alone"),
     ("True North", "your instincts have been right more often than you admit"),
-    ("Open Port", "let the good in; you've been guarding the gate against the wrong things"),
+    ("Open Door", "let the good in; you've been guarding the gate against the wrong things"),
     ("Long Game", "what you're building outlasts what's trying to knock it down"),
     ("Unbothered", "their noise isn't your assignment"),
     ("Homecoming", "peace is where you're headed, and it's closer than it looks"),
@@ -66,7 +69,8 @@ STYLE = (
     "trip, a message, money, a jealous friend, a reunion) and hedge them ('could be', 'maybe', 'possibly'). Give "
     "timing when the cards give it. Name other people's zodiac signs when a card carries one. When something repeats "
     "across decks, say so and lean on it. Stay on the listener's side: protective and encouraging. No swearing. No "
-    "lists, no headings, no stage directions. Never call the cards random: you chose each one yourself.")
+    "lists, no headings, no stage directions. Never call the cards random: you chose each one yourself. Never say "
+    "who told you something; just say what it is. " + weave.PROMPT_RULES)
 
 
 # ---------------------------------------------------------------------------------------------------------------- picks
@@ -236,10 +240,10 @@ def session(reader, sign, element, quiet=False):
         f"The charms: {', '.join(charms)}. {items.ITEMS[charms[0]][5].capitalize()}. The initials {letters[0]} and "
         f"{letters[1]}, and {', '.join(signs)} energy around you. Something about the next full moon, {fm}."))
 
-    # 4. Deck switch: the Cyber Angels, asked about love, money and the soul's path
-    step("Cyber Angels: love, money, the soul's path")
-    tag("storm", "pulse", "Oh, we're going to use a different deck. The Cyber Angels.")
-    deck = list(cyber_angels.DECK)
+    # 4. Deck switch: the Angel cards, asked about love, money and the soul's path
+    step("Angel cards: love, money, the soul's path")
+    tag("storm", "pulse", "Oh, we're going to use a different deck. The Angel cards.")
+    deck = list(angels.DECK)
     SYS.shuffle(deck)
     bottom, arc, prev = deck[-1], deck[:-1], None
     for area, k in (("love", 2), ("money", 2), ("the soul's path", 3)):
@@ -251,14 +255,14 @@ def session(reader, sign, element, quiet=False):
         lines = []
         for c in picks:
             themes.append(c["theme"])
-            link = f" After {prev['name']}, it {c['takes']}." if prev else ""
-            lines.append(f"- {c['name']} (was {c['original']}; {c['archetype']}; {cyber_angels.CHAKRAS[c['chakra']]} chakra): "
+            link = f" Coming after {prev['name']}, it {c['takes']}." if prev else ""
+            lines.append(f"- {c['name']} (Jung's {c['archetype']}; answers to {c['sky']}): "
                          f"{c['meaning']}. Shadow: {c['shadow']}.{link} It hands on {c['feeds']}.")
             prev = c
         if area == "money":
             lines.append(f"- on the bottom of the deck: {bottom['name']}: {bottom['meaning']}")
         tag("mystic", "fade", ch.tell(idx, len(arc) + len(idx)))
-        tag("hope" if area != "money" else "calm", "fade", _say(reader, f"the Cyber Angels deck, asked about {area}",
+        tag("hope" if area != "money" else "calm", "fade", _say(reader, f"the Angel cards, asked about {area}",
             "\n".join(lines), sign, thread(),
             f"Spirit, what can we know about {area} for {sign}? {picks[0]['name']}: {picks[0]['meaning']}. "
             + (f"Then {picks[1]['name']}, which {picks[1]['takes']}: {picks[1]['meaning']}." if len(picks) > 1 else "")))
@@ -276,18 +280,26 @@ def session(reader, sign, element, quiet=False):
         spread += row
         lines = []
         from knowledge import facts as kf
-        for c, rev in row:
+        base = len(spread) - len(row)
+        woven = []
+        for j, (c, rev) in enumerate(row):
             info, f = tarot_info(c), kf(c)
             themes.append(info["theme"])
+            w = weave.sprinkle(base + j, spread, SYS)
+            if w:
+                woven.append(w)
             lines.append(f"- {c}{' (reversed)' if rev else ''}: {f['kwr'] if rev else f['kw']}; signs "
-                         f"{', '.join(info['signs']) or 'none'}; timing {info['timing']}")
+                         f"{', '.join(info['signs']) or 'none'}; timing {info['timing']}" + (f". Theory to weave in here: {w}" if w else ""))
+        if base:
+            woven.append(weave.link_back(spread[base - 2:base], row[:2], base + 1))
+            lines.append(f"- tie this row back to the love row: {woven[-1]}")
         tag("mystic", "fade", ch.tell(idx, len(tdeck) + len(idx)))
         tag("dread" if any(r for _, r in row) else "hope", "fade", _say(reader, f"the tarot row for {area}",
             "\n".join(lines), sign, thread(),
             f"When it comes to {area} for {sign}: " + " ".join(
                 f"{c}{' in reverse' if r else ''}, {kf(c)['kr1' if r else 'k1']}"
                 + (f", {' or '.join(tarot_info(c)['signs'])} energy." if tarot_info(c)['signs'] else ".") for c, r in row)
-            + f" {tarot_info(row[0][0])['timing'].capitalize()}.", 320))
+            + f" {tarot_info(row[0][0])['timing'].capitalize()}." + (" " + " ".join(woven[:2]) if woven else ""), 340))
 
     # 6. The thread, with a short lesson
     t = thread() or "change"
@@ -298,7 +310,7 @@ def session(reader, sign, element, quiet=False):
         f"the next full moon, {fm}."))
 
     # 7. Clarifiers and the close
-    step("clarifiers: the Transmission cards")
+    step("clarifiers")
     clar, _, _ = ch.pick(TRANSMISSIONS, 2, "clarify")
     tag("hope", "shimmer", _say(reader, "the clarifiers that close the reading",
         "\n".join(f"- {n}: {m}" for n, m in clar), sign, t,
@@ -308,7 +320,7 @@ def session(reader, sign, element, quiet=False):
 
     SPREADS.setdefault("cosmic", {
         "name": "Cosmic Message (four decks, love and money rows)",
-        "use": "A sign reading in layers: oracle, charms, Cyber Angels, two tarot rows, clarifiers.",
+        "use": "A sign reading in layers: oracle, charms, Angel cards, two tarot rows, clarifiers.",
         "positions": [(f"Love {i}", "the love row of the tarot") for i in range(1, 6)] +
                      [(f"Money {i}", "the money row of the tarot") for i in range(1, 6)]})
     text = "\n\n".join(paras)

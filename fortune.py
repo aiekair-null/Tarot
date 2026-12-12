@@ -434,7 +434,8 @@ def chat_mode(reader):
     if reader.online and len(hist) > 3:
         out = reader.brain.chat(reader._msgs(
             "From this conversation, list up to 3 durable facts the querent told you about themselves, as a JSON array of "
-            "short strings; [] if none.\n" + "\n".join(f"{w}: {t}" for w, t in hist[-16:])), 200, 0.2)
+            "short plain statements of the fact itself, with no name and no 'says' or 'told me' (e.g. \"planning a move "
+            "in the spring\"); [] if none.\n" + "\n".join(f"{w}: {t}" for w, t in hist[-16:])), 200, 0.2)
         m = re.search(r"\[.*\]", out or "", re.S)
         try:
             import json

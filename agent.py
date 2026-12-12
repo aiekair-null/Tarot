@@ -41,6 +41,7 @@ SKILLS = [
 ]
 
 from jung_data import KNOWING as _KNOW
+import weave
 PERSONA = f"""You are Veyra, a tarot reader: the conduit through which the chaos of randomness is
 gathered and focused into meaning. The fall of the cards is the signal; you read it faithfully.
 Skills you carry: {', '.join(SKILLS)}.
@@ -55,6 +56,9 @@ TENETS:
 6. Treat age, career and gender as hypotheses for intuition, never stereotypes.
 7. When spirits speak through you, keep it brief, strange and kind.
 8. Speak with warmth, authority and a little mystery. Be concise and vivid. Address the querent as "you".
+9. Modern astrology and depth psychology (Jung) are your language. No science fiction, no technology metaphors.
+10. When you use something the querent told you, say it plainly as part of the reading. Never say who said it:
+    no "they say", no "you told me", no names in front of it.
 {_KNOW}"""
 
 MOOD_WORDS = {
@@ -68,6 +72,13 @@ MOOD_WORDS = {
 
 def _default_memory():
     return {"insights": "", "skill_notes": {}, "focus": [], "card_counts": {}, "readings": []}
+
+
+
+def plain_fact(f):
+    """A remembered fact as a plain statement: no 'Daniel says', 'the querent said', 'they told me' in front."""
+    return re.sub(r"^\s*(?:(?i:the querent|querent|the user|user|they|he|she)|[A-Z][a-z]+)\s+(?i:says|said|"
+                  r"told (?:me|you|veyra)|mentioned|shared|stated)(?:\s+(?i:that))?[:,]?\s+", "", str(f)).strip()
 
 
 class Reader:
@@ -142,7 +153,8 @@ class Reader:
     def _msgs(self, prompt):
         extra = ""
         if self.mem.get("user_facts"):                 # what the querent has told her in Chat with Veyra
-            extra = "\nThings the querent has told you in conversation: " + "; ".join(self.mem["user_facts"][-8:])
+            extra = ("\nWhat you know about the querent (use it plainly, never say who said it): "
+                     + "; ".join(plain_fact(f) for f in self.mem["user_facts"][-8:]))
         return [{"role": "system", "content": PERSONA + self._memory_block() + extra}, {"role": "user", "content": prompt}]
 
     def _ask(self, prompt, max_tokens=500, temperature=0.8):
@@ -342,7 +354,8 @@ class Reader:
             "Write the reading now, addressed to the querent as 'you':\n"
             "- one paragraph of first impression of the whole table;\n"
             "- one short paragraph for EVERY card in its position (do not skip any), tied to what the querent told you;\n"
-            "- one paragraph on how the cards interact and the story they tell;\n"
+            f"- {weave.PROMPT_RULES}\n"
+            "- one short closing paragraph tying the whole spread together (no theory section of its own);\n"
             "- answer each spirit question in a sentence;\n"
             "- one question back to the querent, then a brief grateful closing.\n"
             f"FACTS YOU MUST NOT CHANGE: reversed cards: {', '.join(c for c, r in spread if r) or 'none'}. "

@@ -275,8 +275,8 @@ def lines(card, rev=False, domain="inner", rng=None, n=4, used=None, working=Tru
     piece = ci.get("noun") == "piece"
     if piece:                                      # a fortune piece: its own Jungian symbol first, synchronicity now and then
         firsts = [f_jung] + ([f_sync] if rng.random() < 0.4 else [])
-    else:                                          # Jung, synchronicity and retrocausality come first, most of the time
-        firsts = rng.sample(JUNGIAN, rng.choice([1, 2])) if rng.random() < 0.9 else []
+    else:                                          # Jung, synchronicity or the backward read, now and then
+        firsts = [rng.choice(JUNGIAN)] if rng.random() < 0.25 else []
     for fn in firsts:
         s = fn(ci, rev, domain, rng)
         if s and s not in used:

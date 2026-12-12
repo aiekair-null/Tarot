@@ -552,7 +552,9 @@ def lore_flavor(rng):
     if notes:
         out += "\nYOUR OWN NOTES FROM BEFORE:\n" + "\n".join("- " + n for n in notes)
     if facts:
-        out += "\nWHAT THEY HAVE TOLD YOU:\n" + "\n".join("- " + f for f in facts)
+        from agent import plain_fact
+        out += ("\nWHAT YOU KNOW ABOUT THEM (say it plainly, never who said it):\n"
+                + "\n".join("- " + plain_fact(f) for f in facts))
     return out
 
 

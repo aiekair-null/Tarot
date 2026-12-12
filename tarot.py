@@ -1683,15 +1683,16 @@ def auto_spread_session(reader, sign, element, key="celtic", domain="inner"):
             body.append(f"Zodiac lens: {note}")
         body.append(f"I asked the deck: {q} To \"{first}\" it answers: {ans[:1].upper() + ans[1:]}.")
         body += occult.lines(card, rev, domain, SYS, n=1, used=used, working=False)
-        paras.append(f"[mood={mood} fx={fxn}] {label.upper()}: {card}{' (reversed)' if rev else ''}. " + " ".join(body))
+        import weave
+        w = weave.sprinkle(i, spread, SYS)               # Jung / cause and effect, woven in as the card turns over
+        paras.append(f"[mood={mood} fx={fxn}] {label.upper()}: {card}{' (reversed)' if rev else ''}. "
+                     + (w + " " if w else "") + " ".join(body))
     if key == "celtic":
         paras.append("[mood=storm fx=pulse] " + " ".join(f"{t}: {s}" for t, s in _celtic_pairs(spread, domain)))
     else:
         (a, _), (b, _), (c, _) = spread
         paras.append(f"[mood=storm fx=pulse] The story runs from {facts(a)['k1']} through {facts(b)['k1']} toward {facts(c)['k1']}. "
                      f"Past into present: {relation(a, b)}. Present into future: {relation(b, c)}.")
-    import predict                                   # the predictive part: Jung, the timeline, the backward read, 2-3 strict spreads
-    paras += predict.section(deck, spread, sign, element, SYS, None, used, spreads=False)[0]
     paras += ["[CHANNEL]", f"[mood=calm fx=fade] A question to carry home: {facts(spread[-1][0])['ask']}",
               f"[mood=hope fx=shimmer] {SYS.choice(Q.CLOSINGS)}"]
     text = "\n\n".join(paras)
@@ -1713,12 +1714,13 @@ def auto_predict_session(reader, sign, element, area, question, domain="inner"):
     spread = [(deck.pop(SYS.randrange(len(deck))), SYS.random() < 0.3) for _ in range(3)]
     used = set()
     paras = [f"[mood=mystic fx=fade] A predictive reading for {sign or 'you'}. Veyra's question: {question}"]
-    for (label, (card, rev)) in zip(("THE SITUATION", "THE OBSTACLE", "THE OUTCOME"), spread):
+    import weave
+    for i, (label, (card, rev)) in enumerate(zip(("THE SITUATION", "THE OBSTACLE", "THE OUTCOME"), spread)):
         mood, fxn = tone(card, rev)
         body = occult.lines(card, rev, area if area in ("love", "work", "money") else "inner", SYS, n=1, used=used, working=False)
-        paras.append(f"[mood={mood} fx={fxn}] {label}: {card}{' (reversed)' if rev else ''}. " + " ".join(body))
+        w = weave.sprinkle(i, spread, SYS)
+        paras.append(f"[mood={mood} fx={fxn}] {label}: {card}{' (reversed)' if rev else ''}. " + (w + " " if w else "") + " ".join(body))
     paras.append("[mood=storm fx=pulse] " + predict.read_spread(question, area, spread, sign, SYS, used))
-    paras.append("[mood=mystic fx=shimmer] " + predict.jung_pass(spread, SYS))
     paras += ["[CHANNEL]", f"[mood=calm fx=fade] A question to carry home: {facts(spread[-1][0])['ask']}",
               f"[mood=hope fx=shimmer] {SYS.choice(Q.CLOSINGS)}"]
     text = "\n\n".join(paras)
