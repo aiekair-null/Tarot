@@ -1,0 +1,220 @@
+{
+ "date": "2026-12-14 06:18",
+ "question": "A Live Reading",
+ "profile": "sign: Cancer (water)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "falling",
+ "spread": [
+  [
+   "The Star",
+   false
+  ],
+  [
+   "Page of Pentacles",
+   false
+  ],
+  [
+   "Three of Cups",
+   false
+  ],
+  [
+   "Judgement",
+   true
+  ],
+  [
+   "Eight of Pentacles",
+   false
+  ],
+  [
+   "Queen of Cups",
+   false
+  ],
+  [
+   "Six of Cups",
+   false
+  ],
+  [
+   "Eight of Swords",
+   true
+  ]
+ ],
+ "domain": "inner",
+ "reading": "The spirits have said their piece. Carry what helps; leave the rest on the cloth.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in qwen2.5-3b-instruct-q4_k_m.gguf (32k context)",
+ "falls": {
+  "pairs": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "questions": [
+   "What is really asking for attention in your life this week? What tenderness is missing when it comes to the people you spend most time with this month? What do you not want to admit when it comes to a loss you have not finished with?",
+   "What have you outsourced to someone else because owning it feels too heavy? What would an unflattering friend say about your evenings?",
+   "What practice would steady your spirit right now?",
+   "What brings you back to your body when your head is racing? What strength do you bring when it comes to your free time?",
+   "What could you start, stop, or ask for when it comes to your creative life when you are tired? What would a wiser version of you do about a choice that is coming? Who has been where you are and come through, and have you asked how?",
+   "What would be gentler when it comes to your friendships when you are honest? Where is your mornings heading this season? What is the next small action when it comes to a loss you have not finished with right now?"
+  ],
+  "log": [
+   {
+    "question": "What is really asking for attention in your life this week? What tenderness is missing when it comes to the people you spend most time with this month? What do you not want to admit when it comes to a loss you have not finished with?",
+    "opener": "The spirits ask through her:",
+    "feeling": "curious",
+    "passes": 5,
+    "slot": 0,
+    "idx": [
+     0
+    ],
+    "cards": [
+     [
+      "The Star",
+      false
+     ]
+    ],
+    "text": "The Star falls. What I have learned about this card: In the midst of a long, grueling job search that feels like an endless storm, Jessica finds herself at a crossroads where she must either give up or persevere. The Star shows her that with faith and patience, she can find a glimmer of calm and hope amidst the chaos. The first card out of the deck names your concern: hope, faith, purpose, renewal, spiritual blessing. In your life it looks like faith, calm after storm, being open and seen. Zodiac lens: Cancer's water element grounds this Major Arcana lesson in hope; upright, this current can move openly. To \"What is really asking for attention in your life this week?\" it answers: Keep faith and let yourself heal. A stone that speaks to it is malachite: transformation, and the honest feel of change. The waxing gibbous is its natural time (refinement before the peak), so adjust, practise, tidy the details of the working. One name from the Solomonic lists suits this: Ose, a president said to be for teaching the liberal arts and shifting how a person sees themselves. Treat it as old folklore, a mirror, not a command. One thing to do with it: Take a salt bath or foot soak, and let the water drain with the words 'this is not mine to keep'. It asks you: What small light can you still see ahead?"
+   },
+   {
+    "question": "What have you outsourced to someone else because owning it feels too heavy? What would an unflattering friend say about your evenings?",
+    "opener": "Let the next card answer:",
+    "feeling": "open",
+    "passes": 6,
+    "slot": 1,
+    "idx": [
+     1,
+     2
+    ],
+    "cards": [
+     [
+      "Page of Pentacles",
+      false
+     ],
+     [
+      "Three of Cups",
+      false
+     ]
+    ],
+    "text": "The Page of Pentacles falls. What I have learned about this card: A young apprentice learning the trade, balancing ambition with humility. What stands in the way: financial opportunity, pushed too far. Patient practical curiosity is what pushes back. Zodiac lens: Cancer's water element harmonizes with the Earth (wealth, work) current of Pentacles; upright, this current can move openly. To \"What have you outsourced to someone else because owning it feels too heavy?\" it answers: Take the first practical step and study. Earth belongs to the north: face that way, think of Uriel, and keep salt, a stone, a coin close. Because it fell upright, the waxing crescent suits it: the first pull of growth; take one small action toward the wish, light a candle for it. Hold smoky quartz while you think on it; it is kept for releasing worry and carrying a heavy day. Casting lots, from bones to runes to coins, works by taking a question out of the thinking mind and giving it to chance. Candle workers would choose pink here, for gentle love, friendship and self-kindness. One thing to do with it: Carry rose quartz for a week and each night say aloud one thing you honestly like about yourself. It asks you: What practical first step can be taken this week? The Three of Cups falls. What I have learned about this card: In the midst of a challenging project at work, Jessica leaned on her closest friends for support and celebrated their collective successes with heartfelt gatherings, finding solace in the camaraderie that brought them all closer. What stands in the way: celebration, pushed too far. Community, joy with others is what pushes back. Zodiac lens: Cancer's water element resonates with the Water (emotion, relationships) current of Cups; upright, this current can move openly. Its element is water, held in the west by Gabriel, hour of dusk; the tools for it are a cup of water or a shell. If you burn something for this, make it silver; that colour is for the Moon, dreams, memory and hidden things. The old catalogues of spirits name Forneus, a marquis whose office is teaching rhetoric, languages and a good name. I mention it as lore, not as an invitation. A stone that speaks to it is hematite: grounding, especially after a shock. The new moon is its natural time (a dark threshold: set an intention quietly, begin nothing loudly), so plant the seed, write the wish, say little. One thing to do with it: On a Wednesday, write the message in full, read it aloud to a mirror, and send the shorter honest version. It asks you: Who nourishes you, and who drains you? Two cards fell together: the Page of Pentacles and the Three of Cups. They are one answer. Pentacles and Cups are elementally friendly: they reinforce each other. Together: financial opportunity meets celebration. Picture it: patient practical curiosity, while community, joy with others. Their shared counsel: take the first practical step and study, and lean on friends and celebrate together. Venus meets Mercury here: the great attractor: love, beauty, taste, and what we agree to value, against the messenger: words, contracts, errands, wit and cunning. The Key of Solomon gives Mercury its own pentacles; one of them is a seal for understanding a language not your own. Candle workers would choose green here, for money, growth, health and luck. Through the zodiac lens: Cancer's water element harmonizes with the Earth (wealth, work) current of Pentacles; upright, this current can move openly. Cancer's water element resonates with the Water (emotion, relationships) current of Cups; upright, this current can move openly."
+   },
+   {
+    "question": "What practice would steady your spirit right now?",
+    "opener": "The spirits ask through her:",
+    "feeling": "lighter than before",
+    "passes": 1,
+    "slot": 2,
+    "idx": [
+     3,
+     4
+    ],
+    "cards": [
+     [
+      "Judgement",
+      true
+     ],
+     [
+      "Eight of Pentacles",
+      false
+     ]
+    ],
+    "text": "Judgement falls upside down. Hidden from you, and turned inward: self-judgment, ignoring the call, refusing to forgive. Zodiac lens: Cancer's water element grounds this Major Arcana lesson in self-doubt; reversed, this current turns inward or slows. To \"What practice would steady your spirit right now?\" it answers: Self-judgment, ignoring the call, refusing to forgive; face that, then answer the call and forgive what needs forgiving. Picture an inner summons, forgiveness, rising to your better self, but stalled or turned inward. A gold candle fits it: the Sun, success, recognition and joy. Its element is fire, held in the south by Michael, hour of noon; the tools for it are a candle or a blade. Carry moonstone this week, a stone of cycles, dreaming and emotional tides. The Sun stands behind this one. The Sun is the centre that gives everything else a place to stand; its stones are citrine, tiger's eye, amber, and its number is 6. If you wish to work with it, the tradition says to begin on Sunday, when the Sun rules the hour. It asks you: What is calling you to rise, and what keeps you from answering? The Eight of Pentacles falls. What I have learned about this card: Reversed: Despite years of dedication, the artist feels undervalued and unappreciated by their community for their hard work in honing their craft. What you cannot see yet: devotion to improvement. Zodiac lens: Cancer's water element harmonizes with the Earth (wealth, work) current of Pentacles; upright, this current can move openly. The decan that rules it lies in Virgo: earth, mutable, herb of fennel, stone of peridot. Notice your gut; it often knows first. Each weekday has its own work: Friday, under Venus, is for love, beauty, friendship, art, reconciliation, treating yourself. Its element is earth, held in the north by Uriel, hour of midnight; the tools for it are salt, a stone, a coin. There is a pentacle of the Sun in the old Key: a seal for light in the mind and clear vision. One thing to do with it: On a Monday, light a silver or white candle and ask for a dream about the question; do not press it, just ask. It asks you: What skill would pay off if you gave it another year? Two cards fell together: Judgement (upside down) and the Eight of Pentacles. They are one answer. A Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands. Together: self-doubt meets mastery. Picture it: self-judgment, ignoring the call, refusing to forgive, while devotion to improvement. Their shared counsel: answer the call and forgive what needs forgiving, and keep practicing and put in the work. Both are held by Sun, so the same planet speaks twice; treat it as one voice raised. The old tables give this card to the Sun, the centre that gives everything else a place to stand. Its day is Sunday, its metal gold, its colour yellow or gold. An herb that agrees with it is myrrh, kept for grief, healing and the crossing of a threshold. Through the zodiac lens: Cancer's water element grounds this Major Arcana lesson in self-doubt; reversed, this current turns inward or slows. Cancer's water element harmonizes with the Earth (wealth, work) current of Pentacles; upright, this current can move openly."
+   },
+   {
+    "question": "What brings you back to your body when your head is racing? What strength do you bring when it comes to your free time?",
+    "opener": "She whispers to the cards:",
+    "feeling": "quietly happy",
+    "passes": 1,
+    "slot": 3,
+    "idx": [
+     5
+    ],
+    "cards": [
+     [
+      "Queen of Cups",
+      false
+     ]
+    ],
+    "text": "The Queen of Cups falls. What I have learned about this card: A therapist offering emotional support to a client struggling with grief. What helps you: compassion, warmth, emotional stability, intuition. Lean on deep intuition, compassion with boundaries. Zodiac lens: Cancer's water element resonates with the Water (emotion, relationships) current of Cups; upright, this current can move openly. To \"What brings you back to your body when your head is racing?\" it answers: Lead with compassion and keep your boundaries. Water belongs to the west: face that way, think of Gabriel, and keep a cup of water or a shell close. Predictive reading prefers strict positions: each slot is a fixed reality, such as situation, obstacle and outcome, so the answer is not left to wander. An herb that agrees with it is angelica, kept for guardianship and breaking a run of bad luck. Carry hematite this week, a stone of grounding, especially after a shock. A small working: On a Friday, light a pink or green candle and write down three qualities you want to be to someone, not just from them; burn the paper in a dish. It asks you: Who needs your compassion, and have you left any for yourself?"
+   },
+   {
+    "question": "What could you start, stop, or ask for when it comes to your creative life when you are tired? What would a wiser version of you do about a choice that is coming? Who has been where you are and come through, and have you asked how?",
+    "opener": "Veyra turns the question over:",
+    "feeling": "lighter than before",
+    "passes": 1,
+    "slot": 4,
+    "idx": [
+     6
+    ],
+    "cards": [
+     [
+      "Six of Cups",
+      false
+     ]
+    ],
+    "text": "The Six of Cups falls. What I have learned about this card: A child's birthday party where the parents forgot to bring cake, but everyone still laughed and shared stories. What to do next: draw on the sweetness of the past without living there. Zodiac lens: Cancer's water element resonates with the Water (emotion, relationships) current of Cups; upright, this current can move openly. To \"What could you start, stop, or ask for when it comes to your creative life when you are tired?\" it answers: Draw on the sweetness of the past without living there. In plain life, that is memories, innocence, healing the inner child. Among the seals of Solomon's tradition, the Sun has a seal of glory, rank and being seen at your best. The Seal of Solomon, a six-pointed star of two triangles, joins fire and water, above and below; tradition says it held the spirits Solomon bound. An herb that agrees with it is willow, kept for grief, the Moon and the flexibility to bend without breaking. In the lists of seventy-two, Gremory the duke stands for telling things past and to come, and winning affection; it works well as a symbol for what this card stirs. If you want to put your hands on it: Rinse your hands in cold water, name the question, and sit in silence for as long as it takes a candle's first inch to burn. It asks you: What from the past is calling, and is it nourishment or avoidance?"
+   },
+   {
+    "question": "What would be gentler when it comes to your friendships when you are honest? Where is your mornings heading this season? What is the next small action when it comes to a loss you have not finished with right now?",
+    "opener": "Veyra asks the deck:",
+    "feeling": "open",
+    "passes": 3,
+    "slot": 5,
+    "idx": [
+     7
+    ],
+    "cards": [
+     [
+      "Eight of Swords",
+      true
+     ]
+    ],
+    "text": "The Eight of Swords falls upside down. For this card, upside down is relief: seeing the exit, the blindfold off, release. Zodiac lens: Cancer's water element meets the Air (intellect, conflict) current of Swords; reversed, this current turns inward or slows. To \"What would be gentler when it comes to your friendships when you are honest?\" it answers: Notice the exit; the bindings are looser than they feel. Picture the weight lifting from a mind-made prison. The Key of Solomon gives Jupiter its own pentacles; one of them is a seal for riches and the end of lack. An herb that agrees with it is fennel, kept for strength, clarity and the courage to speak. Its element is air, held in the east by Raphael, hour of dawn; the tools for it are a feather, incense smoke, a bell. One thing to do with it: On a waning moon, write what you are releasing on a bay leaf, tear it, and let it go in running water or a fire. It asks you: What is the bind made of, and is the door actually locked?"
+   }
+  ],
+  "slots": [
+   [
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ],
+   [
+    7
+   ]
+  ]
+ },
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "The Star shows her that with faith and patience, she can find a glimmer of calm and hope amidst the chaos.",
+  "It asks you: What small light can you still see ahead?",
+  "It asks you: What is calling you to rise, and what keeps you from answering?",
+  "Two cards fell together: Judgement (upside down) and the Eight of Pentacles.",
+  "The Seal of Solomon, a six-pointed star of two triangles, joins fire and water, above and below; tradition says it held the spirits Solomon bound.",
+  "An herb that agrees with it is willow, kept for grief, the Moon and the flexibility to bend without breaking.",
+  "One thing to do with it: On a waning moon, write what you are releasing on a bay leaf, tear it, and let it go in running water or a fire.",
+  "It asks you: What is the bind made of, and is the door actually locked?"
+ ]
+}
