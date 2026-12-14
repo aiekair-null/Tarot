@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-07 02:33",
+ "question": "Scorpio: the year ahead, 2027",
+ "profile": "sign: Scorpio (water)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "three",
+ "spread": [
+  [
+   "Two of Swords",
+   false
+  ],
+  [
+   "Seven of Wands",
+   true
+  ],
+  [
+   "Two of Pentacles",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] Scorpio, this is your 2027.\n\n[mood=storm fx=pulse] Saturn and Neptune in Aries, all year, sit in your 6th house: work and health. The daily job, the routine, the body's upkeep. What it brings is the long work of building something real inside a fog that has not lifted yet.\n\n[mood=hope fx=pulse] Uranus in Gemini, all year, sits in your 8th house: shared things. Other people's money, debts, intimacy, what has to end. What it brings is sudden change, the part you did not plan for.\n\n[mood=storm fx=pulse] Pluto in Aquarius, all year, sits in your 4th house: home and roots. The house, the family, where you came from. What it brings is slow total remaking, with nothing left the way it was.\n\n[mood=hope fx=pulse] Jupiter in Leo, until 26 July, sits in your 10th house: career and standing. Your public name, the top of the chart, who you are to strangers. What it brings is growth and luck, the door that opens.\n\n[mood=hope fx=pulse] Jupiter in Virgo, from 26 July, sits in your 11th house: friends and hopes. Groups, networks, the future you want. What it brings is growth and luck, moving to new ground.\n\n[mood=channel fx=shimmer] Mark these dates: 10 January to 1 April, Mars goes retrograde in Virgo and Leo, the only one of the year; 3 April and 11 July, Jupiter trines Saturn: effort and luck pulling the same way; 2 August, a total solar eclipse in Leo.\n\n[mood=mystic fx=type] THE OPENING: Two of Swords. Synchronicities tend to arrive at turning points and charged moments, when the unconscious is loud, which is exactly when people go looking for a reading. It sits in Libra (air, cardinal), where the old lists place mint and lapis, and where the body speaks through the lower back. An herb that agrees with it is mugwort, kept for dreaming, scrying and the thinning of the veil.\n\n[mood=storm fx=type] THE MIDDLE: Seven of Wands (reversed). In delayed-choice experiments, what an observer chooses to measure later appears to decide how a particle behaved earlier; physicists argue about what that means, but it is a good symbol for hindsight changing what a moment was. The transcendent function is the new attitude that appears when two opposites are held together long enough; it is not a compromise but a third thing. It sits in Leo (fire, fixed), where the old lists place marigold and citrine, and where the body speaks through the heart and spine. It belongs to Netzach, victory, desire and endurance; in this reading that sphere is turned inward or held back.\n\n[mood=mystic fx=type] WHERE IT LEAVES YOU: Two of Pentacles. Among the seals of Solomon's tradition, Jupiter has a seal for riches and the end of lack. An herb that agrees with it is cedar, kept for steadiness, prosperity and protection.\n\n[CHANNEL]\n\n[mood=calm fx=fade] The year's real work for you is career and standing. Everything else is weather.\n\n[mood=hope fx=shimmer] Follow for your month-by-month, Scorpio.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "hope",
+  "reading": "mystic"
+ },
+ "mind": "OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "promo": "year",
+ "headline": "SCORPIO: YOUR 2027 CAREER SHIFT",
+ "hook": [
+  [
+   "\u264f",
+   "\u264b",
+   "\u2653"
+  ],
+  [
+   "\u2650",
+   "\u264d",
+   "\u264a"
+  ],
+  "SCORPIO: YOUR 2027 CAREER SHIFT",
+  "Three cards were drawn - here's what they said about your path"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

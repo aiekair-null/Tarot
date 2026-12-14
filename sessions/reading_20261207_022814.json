@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-07 02:28",
+ "question": "Cancer: the year ahead, 2027",
+ "profile": "sign: Cancer (water)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "three",
+ "spread": [
+  [
+   "Six of Cups",
+   false
+  ],
+  [
+   "Seven of Swords",
+   false
+  ],
+  [
+   "Six of Wands",
+   true
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] Cancer, this is your 2027.\n\n[mood=storm fx=pulse] Saturn and Neptune in Aries, all year, sit in your 10th house: career and standing. Your public name, the top of the chart, who you are to strangers. What it brings is the long work of building something real inside a fog that has not lifted yet.\n\n[mood=hope fx=pulse] Uranus in Gemini, all year, sits in your 12th house: rest and endings. What is finishing, what is hidden, the year before a new cycle. What it brings is sudden change, the part you did not plan for.\n\n[mood=storm fx=pulse] Pluto in Aquarius, all year, sits in your 8th house: shared things. Other people's money, debts, intimacy, what has to end. What it brings is slow total remaking, with nothing left the way it was.\n\n[mood=hope fx=pulse] Jupiter in Leo, until 26 July, sits in your 2nd house: money and worth. What you earn, what you own, and what you think you are worth. What it brings is growth and luck, the door that opens.\n\n[mood=hope fx=pulse] Jupiter in Virgo, from 26 July, sits in your 3rd house: how you talk. Words, siblings, short trips, the daily back-and-forth. What it brings is growth and luck, moving to new ground.\n\n[mood=channel fx=shimmer] Mark these dates: 2 August, a total solar eclipse in Leo; 15 June, Uranus trines Pluto, a rare easy angle between the two slowest forces; 9 August to 24 December, Saturn is retrograde.\n\n[mood=mystic fx=type] THE OPENING: Six of Cups. Jung used the I Ching the same way, treating a cast as a snapshot of the moment, not a machine that predicts it. Of the Olympic spirits that rule the planets, Och governs the Sun; the angel of Sunday is Michael. If you wish to work with it, the tradition says to begin on Sunday, in an hour of the Sun.\n\n[mood=dread fx=glitch] THE MIDDLE: Seven of Swords. Active imagination is Jung's method of letting an inner image speak, by following it with attention without steering it; sitting with a single card can work the same way. J. W. Dunne's 'An Experiment with Time' collected dreams that seemed to contain the days ahead and proposed that we sometimes glimpse the future through them. There is a pentacle of the Moon in the old Key: a seal for guarding the sleep of a house. In the lists of seventy-two, Berith the duke stands for telling past, present and future, and changing metals; it works well as a symbol for what this card stirs.\n\n[mood=grief fx=fade] WHERE IT LEAVES YOU: Six of Wands (reversed). Jung's word for it was synchronicity: a meaningful coincidence between an inner state and an outer event, linked by meaning and not by any cause we can trace. The persona is the mask we show the world; trouble starts when we forget it is a mask. Work with it near a last quarter, a crisis of release. The tradition says to forgive, cut cords, let go of what no longer fits. There is a pentacle of Jupiter in the old Key: a seal for protection on a dangerous road.\n\n[CHANNEL]\n\n[mood=calm fx=fade] The year's real work for you is career and standing. Everything else is weather.\n\n[mood=hope fx=shimmer] Follow for your month-by-month, Cancer.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "hope",
+  "reading": "mystic"
+ },
+ "mind": "OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "promo": "year",
+ "headline": "CANCER: YOUR 2027 CAREER SHIFT",
+ "hook": [
+  [
+   "\u264b",
+   "\u264f",
+   "\u2653"
+  ],
+  [
+   "\u2648",
+   "\u264a",
+   "\u264e"
+  ],
+  "CANCER: YOUR 2027 CAREER SHIFT",
+  "Three cards were drawn - a few of them asked for honesty"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

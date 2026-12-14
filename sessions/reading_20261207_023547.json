@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-07 02:35",
+ "question": "Capricorn: the year ahead, 2027",
+ "profile": "sign: Capricorn (earth)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "three",
+ "spread": [
+  [
+   "Three of Pentacles",
+   true
+  ],
+  [
+   "Ace of Wands",
+   true
+  ],
+  [
+   "Knight of Swords",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] Capricorn, this is your 2027.\n\n[mood=storm fx=pulse] Saturn and Neptune in Aries, all year, sit in your 4th house: home and roots. The house, the family, where you came from. What it brings is the long work of building something real inside a fog that has not lifted yet.\n\n[mood=hope fx=pulse] Uranus in Gemini, all year, sits in your 6th house: work and health. The daily job, the routine, the body's upkeep. What it brings is sudden change, the part you did not plan for.\n\n[mood=storm fx=pulse] Pluto in Aquarius, all year, sits in your 2nd house: money and worth. What you earn, what you own, and what you think you are worth. What it brings is slow total remaking, with nothing left the way it was.\n\n[mood=hope fx=pulse] Jupiter in Leo, until 26 July, sits in your 8th house: shared things. Other people's money, debts, intimacy, what has to end. What it brings is growth and luck, the door that opens.\n\n[mood=hope fx=pulse] Jupiter in Virgo, from 26 July, sits in your 9th house: belief and distance. Study, travel, religion, the bigger picture. What it brings is growth and luck, moving to new ground.\n\n[mood=channel fx=shimmer] Mark these dates: 15 June, Uranus trines Pluto, a rare easy angle between the two slowest forces; 26 July, Jupiter leaves Leo for Virgo; 3 April and 11 July, Jupiter trines Saturn: effort and luck pulling the same way.\n\n[mood=storm fx=type] THE OPENING: Three of Pentacles (reversed). Jung used the I Ching the same way, treating a cast as a snapshot of the moment, not a machine that predicts it. Active imagination is Jung's method of letting an inner image speak, by following it with attention without steering it; sitting with a single card can work the same way. Of the Olympic spirits that rule the planets, Phaleg governs Mars; the angel of Tuesday is Samael. Work with it near a waning gibbous, sharing what the peak taught. The tradition says to teach, give back, journal what was revealed.\n\n[mood=grief fx=fade] THE MIDDLE: Ace of Wands (reversed). A retrocausal way to read a spread starts at the end: let the final card be an attractor that pulls on every card before it, like a magnet beneath the table. Acausal does not mean random: it means the link is by pattern and meaning, like the way the same melody can sound in two rooms. A stone that speaks to it is jet: grief and protection for the traveller. Its number puts it in Kether, the crown, the first spark of being; in this reading that sphere is turned inward or held back.\n\n[mood=mystic fx=type] WHERE IT LEAVES YOU: Knight of Swords. Synchronicities tend to arrive at turning points and charged moments, when the unconscious is loud, which is exactly when people go looking for a reading. Memory works a little this way: a later event changes what an earlier one meant, so the story you will tell in a year is already pulling at the one you live now. The first quarter is its natural time (a crisis of action, where the plan meets friction), so decide, commit, push through the first resistance. In the planetary scheme this card carries Jupiter: Thursday, tin, blue, and the smell of cedar.\n\n[CHANNEL]\n\n[mood=calm fx=fade] The year's real work for you is money and worth. Everything else is weather.\n\n[mood=hope fx=shimmer] Follow for your month-by-month, Capricorn.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "hope",
+  "reading": "mystic"
+ },
+ "mind": "OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "promo": "year",
+ "headline": "CAPRICORN: YOUR 2027 MONEY YEAR",
+ "hook": [
+  [
+   "\u2651",
+   "\u2649",
+   "\u264d"
+  ],
+  [
+   "\u264a",
+   "\u2653",
+   "\u2650"
+  ],
+  "CAPRICORN: YOUR 2027 MONEY YEAR",
+  "A reading about what you've been carrying, and how to set it down"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}
