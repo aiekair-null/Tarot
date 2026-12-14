@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Veyra 2.5D VR Tarot Stage</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #070612; font-family: monospace; color: #eee; }
+    #hud {
+      position: fixed; top: 12px; left: 12px; z-index: 10;
+      background: rgba(12, 10, 24, 0.84); padding: 10px 14px;
+      border: 1px solid #6b3fa0; border-radius: 8px; display: flex; flex-wrap: wrap; gap: 6px; max-width: 92vw;
+    }
+    button {
+      background: #241738; color: #f3e8ff; border: 1px solid #8a4fff;
+      padding: 6px 10px; border-radius: 4px; cursor: pointer; font-family: inherit;
+    }
+    button:hover { background: #3b2360; }
+    .sep { width: 1px; background: #553b7a; margin: 0 4px; }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <button onclick="setEnv('reading_room')">Reading Room</button>
+    <button onclick="setEnv('cemetery')">Cemetery</button>
+    <button onclick="setEnv('forest_clearing')">Forest</button>
+    <button onclick="setEnv('stone_cavern')">Cavern</button>
+    <button onclick="setEnv('gothic_ruins')">Ruins</button>
+    <div class="sep"></div>
+    <button onclick="setPose('neutral')">Neutral</button>
+    <button onclick="setPose('present')">Present</button>
+    <button onclick="setPose('point')">Point</button>
+    <button onclick="setPose('chest')">Chest</button>
+    <button onclick="setPose('thoughtful')">Thoughtful</button>
+    <button onclick="setPose('wink')">Wink</button>
+    <div class="sep"></div>
+    <button onclick="setMood('calm')">Calm</button>
+    <button onclick="setMood('mystic')">Mystic</button>
+    <button onclick="setMood('storm')">Storm</button>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'https://unpkg.com/three@0.169.0/build/three.module.js';
+    import { VRButton } from 'https://unpkg.com/three@0.169.0/examples/jsm/webxr/VRButton.js';
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x0b0818, 0.045);
+
+    const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 60);
+    camera.position.set(0, 1.55, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.xr.enabled = true;
+    document.body.appendChild(renderer.domElement);
+    document.body.appendChild(VRButton.createButton(renderer));
+
+    const loader = new THREE.TextureLoader();
+    const loadPixelTex = (path) => {
+      const tex = loader.load(path);
+      tex.magFilter = THREE.NearestFilter;
+      tex.minFilter = THREE.NearestFilter;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    };
+
+    // 1. Curved Panoramic Environment Backdrop (21:9 wrapped 170 deg around viewer)
+    const envGeo = new THREE.CylinderGeometry(8.5, 8.5, 6.2, 48, 1, true, Math.PI * 0.53, Math.PI * 0.94);
+    envGeo.scale(-1, 1, 1);
+    const envMat = new THREE.MeshBasicMaterial({ map: loadPixelTex('../assets/environments/reading_room.jpg') });
+    const envMesh = new THREE.Mesh(envGeo, envMat);
+    envMesh.position.set(0, 1.8, 0);
+    scene.add(envMesh);
+
+    // 2. Concave-Back 2.5D Curved Veyra Sprite Mesh (supports keyed RGBA PNGs + green-screen fallback)
+    const veyraGeo = new THREE.CylinderGeometry(2.6, 2.6, 2.0, 24, 1, true, Math.PI * 0.91, Math.PI * 0.18);
+    veyraGeo.scale(-1, 1, 1);
+
+    const spriteMat = new THREE.ShaderMaterial({
+      transparent: true,
+      side: THREE.DoubleSide,
+      uniforms: {
+        uMap: { value: loadPixelTex('../assets/veyra/neutral.png') },
+        uKeyColor: { value: new THREE.Color(0x00ff00) },
+        uThreshold: { value: 0.42 },
+        uSmooth: { value: 0.08 },
+        uTint: { value: new THREE.Color(0xffffff) }
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D uMap;
+        uniform vec3 uKeyColor;
+        uniform float uThreshold;
+        uniform float uSmooth;
+        uniform vec3 uTint;
+        varying vec2 vUv;
+        void main() {
+          vec4 tex = texture2D(uMap, vUv);
+          if (tex.a < 0.1) discard;
+          float dist = distance(tex.rgb, uKeyColor);
+          float keyAlpha = smoothstep(uThreshold, uThreshold + uSmooth, dist);
+          float finalAlpha = tex.a * keyAlpha;
+          if (finalAlpha < 0.1) discard;
+          float greenExcess = max(0.0, tex.g - max(tex.r, tex.b));
+          vec3 col = tex.rgb - vec3(0.0, greenExcess * 0.65, 0.0);
+          gl_FragColor = vec4(col * uTint, finalAlpha);
+        }
+      `
+    });
+
+    const veyraMesh = new THREE.Mesh(veyraGeo, spriteMat);
+    veyraMesh.position.set(0, 1.35, -0.35);
+    scene.add(veyraMesh);
+
+    // 3. Mood-Reactive Ambient Particles (Fireflies / Dust Motes)
+    const count = 180;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 9;
+      positions[i * 3 + 1] = Math.random() * 3.8;
+      positions[i * 3 + 2] = -1.2 - Math.random() * 6;
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const pMat = new THREE.PointsMaterial({ color: 0xf6d365, size: 0.055, transparent: true, opacity: 0.8 });
+    const particles = new THREE.Points(pGeo, pMat);
+    scene.add(particles);
+
+    let currentMood = 'calm';
+    const envCache = {};
+    const poseCache = {};
+
+    window.setEnv = (name) => {
+      if (!envCache[name]) envCache[name] = loadPixelTex(`../assets/environments/${name}.jpg`);
+      envMat.map = envCache[name];
+      envMat.needsUpdate = true;
+    };
+
+    window.setPose = (name) => {
+      if (!poseCache[name]) poseCache[name] = loadPixelTex(`../assets/veyra/${name}.png`);
+      spriteMat.uniforms.uMap.value = poseCache[name];
+    };
+
+    window.setMood = (mood) => {
+      currentMood = mood;
+      if (mood === 'calm') {
+        pMat.color.setHex(0xf6d365);
+        scene.fog.color.setHex(0x0b0818);
+        spriteMat.uniforms.uTint.value.setHex(0xffffff);
+      } else if (mood === 'mystic') {
+        pMat.color.setHex(0xc084fc);
+        scene.fog.color.setHex(0x160926);
+        spriteMat.uniforms.uTint.value.setHex(0xf3e8ff);
+      } else if (mood === 'storm') {
+        pMat.color.setHex(0x93c5fd);
+        scene.fog.color.setHex(0x050814);
+        spriteMat.uniforms.uTint.value.setHex(0xdbeafe);
+      }
+    };
+
+    // Live SSE bridge to vr_bridge.py (auto-reconnects)
+    function connectBridge() {
+      const es = new EventSource('/events');
+      es.onmessage = (e) => {
+        try {
+          const msg = JSON.parse(e.data);
+          if (msg.env) window.setEnv(msg.env);
+          if (msg.pose) window.setPose(msg.pose);
+          if (msg.mood) window.setMood(msg.mood);
+        } catch (_) {}
+      };
+    }
+    connectBridge();
+
+    const clock = new THREE.Clock();
+    renderer.setAnimationLoop(() => {
+      const t = clock.getElapsedTime();
+      veyraMesh.position.y = 1.35 + Math.sin(t * 2.1) * 0.018;
+
+      const pos = pGeo.attributes.position.array;
+      const speed = currentMood === 'storm' ? 0.018 : 0.004;
+      for (let i = 0; i < count; i++) {
+        pos[i * 3 + 1] += speed;
+        if (pos[i * 3 + 1] > 4.0) pos[i * 3 + 1] = 0.1;
+      }
+      pGeo.attributes.position.needsUpdate = true;
+
+      if (currentMood === 'storm' && Math.random() > 0.992) {
+        envMat.color.setHex(0xffffff);
+        setTimeout(() => envMat.color.setHex(0xb8c4e0), 90);
+      } else if (currentMood !== 'storm') {
+        envMat.color.setHex(0xffffff);
+      }
+
+      renderer.render(scene, camera);
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
