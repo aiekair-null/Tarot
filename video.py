@@ -60,9 +60,17 @@ def speakable(text):
 
 # ================================================================ sessions
 def save_session(sess):
+    """Write the session out, surviving anything in it that JSON cannot take.
+
+    A session is assembled by several modules and picks up whatever they put there. pick-a-pile
+    was carrying a live object under "mind", and json.dumps raised on it at the end of a reading
+    that had already been generated and spoken -- minutes of work thrown away on the last line,
+    every run, on every machine. Nothing in here is worth losing a reading over, so values that
+    will not serialise are stored as their repr and the file still gets written.
+    """
     SESSIONS.mkdir(parents=True, exist_ok=True)
     p = SESSIONS / f"reading_{time.strftime('%Y%m%d_%H%M%S')}.json"
-    p.write_text(json.dumps(sess, indent=1), encoding="utf-8")
+    p.write_text(json.dumps(sess, indent=1, default=lambda o: repr(o)), encoding="utf-8")
     return p
 
 

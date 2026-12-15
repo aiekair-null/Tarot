@@ -576,7 +576,10 @@ def choose_shimmer(options, default=0, prompt="", unicode_ok=True):
     sel, states, t0 = default, [{} for _ in options], time.time()
     hint = f"  {prompt}\x1b[2m↑/↓ · Enter · Esc keeps it\x1b[22m" if unicode_ok else f"  {prompt}up/down, Enter, Esc keeps it"
     DEAD = 0 if FAST else 3                        # rows of the terminal above, still shimmering
-    TRACE = 6                                      # rows the arrow travels through after a pick
+    # The trace runs to the bottom of the terminal, not a fixed six rows. The point of the colour
+    # is that your pick follows you all the way down the screen, so it has to actually reach the
+    # bottom; stopping partway reads as the line giving up.
+    TRACE = max(6, shutil.get_terminal_size((80, 24)).lines - (0 if FAST else 3) - n - 3)
     H, V, TOP, BOT, TIP = ("─", "│", "┐", "┘", "◄") if unicode_ok else ("-", "|", "+", "+", "<")
     HEAD = "▼" if unicode_ok else "v"
     rows_total = DEAD + n + 1 + TRACE
