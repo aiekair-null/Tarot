@@ -2,6 +2,7 @@
 """Cut a green-screen character sheet into one transparent PNG per figure.
 
     python3 tools/cut_sprites.py SHEET.jpg OUT_DIR [name1 name2 ...]
+    python3 tools/cut_sprites.py --grid 5x2 SHEET.jpg OUT_DIR [names ...]   (a regular grid whose figures touch)
 
 Keys out the green (with soft edges and the green spill taken off hair and coat edges), then finds the
 figures by tracing each one's outline (so poses that overlap side to side still come apart). Each figure is
@@ -98,11 +99,27 @@ def figures(rgba):
     return out
 
 
-def cut(sheet, out_dir, names=()):
+def grid_figures(rgba, cols, rows):
+    """For sheets laid out on a regular grid whose figures nearly touch: each cell, trimmed to its figure."""
+    h, w = rgba.shape[:2]
+    out = []
+    for r in range(rows):
+        for c in range(cols):
+            x0, x1, y0, y1 = c * w // cols, (c + 1) * w // cols, r * h // rows, (r + 1) * h // rows
+            solid = rgba[y0:y1, x0:x1, 3] > 200
+            ys, xs = np.flatnonzero(solid.sum(1) > 2), np.flatnonzero(solid.sum(0) > 2)
+            if not ys.size:
+                continue
+            b = (x0 + xs[0], y0 + ys[0], x0 + xs[-1] + 1, y0 + ys[-1] + 1)
+            out.append((b, rgba[b[1]:b[3], b[0]:b[2]].copy()))
+    return out
+
+
+def cut(sheet, out_dir, names=(), grid=None):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     rgba = key(Image.open(sheet))
-    figs = figures(rgba)
+    figs = grid_figures(rgba, *grid) if grid else figures(rgba)
     saved = []
     for i, (box, crop) in enumerate(figs):
         name = names[i] if i < len(names) else f"{i + 1:02d}"
@@ -117,5 +134,9 @@ def cut(sheet, out_dir, names=()):
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         sys.exit(__doc__)
-    for name, box in cut(sys.argv[1], sys.argv[2], sys.argv[3:]):
+    args, grid = sys.argv[1:], None
+    if args[0] == "--grid":
+        grid = tuple(int(v) for v in args[1].lower().split("x"))
+        args = args[2:]
+    for name, box in cut(args[0], args[1], args[2:], grid):
         print(f"  {name:<20} {box[2] - box[0]}x{box[3] - box[1]} at {box[0]},{box[1]}")
