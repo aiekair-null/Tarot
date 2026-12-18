@@ -1,0 +1,71 @@
+{
+ "date": "2026-12-15 00:50",
+ "question": "Pick a pile: what they are working up to telling you",
+ "profile": "",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "pile",
+ "spread": [
+  [
+   "The Hermit",
+   false
+  ],
+  [
+   "The Hanged Man",
+   false
+  ],
+  [
+   "Three of Swords",
+   false
+  ],
+  [
+   "Queen of Swords",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=dread fx=pulse] Someone is rehearsing what to say to you.\n\n[mood=mystic fx=fade] Pick a pile, and I will tell you what they are working up to telling you.\n\n[mood=calm fx=fade] They are face down. Take the one your eye went to first, before you hear a word of what is in it. Pile 1, the quartz, pile 2, the obsidian, pile 3, the amber, pile 4, the moonstone.\n\n[mood=channel fx=shimmer] PILE 1, THE QUARTZ. If this one is yours, listen.\n\n[mood=mystic fx=type] The Hermit. Wednesday belongs to Raphael, and the Olympic spirit of Mercury is Ophiel. Among the seals of Solomon's tradition, Mercury has a seal for safe travel and swift errands. The old tables give this card to Mercury, the messenger: words, contracts, errands, wit and cunning. Its day is Wednesday, its metal quicksilver, its colour orange or mixed colours. Clove is the plant for it: stopping gossip, and drawing money and love. A stone that speaks to it is bloodstone: courage and the circulation of strength. The Qabalists link it to the letter Yod, the hand, and to path 20 on the Tree of Life.\n\n[mood=calm fx=fade] Pile 1, take this with you: What answer would you hear if the noise stopped for a week?\n\n[mood=channel fx=shimmer] PILE 2, THE OBSIDIAN. If this one is yours, listen.\n\n[mood=dread fx=glitch] The Hanged Man. Jung thought of time as partly a matter of meaning, so the question is not only what comes next, but what this moment belongs with. The Key of Solomon gives Moon its own pentacles; one of them is a seal for safe journeys and travel over water. One name from the Solomonic lists suits this: Marbas, a president said to be for answering hidden questions and curing sickness. Treat it as old folklore, a mirror, not a command. Carry turquoise this week, a stone of protection on journeys and honest friendship. Its Hebrew letter is Mem, the water; it runs along path 23 between the spheres of the Tree. Water belongs to the west: face that way, think of Gabriel, and keep a cup of water or a shell close. The full moon is its natural time (everything lit and exposed), so charge tools, give thanks, read signs, finish workings of love and abundance.\n\n[mood=calm fx=fade] Pile 2, take this with you: What shifts if you looked at this upside down?\n\n[mood=channel fx=shimmer] PILE 3, THE AMBER. If this one is yours, listen.\n\n[mood=dread fx=glitch] Three of Swords. Its sign is Libra, which pairs with mint and lapis, and which presses on the lower back when it is troubled. Saturday belongs to Cassiel, and the Olympic spirit of Saturn is Aratron. If you wish to work with it, the tradition says to begin on Saturday, when Saturn rules the hour. Saturn stands behind this one. Saturn is the keeper of limits, time, and the thing you cannot talk your way around; its stones are obsidian, jet, onyx, and its number is 3. Air belongs to the east: face that way, think of Raphael, and keep a feather, incense smoke, a bell close. Candle workers would choose yellow here, for thought, study, joy and confidence.\n\n[mood=calm fx=fade] Pile 3, take this with you: What pain is asking to be felt?\n\n[mood=channel fx=shimmer] PILE 4, THE MOONSTONE. If this one is yours, listen.\n\n[mood=mystic fx=type] Queen of Swords. Reading backward from the outcome, ask what each earlier card would have to be doing for the last card to be where this is going. Choose Thursday, in an hour of Jupiter, to give its work the right wind. Candle workers would choose green here, for money, growth, health and luck. One name from the Solomonic lists suits this: Vapula, a duke said to be for teaching crafts, philosophy and the sciences. Treat it as old folklore, a mirror, not a command. A stone that speaks to it is labradorite: protecting the aura and showing the gift behind the gloom. Put fennel nearby; the old herbals give it to strength, clarity and the courage to speak. Among the seals of Solomon's tradition, Jupiter has a seal for protection on a dangerous road.\n\n[mood=calm fx=fade] Pile 4, take this with you: What boundary are you willing to hold with honesty?\n\n[CHANNEL]\n\n[mood=calm fx=fade] This is a general reading. Take what lands for you and leave the rest where it is.\n\n[mood=hope fx=shimmer] Tell me your pile number in the comments and I will read deeper for you.",
+ "plan": {
+  "intro": "mystic",
+  "wash": "storm",
+  "cut": "dread",
+  "reveal": "hope",
+  "reading": "mystic"
+ },
+ "mind": "<function R.__getattr__.<locals>.<lambda> at 0x7f467c61a3e0>",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "promo": "pile",
+ "stones": [
+  "quartz",
+  "obsidian",
+  "amber",
+  "moonstone"
+ ],
+ "props": [
+  "teacup",
+  "candle"
+ ],
+ "hook_line": "Someone is rehearsing what to say to you.",
+ "headline": "SOMEONE IS REHEARSING WHAT TO SAY TO YOU",
+ "face_down": true,
+ "timeless": true,
+ "hook": [
+  [
+   "\u264e",
+   "\u264b",
+   "\u264d"
+  ],
+  [
+   "\u2652",
+   "\u2649",
+   "\u264a"
+  ],
+  "SOMEONE IS REHEARSING WHAT TO SAY TO YOU",
+  "If this found you, sit with it a moment"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

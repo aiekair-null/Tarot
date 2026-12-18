@@ -1,0 +1,71 @@
+{
+ "date": "2026-12-17 22:16",
+ "question": "Pick a pile: why they went quiet",
+ "profile": "",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "pile",
+ "spread": [
+  [
+   "The Hermit",
+   false
+  ],
+  [
+   "Three of Pentacles",
+   true
+  ],
+  [
+   "Five of Swords",
+   true
+  ],
+  [
+   "Six of Pentacles",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=dread fx=pulse] They know exactly what they lost. That is the part they cannot sit with.\n\n[mood=mystic fx=fade] Pick a pile, and I will tell you why they went quiet.\n\n[mood=calm fx=fade] They are face down. Take the one your eye went to first, before you hear a word of what is in it. Pile 1, the quartz, pile 2, the obsidian, pile 3, the amber, pile 4, the moonstone.\n\n[mood=channel fx=shimmer] PILE 1, THE QUARTZ. If this one is yours, listen.\n\n[mood=mystic fx=type] The Hermit. Depth psychology sees the Wise Old Man, the senex in a lantern here, and its invitation is to withdraw until the inner voice can be heard. The Key of Solomon gives Mercury its own pentacles; one of them is a seal for finding what was hidden or lost. One name from the Solomonic lists suits this: Balam, a king said to be for answering about past, present and future, and making people witty. Treat it as old folklore, a mirror, not a command. In the planetary scheme this card carries Mercury: Wednesday, quicksilver, orange or mixed colours, and the smell of lavender. Court cards, in prediction, are most often real people entering or shaping the situation, matched to their suit's temperament or zodiac element. Because it fell upright, the full moon suits it: everything lit and exposed; charge tools, give thanks, read signs, finish workings of love and abundance. Wednesday belongs to Raphael, and the Olympic spirit of Mercury is Ophiel.\n\n[mood=calm fx=fade] Pile 1, take this with you: What answer would you hear if the noise stopped for a week?\n\n[mood=channel fx=shimmer] PILE 2, THE OBSIDIAN. If this one is yours, listen.\n\n[mood=storm fx=type] Three of Pentacles (reversed). The Tree places it in Binah, understanding, the dark mother who gives form; in this reading that sphere is turned inward or held back. Of the Olympic spirits that rule the planets, Phaleg governs Mars; the angel of Tuesday is Samael. In the Great Work it sits near solve et coagula: dissolve, then bind again: take apart what no longer holds, and put it back better. Each weekday has its own work: Saturday, under Saturn, is for endings, discipline, banishing, protection, boundaries, hard truths. The full moon is its natural time (everything lit and exposed), so charge tools, give thanks, read signs, finish workings of love and abundance. Its sign is Capricorn, which pairs with comfrey and onyx, and which presses on the knees and bones when it is troubled.\n\n[mood=calm fx=fade] Pile 2, take this with you: Who could make this better by being in the room?\n\n[mood=channel fx=shimmer] PILE 3, THE AMBER. If this one is yours, listen.\n\n[mood=calm fx=fade] Five of Swords (reversed). It belongs to Geburah, strength, severity, the necessary cut; in this reading that sphere is turned inward or held back. Friday belongs to Anael, and the Olympic spirit of Venus is Hagith. Because it fell turned, the waning gibbous suits it: sharing what the peak taught; teach, give back, journal what was revealed. Air belongs to the east: face that way, think of Raphael, and keep a feather, incense smoke, a bell close. An herb that agrees with it is fennel, kept for strength, clarity and the courage to speak. Among the seals of Solomon's tradition, Venus has a seal for love, welcome and being wanted.\n\n[mood=calm fx=fade] Pile 3, take this with you: What is winning costing you?\n\n[mood=channel fx=shimmer] PILE 4, THE MOONSTONE. If this one is yours, listen.\n\n[mood=hope fx=shimmer] Six of Pentacles. The Moon stands behind this one. The Moon is the tide: dreams, memory, the body's rhythm, and what rises at night; its stones are moonstone, selenite, pearl, and its number is 9. Among the seals of Solomon's tradition, the Moon has a seal for finding what the tide took. Hold hematite while you think on it; it is kept for grounding, especially after a shock. It sits in Taurus (earth, fixed), where the old lists place rose and emerald, and where the body speaks through the throat. The best time to act on this card is Monday, when the Moon rules the hour; planetary hours are the oldest clock in magic. The Hermetic teaching speaks here: every cause has its effect, and nothing is mere chance; chance is only a law we have not yet named.\n\n[mood=calm fx=fade] Pile 4, take this with you: Is the giving in this situation fair and free?\n\n[CHANNEL]\n\n[mood=calm fx=fade] This is a general reading. Take what lands for you and leave the rest where it is.\n\n[mood=hope fx=shimmer] Tell me your pile number in the comments and I will read deeper for you.",
+ "plan": {
+  "intro": "mystic",
+  "wash": "storm",
+  "cut": "dread",
+  "reveal": "hope",
+  "reading": "mystic"
+ },
+ "mind": "scripted knowledge (no model)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "promo": "pile",
+ "stones": [
+  "quartz",
+  "obsidian",
+  "amber",
+  "moonstone"
+ ],
+ "props": [
+  "teacup",
+  "candle"
+ ],
+ "hook_line": "They know exactly what they lost. That is the part they cannot sit with.",
+ "headline": "THEY KNOW EXACTLY WHAT THEY LOST",
+ "face_down": true,
+ "timeless": true,
+ "hook": [
+  [
+   "\u264b",
+   "\u264c",
+   "\u2648"
+  ],
+  [
+   "\u264a",
+   "\u2651",
+   "\u264f"
+  ],
+  "THEY KNOW EXACTLY WHAT THEY LOST",
+  "If this found you, sit with it a moment"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}
