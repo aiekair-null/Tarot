@@ -1,0 +1,326 @@
+{
+ "outfits": {
+  "suit_tie": {
+   "back": [
+    228,
+    668
+   ],
+   "gesture": [
+    408,
+    660
+   ],
+   "hand_chest": [
+    280,
+    664
+   ],
+   "point": [
+    380,
+    660
+   ],
+   "shrug": [
+    480,
+    660
+   ],
+   "sit_armchair_smoke": [
+    472,
+    624
+   ],
+   "sit_chair": [
+    388,
+    600
+   ],
+   "stand": [
+    260,
+    672
+   ],
+   "surprised": [
+    404,
+    672
+   ],
+   "walk": [
+    292,
+    672
+   ]
+  },
+  "pinstripe": {
+   "back": [
+    232,
+    672
+   ],
+   "cheer": [
+    484,
+    676
+   ],
+   "gesture": [
+    316,
+    668
+   ],
+   "hand_chest": [
+    336,
+    668
+   ],
+   "point": [
+    376,
+    672
+   ],
+   "shrug": [
+    436,
+    672
+   ],
+   "sit_armchair_pen": [
+    484,
+    640
+   ],
+   "sit_chair": [
+    408,
+    596
+   ],
+   "stand": [
+    284,
+    672
+   ],
+   "walk": [
+    308,
+    672
+   ]
+  },
+  "coat": {
+   "argue": [
+    396,
+    664
+   ],
+   "back": [
+    244,
+    668
+   ],
+   "exasperated": [
+    420,
+    668
+   ],
+   "hand_chest": [
+    328,
+    672
+   ],
+   "point": [
+    404,
+    668
+   ],
+   "shrug": [
+    460,
+    676
+   ],
+   "sit_crate_talk": [
+    412,
+    616
+   ],
+   "sit_crate_think": [
+    396,
+    616
+   ],
+   "stand": [
+    272,
+    676
+   ],
+   "walk": [
+    336,
+    676
+   ]
+  },
+  "vest": {
+   "back": [
+    280,
+    648
+   ],
+   "gesture": [
+    408,
+    660
+   ],
+   "hand_chest": [
+    296,
+    672
+   ],
+   "hands_hips": [
+    352,
+    676
+   ],
+   "point": [
+    392,
+    676
+   ],
+   "shrug": [
+    460,
+    676
+   ],
+   "sit_crate": [
+    408,
+    612
+   ],
+   "sit_crate_talk": [
+    416,
+    620
+   ],
+   "surprised": [
+    380,
+    672
+   ],
+   "walk": [
+    292,
+    676
+   ]
+  }
+ },
+ "faces": {
+  "coat": {
+   "angry": [
+    728,
+    700
+   ],
+   "neutral": [
+    728,
+    704
+   ],
+   "skeptical": [
+    732,
+    701
+   ],
+   "smirk": [
+    728,
+    708
+   ],
+   "stern": [
+    732,
+    701
+   ],
+   "surprised": [
+    732,
+    701
+   ]
+  },
+  "pinstripe": {
+   "angry": [
+    752,
+    716
+   ],
+   "neutral": [
+    752,
+    720
+   ],
+   "skeptical": [
+    752,
+    713
+   ],
+   "smirk": [
+    756,
+    720
+   ],
+   "stern": [
+    752,
+    709
+   ],
+   "surprised": [
+    752,
+    713
+   ]
+  },
+  "suit_tie": {
+   "angry": [
+    708,
+    712
+   ],
+   "neutral": [
+    708,
+    712
+   ],
+   "skeptical": [
+    712,
+    709
+   ],
+   "smirk": [
+    708,
+    712
+   ],
+   "stern": [
+    708,
+    709
+   ],
+   "surprised": [
+    708,
+    713
+   ]
+  },
+  "vest": {
+   "angry": [
+    704,
+    704
+   ],
+   "neutral": [
+    704,
+    708
+   ],
+   "skeptical": [
+    704,
+    705
+   ],
+   "smirk": [
+    704,
+    708
+   ],
+   "stern": [
+    704,
+    705
+   ],
+   "surprised": [
+    704,
+    705
+   ]
+  }
+ },
+ "extra": {
+  "poses_32": [
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "06",
+   "07",
+   "08",
+   "09",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32"
+  ]
+ },
+ "sheets": [
+  "coat_faces.jpg",
+  "coat_poses.jpg",
+  "lineup_16.jpg",
+  "pinstripe_faces.jpg",
+  "pinstripe_poses.jpg",
+  "poses_32.jpg",
+  "suit_tie_faces.jpg",
+  "suit_tie_poses.jpg",
+  "vest_faces.jpg",
+  "vest_poses.jpg"
+ ]
+}
