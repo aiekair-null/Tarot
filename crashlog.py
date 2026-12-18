@@ -19,10 +19,25 @@ import traceback
 from pathlib import Path
 
 LINES = int(os.environ.get("VEYRA_CRASH_LINES", "40"))      # how much of the tail to keep
+MAXLEN = int(os.environ.get("VEYRA_CRASH_LINE_MAX", "400"))  # longest single line kept
 HERE = Path(__file__).resolve().parent
 DIR = Path(os.environ.get("VEYRA_CRASH_DIR", HERE / "crashes"))
 KEEP = 20                                                   # how many reports to keep around
 _tail: list = []
+
+
+def _last_state(line):
+    """What a terminal would actually be showing: everything before the final \r was overwritten."""
+    return line.rsplit("\r", 1)[-1] if "\r" in line else line
+
+
+def _push(line):
+    """Add one line to the rolling tail, truncated so a single runaway line cannot swallow it."""
+    if len(line) > MAXLEN:
+        line = line[:MAXLEN] + f"  ...[{len(line) - MAXLEN} more characters cut]"
+    _tail.append(line)
+    if len(_tail) > LINES:
+        del _tail[0]
 _installed = False
 
 
@@ -37,9 +52,12 @@ class _Tee:
             self._buf += text
             while "\n" in self._buf:
                 line, self._buf = self._buf.split("\n", 1)
-                _tail.append(f"{self._label} {line}")
-                if len(_tail) > LINES:
-                    del _tail[0]
+                _push(f"{self._label} {_last_state(line)}")
+            # A progress bar overwrites itself with \r and never sends a newline. Without this the
+            # whole bar -- every percent of it -- piles up as one enormous line and pushes the lines
+            # that actually say what happened out of the tail. Keep only what a terminal would show.
+            if "\r" in self._buf:
+                self._buf = self._buf.rsplit("\r", 1)[1]
         except Exception:
             pass
         return self._s.write(text)
@@ -51,9 +69,7 @@ class _Tee:
 def note(text):
     """Put a line in the tail without printing it -- for things worth having in a report that the
     person on the other side of the screen does not need to see."""
-    _tail.append(f"..  {text}")
-    if len(_tail) > LINES:
-        del _tail[0]
+    _push(f"..  {text}")
 
 
 def _strip_ansi(s):
