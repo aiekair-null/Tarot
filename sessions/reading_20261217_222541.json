@@ -1,0 +1,71 @@
+{
+ "date": "2026-12-17 22:25",
+ "question": "Pick a pile: what the next 48 hours bring you",
+ "profile": "",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "pile",
+ "spread": [
+  [
+   "Two of Wands",
+   false
+  ],
+  [
+   "Death",
+   true
+  ],
+  [
+   "Page of Wands",
+   true
+  ],
+  [
+   "Queen of Swords",
+   true
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=dread fx=pulse] The thing you have been waiting on has already started moving.\n\n[mood=mystic fx=fade] Pick a pile, and I will tell you what the next 48 hours bring you.\n\n[mood=calm fx=fade] They are face down. Take the one your eye went to first, before you hear a word of what is in it. Pile 1, the quartz, pile 2, the obsidian, pile 3, the amber, pile 4, the moonstone.\n\n[mood=channel fx=shimmer] PILE 1, THE QUARTZ. If this one is yours, listen.\n\n[mood=mystic fx=type] Two of Wands. Work with it near a first quarter, a crisis of action, where the plan meets friction. The tradition says to decide, commit, push through the first resistance. Among the seals of Solomon's tradition, Mars has a seal of victory and courage in conflict. In the planetary scheme this card carries Mars: Tuesday, iron, red, and the smell of dragon's blood. Of the Olympic spirits that rule the planets, Phaleg governs Mars; the angel of Tuesday is Samael. The old catalogues of spirits name Malphas, a president whose office is building houses and learning enemies' thoughts. I mention it as lore, not as an invitation. Candle workers would choose black here, for protection, banishing, endings, and honesty about the dark.\n\n[mood=calm fx=fade] Pile 1, take this with you: What does leaving your comfort zone cost and gain?\n\n[mood=channel fx=shimmer] PILE 2, THE OBSIDIAN. If this one is yours, listen.\n\n[mood=calm fx=fade] Death (reversed). An herb that agrees with it is yarrow, kept for courage, boundaries and divination. The best time to act on this card is Tuesday, in an hour of Mars; planetary hours are the oldest clock in magic. Tuesday belongs to Samael, and the Olympic spirit of Mars is Phaleg. Work with it near a full moon, everything lit and exposed. The tradition says to charge tools, give thanks, read signs, finish workings of love and abundance. Its Hebrew letter is Nun, the fish; it runs along path 24 between the spheres of the Tree. The old tables give this card to Mars, the cutting edge: courage, heat, boundaries, and the fight worth having. Its day is Tuesday, its metal iron, its colour red.\n\n[mood=calm fx=fade] Pile 2, take this with you: What is already over that you are still holding onto?\n\n[mood=channel fx=shimmer] PILE 3, THE AMBER. If this one is yours, listen.\n\n[mood=storm fx=type] Page of Wands (reversed). A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say. If you wish to work with it, the tradition says to begin on Tuesday, during the hour ruled by Mars. Its element is fire, held in the south by Michael, hour of noon; the tools for it are a candle or a blade. The Arbatel names Phaleg for Mars, and the old angel tables give Tuesday to Samael. The old catalogues of spirits name Berith, a duke whose office is telling past, present and future, and changing metals. I mention it as lore, not as an invitation. The alchemists would call this rubedo, the reddening: the work made whole and lived in the body. A stone that speaks to it is sodalite: calm reasoning.\n\n[mood=calm fx=fade] Pile 3, take this with you: What are you curious enough to try badly?\n\n[mood=channel fx=shimmer] PILE 4, THE MOONSTONE. If this one is yours, listen.\n\n[mood=storm fx=type] Queen of Swords (reversed). Its element is air, held in the east by Raphael, hour of dawn; the tools for it are a feather, incense smoke, a bell. The Hermetic teaching speaks here: every cause has its effect, and nothing is mere chance; chance is only a law we have not yet named. One name from the Solomonic lists suits this: Vine, a king said to be for discovering hidden things, witches and the future. Treat it as old folklore, a mirror, not a command. If you wish to work with it, the tradition says to begin on Wednesday, in an hour of Mercury. Candle workers would choose green here, for money, growth, health and luck. Work with it near a waning crescent, rest before the dark. The tradition says to banish, cleanse the space, sleep on it.\n\n[mood=calm fx=fade] Pile 4, take this with you: What boundary are you willing to hold with honesty?\n\n[CHANNEL]\n\n[mood=calm fx=fade] This is a general reading. Take what lands for you and leave the rest where it is.\n\n[mood=hope fx=shimmer] Tell me your pile number in the comments and I will read deeper for you.",
+ "plan": {
+  "intro": "mystic",
+  "wash": "storm",
+  "cut": "dread",
+  "reveal": "hope",
+  "reading": "mystic"
+ },
+ "mind": "built-in qwen2.5-3b-instruct-q4_k_m.gguf (32k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "promo": "pile",
+ "stones": [
+  "quartz",
+  "obsidian",
+  "amber",
+  "moonstone"
+ ],
+ "props": [
+  "teacup",
+  "candle"
+ ],
+ "hook_line": "The thing you have been waiting on has already started moving.",
+ "headline": "THE THING YOU HAVE BEEN WAITING ON HAS",
+ "face_down": true,
+ "timeless": true,
+ "hook": [
+  [
+   "\u2650",
+   "\u264c",
+   "\u264a"
+  ],
+  [
+   "\u2652",
+   "\u2653",
+   "\u264e"
+  ],
+  "THE THING YOU HAVE BEEN WAITING ON HAS",
+  "Six cards fell on their own - a few of them asked for honesty"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}
