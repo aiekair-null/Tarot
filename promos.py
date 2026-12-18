@@ -308,17 +308,19 @@ PROPS = ["teacup", "candle", "hourglass"]
 RESONATE = ("This is a general reading. Take what lands for you and leave the rest where it is.")
 
 
-def pile_session(reader, theme=None, piles=3, depth=2, hook=None):
+def pile_session(reader, theme=None, piles=3, depth=2, hook=None, per_pile=1):
     """Pick a pile, built the way the readers who do this well build it: the piles go down face first,
     the viewer chooses before anything turns, and each pile is then read all the way through as one
     message to one person -- never as a story across three positions. depth is how many things she says
-    about each card: 2 for a Reel, 5 or 6 for a long reading with chapters."""
+    about each card: 2 for a Reel, 5 or 6 for a long reading with chapters. per_pile is how many cards
+    go down on each pile -- they all start face down and turn one at a time as she reads them."""
     import cards, occult, psyche
     from knowledge import facts, tone
     piles = max(2, min(piles, len(PILE_STONES)))
     deck = cards.build_deck()
     SYS.shuffle(deck)
-    spread = [(deck.pop(SYS.randrange(len(deck))), SYS.random() < 0.3) for _ in range(piles)]
+    per_pile = max(1, per_pile)
+    spread = [(deck.pop(SYS.randrange(len(deck))), SYS.random() < 0.3) for _ in range(piles * per_pile)]
     if hook is None:
         hook, picked = SYS.choice(HOOKS)                  # the hook and its theme are chosen together
         theme = theme or picked
@@ -333,12 +335,14 @@ def pile_session(reader, theme=None, piles=3, depth=2, hook=None):
              _para("calm", "fade", "They are face down. Take the one your eye went to first, before "
                                    "you hear a word of what is in it. Pile " + ", pile ".join(
                                        f"{i}, the {s}" for i, s in enumerate(stones, 1)) + ".")]
-    for i, ((card, rev), stone) in enumerate(zip(spread, stones), 1):
-        mood, fxn = tone(card, rev)
-        body = occult.lines(card, rev, "inner", SYS, n=depth, used=used, working=False)
+    for i, stone in enumerate(stones, 1):
+        mine = spread[(i - 1) * per_pile: i * per_pile]
         paras.append(_para("channel", "shimmer", f"PILE {i}, THE {stone.upper()}. If this one is yours, listen."))
-        paras.append(_para(mood, fxn, f"{card}{' (reversed)' if rev else ''}. " + " ".join(body)))
-        paras.append(_para("calm", "fade", f"Pile {i}, take this with you: {facts(card)['ask']}"))
+        for card, rev in mine:                       # one paragraph per card: the video turns one card per paragraph
+            mood, fxn = tone(card, rev)
+            body = occult.lines(card, rev, "inner", SYS, n=depth, used=used, working=False)
+            paras.append(_para(mood, fxn, f"{card}{' (reversed)' if rev else ''}. " + " ".join(body)))
+        paras.append(_para("calm", "fade", f"Pile {i}, take this with you: {facts(mine[-1][0])['ask']}"))
     paras += ["[CHANNEL]",
               _para("calm", "fade", RESONATE),
               _para("hope", "shimmer", "Tell me your pile number in the comments and I will read "
@@ -349,6 +353,7 @@ def pile_session(reader, theme=None, piles=3, depth=2, hook=None):
             "plan": {"intro": "mystic", "wash": "storm", "cut": "dread", "reveal": "hope", "reading": "mystic"},
             "mind": getattr(reader, "label", ""), "falls": None, "channeled": [],
             "psy": psyche.active(), "interesting": [], "promo": "pile", "stones": stones,
+            "piles": piles, "per_pile": per_pile,
             "props": PROPS[:2], "hook_line": hook,
             "headline": _pile_headline(hook), "face_down": True, "timeless": True}
 

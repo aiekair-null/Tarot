@@ -270,26 +270,32 @@ def holiday_script(sess):
 
 def pile_script(sess):
     """Pick a pile: the piles are shown face down with their stones while the viewer chooses, then each
-    one in turn grows, turns over and is read on its own. The paragraphs are mapped straight across --
-    the generator in promos.py writes them in order, three to a pile."""
+    pile's cards go up in a row, still face down, and turn over one at a time as she reads them. The
+    paragraphs are mapped straight across: promos.py writes a header, then one paragraph per card, then
+    the takeaway, so one scene per card is exactly one card turning."""
     paras = [re.sub(r"^\[mood=\w+ fx=\w+\]\s*", "", p).strip()
              for p in (sess.get("reading") or "").split("\n\n") if p.strip() and p.strip() != "[CHANNEL]"]
     stones = sess.get("stones") or []
-    n = len(sess.get("spread") or [])
+    per = max(1, int(sess.get("per_pile") or 1))
+    n = int(sess.get("piles") or 0) or (len(sess.get("spread") or []) // per)
     starts = [i for i, p in enumerate(paras) if re.match(r"PILE \d", p)]
     hook = open_scene(sess)
     scenes = [hook] if hook else [{"name": "intro", "lines": [paras[0] if paras else "Pick a pile."]}]
     head = paras[:starts[0]] if starts else paras[:3]
     scenes.append({"name": "piles", "piles": n, "stones": stones,
                    "lines": head[1:] if hook is None and head else head})
+    tail = []
     for j, s in enumerate(starts):
         nxt = starts[j + 1] if j + 1 < len(starts) else len(paras)
         body = paras[s:nxt]
-        if j == len(starts) - 1:                     # the closing lines live after the last pile
-            body, tail = body[:3], body[3:]
-        else:
-            tail = []
-        scenes.append({"name": f"pile{j}", "pile": j, "piles": n, "stones": stones, "lines": body})
+        head_p, card_ps, rest = body[:1], body[1:1 + per], body[1 + per:]
+        if j == len(starts) - 1:                     # the closing lines live after the last pile's takeaway
+            rest, tail = rest[:1], rest[1:]
+        for k in range(len(card_ps) or 1):
+            lines = (head_p if k == 0 else []) + card_ps[k:k + 1] \
+                    + (rest if k == max(0, len(card_ps) - 1) else [])
+            scenes.append({"name": f"pile{j}_{k}", "pile": j, "slot": k, "per_pile": per,
+                           "piles": n, "stones": stones, "lines": lines})
     close = tail if starts and tail else paras[-2:]
     scenes.append({"name": "end", "lines": close or ["Comment your pile number below."]})
     if sess.get("reel") and hook:
@@ -1612,7 +1618,7 @@ def render(sess, out_path, voice_kind, say=print, progress=None):
         script = psyche.trip_script(script, sess)
     scenes, events, total = plan(script, voice, say)
     if sess.get("promo") == "pile":                  # the description needs a timestamp per pile
-        sess["pile_starts"] = [sc["start"] for sc in scenes if re.fullmatch(r"pile\d+", sc["name"])]
+        sess["pile_starts"] = [sc["start"] for sc in scenes if re.fullmatch(r"pile\d+_0", sc["name"])]
     flips = [sc["start"] + (REVEAL_AT if sc["name"].startswith("drop") else 0.25 if sc["name"] in ("hook", "reel_b") else 0)
              for sc in scenes if sc["name"].startswith(("card", "drop")) or sc["name"] in ("hook", "reel_b")]
     cuts = edit.plan_cuts(scenes, events, sess, calm=not trip)

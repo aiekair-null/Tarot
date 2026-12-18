@@ -1881,7 +1881,8 @@ def pile_video(reader, long=False):
     if not deps.ensure_ffmpeg(_ask, _note):
         return
     _trend_refresh()
-    sess = promos.pile_session(reader, piles=4 if long else 3, depth=6 if long else 2)
+    sess = promos.pile_session(reader, piles=4 if long else 3, depth=2,
+                               per_pile=4 if long else 1)   # long: four cards a pile, turned one at a time
     fx.say(sess["question"], "mystic", "fade")
     hook = list(video.make_hook(sess))
     hook[2] = sess["headline"]

@@ -26,7 +26,7 @@ TILES = [   # (word on the tile, [(mode, action, what it is)])
                  ("Veyra chat", "bidding", "her full chat: 'What is thy bidding?', with her windows"),
                  ("Fortune chat", "chat", "a gentle fortune-teller's talk, here in this window")]),
     ("PROMOS", [("Pick a pile", "pile", "three piles face down, read for whoever chose each: a Reel"),
-                ("Pick a pile (long)", "pile_long", "four piles, read in full, with timestamps for the description"),
+                ("Pick a pile (long)", "pile_long", "four piles of four cards, face down, turned one at a time as she reads"),
                 ("Year ahead", "yearahead", "one video per sign: where the year's transits land for them"),
                 ("Zodiac run", "zodiac", "a reading and a video for every sign, one after another"),
                 ("Last reading", "video_last", "a full video of your last reading"),

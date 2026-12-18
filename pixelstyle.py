@@ -366,15 +366,33 @@ class Look:
             R.header(f, t, "PICK A PILE")
             return
 
-        # one pile's turn: it is the only card on screen, and the rest are just their stones in a row
-        card, rev = cards[live] if live < len(cards) else (None, False)
+        # one pile's turn: its cards go up in a row still face down, and turn over one at a time as she
+        # reads them. The one she is on now is the one that turns; the ones she has read stay face up and
+        # dim back; the rest keep their secret. One scene per paragraph means one card per paragraph.
+        per = max(1, int(sc.get("per_pile") or 1))
+        slot = max(0, int(sc.get("slot") or 0))
+        mine = cards[live * per: live * per + per] or ([cards[live]] if live < len(cards) else [])
         turn = min(1.0, max(0.0, (lt - REVEAL_AT) / 0.7))
-        sp = card_image(card, rev) if (card is not None and turn >= 0.5) else self.back
-        fl = 1.0 if turn == 0 else max(0.08, abs(2 * turn - 1))
-        paste_glow(f, R.aura, 135, 158, 0.8 + 0.18 * math.sin(t * 2))
-        big = sp.resize((sp.width * 2, sp.height * 2), Image.NEAREST)
-        paste_card(f, big, 135, 158, fl)
-        if card and lt > REVEAL_AT + 0.5:
+        z = 2 if len(mine) <= 1 else 1            # one card can be big; four have to share 270 pixels
+        gap = min(76, (W - 44) // max(1, len(mine)))
+        shown = None
+        for k, (card, rev) in enumerate(mine):
+            cx = 135 + (k - (len(mine) - 1) / 2) * gap
+            if k < slot:                                      # read already: face up, steady, dimmed back
+                sp, fl = card_image(card, rev), 1.0
+            elif k == slot:                                   # hers now: this is where the turn happens
+                sp = card_image(card, rev) if turn >= 0.5 else self.back
+                fl = 1.0 if turn == 0 else max(0.08, abs(2 * turn - 1))
+                shown = (card, rev)
+                paste_glow(f, R.aura, cx, 158, 0.8 + 0.18 * math.sin(t * 2))
+            else:                                             # still to come
+                sp, fl = self.back, 1.0
+            big = sp.resize((sp.width * z, sp.height * z), Image.NEAREST)
+            if k < slot:
+                big = Image.blend(Image.new("RGBA", big.size, (20, 8, 36, 255)), big, 0.72)
+            paste_card(f, big, cx, 158, fl)
+        if shown and shown[0] is not None and lt > REVEAL_AT + 0.5:
+            card, rev = shown
             put_text(f, 135, 242, str(card).upper()[:44], WHITE, center=True)
             if rev:
                 put_text(f, 135, 254, "REVERSED", RED, center=True)
