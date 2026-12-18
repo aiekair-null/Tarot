@@ -2727,6 +2727,9 @@ def main():
     if arg == "cosmic":                                # python3 tarot.py cosmic [sign ...] -> the layered four-deck reading + video
         import cosmic
         return cosmic.run(Reader(), sys.argv[2:] or None)
+    if arg == "cyber":                                 # python3 tarot.py cyber [sign ...] -> the cosmic reading with the Cyber Angels deck
+        import cosmic
+        return cosmic.run(Reader(), sys.argv[2:] or None, cyber=True)
     if arg in ("pile", "pilelong"):                    # python3 tarot.py pile  -> a pick-a-pile Reel (pilelong: four piles, in full)
         return pile_video(Reader(), long=arg == "pilelong")
     if arg == "yearahead":                             # python3 tarot.py yearahead [sign ...]  -> the year ahead, one video per sign

@@ -22,6 +22,7 @@ import time
 from pathlib import Path
 
 import angels
+import cyber_angels
 import oracle_deck
 import weave
 
@@ -166,6 +167,9 @@ def tarot_info(card):
             "timing": "around the next full moon"}
 
 
+_STYLE_NOW = [STYLE]                                   # swapped for the Cyber Angels reading (run(cyber=True))
+
+
 def _say(reader, phase, facts, sign, thread, fallback, tokens=260):
     """One spoken paragraph from the model in her reading voice; the written fallback if no model is awake."""
     if not getattr(reader, "online", False):
@@ -174,7 +178,7 @@ def _say(reader, phase, facts, sign, thread, fallback, tokens=260):
               f"{('Theme that keeps coming back so far: ' + thread + '.') if thread else ''}\n"
               "Say this part of the reading in 3 to 6 spoken sentences.")
     try:
-        out = reader.brain.chat([{"role": "system", "content": STYLE}, {"role": "user", "content": prompt}], tokens, 0.85)
+        out = reader.brain.chat([{"role": "system", "content": _STYLE_NOW[0]}, {"role": "user", "content": prompt}], tokens, 0.85)
         out = re.sub(r"\s+", " ", re.sub(r"[*#_`]", "", out or "")).strip()
         return out if len(out) > 40 else fallback
     except Exception:
@@ -186,7 +190,7 @@ def _progress(msg):
 
 
 # --------------------------------------------------------------------------------------------------------- the reading
-def session(reader, sign, element, quiet=False):
+def session(reader, sign, element, quiet=False, cyber=False):
     """Build the whole Cosmic Message for one sign; returns a session the video is made from."""
     import tarot
     from spreads import SPREADS
@@ -241,9 +245,10 @@ def session(reader, sign, element, quiet=False):
         f"{letters[1]}, and {', '.join(signs)} energy around you. Something about the next full moon, {fm}."))
 
     # 4. Deck switch: the Angel cards, asked about love, money and the soul's path
-    step("Angel cards: love, money, the soul's path")
-    tag("storm", "pulse", "Oh, we're going to use a different deck. The Angel cards.")
-    deck = list(angels.DECK)
+    dname = "the Cyber Angels" if cyber else "the Angel cards"
+    step(f"{dname[4:]}: love, money, the soul's path")
+    tag("storm", "pulse", f"Oh, we're going to use a different deck. {dname[0].upper() + dname[1:]}.")
+    deck = list(cyber_angels.DECK if cyber else angels.DECK)
     SYS.shuffle(deck)
     bottom, arc, prev = deck[-1], deck[:-1], None
     for area, k in (("love", 2), ("money", 2), ("the soul's path", 3)):
@@ -256,13 +261,14 @@ def session(reader, sign, element, quiet=False):
         for c in picks:
             themes.append(c["theme"])
             link = f" Coming after {prev['name']}, it {c['takes']}." if prev else ""
-            lines.append(f"- {c['name']} (Jung's {c['archetype']}; answers to {c['sky']}): "
+            was = f"was the {c['original']}; " if cyber else ""
+            lines.append(f"- {c['name']} ({was}Jung's {c['archetype']}; answers to {c['sky']}): "
                          f"{c['meaning']}. Shadow: {c['shadow']}.{link} It hands on {c['feeds']}.")
             prev = c
         if area == "money":
             lines.append(f"- on the bottom of the deck: {bottom['name']}: {bottom['meaning']}")
         tag("mystic", "fade", ch.tell(idx, len(arc) + len(idx)))
-        tag("hope" if area != "money" else "calm", "fade", _say(reader, f"the Angel cards, asked about {area}",
+        tag("hope" if area != "money" else "calm", "fade", _say(reader, f"{dname}, asked about {area}",
             "\n".join(lines), sign, thread(),
             f"Spirit, what can we know about {area} for {sign}? {picks[0]['name']}: {picks[0]['meaning']}. "
             + (f"Then {picks[1]['name']}, which {picks[1]['takes']}: {picks[1]['meaning']}." if len(picks) > 1 else "")))
@@ -332,8 +338,12 @@ def session(reader, sign, element, quiet=False):
             "interesting": [], "thread": t}
 
 
-def run(reader, signs=None):
-    """Cosmic Message for one sign, several, or all twelve: hands-off, a progress line, then the video and Reel."""
+def run(reader, signs=None, cyber=False):
+    """Cosmic Message for one sign, several, or all twelve: hands-off, a progress line, then the video and Reel.
+    cyber=True deals the Cyber Angels as the third deck instead of the Angel cards (python3 tarot.py cyber)."""
+    _STYLE_NOW[0] = STYLE.replace("no science fiction and no technology metaphors.",
+                                  "no science fiction outside the Cyber Angels.") + " " + cyber_angels.STYLE_NOTE \
+        if cyber else STYLE
     import tarot
     import video
     month = time.strftime("%B")
@@ -341,9 +351,9 @@ def run(reader, signs=None):
     made = []
     for n, (_, sign, element) in enumerate(todo, 1):
         print(f"\n{n}/{len(todo)}  COSMIC MESSAGE: {sign.upper()}", flush=True)
-        sess = session(reader, sign, element)
+        sess = session(reader, sign, element, cyber=cyber)
         hook = list(video.make_hook(sess))
-        hook[2] = f"{sign.upper()} {month}: A MESSAGE FROM THE COSMOS"
+        hook[2] = f"{sign.upper()} {month}: " + ("THE CYBER ANGELS SPEAK" if cyber else "A MESSAGE FROM THE COSMOS")
         sess["hook"], sess["shimmer_title"], sess["title_from_start"] = hook, True, True
         video.save_session(sess)
         _progress("making the video")
