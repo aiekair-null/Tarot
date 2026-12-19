@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-17 23:29",
+ "question": "Leo: the year ahead, 2027",
+ "profile": "sign: Leo (fire)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "three",
+ "spread": [
+  [
+   "The Tower",
+   false
+  ],
+  [
+   "Eight of Pentacles",
+   true
+  ],
+  [
+   "Three of Pentacles",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] Leo, this is your 2027.\n\n[mood=storm fx=pulse] Saturn and Neptune in Aries, all year, sit in your 9th house: belief and distance. Study, travel, religion, the bigger picture. What it brings is the long work of building something real inside a fog that has not lifted yet.\n\n[mood=hope fx=pulse] Uranus in Gemini, all year, sits in your 11th house: friends and hopes. Groups, networks, the future you want. What it brings is sudden change, the part you did not plan for.\n\n[mood=storm fx=pulse] Pluto in Aquarius, all year, sits in your 7th house: partnership. Marriage, business partners, the person across from you. What it brings is slow total remaking, with nothing left the way it was.\n\n[mood=hope fx=pulse] Jupiter in Leo, until 26 July, sits in your 1st house: yourself. Who you are, how you come across, the body you walk around in. What it brings is growth and luck, the door that opens.\n\n[mood=hope fx=pulse] Jupiter in Virgo, from 26 July, sits in your 2nd house: money and worth. What you earn, what you own, and what you think you are worth. What it brings is growth and luck, moving to new ground.\n\n[mood=channel fx=shimmer] Mark these dates: 3 April and 11 July, Jupiter trines Saturn: effort and luck pulling the same way; 15 June, Uranus trines Pluto, a rare easy angle between the two slowest forces; 26 July, Jupiter leaves Leo for Virgo.\n\n[mood=dread fx=glitch] THE OPENING: The Tower. In the planetary scheme this card carries Mars: Tuesday, iron, red, and the smell of dragon's blood. The full moon is its natural time (everything lit and exposed), so charge tools, give thanks, read signs, finish workings of love and abundance.\n\n[mood=storm fx=type] THE MIDDLE: Eight of Pentacles (reversed). Another retrocausal habit is to ask 'what is this card for?' instead of 'what caused it?': the end it serves, which is the old idea of final cause, the one Jung called finalism. Put cedar nearby; the old herbals give it to steadiness, prosperity and protection. Because it fell turned, the last quarter suits it: a crisis of release; forgive, cut cords, let go of what no longer fits.\n\n[mood=mystic fx=type] WHERE IT LEAVES YOU: Three of Pentacles. Earth belongs to the north: face that way, think of Uriel, and keep salt, a stone, a coin close. Of the Olympic spirits that rule the planets, Phaleg governs Mars; the angel of Tuesday is Samael.\n\n[CHANNEL]\n\n[mood=calm fx=fade] The year's real work for you is yourself. Everything else is weather.\n\n[mood=hope fx=shimmer] Follow for your month-by-month, Leo.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "hope",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (20k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "promo": "year",
+ "headline": "LEO: YOUR 2027 REBUILD",
+ "hook": [
+  [
+   "\u264c",
+   "\u2648",
+   "\u2650"
+  ],
+  [
+   "\u2649",
+   "\u2652",
+   "\u264f"
+  ],
+  "LEO: YOUR 2027 REBUILD",
+  "A reading about what you've been carrying, and how to set it down"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

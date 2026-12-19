@@ -1,0 +1,191 @@
+{
+ "date": "2026-12-19 05:49",
+ "question": "A Live Reading",
+ "profile": "sign: Libra (air)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "falling",
+ "spread": [
+  [
+   "Two of Cups",
+   false
+  ],
+  [
+   "Ace of Swords",
+   false
+  ],
+  [
+   "Eight of Cups",
+   false
+  ],
+  [
+   "Seven of Wands",
+   false
+  ],
+  [
+   "Two of Swords",
+   false
+  ],
+  [
+   "Knight of Wands",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "This reading is a signpost. You are the traveler. Thank you for sitting with me.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (21k context)",
+ "falls": {
+  "pairs": [],
+  "questions": [
+   "What is changing, and what is staying the same, when it comes to the way you speak to yourself? What is changing, and what is staying the same, when it comes to your faith or sense of meaning? What would you notice if you looked at this with the eyes of someone twenty years older?",
+   "What is in your way when it comes to an old promise? What do you judge hardest in other people, and where does it live in you?",
+   "What does your health know that you do not?",
+   "What have you been doing on your own for so long you forgot it was hard? What is one thing that you can do right now, with no one's help, that would prove to yourself you can? What are you afraid will happen if you move on your ambitions?",
+   "What is the next small action when it comes to your creative life right now? What would you do about your money if you were not afraid?",
+   "What needs to be cleansed, in your home, your schedule, or your mind?"
+  ],
+  "log": [
+   {
+    "question": "What is changing, and what is staying the same, when it comes to the way you speak to yourself? What is changing, and what is staying the same, when it comes to your faith or sense of meaning? What would you notice if you looked at this with the eyes of someone twenty years older?",
+    "opener": "Veyra turns the question over:",
+    "feeling": "curious",
+    "passes": 4,
+    "slot": 0,
+    "idx": [
+     0
+    ],
+    "cards": [
+     [
+      "Two of Cups",
+      false
+     ]
+    ],
+    "text": "The Two of Cups falls. What I have learned about this card: A couple sharing a drink at sunset, both feeling seen but hesitant about the future. The first card out of the deck names your concern: partnership, mutual attraction, connection, unity. In your life it looks like harmony, mutual recognition. Zodiac lens: Libra's air element meets the Water (emotion, relationships) current of Cups; upright, this current can move openly. To \"What is changing, and what is staying the same, when it comes to the way you speak to yourself?\" it answers: Meet the other person halfway. Bay is the plant for it: wishes written on a leaf and burned, victory, and prophecy. Of the Olympic spirits that rule the planets, Hagith governs Venus; the angel of Friday is Anael. Venus stands behind this one. Venus is the great attractor: love, beauty, taste, and what we agree to value; its stones are rose quartz, emerald, malachite, and its number is 7. One name from the Solomonic lists suits this: Marbas, a president said to be for answering hidden questions and curing sickness. Treat it as old folklore, a mirror, not a command. A small working: Carry rose quartz for a week and each night say aloud one thing you honestly like about yourself. It asks you: Is the giving and receiving equal?"
+   },
+   {
+    "question": "What is in your way when it comes to an old promise? What do you judge hardest in other people, and where does it live in you?",
+    "opener": "Veyra asks the deck:",
+    "feeling": "hopeful",
+    "passes": 10,
+    "slot": 1,
+    "idx": [
+     1
+    ],
+    "cards": [
+     [
+      "Ace of Swords",
+      false
+     ]
+    ],
+    "text": "The Ace of Swords falls. What I have learned about this card: A Taurus student discovers a hidden truth about their family history, leading to emotional release and clarity. What stands in the way: breakthrough, pushed too far. Mental clarity cutting through fog is what pushes back. Zodiac lens: Libra's air element resonates with the Air (intellect, conflict) current of Swords; upright, this current can move openly. To \"What is in your way when it comes to an old promise?\" it answers: Say the true thing plainly. There is a pentacle of Mercury in the old Key: a seal for understanding a language not your own. Work with it near a new moon, a dark threshold: set an intention quietly, begin nothing loudly. The tradition says to plant the seed, write the wish, say little. If you burn something for this, make it yellow; that colour is for thought, study, joy and confidence. The old catalogues of spirits name Decarabia, a marquis whose office is knowing the virtue of herbs and stones, and showing birds. I mention it as lore, not as an invitation. If you want to put your hands on it: Rinse your hands in cold water, name the question, and sit in silence for as long as it takes a candle's first inch to burn. It asks you: What truth is ready to be said plainly?"
+   },
+   {
+    "question": "What does your health know that you do not?",
+    "opener": "The spirits ask through her:",
+    "feeling": "hopeful",
+    "passes": 1,
+    "slot": 2,
+    "idx": [
+     2
+    ],
+    "cards": [
+     [
+      "Eight of Cups",
+      false
+     ]
+    ],
+    "text": "The Eight of Cups falls. What I have learned about this card: Reversed: After a decade-long career in corporate law, she feels stuck and unfulfilled, yearning for new experiences but hesitant to leave behind what's familiar. What you cannot see yet: seeking something deeper, a pilgrimage. Zodiac lens: Libra's air element meets the Water (emotion, relationships) current of Cups; upright, this current can move openly. To \"What does your health know that you do not?\" it answers: Walk away from what no longer feeds you. Because it fell upright, the full moon suits it: everything lit and exposed; charge tools, give thanks, read signs, finish workings of love and abundance. Candle workers would choose yellow here, for thought, study, joy and confidence. The Arbatel names Aratron for Saturn, and the old angel tables give Saturday to Cassiel. Casting lots, from bones to runes to coins, works by taking a question out of the thinking mind and giving it to chance. Water belongs to the west: face that way, think of Gabriel, and keep a cup of water or a shell close. It asks you: What have you outgrown but not yet left?"
+   },
+   {
+    "question": "What have you been doing on your own for so long you forgot it was hard? What is one thing that you can do right now, with no one's help, that would prove to yourself you can? What are you afraid will happen if you move on your ambitions?",
+    "opener": "Veyra turns the question over:",
+    "feeling": "hopeful",
+    "passes": 3,
+    "slot": 3,
+    "idx": [
+     3
+    ],
+    "cards": [
+     [
+      "Seven of Wands",
+      false
+     ]
+    ],
+    "text": "The Seven of Wands falls. What I have learned about this card: A street artist defending their mural from vandals, refusing to let external criticism erase the vision. What helps you: defense, protection, standing your ground, perseverance. Lean on standing your ground when challenged. Zodiac lens: Libra's air element harmonizes with the Fire (action, passion) current of Wands; upright, this current can move openly. To \"What have you been doing on your own for so long you forgot it was hard?\" it answers: Hold your ground and defend what matters. Of the Olympic spirits that rule the planets, Phaleg governs Mars; the angel of Tuesday is Samael. If you wish to work with it, the tradition says to begin on Tuesday, during the hour ruled by Mars. Put chamomile nearby; the old herbals give it to sleep, patience and a stalled luck. Its number puts it in Netzach, victory, desire and endurance; in this reading that sphere is free to flow. If you want to put your hands on it: Put mugwort or lavender under the pillow, a glass of water by the bed and a notebook beside it, and write the first scrap on waking. It asks you: What is worth defending, and what are you only defending out of habit?"
+   },
+   {
+    "question": "What is the next small action when it comes to your creative life right now? What would you do about your money if you were not afraid?",
+    "opener": "Let the next card answer:",
+    "feeling": "lighter than before",
+    "passes": 8,
+    "slot": 4,
+    "idx": [
+     4
+    ],
+    "cards": [
+     [
+      "Two of Swords",
+      false
+     ]
+    ],
+    "text": "The Two of Swords falls. What I have learned about this card: A business decision is weighed down by indecision, as if two paths are equally appealing but neither fully satisfying. What to do next: take off the blindfold and decide. Zodiac lens: Libra's air element resonates with the Air (intellect, conflict) current of Swords; upright, this current can move openly. To \"What is the next small action when it comes to your creative life right now?\" it answers: Take off the blindfold and decide. A scene comes to me: blindfolded neutrality, avoiding feeling. Of the Olympic spirits that rule the planets, Phul governs the Moon; the angel of Monday is Gabriel. Astragalomancy is divination by dice, ancient and practical; it always asked the people who threw them to behave honestly. Rue is the plant for it: turning back ill will and clearing curses. Carry obsidian this week, a stone of an honest mirror; it shows what you have been avoiding. Each weekday has its own work: Thursday, under Jupiter, is for money, luck, law, teaching, generosity, long plans. If you want to put your hands on it: On a Monday, light a silver or white candle and ask for a dream about the question; do not press it, just ask. It asks you: What are you refusing to look at to keep the peace?"
+   },
+   {
+    "question": "What needs to be cleansed, in your home, your schedule, or your mind?",
+    "opener": "Card, tell us:",
+    "feeling": "lighter than before",
+    "passes": 8,
+    "slot": 5,
+    "idx": [
+     5
+    ],
+    "cards": [
+     [
+      "Knight of Wands",
+      false
+     ]
+    ],
+    "text": "The Knight of Wands falls. What I have learned about this card: A sudden opportunity presents itself, like a competitive job interview where passion and drive must be showcased before it slips away. Where it settles: fast, adventurous change. Zodiac lens: Libra's air element harmonizes with the Fire (action, passion) current of Wands; upright, this current can move openly. To \"What needs to be cleansed, in your home, your schedule, or your mind?\" it answers: Act boldly but do not burn out. Here is how it might look this month: restless energy, craving adventure. Carry turquoise this week, a stone of protection on journeys and honest friendship. The old catalogues of spirits name Zagan, a king whose office is making people witty and turning metal into coin. I mention it as lore, not as an invitation. Frankincense is the plant for it: lifting the mood of a room and drawing the sacred. To turn it into practice: On a Monday, light a silver or white candle and ask for a dream about the question; do not press it, just ask. It asks you: Where are you rushing because you are afraid to stand still?"
+   }
+  ],
+  "slots": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ]
+ },
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "The Seven of Wands falls.",
+  "Zodiac lens: Libra's air element harmonizes with the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "Of the Olympic spirits that rule the planets, Phul governs the Moon; the angel of Monday is Gabriel.",
+  "It asks you: What are you refusing to look at to keep the peace?",
+  "The Knight of Wands falls.",
+  "Zodiac lens: Libra's air element harmonizes with the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "To turn it into practice: On a Monday, light a silver or white candle and ask for a dream about the question; do not press it, just ask.",
+  "It asks you: Where are you rushing because you are afraid to stand still?"
+ ]
+}

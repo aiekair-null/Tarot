@@ -1,0 +1,236 @@
+{
+ "date": "2026-12-19 05:47",
+ "question": "A Live Reading",
+ "profile": "sign: Capricorn (earth)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "falling",
+ "spread": [
+  [
+   "Ten of Pentacles",
+   false
+  ],
+  [
+   "Nine of Wands",
+   true
+  ],
+  [
+   "Justice",
+   false
+  ],
+  [
+   "The Fool",
+   false
+  ],
+  [
+   "Strength",
+   false
+  ],
+  [
+   "Eight of Wands",
+   false
+  ],
+  [
+   "The Empress",
+   true
+  ],
+  [
+   "Four of Wands",
+   true
+  ]
+ ],
+ "domain": "inner",
+ "reading": "This reading is a signpost. You are the traveler. Thank you for sitting with me.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (21k context)",
+ "falls": {
+  "pairs": [
+   [
+    0,
+    1
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "questions": [
+   "What is asking for your attention when it comes to a choice that is coming when you are honest? What is asking for your attention when it comes to your work right now?",
+   "What are you protecting yourself from by staying exactly where you are? If the obstacle were a person, what would it say it wants from you, and how does release inner resistance touch it?",
+   "What are you being invited to learn rather than to fix, and how does release inner resistance touch it?",
+   "What strength do you bring when it comes to your health? Where could you lead without waiting for permission? What is the weather like when it comes to a loss you have not finished with when you are honest?",
+   "What are you ready to be bad at again, in order to grow? What is the next small action when it comes to your daily routine this month? What does your daily routine need in order to heal?",
+   "What does your mornings need in order to heal, and how does release inner resistance touch it?"
+  ],
+  "log": [
+   {
+    "question": "What is asking for your attention when it comes to a choice that is coming when you are honest? What is asking for your attention when it comes to your work right now?",
+    "opener": "She whispers to the cards:",
+    "feeling": "unsettled",
+    "passes": 3,
+    "slot": 0,
+    "idx": [
+     0,
+     1
+    ],
+    "cards": [
+     [
+      "Ten of Pentacles",
+      false
+     ],
+     [
+      "Nine of Wands",
+      true
+     ]
+    ],
+    "text": "The Ten of Pentacles falls. What I have learned about this card: Legacy, family harmony\u2014symbolizing a desire for stability through shared values or inherited wealth/gifts. The first card out of the deck names your concern: wealth, family legacy, long-term security, tradition. In your life it looks like roots, belonging. Zodiac lens: Capricorn's earth element resonates with the Earth (wealth, work) current of Pentacles; upright, this current can move openly. To \"What is asking for your attention when it comes to a choice that is coming when you are honest?\" it answers: Think long-term and build what lasts. Its element is earth, held in the north by Uriel, hour of midnight; the tools for it are salt, a stone, a coin. It belongs to Malkuth, the kingdom: body, home, the finished world; in this reading that sphere is free to flow. The old catalogues of spirits name Gaap, a prince whose office is giving knowledge of philosophy, and turning love and hate. I mention it as lore, not as an invitation. One thing to do with it: Dress a green candle with a little cinnamon or basil and do one practical money task while it burns. It asks you: What legacy are you building, and is it yours to build? The Nine of Wands falls upside down. What I have learned about this card: A lone figure defending a position, showing resilience in the face of adversity. It represents standing firm despite challenges and guarding one's boundaries. The first card fell upside down: your concern is tangled in paranoia, burnout, quitting at the last step. Zodiac lens: Capricorn's earth element meets the Fire (action, passion) current of Wands; reversed, this current turns inward or slows. Picture resilience, battle fatigue, hypervigilance, but stalled or turned inward. The Arbatel names Phul for the Moon, and the old angel tables give Monday to Gabriel. The decan that rules it lies in Sagittarius: fire, mutable, herb of sage, stone of turquoise. Notice your hips and thighs; it often knows first. The waning crescent is its natural time (rest before the dark), so banish, cleanse the space, sleep on it. A stone that speaks to it is smoky quartz: releasing worry and carrying a heavy day. If you want to put your hands on it: Put mugwort or lavender under the pillow, a glass of water by the bed and a notebook beside it, and write the first scrap on waking. It asks you: Where are you armoring against something that is not attacking? Two cards fell together: the Ten of Pentacles and the Nine of Wands (upside down). They are one answer. Pentacles and Wands are neutral elements: they coexist and need you to link them. Together: wealth meets paranoia. Picture it: roots, belonging, while paranoia, burnout, quitting at the last step. Their shared counsel: think long-term and build what lasts, and keep going; you are nearly there. Mercury meets the Moon here: the messenger: words, contracts, errands, wit and cunning, against the tide: dreams, memory, the body's rhythm, and what rises at night. Choose Monday, during the hour ruled by the Moon, to give its work the right wind. The Tree places it in Yesod, foundation, dream, the unconscious tide; in this reading that sphere is free to flow. Through the zodiac lens: Capricorn's earth element resonates with the Earth (wealth, work) current of Pentacles; upright, this current can move openly. Capricorn's earth element meets the Fire (action, passion) current of Wands; reversed, this current turns inward or slows."
+   },
+   {
+    "question": "What are you protecting yourself from by staying exactly where you are? If the obstacle were a person, what would it say it wants from you, and how does release inner resistance touch it?",
+    "opener": "Veyra turns the question over:",
+    "feeling": "quietly happy",
+    "passes": 4,
+    "slot": 1,
+    "idx": [
+     2
+    ],
+    "cards": [
+     [
+      "Justice",
+      false
+     ]
+    ],
+    "text": "Justice falls. What I have learned about this card: A lawyer defending a case where the evidence is ambiguous, struggling to find fairness without compromising integrity. What stands in the way: fairness, pushed too far. Honest self-assessment; owning consequences is what pushes back. Zodiac lens: Capricorn's earth element grounds this Major Arcana lesson in fairness; upright, this current can move openly. To \"What are you protecting yourself from by staying exactly where you are?\" it answers: Be honest, weigh it fairly, accept the consequences. Jung used the I Ching the same way, treating a cast as a snapshot of the moment, not a machine that predicts it. In the lists of seventy-two, Botis the president stands for telling past and future and reconciling friends and foes; it works well as a symbol for what this card stirs. Because it fell upright, the first quarter suits it: a crisis of action, where the plan meets friction; decide, commit, push through the first resistance. If you burn something for this, make it pink; that colour is for gentle love, friendship and self-kindness. Its sign is Libra, which pairs with mint and lapis, and which presses on the lower back when it is troubled. There is a pentacle of Venus in the old Key: a seal for honour won through kindness. One thing to do with it: On a Sunday, burn a yellow or gold candle and write what you actually know against what you fear; read both aloud. It asks you: What truth have you not yet accounted for?"
+   },
+   {
+    "question": "What are you being invited to learn rather than to fix, and how does release inner resistance touch it?",
+    "opener": "The spirits ask through her:",
+    "feeling": "quietly happy",
+    "passes": 1,
+    "slot": 2,
+    "idx": [
+     3
+    ],
+    "cards": [
+     [
+      "The Fool",
+      false
+     ]
+    ],
+    "text": "The Fool falls. What I have learned about this card: A woman stepping off a cliff into the unknown on her wedding day. What you cannot see yet: the itch to start over; curiosity before fear. Zodiac lens: Capricorn's earth element grounds this Major Arcana lesson in new beginnings; upright, this current can move openly. To \"What are you being invited to learn rather than to fix, and how does release inner resistance touch it?\" it answers: Take the first small step before you feel ready. Thursday belongs to Sachiel, and the Olympic spirit of Jupiter is Bethor. If you burn something for this, make it blue; that colour is for calm, truthful speech, healing and sleep. On the Tree of Life it is path 11, whose letter is Aleph, the ox. To turn it into practice: On a Thursday, put a green candle beside a coin and a bay leaf with your goal written on it; keep the leaf in your wallet until it is met. It asks you: What would you try if you knew you could not look foolish?"
+   },
+   {
+    "question": "What strength do you bring when it comes to your health? Where could you lead without waiting for permission? What is the weather like when it comes to a loss you have not finished with when you are honest?",
+    "opener": "Card, tell us:",
+    "feeling": "in a big season",
+    "passes": 2,
+    "slot": 3,
+    "idx": [
+     4
+    ],
+    "cards": [
+     [
+      "Strength",
+      false
+     ]
+    ],
+    "text": "Strength falls. What I have learned about this card: .. What helps you: courage, patience, compassion, inner fortitude. Lean on courage that is gentle; taming fear and anger. Zodiac lens: Capricorn's earth element grounds this Major Arcana lesson in courage; upright, this current can move openly. To \"What strength do you bring when it comes to your health?\" it answers: Meet it with patience and gentle courage. Of the Olympic spirits that rule the planets, Och governs the Sun; the angel of Sunday is Michael. The old catalogues of spirits name Amy, a president whose office is teaching astrology and the arts, and showing treasure. I mention it as lore, not as an invitation. The Seal of Solomon, a six-pointed star of two triangles, joins fire and water, above and below; tradition says it held the spirits Solomon bound. If you burn something for this, make it silver; that colour is for the Moon, dreams, memory and hidden things. Deborah Lipp's 'Tarot Interactions' teaches reading cards in pairs and triplets, because the story is in how they touch. One thing to do with it: Put mugwort or lavender under the pillow, a glass of water by the bed and a notebook beside it, and write the first scrap on waking. It asks you: Where would gentleness succeed where force has failed?"
+   },
+   {
+    "question": "What are you ready to be bad at again, in order to grow? What is the next small action when it comes to your daily routine this month? What does your daily routine need in order to heal?",
+    "opener": "The spirits ask through her:",
+    "feeling": "hopeful",
+    "passes": 5,
+    "slot": 4,
+    "idx": [
+     5,
+     6
+    ],
+    "cards": [
+     [
+      "Eight of Wands",
+      false
+     ],
+     [
+      "The Empress",
+      true
+     ]
+    ],
+    "text": "The Eight of Wands falls. What I have learned about this card: Reversed Eight of Wands: A recent project at work felt stalled, and the constant flow of new ideas was overwhelming. It took a week to prioritize tasks and regain momentum before progress resumed. What to do next: move fast and answer quickly. Zodiac lens: Capricorn's earth element meets the Fire (action, passion) current of Wands; upright, this current can move openly. To \"What are you ready to be bad at again, in order to grow?\" it answers: Move fast and answer quickly. Here is how it might look this month: momentum, ideas moving fast. In the planetary scheme this card carries Mercury: Wednesday, quicksilver, orange or mixed colours, and the smell of lavender. Fire belongs to the south: face that way, think of Michael, and keep a candle or a blade close. Among the seals of Solomon's tradition, Mercury has a seal for learning, memory and quick study. If you want to put your hands on it: On a Thursday, put a green candle beside a coin and a bay leaf with your goal written on it; keep the leaf in your wallet until it is met. It asks you: What is moving faster than you can handle? The Empress falls upside down. What I have learned about this card: When the Empress appears in your life, nurturing a small community garden with your own hands is an excellent scenario to explore her energies. What to do next: watch for dependence; then nurture it and let it grow at its own pace. Zodiac lens: Capricorn's earth element grounds this Major Arcana lesson in dependence; reversed, this current turns inward or slows. Picture self-nurture, connection with body and nature, but stalled or turned inward. The best time to act on this card is Friday, during the hour ruled by Venus; planetary hours are the oldest clock in magic. The Qabalists link it to the letter Daleth, the door, and to path 14 on the Tree of Life. Friday belongs to Anael, and the Olympic spirit of Venus is Hagith. A silver candle fits it: the Moon, dreams, memory and hidden things. Astragalomancy is divination by dice, ancient and practical; it always asked the people who threw them to behave honestly. If you want to put your hands on it: On a waning moon, write what you are releasing on a bay leaf, tear it, and let it go in running water or a fire. It asks you: Where do you need to be mothered, and where are you over-mothering? Two cards fell together: the Eight of Wands and The Empress (upside down). They are one answer. A Major beside a Minor: the larger force sets the tone and the everyday card shows where it lands. Together: speed meets dependence. Picture it: momentum, ideas moving fast, while smothering care, creative drought, over-giving; dependency. Their shared counsel: move fast and answer quickly, and nurture it and let it grow at its own pace. Mercury meets Venus here: the messenger: words, contracts, errands, wit and cunning, against the great attractor: love, beauty, taste, and what we agree to value. The first quarter is its natural time (a crisis of action, where the plan meets friction), so decide, commit, push through the first resistance. On the Tree of Life it is path 14, whose letter is Daleth, the door. Through the zodiac lens: Capricorn's earth element meets the Fire (action, passion) current of Wands; upright, this current can move openly. Capricorn's earth element grounds this Major Arcana lesson in dependence; reversed, this current turns inward or slows."
+   },
+   {
+    "question": "What does your mornings need in order to heal, and how does release inner resistance touch it?",
+    "opener": "The spirits ask through her:",
+    "feeling": "pulled by fate",
+    "passes": 1,
+    "slot": 5,
+    "idx": [
+     7
+    ],
+    "cards": [
+     [
+      "Four of Wands",
+      true
+     ]
+    ],
+    "text": "The Four of Wands falls upside down. What I have learned about this card: A community gathering where the host feels a deep sense of responsibility to ensure everyone's comfort and safety. Where it settles if nothing shifts: tense home life, canceled celebrations, domestic friction. Steer it: celebrate and honor what has been built. Zodiac lens: Capricorn's earth element meets the Fire (action, passion) current of Wands; reversed, this current turns inward or slows. To \"What does your mornings need in order to heal, and how does release inner resistance touch it?\" it answers: Tension at home, a canceled celebration, instability; face that, then celebrate and honor what has been built. Picture harmony, belonging, relief, but stalled or turned inward. Another retrocausal habit is to ask 'what is this card for?' instead of 'what caused it?': the end it serves, which is the old idea of final cause, the one Jung called finalism. Work with it near a waning crescent, rest before the dark. The tradition says to banish, cleanse the space, sleep on it. Put lavender nearby; the old herbals give it to calm, sleep and peace in the home. Among the seals of Solomon's tradition, Venus has a seal for honour won through kindness. In the lists of seventy-two, Andromalius the earl stands for bringing back thieves and what was stolen, and exposing wickedness; it works well as a symbol for what this card stirs. It asks you: What are you ready to celebrate?"
+   }
+  ],
+  "slots": [
+   [
+    0,
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7
+   ]
+  ]
+ },
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "Two cards fell together: the Ten of Pentacles and the Nine of Wands (upside down).",
+  "It asks you: What would you try if you knew you could not look foolish?",
+  "If you burn something for this, make it silver; that colour is for the Moon, dreams, memory and hidden things.",
+  "Zodiac lens: Capricorn's earth element meets the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "A silver candle fits it: the Moon, dreams, memory and hidden things.",
+  "Two cards fell together: the Eight of Wands and The Empress (upside down).",
+  "Through the zodiac lens: Capricorn's earth element meets the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "Zodiac lens: Capricorn's earth element meets the Fire (action, passion) current of Wands; reversed, this current turns inward or slows."
+ ],
+ "hook": [
+  [
+   "\u2651",
+   "\u2649",
+   "\u264d"
+  ],
+  [
+   "\u2650",
+   "\u264e",
+   "\u2648"
+  ],
+  "CAPRICORN December MUST SEE!!!",
+  "A reading about effort, timing and what you're building"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

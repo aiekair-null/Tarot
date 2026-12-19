@@ -1,0 +1,191 @@
+{
+ "date": "2026-12-19 05:47",
+ "question": "A Live Reading",
+ "profile": "sign: Libra (air)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "falling",
+ "spread": [
+  [
+   "Page of Cups",
+   false
+  ],
+  [
+   "Six of Cups",
+   false
+  ],
+  [
+   "Ace of Wands",
+   false
+  ],
+  [
+   "Knight of Pentacles",
+   true
+  ],
+  [
+   "The Emperor",
+   false
+  ],
+  [
+   "The Tower",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "The cards are gathered with gratitude. What they showed is a lantern, not a cage; walk where it lights.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "dread",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (21k context)",
+ "falls": {
+  "pairs": [],
+  "questions": [
+   "What part of you has not been touched gently in a long time? What is asking for your attention when it comes to your home right now?",
+   "Which part of the story are you leaving out when you tell it? What old belief about money or worth is still in charge?",
+   "What is the thing everyone around you seems to know except you? What would your intuition choose when it comes to your friendships? What does your higher self want you to remember?",
+   "What strength do you bring when it comes to your health? What are you good at that people lean on you for, and who leans on you? What small kindness could the people you spend most time with use right now?",
+   "What would you do first if you knew that nobody would judge the result? What is your sleep asking you to become?",
+   "What would rosemary and a warm bath hold for you right now? Where is your creative life heading right now? What are you pretending is smaller than it is?"
+  ],
+  "log": [
+   {
+    "question": "What part of you has not been touched gently in a long time? What is asking for your attention when it comes to your home right now?",
+    "opener": "Card, tell us:",
+    "feeling": "searching",
+    "passes": 1,
+    "slot": 0,
+    "idx": [
+     0
+    ],
+    "cards": [
+     [
+      "Page of Cups",
+      false
+     ]
+    ],
+    "text": "The Page of Cups falls. What I have learned about this card: Reversed in a recent professional setback, the querent clings to old routines and emotional walls instead of embracing new ideas or nurturing creative projects that could rejuvenate their career path. The first card out of the deck names your concern: creative opportunity, intuitive message, inner child. In your life it looks like gentle intuition, a dreamy idea. Zodiac lens: Libra's air element meets the Water (emotion, relationships) current of Cups; upright, this current can move openly. To \"What part of you has not been touched gently in a long time?\" it answers: Listen to the soft message or the creative nudge. The Hermetic teaching speaks here: everything has a masculine and a feminine side: the one that gives and the one that receives, and both are needed for anything to be made. The best time to act on this card is Friday, during the hour ruled by Venus; planetary hours are the oldest clock in magic. Carry rose quartz this week, a stone of tenderness and self-love. In the lists of seventy-two, Phenex the marquis stands for teaching the sciences and writing fine verse; it works well as a symbol for what this card stirs. It asks you: What is the tender message you keep ignoring?"
+   },
+   {
+    "question": "Which part of the story are you leaving out when you tell it? What old belief about money or worth is still in charge?",
+    "opener": "The spirits ask through her:",
+    "feeling": "longing",
+    "passes": 3,
+    "slot": 1,
+    "idx": [
+     1
+    ],
+    "cards": [
+     [
+      "Six of Cups",
+      false
+     ]
+    ],
+    "text": "The Six of Cups falls. What I have learned about this card: A child's birthday party where the parents forgot to bring cake, but everyone still laughed and shared stories. What stands in the way: nostalgia, pushed too far. Memories, innocence, healing the inner child is what pushes back. Zodiac lens: Libra's air element meets the Water (emotion, relationships) current of Cups; upright, this current can move openly. To \"Which part of the story are you leaving out when you tell it?\" it answers: Draw on the sweetness of the past without living there. Work with it near a full moon, everything lit and exposed. The tradition says to charge tools, give thanks, read signs, finish workings of love and abundance. There is a pentacle of the Sun in the old Key: a seal that sets a heart at the centre of its own life. Its sign is Scorpio, which pairs with basil and garnet, and which presses on the pelvis when it is troubled. Water belongs to the west: face that way, think of Gabriel, and keep a cup of water or a shell close. Sunday belongs to Michael, and the Olympic spirit of the Sun is Och. One thing to do with it: Put mugwort or lavender under the pillow, a glass of water by the bed and a notebook beside it, and write the first scrap on waking. It asks you: What from the past is calling, and is it nourishment or avoidance?"
+   },
+   {
+    "question": "What is the thing everyone around you seems to know except you? What would your intuition choose when it comes to your friendships? What does your higher self want you to remember?",
+    "opener": "She whispers to the cards:",
+    "feeling": "longing",
+    "passes": 1,
+    "slot": 2,
+    "idx": [
+     2
+    ],
+    "cards": [
+     [
+      "Ace of Wands",
+      false
+     ]
+    ],
+    "text": "The Ace of Wands falls. What I have learned about this card: A failed project or unfulfilled ambition that left a lingering sense of 'what if?'. What you cannot see yet: creative fire, a surge of motivation. Zodiac lens: Libra's air element harmonizes with the Fire (action, passion) current of Wands; upright, this current can move openly. To \"What is the thing everyone around you seems to know except you?\" it answers: Act on the spark now while it is hot. J. W. Dunne's 'An Experiment with Time' collected dreams that seemed to contain the days ahead and proposed that we sometimes glimpse the future through them. Because it fell upright, the new moon suits it: a dark threshold: set an intention quietly, begin nothing loudly; plant the seed, write the wish, say little. The alchemists would call this rubedo, the reddening: the work made whole and lived in the body. A yellow candle fits it: thought, study, joy and confidence. In the planetary scheme this card carries the Sun: Sunday, gold, yellow or gold, and the smell of frankincense. A small working: Rinse your hands in cold water, name the question, and sit in silence for as long as it takes a candle's first inch to burn. It asks you: What are you eager to begin?"
+   },
+   {
+    "question": "What strength do you bring when it comes to your health? What are you good at that people lean on you for, and who leans on you? What small kindness could the people you spend most time with use right now?",
+    "opener": "Veyra asks the deck:",
+    "feeling": "longing",
+    "passes": 1,
+    "slot": 3,
+    "idx": [
+     3
+    ],
+    "cards": [
+     [
+      "Knight of Pentacles",
+      true
+     ]
+    ],
+    "text": "The Knight of Pentacles falls upside down. What I have learned about this card: A construction worker who consistently shows up for projects, but feels unseen or undervalued. Help is there but blocked: boredom, stuck routine, obsessive perfectionism. Clear the way and it reaches you. Zodiac lens: Libra's air element challenges the Earth (wealth, work) current of Pentacles; reversed, this current turns inward or slows. To \"What strength do you bring when it comes to your health?\" it answers: Boredom, stuck routine, obsessive perfectionism; face that, then stay steady and keep doing the work. Picture consistency, dependable effort, but stalled or turned inward. Earth belongs to the north: face that way, think of Uriel, and keep salt, a stone, a coin close. Hold jet while you think on it; it is kept for grief and protection for the traveller. Put poppy nearby; the old herbals give it to dreams, rest and fertility. In the lists of seventy-two, Andrealphus the marquis stands for teaching geometry and astronomy and changing into birds; it works well as a symbol for what this card stirs. Saturday belongs to Cassiel, and the Olympic spirit of Saturn is Aratron. It asks you: Is your steadiness serving you, or have you become stuck?"
+   },
+   {
+    "question": "What would you do first if you knew that nobody would judge the result? What is your sleep asking you to become?",
+    "opener": "Veyra asks the deck:",
+    "feeling": "tender",
+    "passes": 1,
+    "slot": 4,
+    "idx": [
+     4
+    ],
+    "cards": [
+     [
+      "The Emperor",
+      false
+     ]
+    ],
+    "text": "The Emperor falls. What to do next: set the rules, build the structure, take charge. Zodiac lens: Libra's air element grounds this Major Arcana lesson in authority; upright, this current can move openly. To \"What would you do first if you knew that nobody would judge the result?\" it answers: Set the rules, build the structure, take charge. Picture it: boundaries, taking charge of your own life. The decan that rules it lies in Aries: fire, cardinal, herb of nettle, stone of bloodstone. Notice your head; it often knows first. The old tables give this card to Mars, the cutting edge: courage, heat, boundaries, and the fight worth having. Its day is Tuesday, its metal iron, its colour red. There is a pentacle of Mars in the old Key: a seal said to scatter chaos and break a siege. The waxing crescent is its natural time (the first pull of growth), so take one small action toward the wish, light a candle for it. One thing to do with it: Sprinkle a thin line of salt across the threshold and sweep it out the door at dawn, saying that what does not belong goes with it. It asks you: Where do you need structure, and where is your control choking something?"
+   },
+   {
+    "question": "What would rosemary and a warm bath hold for you right now? Where is your creative life heading right now? What are you pretending is smaller than it is?",
+    "opener": "Card, tell us:",
+    "feeling": "longing",
+    "passes": 1,
+    "slot": 5,
+    "idx": [
+     5
+    ],
+    "cards": [
+     [
+      "The Tower",
+      false
+     ]
+    ],
+    "text": "The Tower falls. What I have learned about this card: A sudden upheaval at work due to a miscommunication that exposes false foundations. Where it settles: sudden change that clears the ground. Zodiac lens: Libra's air element grounds this Major Arcana lesson in sudden upheaval; upright, this current can move openly. To \"What would rosemary and a warm bath hold for you right now?\" it answers: Let the false structure fall instead of propping it up. A scene comes to me: an awakening that clears false foundations. If the future can shape the present, then the outcome card is not a destination you will reach but a force already at work on you today. The Arbatel names Phaleg for Mars, and the old angel tables give Tuesday to Samael. On the Tree of Life it is path 27, whose letter is Peh, the mouth. Because it fell upright, the first quarter suits it: a crisis of action, where the plan meets friction; decide, commit, push through the first resistance. Candle workers would choose red here, for courage, passion, will and the drive to act. It asks you: What was built on a lie, and what is already shaking?"
+   }
+  ],
+  "slots": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ]
+ },
+ "channeled": [],
+ "psy": false,
+ "interesting": [
+  "There is a pentacle of the Sun in the old Key: a seal that sets a heart at the centre of its own life.",
+  "Sunday belongs to Michael, and the Olympic spirit of the Sun is Och.",
+  "Zodiac lens: Libra's air element harmonizes with the Fire (action, passion) current of Wands; upright, this current can move openly.",
+  "In the planetary scheme this card carries the Sun: Sunday, gold, yellow or gold, and the smell of frankincense.",
+  "The Knight of Pentacles falls upside down.",
+  "The decan that rules it lies in Aries: fire, cardinal, herb of nettle, stone of bloodstone.",
+  "There is a pentacle of Mars in the old Key: a seal said to scatter chaos and break a siege.",
+  "The waxing crescent is its natural time (the first pull of growth), so take one small action toward the wish, light a candle for it."
+ ]
+}

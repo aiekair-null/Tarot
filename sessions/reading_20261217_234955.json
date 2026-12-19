@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-17 23:49",
+ "question": "Pisces: the year ahead, 2027",
+ "profile": "sign: Pisces (water)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "three",
+ "spread": [
+  [
+   "Nine of Pentacles",
+   true
+  ],
+  [
+   "The Magician",
+   false
+  ],
+  [
+   "Death",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] Pisces, this is your 2027.\n\n[mood=storm fx=pulse] Saturn and Neptune in Aries, all year, sit in your 2nd house: money and worth. What you earn, what you own, and what you think you are worth. What it brings is the long work of building something real inside a fog that has not lifted yet.\n\n[mood=hope fx=pulse] Uranus in Gemini, all year, sits in your 4th house: home and roots. The house, the family, where you came from. What it brings is sudden change, the part you did not plan for.\n\n[mood=storm fx=pulse] Pluto in Aquarius, all year, sits in your 12th house: rest and endings. What is finishing, what is hidden, the year before a new cycle. What it brings is slow total remaking, with nothing left the way it was.\n\n[mood=hope fx=pulse] Jupiter in Leo, until 26 July, sits in your 6th house: work and health. The daily job, the routine, the body's upkeep. What it brings is growth and luck, the door that opens.\n\n[mood=hope fx=pulse] Jupiter in Virgo, from 26 July, sits in your 7th house: partnership. Marriage, business partners, the person across from you. What it brings is growth and luck, moving to new ground.\n\n[mood=channel fx=shimmer] Mark these dates: 9 August to 24 December, Saturn is retrograde; 2 August, a total solar eclipse in Leo; 26 July, Jupiter leaves Leo for Virgo.\n\n[mood=grief fx=fade] THE OPENING: Nine of Pentacles (reversed). Its element is earth, held in the north by Uriel, hour of midnight; the tools for it are salt, a stone, a coin. Of the Olympic spirits that rule the planets, Hagith governs Venus; the angel of Friday is Anael.\n\n[mood=hope fx=shimmer] THE MIDDLE: The Magician. A synchronicity does not prove anything; it asks you to notice, and to act as though the coincidence had something to say. A stone that speaks to it is turquoise: protection on journeys and honest friendship. Elemental dignities: fire and air reinforce each other, and so do water and earth; fire and water, or air and earth, weaken each other and signal delay.\n\n[mood=dread fx=glitch] WHERE IT LEAVES YOU: Death. Because it fell upright, the full moon suits it: everything lit and exposed; charge tools, give thanks, read signs, finish workings of love and abundance. On the Tree of Life it is path 24, whose letter is Nun, the fish.\n\n[CHANNEL]\n\n[mood=calm fx=fade] The year's real work for you is money and worth. Everything else is weather.\n\n[mood=hope fx=shimmer] Follow for your month-by-month, Pisces.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "hope",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (20k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "promo": "year",
+ "headline": "PISCES: YOUR 2027 MONEY YEAR",
+ "hook": [
+  [
+   "\u2653",
+   "\u264b",
+   "\u264f"
+  ],
+  [
+   "\u2652",
+   "\u264d",
+   "\u2649"
+  ],
+  "PISCES: YOUR 2027 MONEY YEAR",
+  "The deck chose these cards, not me"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

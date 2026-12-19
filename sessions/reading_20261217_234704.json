@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-17 23:47",
+ "question": "Aquarius: the year ahead, 2027",
+ "profile": "sign: Aquarius (air)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "three",
+ "spread": [
+  [
+   "Three of Pentacles",
+   true
+  ],
+  [
+   "Six of Wands",
+   true
+  ],
+  [
+   "Nine of Wands",
+   true
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] Aquarius, this is your 2027.\n\n[mood=storm fx=pulse] Saturn and Neptune in Aries, all year, sit in your 3rd house: how you talk. Words, siblings, short trips, the daily back-and-forth. What it brings is the long work of building something real inside a fog that has not lifted yet.\n\n[mood=hope fx=pulse] Uranus in Gemini, all year, sits in your 5th house: what you make. Creative work, romance, children, play. What it brings is sudden change, the part you did not plan for.\n\n[mood=storm fx=pulse] Pluto in Aquarius, all year, sits in your 1st house: yourself. Who you are, how you come across, the body you walk around in. What it brings is slow total remaking, with nothing left the way it was.\n\n[mood=hope fx=pulse] Jupiter in Leo, until 26 July, sits in your 7th house: partnership. Marriage, business partners, the person across from you. What it brings is growth and luck, the door that opens.\n\n[mood=hope fx=pulse] Jupiter in Virgo, from 26 July, sits in your 8th house: shared things. Other people's money, debts, intimacy, what has to end. What it brings is growth and luck, moving to new ground.\n\n[mood=channel fx=shimmer] Mark these dates: 26 July, Jupiter leaves Leo for Virgo; 2 August, a total solar eclipse in Leo; 10 January to 1 April, Mars goes retrograde in Virgo and Leo, the only one of the year.\n\n[mood=storm fx=type] THE OPENING: Three of Pentacles (reversed). Work with it near a waning gibbous, sharing what the peak taught. The tradition says to teach, give back, journal what was revealed. A stone that speaks to it is tiger's eye: courage and clear sight about money.\n\n[mood=grief fx=fade] THE MIDDLE: Six of Wands (reversed). Hold carnelian while you think on it; it is kept for motivation, nerve and creativity. The decan that rules it lies in Leo: fire, fixed, herb of marigold, stone of citrine. Notice your heart and spine; it often knows first.\n\n[mood=storm fx=type] WHERE IT LEAVES YOU: Nine of Wands (reversed). Of the Olympic spirits that rule the planets, Phul governs the Moon; the angel of Monday is Gabriel. Its element is fire, held in the south by Michael, hour of noon; the tools for it are a candle or a blade.\n\n[CHANNEL]\n\n[mood=calm fx=fade] The year's real work for you is yourself. Everything else is weather.\n\n[mood=hope fx=shimmer] Follow for your month-by-month, Aquarius.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "hope",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (20k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "promo": "year",
+ "headline": "AQUARIUS: YOUR 2027 REBUILD",
+ "hook": [
+  [
+   "\u2652",
+   "\u264a",
+   "\u264e"
+  ],
+  [
+   "\u2651",
+   "\u264f",
+   "\u264d"
+  ],
+  "AQUARIUS: YOUR 2027 REBUILD",
+  "Three cards were drawn - a few of them asked for honesty"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

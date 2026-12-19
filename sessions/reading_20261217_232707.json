@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-17 23:27",
+ "question": "Cancer: the year ahead, 2027",
+ "profile": "sign: Cancer (water)",
+ "qa": [],
+ "spirit_qs": [],
+ "key": "three",
+ "spread": [
+  [
+   "Eight of Swords",
+   false
+  ],
+  [
+   "Seven of Swords",
+   false
+  ],
+  [
+   "Wheel of Fortune",
+   false
+  ]
+ ],
+ "domain": "inner",
+ "reading": "[mood=mystic fx=fade] Cancer, this is your 2027.\n\n[mood=storm fx=pulse] Saturn and Neptune in Aries, all year, sit in your 10th house: career and standing. Your public name, the top of the chart, who you are to strangers. What it brings is the long work of building something real inside a fog that has not lifted yet.\n\n[mood=hope fx=pulse] Uranus in Gemini, all year, sits in your 12th house: rest and endings. What is finishing, what is hidden, the year before a new cycle. What it brings is sudden change, the part you did not plan for.\n\n[mood=storm fx=pulse] Pluto in Aquarius, all year, sits in your 8th house: shared things. Other people's money, debts, intimacy, what has to end. What it brings is slow total remaking, with nothing left the way it was.\n\n[mood=hope fx=pulse] Jupiter in Leo, until 26 July, sits in your 2nd house: money and worth. What you earn, what you own, and what you think you are worth. What it brings is growth and luck, the door that opens.\n\n[mood=hope fx=pulse] Jupiter in Virgo, from 26 July, sits in your 3rd house: how you talk. Words, siblings, short trips, the daily back-and-forth. What it brings is growth and luck, moving to new ground.\n\n[mood=channel fx=shimmer] Mark these dates: 2 August, a total solar eclipse in Leo; 9 August to 24 December, Saturn is retrograde; 3 April and 11 July, Jupiter trines Saturn: effort and luck pulling the same way.\n\n[mood=dread fx=glitch] THE OPENING: Eight of Swords. The best time to act on this card is Thursday, when Jupiter rules the hour; planetary hours are the oldest clock in magic. The Arbatel names Bethor for Jupiter, and the old angel tables give Thursday to Sachiel.\n\n[mood=dread fx=glitch] THE MIDDLE: Seven of Swords. In his 1952 essay he called synchronicity an acausal connecting principle, a way events can belong together without one causing the other. Work with it near a first quarter, a crisis of action, where the plan meets friction. The tradition says to decide, commit, push through the first resistance. A stone that speaks to it is selenite: clearing other stones and a room.\n\n[mood=mystic fx=type] WHERE IT LEAVES YOU: Wheel of Fortune. An herb that agrees with it is angelica, kept for guardianship and breaking a run of bad luck. Rachel Pollack's 'Seventy-Eight Degrees of Wisdom' reads the Majors as one journey, the Fool's, and every card as a chapter in a spiritual and psychological story.\n\n[CHANNEL]\n\n[mood=calm fx=fade] The year's real work for you is career and standing. Everything else is weather.\n\n[mood=hope fx=shimmer] Follow for your month-by-month, Cancer.",
+ "plan": {
+  "intro": "calm",
+  "wash": "storm",
+  "cut": "mystic",
+  "reveal": "hope",
+  "reading": "mystic"
+ },
+ "mind": "built-in Qwen3-8B-Q4_K_M.gguf (20k context)",
+ "falls": null,
+ "channeled": [],
+ "psy": false,
+ "interesting": [],
+ "promo": "year",
+ "headline": "CANCER: YOUR 2027 CAREER SHIFT",
+ "hook": [
+  [
+   "\u264b",
+   "\u264f",
+   "\u2653"
+  ],
+  [
+   "\u264c",
+   "\u264e",
+   "\u264d"
+  ],
+  "CANCER: YOUR 2027 CAREER SHIFT",
+  "The cards spoke about work, worth and patience"
+ ],
+ "shimmer_title": true,
+ "title_from_start": true
+}

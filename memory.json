@@ -1,25 +1,25 @@
 {
-  "insights": "Sagittarius' past is marked by a loss of direction and internal conflict, leading to stagnation. The present shows sudden upheaval or revelation that disrupts old patterns. Future holds the potential for healing through movement across boundaries.",
+  "insights": "The Two of Cups signals a shift in relational dynamics, urging balance and emotional honesty. The Ace of Swords brings clarity to decisions while the Eight of Cups suggests leaving behind unfulfilling situations for deeper purpose.",
   "skill_notes": {
-    "skill": "Pattern recognition & Retrocausality"
+    "skill": "Interpolation"
   },
   "focus": [
-    "Release inner resistance",
-    "Embrace transformation as a catalyst",
-    "Reconnect with purposeful motion"
+    "Emotional authenticity",
+    "Decision-making with integrity",
+    "Prioritizing meaningful goals"
   ],
   "card_counts": {
-    "The Fool": 6,
+    "The Fool": 7,
     "Queen of Wands": 5,
-    "Ace of Wands": 11,
-    "Justice": 9,
+    "Ace of Wands": 12,
+    "Justice": 10,
     "Ten of Cups": 10,
     "Five of Swords": 9,
-    "Four of Wands": 8,
-    "Strength": 7,
+    "Four of Wands": 9,
+    "Strength": 8,
     "King of Swords": 11,
     "Five of Cups": 7,
-    "Page of Cups": 10,
+    "Page of Cups": 11,
     "The Hierophant": 9,
     "Knight of Cups": 9,
     "Four of Pentacles": 13,
@@ -28,22 +28,22 @@
     "Eight of Pentacles": 5,
     "Five of Wands": 9,
     "Three of Wands": 8,
-    "Knight of Pentacles": 11,
-    "Ace of Swords": 8,
+    "Knight of Pentacles": 12,
+    "Ace of Swords": 9,
     "Death": 6,
     "Ten of Wands": 8,
     "Ten of Swords": 5,
-    "Six of Cups": 8,
+    "Six of Cups": 9,
     "Ace of Pentacles": 8,
     "Four of Cups": 12,
     "The Lovers": 4,
     "Wheel of Fortune": 7,
     "Nine of Swords": 9,
     "Two of Pentacles": 8,
-    "Seven of Wands": 8,
+    "Seven of Wands": 9,
     "King of Cups": 4,
-    "The Emperor": 8,
-    "Knight of Wands": 11,
+    "The Emperor": 9,
+    "Knight of Wands": 12,
     "Seven of Swords": 10,
     "Three of Swords": 5,
     "Eight of Swords": 11,
@@ -51,88 +51,44 @@
     "Five of Pentacles": 3,
     "The Sun": 7,
     "The Chariot": 12,
-    "Eight of Cups": 4,
+    "Eight of Cups": 5,
     "Four of Swords": 7,
     "Queen of Pentacles": 6,
     "Temperance": 6,
     "Seven of Pentacles": 12,
-    "Nine of Wands": 7,
+    "Nine of Wands": 8,
     "King of Pentacles": 8,
     "The Hanged Man": 10,
     "Page of Wands": 8,
-    "The Tower": 10,
+    "The Tower": 11,
     "Three of Pentacles": 6,
     "Two of Wands": 6,
     "Nine of Pentacles": 9,
     "The Star": 7,
-    "Ten of Pentacles": 5,
-    "The Empress": 5,
+    "Ten of Pentacles": 6,
+    "The Empress": 6,
     "Page of Pentacles": 5,
     "Six of Pentacles": 3,
     "Queen of Swords": 7,
     "Queen of Cups": 10,
     "The High Priestess": 6,
     "The Hermit": 9,
-    "Two of Swords": 6,
+    "Two of Swords": 7,
     "The Devil": 7,
     "Six of Wands": 8,
     "Ace of Cups": 5,
     "King of Wands": 12,
     "The Moon": 6,
     "The Magician": 5,
-    "Eight of Wands": 3,
+    "Eight of Wands": 4,
     "The World": 9,
-    "Two of Cups": 8,
+    "Two of Cups": 9,
     "Judgement": 5,
     "Page of Swords": 8,
     "Knight of Swords": 7,
     "Seven of Cups": 1
   },
   "readings": [
-    {
-      "date": "2026-11-27",
-      "question": "business dealings",
-      "cards": [
-        "Six of Cups",
-        "Knight of Cups",
-        "King of Pentacles",
-        "Temperance",
-        "Ten of Cups (reversed)",
-        "Two of Pentacles",
-        "Ten of Pentacles",
-        "Ace of Swords",
-        "Knight of Swords",
-        "The Moon"
-      ],
-      "summary": "   The cards whisper of a journey where the past is both anchor and albatross, urging you to balance nostalgia with forward motion. The moon\u2019s pull on your tides mirrors this tension\u2014between holding o"
-    },
-    {
-      "date": "2026-12-01",
-      "question": "A Live Reading for Capricorn",
-      "cards": [
-        "Two of Cups",
-        "Two of Pentacles",
-        "The Hermit",
-        "King of Swords",
-        "Eight of Swords",
-        "Knight of Cups",
-        "The Sun"
-      ],
-      "summary": "The Two of Cups falls. My grimoire says: In the current scenario, a newlyweds' honeymoon is marked by mutual understanding and harmony, with both partners finding their individual desires respected, e"
-    },
-    {
-      "date": "2026-12-01",
-      "question": "A Live Reading for Aquarius",
-      "cards": [
-        "Page of Cups",
-        "King of Wands",
-        "Two of Swords",
-        "The Magician (reversed)",
-        "Six of Cups",
-        "Queen of Swords (reversed)"
-      ],
-      "summary": "The Page of Cups falls. My grimoire says: Reversed in a recent professional setback, the querent clings to old routines and emotional walls instead of embracing new ideas or nurturing creative project"
-    },
     {
       "date": "2026-12-01",
       "question": "A Live Reading for Pisces",
@@ -731,6 +687,47 @@
         "Six of Swords"
       ],
       "summary": "[mood=mystic fx=fade] A Three-Card reading (past, present, future) for Sagittarius. Fate is loud on this table: 2 of 3 cards are Major Arcana, so this is bigger than day-to-day choices.  [mood=storm f"
+    },
+    {
+      "date": "2026-12-19",
+      "question": "A Live Reading",
+      "cards": [
+        "Page of Cups",
+        "Six of Cups",
+        "Ace of Wands",
+        "Knight of Pentacles (reversed)",
+        "The Emperor",
+        "The Tower"
+      ],
+      "summary": "The Page of Cups falls. What I have learned about this card: Reversed in a recent professional setback, the querent clings to old routines and emotional walls instead of embracing new ideas or nurturi"
+    },
+    {
+      "date": "2026-12-19",
+      "question": "A Live Reading",
+      "cards": [
+        "Ten of Pentacles",
+        "Nine of Wands (reversed)",
+        "Justice",
+        "The Fool",
+        "Strength",
+        "Eight of Wands",
+        "The Empress (reversed)",
+        "Four of Wands (reversed)"
+      ],
+      "summary": "The Ten of Pentacles falls. What I have learned about this card: Legacy, family harmony\u2014symbolizing a desire for stability through shared values or inherited wealth/gifts. The first card out of the de"
+    },
+    {
+      "date": "2026-12-19",
+      "question": "A Live Reading",
+      "cards": [
+        "Two of Cups",
+        "Ace of Swords",
+        "Eight of Cups",
+        "Seven of Wands",
+        "Two of Swords",
+        "Knight of Wands"
+      ],
+      "summary": "The Two of Cups falls. What I have learned about this card: A couple sharing a drink at sunset, both feeling seen but hesitant about the future. The first card out of the deck names your concern: part"
     }
   ],
   "channelings": [
@@ -943,7 +940,8 @@
       "Reversed Six of Wands: Facing a recent professional setback, you feel the weight of your achievements slipping away as peers and superiors start to overlook your contributions."
     ],
     "Page of Cups": [
-      "Reversed in a recent professional setback, the querent clings to old routines and emotional walls instead of embracing new ideas or nurturing creative projects that could rejuvenate their career path."
+      "Reversed in a recent professional setback, the querent clings to old routines and emotional walls instead of embracing new ideas or nurturing creative projects that could rejuvenate their career path.",
+      "A young artist struggling between emotional authenticity and societal expectations, choosing to express truth over comfort."
     ],
     "Ace of Cups": [
       "A Leo's heart is guarded by hidden fears that prevent them from fully embracing their yearnings for true connection and intimacy."
@@ -1077,7 +1075,9 @@
     "The Hierophant + Three of Pentacles": "Tradition meets practicality\u2014seek balance between inherited wisdom and hands-on effort.",
     "Ace of Swords + Queen of Cups": "Emotional suppression colliding with sudden clarity; a moment when truth cuts through illusion but leaves the heart raw",
     "Seven of Wands + The Hermit": "Isolation leading into internal conflict; the need for retreat gives way to a realization that external confrontation is not necessary.",
-    "Six of Swords + The Tower": "Sudden change forces a journey across emotional or physical boundaries; the past's instability clears space for new direction"
+    "Six of Swords + The Tower": "Sudden change forces a journey across emotional or physical boundaries; the past's instability clears space for new direction",
+    "Knight of Pentacles + The Emperor": "Stagnation in structure clashes with rigid authority; a call for flexible control amidst uncertainty",
+    "Ace of Swords + Eight of Cups": "Clarity meets the need to move on, signaling a shift from confusion toward purposeful action."
   },
   "feedback": [
     {
