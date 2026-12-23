@@ -124,7 +124,7 @@ def cut(sheet, out_dir, names=(), grid=None):
     for i, (box, crop) in enumerate(figs):
         name = names[i] if i < len(names) else f"{i + 1:02d}"
         p = out_dir / f"{name}.png"
-        Image.fromarray(crop, "RGBA").save(p, optimize=True)
+        Image.fromarray(crop).save(p, optimize=True)
         saved.append((name, box))
     if names and len(names) != len(figs):
         print(f"  note: {len(names)} names given, {len(figs)} figures found in {Path(sheet).name}")
